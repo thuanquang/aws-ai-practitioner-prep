@@ -1,5 +1,7 @@
 # AWS Certification Prep
 
+[![App checks](https://github.com/thuanquang/aws-ai-practitioner-prep/actions/workflows/ci.yml/badge.svg)](https://github.com/thuanquang/aws-ai-practitioner-prep/actions/workflows/ci.yml)
+
 Two study tracks in one app:
 
 - **AI Practitioner (AIF-C01):** the existing course, 947 community practice questions, 90-minute mocks and 14-day study plan.
