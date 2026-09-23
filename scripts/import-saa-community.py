@@ -87,7 +87,7 @@ def main() -> None:
                 "shuffleOptions": True,
             })
     OUT.write_text(json.dumps(questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(questions)} questions to {OUT.relative_to(OUT.parents[3])}")
+    print(f"Wrote {len(questions)} questions to {OUT}")
     print("Domains:", dict(sorted(Counter(item["domain"] for item in questions).items())))
     for reason in skipped:
         print("Skipped:", reason)
