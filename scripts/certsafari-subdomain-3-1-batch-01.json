@@ -1,0 +1,404 @@
+[
+  {
+    "correct": [
+      0
+    ],
+    "number": 1,
+    "options": [
+      "Deploy an AWS Storage Gateway S3 File Gateway on-premises so the application keeps writing to a local NFS mount while the gateway caches hot files locally.",
+      "Migrate the imaging files to an Amazon EFS file system mounted on-premises over AWS Direct Connect, replacing the local NFS share with a directly mounted cloud file system.",
+      "Deploy an AWS Storage Gateway Volume Gateway in cached mode to expose an iSCSI block volume that the radiology application mounts as if it were local block storage.",
+      "Deploy AWS DataSync to run a nightly on-premises-to-S3 transfer task, since DataSync can copy new imaging files without requiring any change to the mount."
+    ],
+    "prompt": "A hospital's on-premises radiology application writes imaging files to a local NFS share and cannot be modified. The organization wants new files to land durably in Amazon S3 for downstream analytics while the application keeps writing to what looks like a local file share, and frequently accessed files should stay cached on-site for low-latency reads. Which solution meets these requirements?",
+    "rationales": [
+      "An S3 File Gateway presents a local NFS share backed by Amazon S3, so the unmodified application keeps writing normally while the gateway locally caches frequently accessed files and asynchronously uploads objects to S3 for analytics.",
+      "Mounting EFS over Direct Connect requires re-pointing the application to a new remote file system and still writes to EFS rather than S3, so it neither preserves the existing local mount nor delivers the required S3 landing zone.",
+      "A Volume Gateway in cached mode exposes an iSCSI block device rather than an NFS file share, which does not match an application that is hard-coded to write to a local file-based mount point.",
+      "A nightly DataSync task only copies files in batches and does not present an ongoing local NFS mount with a hot-file cache, so it cannot give the application continuous local-share behavior with low-latency reads."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 2,
+    "options": [
+      "S3 File Gateway presents an NFS or SMB file share backed by S3, not an iSCSI block target, so it cannot serve this block-storage requirement directly.",
+      "Tape Gateway emulates a virtual tape library over iSCSI, backing up files to S3 as archive tapes, rather than presenting a low-latency writable block volume.",
+      "Volume Gateway in stored mode keeps the primary data on-premises and asynchronously backs up point-in-time snapshots of the full dataset to Amazon S3.",
+      "Volume Gateway in cached mode stores primary data durably in Amazon S3 and keeps a local cache of the hottest data for low-latency iSCSI reads and writes."
+    ],
+    "prompt": "An enterprise data center runs applications that require low-latency iSCSI block storage, but the operations team wants the full dataset durably stored in Amazon S3 with only the most recently used data cached on local hardware. Which AWS Storage Gateway configuration meets this requirement?",
+    "rationales": [
+      "This correctly rules out S3 File Gateway for a different reason: it presents file shares over NFS or SMB rather than an iSCSI block target, so it is not a fit even though the explanation is accurate rather than a misconception.",
+      "This correctly rules out Tape Gateway: it emulates virtual tape drives for backup software rather than presenting a writable, low-latency iSCSI block volume for live applications.",
+      "Stored volume mode keeps the full primary dataset on-premises and only sends asynchronous point-in-time snapshots to Amazon S3, the opposite of storing the primary data in S3 with a local cache.",
+      "Cached volume mode keeps the full dataset durably in Amazon S3 while retaining only frequently accessed data locally as a low-latency cache, which is exactly what the operations team is asking for."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 3,
+    "options": [
+      "Max I/O performance mode",
+      "Provisioned throughput mode",
+      "Bursting throughput mode",
+      "Elastic throughput mode"
+    ],
+    "prompt": "Which Amazon EFS throughput mode is recommended for workloads with spiky or unpredictable throughput that are difficult to forecast in advance?",
+    "rationales": [
+      "Max I/O is a performance mode for highly parallelized access patterns, not a throughput mode, and AWS recommends General Purpose performance mode with Elastic throughput for most workloads instead.",
+      "Provisioned throughput mode requires specifying a fixed throughput level in advance, which fits workloads with known, forecastable performance needs rather than unpredictable ones.",
+      "Bursting throughput mode ties available throughput to the amount of data stored in the file system rather than to actual unpredictable demand, so it does not scale as flexibly for spiky workloads as Elastic mode does.",
+      "Elastic throughput mode automatically scales a file system's throughput up or down to match spiky or hard-to-forecast workload activity, without requiring any capacity to be pre-provisioned."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 4,
+    "options": [
+      "Attaching Throughput Optimized HDD (st1) EBS volumes to the EMR master node is designed for exactly this kind of large-scale streaming analytics access pattern for big data workloads.",
+      "Mounting an Amazon EFS General Purpose file system to EMR worker nodes lets Athena query files over NFS directly, removing the need for any object storage layer.",
+      "Attaching Provisioned IOPS SSD (io2) EBS volumes to an EC2 fleet gives Athena a block device to read from, maximizing per-volume query throughput for this workload.",
+      "Amazon S3 automatically scales storage capacity and object count into the billions while supporting many concurrent Athena and EMR readers without pre-provisioning throughput."
+    ],
+    "prompt": "A media analytics company ingests several petabytes of clickstream and video metadata files daily from multiple regional data centers. Analysts run ad hoc big data queries across the entire historical dataset using Amazon Athena and Amazon EMR, and the object count is expected to grow past a billion objects within two years. Which storage solution meets these scalability and access requirements with the least operational overhead?",
+    "rationales": [
+      "st1 volumes are block storage tied to one instance and Availability Zone; they are not a shared analytics data store, and EMR clusters read their source data from Amazon S3 through EMRFS rather than from an attached HDD volume.",
+      "Athena is a serverless SQL engine that queries data registered in the AWS Glue Data Catalog against Amazon S3; it does not read files over an NFS mount, so pointing EMR at an EFS file system does not give Athena access to that data.",
+      "EBS volumes attach to a single EC2 instance (aside from Multi-Attach), so they cannot serve as a shared, queryable data store for Athena, and this approach adds instance management overhead the scenario is trying to avoid.",
+      "Amazon S3 is purpose-built object storage that scales capacity and object count virtually without limit, and both Athena and EMR read from S3 natively as their primary data source, so no throughput needs to be pre-provisioned."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 5,
+    "options": [
+      "Migrate the data onto an io2 Block Express volume, which is designed to sustain over 80,000 IOPS at consistent sub-millisecond latency on a Nitro-based instance.",
+      "Migrate the data onto a gp3 volume and raise its provisioned IOPS setting, since gp3 volumes can be configured up to the same 256,000 IOPS ceiling as io2.",
+      "Migrate the data onto an st1 volume, since throughput optimized HDD volumes deliver the highest sustained IOPS of any EBS volume type available today.",
+      "Migrate the data onto a standard magnetic volume and enable EBS-optimized instance mode, which raises IOPS on magnetic volumes to match Provisioned IOPS SSD volumes."
+    ],
+    "prompt": "A financial trading platform runs its order-matching engine on a single Amazon EC2 instance and requires sustained IOPS above 80,000 with average latency under 500 microseconds. The team must not introduce a database replication or sharding project this quarter. Which storage change meets the latency and IOPS target?",
+    "rationales": [
+      "io2 Block Express volumes support up to 256,000 IOPS and are designed to deliver average latency under 500 microseconds on a Nitro-based instance, directly meeting both the IOPS and latency targets without any application redesign.",
+      "gp3's maximum is 80,000 IOPS, far below the 256,000 IOPS ceiling of io2 Block Express, so it cannot be provisioned to match io2's performance and falls short of the required target.",
+      "st1 volumes are built for large sequential throughput and cap out at only 500 IOPS per volume, making them unsuitable for a transactional workload that needs tens of thousands of IOPS at sub-millisecond latency.",
+      "Standard magnetic volumes deliver roughly 100 IOPS on average with a burst up to a few hundred, and EBS-optimized instance mode only guarantees dedicated network bandwidth; it does not raise a magnetic volume's IOPS ceiling."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 6,
+    "options": [
+      "Provision a separate Amazon EBS Provisioned IOPS io2 volume in each Availability Zone and replicate changes between them with AWS DataSync on a schedule.",
+      "Attach a single Amazon EBS gp3 volume and share it across all instances by enabling the EBS Multi-Attach feature on that gp3 volume.",
+      "Store the frame files in Amazon S3 and have every instance mount the bucket locally with the EFS client for direct random file writes.",
+      "Mount an Amazon EFS General Purpose file system with Elastic throughput so every instance shares one file system concurrently."
+    ],
+    "prompt": "A visual effects studio runs a render farm of 200 Amazon EC2 Linux instances across three Availability Zones. Every instance must read and write the same growing pool of intermediate frame files concurrently while the fleet scales up and down throughout the day. Which storage solution meets this requirement with the least operational overhead?",
+    "rationales": [
+      "Provisioning a separate volume per zone and syncing them on a schedule introduces replication lag and never gives every instance simultaneous access to the same live file, unlike a genuinely shared file system.",
+      "EBS Multi-Attach only works with Provisioned IOPS io1 or io2 volumes, restricts every attached instance to a single Availability Zone, and still hands back raw blocks that need a cluster-aware file system to avoid corruption — gp3 does not even support the feature.",
+      "Amazon S3 is object storage reached through an HTTP API rather than a POSIX file system, so there is no EFS client that turns an S3 bucket into a directly mountable file system for random reads and writes.",
+      "Amazon EFS is a fully managed, elastic NFS file system that thousands of EC2 instances across multiple Availability Zones can mount and write to concurrently, which matches a render farm's shared, elastically scaling access pattern."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 7,
+    "options": [
+      "Attach General Purpose SSD gp2 volumes, since gp2 throughput scales automatically with volume size and requires no capacity planning for large streaming workloads.",
+      "Attach Provisioned IOPS io2 Block Express volumes, since the highest available IOPS ceiling always yields the highest throughput regardless of whether access is sequential or random.",
+      "Attach Throughput Optimized HDD st1 volumes, purpose-built for large sequential workloads such as big data processing, delivering up to 500 MiB/s per volume at HDD pricing.",
+      "Attach Cold HDD sc1 volumes, which provide the same 500 MiB/s throughput ceiling as st1 at a lower cost since both are optimized for infrequent sequential access."
+    ],
+    "prompt": "A media company runs an Amazon EMR cluster that performs large sequential reads and writes over multi-gigabyte log files during nightly batch processing. The workload is throughput-bound rather than IOPS-bound, and cost efficiency matters more than achieving the lowest possible latency. Which EBS volume type is the best fit for the cluster's core node storage?",
+    "rationales": [
+      "gp2 throughput is capped well below st1's ceiling and gp2 is priced for general transactional use, so it costs more than an HDD tier while delivering less sustained throughput for this streaming pattern.",
+      "io2 Block Express is optimized for random small-block IOPS at sub-millisecond latency, and paying for that IOPS ceiling does not translate into higher throughput for a sequential, throughput-bound workload — it just adds cost.",
+      "st1 volumes are the HDD-backed tier designed specifically for large, sequential, throughput-bound workloads like big data and log processing, and they deliver strong per-volume throughput at a lower cost than SSD-backed tiers.",
+      "sc1 tops out at a lower maximum throughput than st1 per volume, so it cannot match st1's ceiling even though both are HDD-backed and intended for infrequently accessed, sequential data."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 8,
+    "options": [
+      "Attach an st1 volume with cross-zone replication enabled, which lets the clustering software write to one shared HDD volume from instances in different zones.",
+      "Attach an io2 volume with EBS Multi-Attach enabled, letting the same Provisioned IOPS SSD volume attach to multiple instances in one Availability Zone at once.",
+      "Attach a gp3 volume to each instance and rely on EBS Elastic Volumes to synchronize writes automatically across every instance that references the same volume ID.",
+      "Attach an Amazon EFS General Purpose file system to each instance, since EFS exposes a raw block device that clustering software can format and manage directly."
+    ],
+    "prompt": "A team is deploying a clustered file system application across several EC2 Linux instances in the same Availability Zone. The application's clustering software manages concurrent writes at the application layer, and the instances need to attach the identical underlying block volume simultaneously. Which configuration supports this requirement?",
+    "rationales": [
+      "st1 volumes do not support Multi-Attach or any cross-zone replication feature that lets multiple instances write to one shared HDD volume, so this configuration is not available for EBS.",
+      "EBS Multi-Attach is supported on io1 and io2 Provisioned IOPS SSD volumes and allows the same volume to be attached to multiple EC2 instances within a single Availability Zone, matching what the clustering software needs.",
+      "gp3 volumes do not support Multi-Attach, and EBS Elastic Volumes is a feature for resizing or changing volume type on the fly, not a mechanism for synchronizing concurrent writes across separately attached volumes.",
+      "Amazon EFS is a network file system exposed over NFS, not a raw block device, so clustering software that expects to format and manage a shared block volume directly cannot use it this way."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "Amazon S3 and Amazon EBS both replicate data automatically across every Availability Zone in a Region, so the two differ only in maximum object size limits.",
+      "Amazon S3 stores whole objects with metadata through an HTTP API in a flat namespace, while Amazon EBS exposes raw fixed-size blocks that an OS must format with a file system.",
+      "Both Amazon S3 and Amazon EBS present a POSIX-compliant file system that multiple EC2 instances can mount directly for concurrent low-latency access.",
+      "Amazon S3 exposes raw disk blocks that an operating system partitions and formats, while Amazon EBS stores complete files addressed by an HTTP API without any file system layer."
+    ],
+    "prompt": "Which statement correctly distinguishes object storage from block storage as implemented by AWS storage services?",
+    "rationales": [
+      "A standard EBS volume lives in a single Availability Zone and is not automatically replicated across zones, so this claim about both services replicating identically across every zone is incorrect.",
+      "Object storage such as S3 addresses whole objects with metadata over a REST API in a flat bucket namespace, while block storage such as EBS hands an operating system raw, fixed-size blocks that it must format with its own file system before use.",
+      "Neither service behaves this way — S3 has no POSIX file system semantics at all, and a standard EBS volume attaches to only one instance at a time rather than being mounted concurrently by many.",
+      "This statement reverses the two services: S3 does not expose partitionable disk blocks and EBS does not present an HTTP object API, so the roles described do not match how either service actually works."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 10,
+    "options": [
+      "Object storage",
+      "File storage",
+      "Network file storage",
+      "Block storage"
+    ],
+    "prompt": "Amazon S3 stores data as which storage type?",
+    "rationales": [
+      "Amazon S3 stores data as objects, each consisting of the data itself plus metadata and a unique key, accessed through an HTTP API rather than a file system or block device.",
+      "File storage exposes a hierarchical directory structure over protocols such as NFS or SMB, which describes services like Amazon EFS or FSx, not Amazon S3.",
+      "Network file storage describes a shared file system accessed over a network protocol, such as Amazon EFS, which is a different storage type from S3's object model.",
+      "Block storage exposes raw, fixed-size blocks that an operating system formats with a file system, which describes Amazon EBS volumes, not Amazon S3."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 11,
+    "options": [
+      "Amazon FSx for Windows File Server deployed as a single-AZ file system gives every Linux instance concurrent file access across all three Availability Zones.",
+      "Amazon EBS gp3 volumes attached to each instance keep the files local and fast, and Multi-Attach lets every instance in all three zones share one volume.",
+      "Amazon S3 with a bucket mounted as a local drive on each instance lets every EC2 instance read and write files using standard file system calls.",
+      "Amazon EFS provides a shared, POSIX-compliant file system that can be mounted concurrently by all instances across every Availability Zone in the Region."
+    ],
+    "prompt": "A company runs a content management application on a fleet of Amazon EC2 instances spread across three Availability Zones behind an Application Load Balancer. All instances must read and write to the same set of files concurrently, and the fleet size changes automatically based on traffic. Which storage solution satisfies this requirement?",
+    "rationales": [
+      "FSx for Windows File Server uses the SMB protocol built for Windows workloads and a single-AZ deployment does not span multiple zones, so it does not fit a multi-AZ Linux fleet needing concurrent access.",
+      "gp3 volumes do not support Multi-Attach, and EBS Multi-Attach in general only works for instances within a single Availability Zone, so it cannot provide shared access across three zones.",
+      "Amazon S3 is accessed through its HTTP API rather than standard POSIX file system calls, so a bucket cannot be mounted as a local drive for applications expecting ordinary read/write file operations.",
+      "Amazon EFS is a regional, POSIX-compliant file system that can be mounted concurrently from EC2 instances in any Availability Zone within the Region, matching the multi-AZ, auto-scaling fleet in this scenario."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Deploy an AWS Tape Gateway, which presents an NFS share to on-premises workstations while archiving every written file directly into S3 Glacier Deep Archive.",
+      "Deploy an Amazon EBS volume in the nearest AWS Region and mount it over the internet as an NFS share, since EBS natively supports the NFS protocol.",
+      "Deploy an Amazon S3 File Gateway, which presents an NFS share backed by S3 and caches frequently accessed files locally for low-latency workstation access.",
+      "Deploy Amazon FSx for Lustre on-premises, since Lustre file systems are designed to run outside AWS and replicate automatically into an S3 bucket."
+    ],
+    "prompt": "A media production studio has an on-premises editing workstation fleet that needs low-latency NFS access to a growing archive of raw footage, while the durable long-term copy should live in Amazon S3 for later use by cloud-based rendering pipelines. The team wants to avoid rewriting the editing software's file-based workflow. Which solution meets this hybrid requirement?",
+    "rationales": [
+      "Tape Gateway presents a virtual tape library over iSCSI for backup software, not an NFS file share, so it cannot serve the editing workstations' file-based workflow.",
+      "Amazon EBS is block storage attached to a single EC2 instance over the AWS network; it does not natively support the NFS protocol or a mountable internet-facing share for on-premises workstations.",
+      "Amazon S3 File Gateway presents a standard NFS (or SMB) share to on-premises applications, caches the working set locally for low-latency access, and stores the durable copy of every object in Amazon S3, matching every part of this requirement.",
+      "Amazon FSx for Lustre is a managed AWS service that runs within AWS, not a file system that can be deployed on-premises, so it cannot directly serve local editing workstations this way."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "Elastic throughput requires specifying a fixed throughput value in MiB/s that the file system sustains regardless of its stored data size or burst credit balance.",
+      "Elastic throughput automatically scales a file system's throughput to match workload demand, suiting spiky or unpredictable access patterns without any capacity planning.",
+      "Elastic throughput ties available throughput directly to the amount of data stored in the Standard storage class, accumulating burst credits during idle periods.",
+      "Elastic throughput is only available for One Zone file systems and cannot be enabled on file systems that store data across multiple Availability Zones."
+    ],
+    "prompt": "Which statement correctly describes Amazon EFS Elastic throughput mode?",
+    "rationales": [
+      "Specifying a fixed throughput value independent of size or burst credits describes Provisioned throughput mode, not Elastic throughput, which requires no such manual capacity setting.",
+      "Elastic throughput scales a file system's throughput up or down automatically to match real-time workload activity, which is why AWS recommends it as the default for spiky or hard-to-forecast access patterns.",
+      "Tying throughput to stored data size and accumulating burst credits during idle periods describes Bursting throughput mode, whereas Elastic throughput scales with live activity and does not use burst credits at all.",
+      "Elastic throughput is the recommended default for both Regional and One Zone file systems, so it is not restricted to single-zone file systems and works across multi-AZ Regional file systems as well."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0,
+      3
+    ],
+    "number": 14,
+    "options": [
+      "The cluster software must coordinate writes with a cluster-aware file system, since Amazon EBS itself never arbitrates conflicting I/O.",
+      "Turning on Multi-Attach doubles the volume's provisioned IOPS so each attached instance independently receives the full baseline performance.",
+      "A Multi-Attach volume can be shared by EC2 instances placed in different Availability Zones as long as both instances sit in the same AWS Region.",
+      "Multi-Attach is available only on Provisioned IOPS SSD volumes — io1 or io2 — and is never supported on gp3, st1, or sc1 volumes.",
+      "Enabling Multi-Attach installs a lock manager on the volume so the two operating systems never write to the same block simultaneously."
+    ],
+    "prompt": "A team is deploying a two-node clustered database on Amazon EC2 that requires both nodes to have simultaneous block-level read and write access to the same underlying volume using Amazon EBS Multi-Attach. Select TWO statements that correctly describe how Multi-Attach must be used in this design.",
+    "rationales": [
+      "Because EBS performs no write arbitration between attached instances, the cluster must run a cluster-aware file system or equivalent coordination layer so both nodes never corrupt each other's writes.",
+      "Provisioned IOPS on a Multi-Attach volume is a fixed property of the volume itself and is shared across all attached instances; attaching more instances does not add or duplicate the volume's IOPS allocation.",
+      "A Multi-Attach volume can only be attached to instances within the same Availability Zone as the volume, so this cluster's two nodes must be placed in that single zone rather than spread across zones.",
+      "Multi-Attach is a capability of the Provisioned IOPS SSD family — io1 and io2 — and cannot be enabled on gp3 or on either HDD-backed volume type, which limits the volume choice for this cluster design.",
+      "Amazon EBS does not install or manage any locking mechanism on a Multi-Attach volume; it simply allows multiple instances to send I/O to the same volume, leaving conflict avoidance entirely to the attached operating systems or application."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "Amazon FSx File Gateway presents a virtual tape library over SMB, letting Windows-based backup software write tapes straight into an FSx for Windows share.",
+      "Amazon S3 File Gateway presents a virtual tape library over NFS that existing backup software can mount directly without any configuration changes required.",
+      "Volume Gateway presents a virtual tape library over iSCSI that existing backup software can use unchanged, archiving each snapshot into an Amazon S3 Glacier vault.",
+      "Tape Gateway presents a virtual tape library over iSCSI that existing backup software can use unchanged, archiving virtual tapes into Amazon S3 and S3 Glacier."
+    ],
+    "prompt": "A company currently backs up its on-premises databases nightly to a physical tape library using existing backup software, and wants to move the backups into AWS without changing that software's tape-based workflow. Which AWS Storage Gateway type meets this requirement?",
+    "rationales": [
+      "Amazon FSx File Gateway provides access to an FSx for Windows File Server share over SMB, not a virtual tape library, so it does not match a tape-based backup workflow either.",
+      "Amazon S3 File Gateway presents an NFS or SMB file share, not a virtual tape library, so backup software expecting tape drives cannot use it without changing its workflow.",
+      "Volume Gateway presents iSCSI block volumes and their point-in-time snapshots, not a virtual tape library, so it does not preserve a tape-based backup software workflow.",
+      "Tape Gateway presents a virtual tape library (VTL) over iSCSI, so existing tape-based backup software can keep working unchanged while virtual tapes are archived into Amazon S3 and S3 Glacier."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 16,
+    "options": [
+      "Store the objects in the S3 Intelligent-Tiering storage class, which automatically moves data between frequent and infrequent tiers based on observed access patterns.",
+      "Store the objects in S3 Standard and rely on S3 Storage Class Analysis reports to manually move individual objects between classes each week.",
+      "Store the objects in S3 One Zone-Infrequent Access, since a single Availability Zone is sufficient for clickstream data that analysts only query occasionally.",
+      "Store the objects in S3 Standard-Infrequent Access and configure a Lifecycle rule that transitions every object to S3 Glacier Deep Archive exactly 30 days after creation."
+    ],
+    "prompt": "A retail analytics team ingests clickstream files into Amazon S3, but access patterns are unpredictable — some files are queried heavily within days of upload while others go untouched for months, and nobody can predict in advance which group a given file will fall into. Which S3 configuration minimizes storage cost with the least ongoing management?",
+    "rationales": [
+      "S3 Intelligent-Tiering monitors each object's access pattern and moves it between access tiers automatically without a fixed schedule, which is exactly what an unpredictable, mixed access pattern needs without manual intervention.",
+      "Manually reviewing analysis reports and moving objects every week keeps data in the more expensive Standard class longer than necessary and creates ongoing operational work that Intelligent-Tiering automates away.",
+      "One Zone-IA stores data in only one Availability Zone, trading away resilience for a modest discount, and it still charges a retrieval fee that penalizes the frequently accessed subset of files this workload contains.",
+      "A fixed 30-day transition to Deep Archive ignores files that are still being queried heavily after that point, forcing costly and slow retrieval requests for data that turned out to still be hot."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 17,
+    "options": [
+      "Provision an io2 Block Express volume, which is built to sustain over 80,000 IOPS and 4,000 MiB/s throughput at an average latency under 500 microseconds.",
+      "Provision a gp3 volume and raise its provisioned IOPS setting, since gp3 throughput and IOPS scale independently of volume size up to their published limits.",
+      "Provision a Throughput Optimized HDD st1 volume and rely on its burst credits, since HDD-backed volumes accumulate credits that let latency-sensitive spikes exceed baseline.",
+      "Provision a Cold HDD sc1 volume sized at the maximum 16 TiB, since larger HDD-backed volumes receive proportionally higher baseline IOPS from Amazon EBS."
+    ],
+    "prompt": "A financial trading platform runs a self-managed relational database on Amazon EC2 that must sustain more than 80,000 IOPS with consistent sub-millisecond latency to meet trade-processing SLAs. Which EBS volume type should the architect provision?",
+    "rationales": [
+      "io2 Block Express is the current-generation Provisioned IOPS SSD tier purpose-built for workloads needing more than 80,000 IOPS or 2,000 MiB/s with sub-millisecond average latency, which matches this trading workload directly.",
+      "gp3 caps out at 80,000 IOPS and 2,000 MiB/s on Nitro-based instances and is not engineered for the sustained sub-millisecond latency guarantee this SLA requires, making it the wrong tier at this performance ceiling.",
+      "st1 is an HDD-backed volume type designed for large sequential throughput, not low-latency random IOPS, so its burst credits cannot deliver the consistent sub-millisecond response a trading database needs.",
+      "sc1 is the lowest-cost HDD tier meant for infrequently accessed, throughput-oriented data, and its IOPS ceiling stays low regardless of volume size, so it cannot approach 80,000 IOPS at any capacity."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 18,
+    "options": [
+      "Provision a gp3 volume and raise its IOPS and throughput settings independently of the 200 GiB size, since gp3 scales performance without resizing storage.",
+      "Provision a st1 volume and rely on its baseline throughput credits, since HDD-backed volumes deliver higher sustained IOPS than any SSD-backed volume type offers.",
+      "Provision an io1 volume and pay separately for the added IOPS, since gp3 already includes higher baseline performance at no extra cost beyond its per-GiB price.",
+      "Provision a gp2 volume and increase the volume size, since gp2 performance scales automatically in proportion to how many gibibytes are allocated on the volume."
+    ],
+    "prompt": "A team runs a transactional application on a single EC2 instance using a General Purpose SSD volume. Current traffic requires 6,000 IOPS and 500 MiB/s throughput, and the team expects both figures to grow over the next year, but the 200 GiB volume size is already sufficient for their dataset. Which action meets the higher performance target without wasting spend on unneeded capacity?",
+    "rationales": [
+      "gp3 lets you provision IOPS (up to 16,000) and throughput (up to 1,000 MiB/s) independently of volume size, so the team can raise performance to meet growth without paying for unneeded capacity.",
+      "st1 volumes max out at 500 IOPS per volume, well below every SSD-backed EBS type, so the claim that HDD delivers higher sustained IOPS than SSD volumes is false and st1 cannot meet the target.",
+      "This describes a real trade-off, but it argues for switching to the more expensive io1 volume when gp3 already provides the needed IOPS and throughput increase at a lower cost, making it the wrong choice here.",
+      "gp2 IOPS scale with the provisioned size at a fixed baseline ratio, so reaching 6,000 IOPS would force the team to allocate far more storage than the 200 GiB they actually need, wasting spend."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 19,
+    "options": [
+      "Throughput Optimized HDD (st1) volumes are priced per GiB well below SSD volumes and are built for large, sequential workloads like log processing and big data jobs.",
+      "Provisioned IOPS SSD (io2) volumes are priced per GiB well below HDD volumes and are built for large, sequential throughput workloads like nightly batch log processing.",
+      "General Purpose SSD (gp3) volumes are priced per GiB well below HDD volumes and burst to the highest sequential throughput of any EBS volume type offered.",
+      "Cold HDD (sc1) volumes deliver higher maximum throughput per volume than st1, making them the better fit whenever a workload is purely sequential and read-heavy."
+    ],
+    "prompt": "A logistics company runs a nightly batch job that sequentially reads and processes a 4 TB log archive stored on an EC2 instance, sustaining large sequential reads for several hours. The job is not latency-sensitive and rarely performs small random reads. Which EBS volume type minimizes cost while meeting the throughput needs?",
+    "rationales": [
+      "st1 is the lowest-cost per-GiB volume type designed specifically for large, sequential, throughput-heavy workloads such as log processing and big data jobs, matching this nightly batch job's access pattern.",
+      "io2 is priced well above HDD volumes per GiB because it targets high-IOPS transactional workloads with Provisioned IOPS billing, so choosing it here would cost far more than necessary for a purely sequential job.",
+      "gp3 is SSD-backed and priced above HDD volumes per GiB, and its maximum throughput (2,000 MiB/s) is lower than io2 Block Express, so it is neither the cheapest nor the highest-throughput option here.",
+      "sc1 has a lower maximum throughput per volume (250 MiB/s) than st1 (500 MiB/s), so it is the wrong choice when the workload needs the higher sustained sequential throughput st1 provides."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions",
+    "total": 19
+  }
+]

@@ -32,6 +32,10 @@ test('SAA course, quick checks, study plan, download and track switching preserv
   await page.goto('/certification/saa');
   await expect(page.getByRole('heading', { name: 'What will you practice?' })).toBeVisible();
   await expect(page.getByLabel('Certification', { exact: true })).toHaveValue('saa');
+  await page.getByRole('button', { name: 'Question bank', exact: true }).click();
+  await expect(page.getByLabel('Question source', { exact: true })).toContainText('All questions (779)');
+  await page.getByLabel('Question source', { exact: true }).selectOption('saa-certsafari');
+  await expect(page.getByLabel('Question source', { exact: true })).toContainText('CertSafari · SAA-C03 practice (349)');
   await page.getByRole('button', { name: 'Video course', exact: true }).click();
   const lesson = tracks.saa.courseLessons[0];
   await expect(page.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible();

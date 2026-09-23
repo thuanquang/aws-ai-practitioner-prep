@@ -66,11 +66,11 @@ export default function CertificationLibrary({
       {id === "saa" && (
         <aside className={s.morePractice}>
           <div>
-            <strong>Finished the local bank?</strong>
-            <p>Keep practicing with fresh SAA-C03 questions. External quizzes save progress separately.</p>
+            <strong>Practice on CertSafari</strong>
+            <p>The 349 attributed CertSafari questions are also available on the original site. Progress there is separate from this app.</p>
           </div>
           <a href={sources.certsafari.url} target="_blank" rel="noreferrer">
-            Practice 349 questions on CertSafari <ArrowRight size={16} />
+            Open CertSafari <ArrowRight size={16} />
           </a>
         </aside>
       )}

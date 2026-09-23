@@ -1,0 +1,421 @@
+[
+  {
+    "correct": [
+      0
+    ],
+    "number": 1,
+    "options": [
+      "A condition on the iam:CreateRole action requiring the iam:PermissionsBoundary condition key to match the platform team's designated boundary policy ARN.",
+      "A service control policy that denies iam:CreateRole entirely for application teams, removing their ability to create any IAM role under any circumstance.",
+      "A tagging requirement that any new IAM role must include a 'team' tag, since resource tags alone prevent privilege escalation through unbounded roles.",
+      "An AWS Config rule that deletes any IAM role lacking a permissions boundary within twenty-four hours of creation, after the role has already been used."
+    ],
+    "prompt": "A platform team delegates the ability to create IAM roles to application teams but must prevent those teams from creating a role without a permissions boundary attached, which could let them escalate their own privileges. Which IAM policy element enforces this?",
+    "rationales": [
+      "This is correct because a condition requiring the iam:PermissionsBoundary key to match the platform team's designated boundary ensures every role application teams create is capped by that boundary from the moment it is created.",
+      "Denying iam:CreateRole entirely removes the self-service capability the platform team wants to preserve, rather than constraining it safely with a boundary requirement.",
+      "A tagging requirement records metadata about a role but places no actual limit on the permissions that role can be granted, so it does not prevent privilege escalation.",
+      "Deleting a non-compliant role after the fact means the role could already have been used to escalate privileges before AWS Config detects and removes it."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "Rename each account to include the word 'production' or 'sandbox' in its account name, since SCPs automatically apply based on account naming conventions.",
+      "Create separate organizational units for production and sandbox accounts, then attach the appropriate service control policy to each organizational unit.",
+      "Move sandbox accounts into a separate AWS Organizations instance entirely, since a single organization instance cannot apply differentiated policies at all.",
+      "Attach every service control policy directly to the organization's root, since policies attached at the root automatically differentiate between account types."
+    ],
+    "prompt": "A company organizes its AWS Organizations accounts into a single flat structure and wants to apply different service control policies to production accounts than to sandbox accounts, without editing each account's policy attachments individually. What should the company do first?",
+    "rationales": [
+      "Service control policies evaluate account membership in organizational units, not account naming conventions, so renaming accounts has no effect on which policies apply.",
+      "This is correct because organizing accounts into separate organizational units lets a service control policy be attached once per unit and automatically apply to every account placed inside it.",
+      "A single AWS Organizations instance fully supports differentiated policies through organizational units; splitting into multiple organizations is unnecessary and adds significant management overhead.",
+      "A policy attached at the organization root applies uniformly to all accounts beneath it and cannot differentiate between account types without a further organizational unit structure."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 3,
+    "options": [
+      "The request is allowed, because AWS evaluates policies in the order groups were created and applies whichever policy was attached most recently.",
+      "The request is denied, because an explicit deny in any applicable policy always overrides an allow when AWS evaluates the combined permissions.",
+      "The request is allowed, because having at least one explicit allow statement takes precedence over any deny statement from a different group.",
+      "AWS prompts the user to choose which of the two conflicting group policies should take effect before evaluating the delete request."
+    ],
+    "prompt": "An IAM user is a member of two groups. One group's policy explicitly allows s3:DeleteObject on a bucket, and the other group's policy explicitly denies s3:DeleteObject on the same bucket. When the user attempts to delete an object, what is the result?",
+    "rationales": [
+      "Policy evaluation does not consider attachment order or group creation time; the presence of an explicit deny determines the outcome regardless of when policies were created.",
+      "This is correct because AWS IAM policy evaluation treats an explicit deny in any applicable policy as final, overriding any allow granted by another policy attached to the same principal.",
+      "Having an allow statement does not override a conflicting explicit deny; IAM evaluation logic gives the deny statement precedence whenever one applies to the request.",
+      "AWS does not prompt principals to choose between conflicting policies; policy evaluation is deterministic and resolves automatically according to IAM's evaluation logic."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "Attach a service control policy that denies the relevant actions unless the aws:MultiFactorAuthPresent condition key evaluates to true in the request context.",
+      "Send an email reminder to every account owner asking them to enable MFA on their root user and IAM users within thirty days of account creation.",
+      "Enable AWS Config rules that flag principals without MFA in a dashboard, relying on account administrators to notice and manually enable it themselves.",
+      "Require every IAM user to rotate access keys every ninety days, since frequent key rotation achieves the same security outcome as multi-factor authentication."
+    ],
+    "prompt": "A cloud security lead wants to guarantee that no IAM principal in any member account can perform destructive actions unless they authenticated with multi-factor authentication, regardless of what individual account administrators configure. Which mechanism enforces this centrally across the organization?",
+    "rationales": [
+      "This is correct because a service control policy with an aws:MultiFactorAuthPresent condition enforces the MFA requirement centrally at the organization level, so no individual account administrator can bypass it.",
+      "An email reminder relies entirely on voluntary compliance and provides no technical enforcement, so it cannot guarantee that destructive actions require MFA.",
+      "AWS Config rules can detect and report the absence of MFA but do not block the underlying API calls, so principals without MFA can still perform destructive actions.",
+      "Frequent access key rotation reduces the window a stolen key remains useful but does not require multi-factor authentication at the moment an action is performed."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "Create an identical IAM user with the same username and password in the production account so credentials stay consistent across both accounts.",
+      "Share the production account's root user credentials with the engineer over an encrypted channel, restricting the password rotation frequency to weekly.",
+      "Grant the engineer's development-account user an inline policy naming resources in the production account, since IAM policies apply across account boundaries by default.",
+      "Create a cross-account IAM role in the production account that trusts the development account, so the engineer can switch roles from the console."
+    ],
+    "prompt": "An engineer with an IAM user in a development account needs to periodically review resources in a separate production account through the AWS Management Console, without maintaining separate login credentials for the production account. What should be configured?",
+    "rationales": [
+      "Creating a duplicate IAM user with matching credentials in the production account requires maintaining a second identity and does not use temporary, auditable cross-account access.",
+      "Sharing root user credentials, even over an encrypted channel, creates unrestricted long-term access shared between two people, which is the opposite of scoped, auditable access.",
+      "IAM policies are scoped to the account that owns them and do not grant access to resources in a different account without an explicit cross-account trust relationship.",
+      "This is correct because a cross-account role with a trust policy naming the development account lets the engineer switch roles from the console using their existing development-account credentials."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 6,
+    "options": [
+      "Create individual IAM users for each finance staff member with passwords synchronized nightly from the SAML identity provider using a custom script.",
+      "Create a SAML identity provider in IAM and an IAM role that trusts it, scoping the role's permissions to what finance staff need in that one account.",
+      "Enable AWS IAM Identity Center for the entire organization, since IAM SAML identity providers cannot be configured for a single account in isolation.",
+      "Deploy AWS Directory Service to run a new Microsoft Active Directory domain solely for finance staff, replacing their existing SAML identity provider entirely."
+    ],
+    "prompt": "A company already federates its workforce through a third-party SAML 2.0 identity provider for internal applications and needs a small subset of finance staff to access only one specific AWS account's console, without adopting AWS IAM Identity Center for the entire organization. Which approach fits this narrow requirement?",
+    "rationales": [
+      "Synchronizing passwords with a custom script recreates long-term credentials and undermines the federation the company already has in place with its SAML identity provider.",
+      "This is correct because creating a SAML identity provider and a trusting IAM role scopes federated access to exactly one account and job function, without requiring an organization-wide Identity Center rollout.",
+      "IAM SAML identity providers work perfectly well for a single account in isolation, so adopting IAM Identity Center organization-wide is unnecessary for this narrow requirement.",
+      "Deploying a new Active Directory domain replaces a working identity provider unnecessarily and does not address the narrower requirement of scoping access to a single account."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 7,
+    "options": [
+      "Deploy resources across multiple Availability Zones within the Region, since each AZ is one or more discrete data centers with independent power and networking.",
+      "Deploy resources into a single Availability Zone but across two separate accounts, since separate accounts each provide their own independent physical power feeds.",
+      "Deploy resources into an Edge location closest to end users, since Edge locations provide the same compute and database services as a full Region.",
+      "Deploy resources across multiple AWS Regions, since each Region is a single data center that AWS operates independently of every other Region."
+    ],
+    "prompt": "A solutions architect is designing a multi-tier application and wants the design to survive the failure of a single data center while keeping resources within one AWS Region for low-latency communication between tiers. Which AWS global infrastructure concept should the architect rely on to achieve this?",
+    "rationales": [
+      "An Availability Zone is one or more discrete data centers with independent power, cooling, and networking, and Regions contain multiple AZs connected by low-latency links; spreading resources across AZs within one Region tolerates a single data center failure while keeping inter-tier latency low.",
+      "Using separate AWS accounts does not change the underlying physical infrastructure a resource runs on; a single Availability Zone remains a single set of data centers regardless of how many accounts are involved, so this does not add fault isolation.",
+      "Edge locations are content delivery and caching endpoints used by services like Amazon CloudFront, and they do not offer the general-purpose compute and database services a multi-tier application's tiers would need to run on.",
+      "A Region is not a single data center, it is a geographic area containing multiple Availability Zones, and spreading resources across Regions introduces much higher inter-tier latency than the low-latency requirement in the scenario allows."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 8,
+    "options": [
+      "Replacing failed physical disks, network switches, and power supplies in the facilities that host the EC2 compute fleet.",
+      "Configuring the guest operating system, applying OS security patches, and managing IAM permissions for who can access the instance.",
+      "Maintaining the physical security of the data centers that house the underlying EC2 host hardware and its network infrastructure and cabling.",
+      "Patching and maintaining the hypervisor layer that isolates EC2 instances running on the same underlying physical server."
+    ],
+    "prompt": "Under the AWS shared responsibility model, which task is the customer's responsibility when running an application on Amazon EC2 instances?",
+    "rationales": [
+      "Replacing physical components like disks, switches, and power supplies is facility-level hardware maintenance that AWS performs as part of operating the underlying infrastructure, well below the layer a customer controls.",
+      "Under the shared responsibility model, the customer is responsible for security \"in\" the cloud, which for EC2 includes the guest operating system, applying its patches, and configuring IAM permissions that control who can reach the instance.",
+      "Physical data center security is part of security \"of\" the cloud, which AWS manages entirely; customers never have physical access to the facilities housing EC2 hardware and have no responsibility for securing them.",
+      "The hypervisor is infrastructure that AWS owns and maintains as part of the underlying EC2 service, so patching it is an AWS responsibility, not something a customer can or needs to perform."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "Rotate the IAM user's access key and secret key every seven days using a scheduled Lambda function, which offsets the risk of storing long-term credentials.",
+      "Attach an IAM role to the EC2 instance with a policy scoped to the required S3 actions, letting the instance retrieve temporary credentials automatically.",
+      "Create the IAM user in a separate AWS account and reference its credentials remotely, since cross-account access keys are inherently more secure than local ones.",
+      "Store the IAM user's access key and secret key in an environment variable on the instance instead of a configuration file, which removes the security risk entirely."
+    ],
+    "prompt": "An application running on an EC2 instance needs to read objects from an Amazon S3 bucket. A developer is considering storing an IAM user's access key and secret key in the application's configuration file on the instance. What is the recommended alternative?",
+    "rationales": [
+      "Scheduled rotation reduces how long a leaked key remains valid but still requires storing and periodically updating a long-term secret, unlike a role that never exposes static credentials.",
+      "This is correct because an IAM role attached to the EC2 instance supplies temporary, automatically rotated credentials through the instance metadata service, eliminating the need to store any long-term secret on the instance.",
+      "Placing the IAM user in a separate account adds complexity without removing the core problem of a long-term access key sitting on an instance that could be compromised.",
+      "Moving the access key into an environment variable still leaves a long-term credential readable on the instance and does not address the underlying risk of storing static keys."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Configure AWS Config to automatically detach any policy exceeding a defined permission threshold from roles created by application teams after the fact.",
+      "Apply a service control policy in AWS Organizations to the account, since SCPs can target individual roles within a single account without exceptions.",
+      "Attach a permissions boundary to the self-service roles that sets the maximum permissions those roles can have, leaving the platform team's roles unaffected.",
+      "Add an IAM group for application teams and rely on group membership alone to cap permissions, since groups enforce a hard permission ceiling by default."
+    ],
+    "prompt": "A platform team lets application teams create their own IAM roles but wants to cap the maximum permissions any self-service role can ever have, without restricting the platform team's own administrative roles in the same account. Which mechanism fits this single-account requirement?",
+    "rationales": [
+      "AWS Config can detect policies exceeding a threshold and alert on them, but it does not proactively cap what permissions a role can be granted at creation time.",
+      "Service control policies apply to entire accounts or organizational units, not to individual roles within a single account, so they cannot selectively cap only self-service roles.",
+      "This is correct because a permissions boundary sets the maximum permissions a role can ever have regardless of the policies later attached to it, and it can be applied selectively to self-service roles only.",
+      "IAM group membership controls which policies are attached to a user but does not impose any ceiling on what permissions a role created by that user can have."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 11,
+    "options": [
+      "Organize users into IAM groups by job function, attach the relevant managed policies to each group, and add or remove users from groups during onboarding and offboarding.",
+      "Grant every IAM user the AdministratorAccess managed policy so no one is ever blocked by missing permissions, then rely on CloudTrail logs to catch misuse after it happens.",
+      "Continue attaching policies directly to users, but write a script that copies the policy set from one existing user to a new hire's IAM user automatically.",
+      "Create a separate AWS account for every job function and require employees to sign in to a different account depending on which task they are performing that day."
+    ],
+    "prompt": "A fast-growing company currently attaches IAM policies directly to each of its 150 individual IAM users, and onboarding or offboarding an employee requires an administrator to manually add or remove several policies on that user's account. Which authorization model change would let the company manage permissions for job functions centrally instead of per user?",
+    "rationales": [
+      "IAM groups let an administrator attach a job function's permissions once to the group, and onboarding or offboarding then becomes a single group-membership change instead of editing individual policy attachments, which is exactly the centralized management the scenario asks for.",
+      "Granting every user full administrator access abandons the principle of least privilege entirely, and detecting misuse after the fact through CloudTrail does not prevent the damage that broad permissions make possible in the first place.",
+      "Scripting a copy of one user's policy set onto a new user still leaves permissions managed per individual user, so updating a job function's access later requires touching every affected user again instead of a single group definition.",
+      "Splitting job functions into separate AWS accounts multiplies the number of accounts employees must manage and sign in to, adding operational complexity without solving the underlying problem of per-user policy management."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Create an individual IAM user in the production account for each auditor, attach a read-only managed policy, and require the team to rotate every user's access keys every 90 days by hand.",
+      "Share the production account's root user credentials with the auditing firm for the engagement, then rotate the root password once the audit work has been completed.",
+      "Create an IAM role in the production account with a trust policy naming the auditor's account, then let auditors call sts:AssumeRole to obtain temporary, read-only scoped credentials.",
+      "Enable IAM Identity Center in the production account and build a permission set that the auditing firm's external identity provider signs users into directly."
+    ],
+    "prompt": "A company's security team must grant a third-party auditing firm temporary, read-only access to CloudTrail logs and IAM configuration data in the production AWS account. The auditors already manage their own separate AWS account and the access must not require long-term credentials in the production account. Which approach meets this requirement with the least ongoing operational overhead?",
+    "rationales": [
+      "Creating per-auditor IAM users introduces long-term credentials and a key-rotation burden that the requirement explicitly rules out. It also requires manual user lifecycle management every time an auditor joins or leaves the engagement.",
+      "Sharing root credentials violates the principle of least privilege and AWS security best practice, since the root user has unrestricted access to the entire account far beyond what an audit requires. Root credentials should never be distributed to external parties.",
+      "A cross-account IAM role with a trust policy scoped to the auditor's account lets the auditors assume the role via AWS STS and receive short-lived credentials, with no standing user or keys to manage or leak. Revoking access is as simple as removing the trust relationship.",
+      "IAM Identity Center centralizes workforce access to accounts a business already manages under AWS Organizations; wiring an external firm's separate identity provider into the audited account's Identity Center instance adds federation setup overhead the scenario does not call for."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 13,
+    "options": [
+      "Grant the pipeline's IAM user the AdministratorAccess managed policy so a single broad permission set covers every deployment scenario the pipeline encounters.",
+      "Generate a long-term access key and secret key for an IAM user dedicated to the pipeline, then rotate the pair manually once every ninety days.",
+      "Embed the AWS account's root user access key directly in the pipeline's encrypted secrets store, since root credentials never expire or need rotation.",
+      "Configure the pipeline to use an OIDC identity provider trust with an IAM role, so AWS STS issues short-lived credentials for each pipeline run."
+    ],
+    "prompt": "A CI/CD pipeline running outside AWS needs to deploy resources into an AWS account. A security engineer wants to avoid storing long-term access keys in the pipeline's configuration. Which approach best satisfies this requirement?",
+    "rationales": [
+      "Granting AdministratorAccess to the pipeline's user broadens the impact of any credential leak far beyond what deployments actually require, violating least privilege.",
+      "A dedicated IAM user's long-term key pair still exists in the pipeline's configuration between rotations, which is exactly the long-term credential exposure the requirement seeks to avoid.",
+      "Embedding root user credentials anywhere is a severe security risk regardless of encryption, since the root user has unrestricted access to the entire account.",
+      "This is correct because configuring an OIDC trust between the pipeline and an IAM role lets AWS STS issue short-lived credentials for each run, so no long-term secret needs to be stored in the pipeline."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 14,
+    "options": [
+      "Copy the reporting objects nightly into a bucket that already exists in Account B using a scheduled cross-account replication job with full sync.",
+      "Attach a bucket policy in Account A that grants the specific actions to Account B's IAM role ARN as a principal, scoped to the relevant object prefix.",
+      "Create a new IAM user in Account A, generate access keys for it, and share those keys with the analytics team so they can configure their reporting tooling.",
+      "Enable public read access on the S3 bucket and instruct the analytics team to reference the objects using unauthenticated HTTPS requests."
+    ],
+    "prompt": "Account A owns an Amazon S3 bucket containing shared reporting data. A data analytics team in a separate AWS account, Account B, needs read access to specific objects in that bucket, and the security team wants to avoid creating any IAM users or duplicating credentials in Account A. Which approach grants Account B's existing IAM role access to the bucket?",
+    "rationales": [
+      "Replicating objects into a bucket in Account B duplicates the data, adds storage cost and staleness between sync runs, and is a far heavier solution than simply granting the existing role read permission on the source objects.",
+      "An S3 bucket policy is a resource-based policy that can name a principal from another account directly, so granting Account B's IAM role ARN read access to the relevant prefix provides cross-account access without creating any new identities in Account A. This is the purpose-built mechanism for this scenario.",
+      "Creating an IAM user and distributing access keys introduces exactly the duplicated long-term credentials the security team wants to avoid, and it does not use Account B's existing IAM role at all.",
+      "Making the bucket publicly readable exposes the reporting data to anyone on the internet, not just the analytics team, which violates least privilege and creates unnecessary exposure of business data."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "Patching the hypervisor software that isolates EC2 instances from each other on shared physical hardware within an Availability Zone.",
+      "Decommissioning and physically destroying failed storage devices and other hardware components once they are retired from the underlying infrastructure.",
+      "Maintaining the physical security of the data centers that house the underlying EC2 host hardware and the facilities that power and cool them.",
+      "Configuring the guest operating system, applying security patches to it, and managing the IAM permissions and network access controls for the workload."
+    ],
+    "prompt": "Under the AWS shared responsibility model, which task is the customer's responsibility rather than AWS's, for a workload running on Amazon EC2?",
+    "rationales": [
+      "The hypervisor and the isolation it provides between instances on shared hardware are managed by AWS, not configured or patched by the customer.",
+      "Decommissioning and destroying retired physical hardware is an AWS data center operations responsibility that customers running EC2 instances never handle directly.",
+      "Physical data center security is part of security 'of' the cloud, which AWS manages, not a customer responsibility for a workload running on EC2.",
+      "This is correct because under the shared responsibility model, the customer manages everything inside the instance: the guest operating system, its patches, and the IAM permissions and network controls governing access to it."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "The deny statement only takes effect after IAM Access Analyzer finishes a validation scan of every account in the affected organizational unit.",
+      "Service control policies apply automatically to the management account first, then propagate downward to member accounts over roughly twenty-four hours.",
+      "Service control policies never apply to the management account itself; they only constrain IAM users and roles in member accounts that AWS Organizations manages.",
+      "Explicit deny statements in service control policies require a matching allow statement in the root organization policy before they take effect anywhere."
+    ],
+    "prompt": "A security team applies a service control policy that denies the ec2:TerminateInstances action to an organizational unit containing all production member accounts. Administrators in the AWS Organizations management account report they can still terminate instances in their own account. Which explanation is correct?",
+    "rationales": [
+      "Service control policies take effect immediately once attached; there is no dependency on IAM Access Analyzer completing a scan before a deny statement applies to member accounts.",
+      "Service control policies do not propagate to or apply against the management account at all, and there is no twenty-four hour propagation delay affecting how member account policies take effect.",
+      "This is correct because the AWS Organizations management account is never restricted by service control policies attached anywhere in the organization, including policies applied to organizational units containing member accounts.",
+      "Deny statements in service control policies apply directly to permitted principals in member accounts and do not require a separate allow statement at the organization root to take effect."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 17,
+    "options": [
+      "Enable AWS Config recording on the bucket, since Config automatically authorizes any Lambda function referenced in an S3 event notification rule.",
+      "Create an IAM role for the Lambda function and grant it s3:GetObject permissions, since outbound Lambda permissions also cover inbound service invocations.",
+      "Add a resource-based policy to the Lambda function that grants the S3 service principal permission to invoke the function for that specific bucket.",
+      "Attach an identity-based policy to the S3 bucket's owner IAM user allowing lambda:InvokeFunction, since buckets inherit permissions from their creator."
+    ],
+    "prompt": "An Amazon S3 bucket needs to invoke an AWS Lambda function whenever a new object is uploaded. The Lambda function currently has no permissions allowing any external service to invoke it. What must be configured for the invocation to succeed?",
+    "rationales": [
+      "AWS Config records configuration changes for auditing purposes and does not grant or manage invoke permissions between S3 and a Lambda function.",
+      "An execution role controls what the Lambda function itself can call, such as reading from S3, but it does not authorize S3 to invoke the function in the first place.",
+      "This is correct because Lambda uses resource-based policies to authorize other AWS services, so granting the S3 service principal invoke permission scoped to the specific bucket allows the event notification to succeed.",
+      "Permissions attached to the bucket owner's IAM user govern what that user can do and have no effect on which AWS services are authorized to invoke a Lambda function."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 18,
+    "options": [
+      "A permission set is a template of permissions that IAM Identity Center provisions as an actual IAM role in each AWS account it is assigned to.",
+      "A permission set is a single global IAM role shared across all assigned AWS accounts, rather than a separate role provisioned in each account.",
+      "A permission set replaces IAM roles entirely, since Identity Center evaluates permissions directly without provisioning any IAM role in member accounts.",
+      "A permission set only applies to the AWS Organizations management account, and member accounts must have IAM roles created for them manually."
+    ],
+    "prompt": "In AWS IAM Identity Center, what is the relationship between a permission set and the IAM roles provisioned in each assigned AWS account?",
+    "rationales": [
+      "This is correct because a permission set is a template that IAM Identity Center provisions as an actual IAM role in every AWS account the permission set is assigned to.",
+      "A separate IAM role is provisioned in each assigned account rather than one shared global role, so permissions can be scoped and audited per account.",
+      "IAM Identity Center still relies on IAM roles under the hood in each assigned account; it does not bypass IAM role provisioning when evaluating permissions.",
+      "Permission sets can be assigned to any member account in the organization, not only the management account, provisioning a role in each one they are assigned to."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 19,
+    "options": [
+      "Delete the root user entirely and replace it with an IAM user named 'root' that has AdministratorAccess, since IAM users support finer-grained permissions.",
+      "Rotate the root user's password weekly instead of enabling MFA, since frequent password rotation provides equivalent protection against credential compromise.",
+      "Enable MFA on the root user but continue using it for all daily administrative tasks, since MFA alone removes the risk of routine root user use.",
+      "Enable a hardware or virtual MFA device on the root user, stop using it for daily tasks, and create an IAM administrator user for routine work instead."
+    ],
+    "prompt": "A startup's AWS account root user currently has no multi-factor authentication configured, and the founder logs in with the root user for routine daily tasks. Which change best aligns with AWS security best practices?",
+    "rationales": [
+      "IAM does not allow creating an IAM user literally named to replace the root user, and the root user cannot be deleted; it must instead be secured and its use minimized.",
+      "Weekly password rotation addresses credential freshness but does not add a second authentication factor, so it does not replace the protection MFA provides.",
+      "Continuing to use the root user for daily tasks keeps the account's most privileged identity in routine use, and MFA alone does not offset the risk of that broad exposure.",
+      "This is correct because enabling MFA on the root user and reserving it for account-recovery tasks, while using a separate IAM administrator for daily work, limits exposure of the account's most powerful credential."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 20,
+    "options": [
+      "AWS IAM Identity Center, which issues permission sets to workforce users signing into the AWS access portal with their corporate directory credentials.",
+      "AWS Directory Service, which runs a managed Microsoft Active Directory domain that mobile devices join before requesting temporary AWS credentials.",
+      "Amazon Cognito identity pools, which exchange a player's sign-in token for temporary, scoped AWS credentials issued through AWS STS web identity federation.",
+      "AWS Organizations, which centrally manages member accounts and applies service control policies but does not issue credentials directly to end users."
+    ],
+    "prompt": "A mobile game stores high scores in DynamoDB and needs each player's device to obtain temporary AWS credentials scoped to that player's own data, without embedding long-term IAM credentials in the app. Which service is designed for this use case?",
+    "rationales": [
+      "IAM Identity Center is designed for workforce users signing into AWS accounts and applications, not for issuing scoped per-user credentials to a consumer-facing mobile app's players.",
+      "AWS Directory Service provisions a managed Active Directory domain for workforce identity needs and is not intended for authenticating a mobile game's end users.",
+      "This is correct because Cognito identity pools exchange a verified sign-in token for temporary AWS credentials through STS web identity federation, scoped to what that specific player is allowed to access.",
+      "AWS Organizations manages account structure and guardrails across an organization and has no mechanism for issuing credentials to individual end users of an application."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources",
+    "total": 20
+  }
+]

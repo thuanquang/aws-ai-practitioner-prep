@@ -203,6 +203,120 @@
         "06-Networking Question 12: upstream answer explicitly says B or C depending on context"
       ],
       "description": "Original educational practice questions as described by the source content policy, converted from a pinned MIT-licensed revision. Format and answer-key integrity were checked; individual AWS facts and best-answer judgments have not been exhaustively reviewed. Treat as extra drills, not readiness-calibrated mocks."
+    },
+    {
+      "id": "saa-certsafari",
+      "name": "CertSafari · SAA-C03 practice bank",
+      "url": "https://www.certsafari.com/aws/solutions-architect-associate",
+      "license": "Owner permission reported by user",
+      "description": "Questions and per-option explanations captured from CertSafari quizzes with express reuse permission reported by the user. CertSafari is independent of AWS and this app. The public quiz interface does not expose stable per-question URLs, so source IDs are hashes of normalized prompts.",
+      "sourceBankCount": 349,
+      "count": 349,
+      "excluded": [],
+      "retrieved": "2026-09-23",
+      "sourceBankUpdated": "2026-09-17",
+      "captureFiles": [
+        {
+          "file": "certsafari-batch-01.json",
+          "sha256": "50c5e057ba473ae9d8cb61bdd2037682ab5b3ffb1fbf43a17c3b48f7d9419ac7",
+          "count": 60
+        },
+        {
+          "file": "certsafari-batch-02.json",
+          "sha256": "25a56546ff7cc53d8d734541599280254a3182a312bec51cae3d1f38156498ed",
+          "count": 60
+        },
+        {
+          "file": "certsafari-subdomain-1-1-batch-01.json",
+          "sha256": "72a0bed7cd42846f3a4a65b1fc356f2fcb25914c31af6a2bb911225926c98e26",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-1-2-batch-01.json",
+          "sha256": "cb79996823cbb542ca6d33053a82164216df86b28974078c84c149e0982aa33e",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-1-2-batch-02.json",
+          "sha256": "3efbeb194514cbc8d51ed1f46ca3cbecbdc0211eb00793cdb239c08fb9b21a64",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-1-3-batch-01.json",
+          "sha256": "8801941f970a9f31faf06b82507ff001231ecb10a19041597490e01bdcd3535c",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-1-3-batch-02.json",
+          "sha256": "59adf7da963cab71d91bbee5cdd3e8a4a8daab2668e2d5a03fa6698f66532c01",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-2-1-batch-01.json",
+          "sha256": "bcd08fe279f925ed6791e73b463377fbf9385fd6e190d2cd3e35935df55c8773",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-2-1-batch-02.json",
+          "sha256": "3dd4590e93039cb17a8bd01db24ff55174f4496a94eeb1a0282120a050311c96",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-2-2-batch-01.json",
+          "sha256": "7d881a989f2f124eb913d9ef750a9596663f2deff44de901be0887343d2ba6e6",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-2-2-batch-02.json",
+          "sha256": "aa42375d4326e07a3e473e92ff70abc96d265d2f0423b1923c25c304a8a2b81f",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-3-1-batch-01.json",
+          "sha256": "838bb4d0b1c3a35c37a893b345dc28f1b4cc4c3e88c6563caa0af4f7598de572",
+          "count": 19
+        },
+        {
+          "file": "certsafari-subdomain-3-2-batch-01.json",
+          "sha256": "8c020e1de8117a3920e3a7ffec2c8ac01bcfe62f3cb52eb90529bc9e2a4a1833",
+          "count": 19
+        },
+        {
+          "file": "certsafari-subdomain-3-3-batch-01.json",
+          "sha256": "01db97baf72bcca5723eb62e8e734ff9f9f354d016cf5ca8aca2bec1afc4950d",
+          "count": 19
+        },
+        {
+          "file": "certsafari-subdomain-3-4-batch-01.json",
+          "sha256": "423bfa4c9cf28ebbd16d055ced8903941aebbbbb4150c09d4fcff79b9d783b30",
+          "count": 19
+        },
+        {
+          "file": "certsafari-subdomain-3-5-batch-01.json",
+          "sha256": "9f98fee9bca42fb669c6249432a2ce11d447c3ea666c664a8757bd365e720377",
+          "count": 19
+        },
+        {
+          "file": "certsafari-subdomain-4-1-batch-01.json",
+          "sha256": "593f1c31c351b831c6940d28f3665031ff96cdd63b3f79cd1e3eb7bc8211a925",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-4-2-batch-01.json",
+          "sha256": "22f48b6538e20962d365fd852ebc8e8b2a5f9b04abc3c81240ce7f2ff97215ed",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-4-3-batch-01.json",
+          "sha256": "f524884a8fb5e84fdeb4eec292a6fae420f5d9ee7b7adf9e250fda74ae23646e",
+          "count": 20
+        },
+        {
+          "file": "certsafari-subdomain-4-4-batch-01.json",
+          "sha256": "45c3221c9b042cbcf4024789e271d52d2370f0cf00ecdd84b70c57f9562ee418",
+          "count": 20
+        }
+      ]
     }
   ],
   "officialSamples": {

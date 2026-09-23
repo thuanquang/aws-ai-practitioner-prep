@@ -414,11 +414,11 @@ function Studio() {
               {track.id === "saa" && (
                 <aside className={s.morePractice}>
                   <div>
-                    <strong>Need more fresh questions?</strong>
-                    <p>After these {questions.length}, continue in CertSafari’s separate SAA-C03 quiz.</p>
+                    <strong>Practice on CertSafari</strong>
+                    <p>The original site offers its own quiz flow. Progress there is separate from this app.</p>
                   </div>
                   <a href={sources.certsafari.url} target="_blank" rel="noreferrer">
-                    Practice 349 questions <ArrowRight size={16} />
+                    Open CertSafari <ArrowSquareOut size={16} />
                   </a>
                 </aside>
               )}

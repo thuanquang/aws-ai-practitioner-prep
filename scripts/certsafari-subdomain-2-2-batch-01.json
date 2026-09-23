@@ -1,0 +1,422 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "Enable automated backups with a longer retention period so that point-in-time recovery can restore the database to a new instance in a different Availability Zone after a failure.",
+      "Add a cross-Region read replica in a different AWS Region and update the application to query the replica whenever the primary instance stops responding to connection attempts.",
+      "Add an in-Region read replica in a different Availability Zone that replicates asynchronously, then promote that replica to a standalone writable instance manually whenever a failure is detected.",
+      "Convert the DB instance to a Multi-AZ DB instance deployment so RDS provisions a synchronously replicated standby in another Availability Zone and automatically promotes it on failure while keeping the same endpoint."
+    ],
+    "prompt": "An application's PostgreSQL database on Amazon RDS runs as a single instance in one Availability Zone. During a recent AZ outage, the database was unreachable for several hours until the team manually restored it from a snapshot in a different AZ. The team now wants automatic failover to a standby in another Availability Zone within about a minute of a failure being detected, without changing the application's connection endpoint. Which change addresses this requirement?",
+    "rationales": [
+      "Point-in-time recovery restores a new instance from backups and transaction logs, which takes considerably longer than a minute and produces a new endpoint that the application would need to be reconfigured to use. It is meant for recovering from data corruption, not for fast AZ failover.",
+      "A cross-Region read replica adds cross-Region redundancy, but it does not fail over automatically, and requiring the application to detect the outage and re-target the replica itself reintroduces the manual intervention the team wants to eliminate. It also uses asynchronous replication across a much longer network path.",
+      "An in-Region read replica can reduce data loss risk, but promoting it to a standalone writable instance is a manual, scripted, or custom-automated action, not an automatic RDS failover, so it does not meet the roughly one-minute automatic requirement as described.",
+      "A Multi-AZ DB instance deployment maintains a synchronously replicated standby in a separate Availability Zone and automatically promotes it during a failure, typically completing failover within roughly one to two minutes while the DNS endpoint stays the same. This removes the need for the application or an operator to do anything during the event."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 2,
+    "options": [
+      "Multi-AZ requires the application to manually redirect connections to a new endpoint after failover, whereas read replicas fail over transparently using the same DNS endpoint as the primary.",
+      "A read replica automatically becomes the new primary during an Availability Zone failure, while a Multi-AZ standby instance exists solely to serve reporting and analytics read queries for the whole application.",
+      "Multi-AZ maintains a synchronously replicated standby purely for automatic failover and high availability, while a read replica is an asynchronously replicated copy used to offload read traffic and scale reads.",
+      "Multi-AZ and read replicas both serve read traffic under normal operation, and the only difference is that Multi-AZ replicas live in a different AWS Region than the primary instance."
+    ],
+    "prompt": "A solutions architect is explaining the difference between an Amazon RDS Multi-AZ deployment and an Amazon RDS read replica to a team that assumes the two features solve the same problem. Which statement correctly distinguishes them?",
+    "rationales": [
+      "This also reverses the behavior: Multi-AZ failover is transparent because RDS repoints the same endpoint to the promoted standby, while a read replica does not automatically take over the primary's endpoint on failure.",
+      "This reverses the roles: it is the Multi-AZ standby that is promoted automatically during an AZ failure, while a read replica is the one commonly used for reporting and analytics queries.",
+      "This correctly separates the two purposes: a Multi-AZ standby exists for durability and automatic failover and is not readable, while a read replica is an asynchronous copy purpose-built to absorb read traffic and scale read throughput.",
+      "A standard Multi-AZ DB instance standby does not serve read traffic under normal operation, and a Multi-AZ deployment is not defined by living in a different Region, so this mischaracterizes both features."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 3,
+    "options": [
+      "Increase the instance size of the existing EC2 instances in the single Availability Zone so the ALB has more compute capacity to route traffic to during a spike or partial instance failure.",
+      "Enable ALB access logging to Amazon S3 so the operations team can review historical request patterns and identify when an Availability Zone-level failure began affecting production traffic.",
+      "Register the ALB's target groups with EC2 instances in subnets across at least two Availability Zones, and span the Auto Scaling group across those same Availability Zones.",
+      "Add a second ALB in the same single Availability Zone and configure Route 53 weighted routing between the two ALBs so requests split across two separate load balancer nodes in that zone."
+    ],
+    "prompt": "A web application runs on EC2 instances placed in a single Availability Zone behind an Application Load Balancer. During a recent AZ-level power event, the ALB had no healthy targets to route requests to and the site went down entirely, even though the ALB itself remained reachable. Which architecture change most directly eliminates this single point of failure?",
+    "rationales": [
+      "Making the instances larger increases capacity per instance but does nothing to protect against the failure of the entire Availability Zone those instances sit in, so the same power event would still take down every target.",
+      "Access logging only provides visibility into past request activity for later analysis; it does not add any redundant capacity and would not have kept the site available during the outage.",
+      "Spreading targets and the Auto Scaling group across at least two Availability Zones means that if one AZ fails, the ALB still has healthy targets to route to in the surviving AZ, which directly removes the single-AZ dependency that caused the outage.",
+      "A second ALB located in the same single Availability Zone would fail alongside the first ALB during an AZ-level event, so splitting traffic between two load balancers in one AZ does not address the underlying single point of failure."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 4,
+    "options": [
+      "99.95% availability means the workload must have zero downtime during business hours, but planned maintenance outside business hours is not counted against the requirement at all.",
+      "99.95% availability is only meaningful for single-Region deployments, so any multi-Region architecture the team considers automatically satisfies the requirement regardless of its actual failure modes.",
+      "99.95% availability allows roughly 4.4 hours of downtime per year, so the team should validate that their chosen architecture's expected failure and recovery times stay within that yearly downtime budget.",
+      "99.95% availability is a data durability metric describing the likelihood that stored objects remain intact over a year, and it does not translate into any allowed downtime figure for the workload at all."
+    ],
+    "prompt": "A business stakeholder specifies that a workload must meet 99.95% availability, and the architecture team needs to translate that requirement into an operational metric to validate their design against. Which statement correctly applies this requirement?",
+    "rationales": [
+      "An availability percentage applies across the full measurement period, not just business hours, and it does not automatically exclude planned maintenance unless the organization's SLA explicitly defines maintenance windows as excluded.",
+      "An availability requirement applies regardless of whether the architecture spans one Region or several; simply using multiple Regions does not automatically satisfy the requirement if the design still has failure modes that exceed the allowed downtime.",
+      "An availability percentage converts directly into an allowed downtime budget over a given period, and 99.95% works out to roughly 4.4 hours per year, giving the team a concrete number to validate their architecture's failure and recovery characteristics against.",
+      "Availability describes the proportion of time a system is operational and reachable, which is a distinct concept from durability, which describes the likelihood that stored data survives without loss or corruption."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "Multi-site active-active, running the full application stack at production scale in both Regions continuously so either Region can serve all customer traffic at any time.",
+      "Warm standby, running a scaled-down copy of every tier, including application servers, continuously in the second Region so it only needs to scale up capacity.",
+      "Backup and restore, taking nightly database snapshots and copying them to the second Region, then restoring the full stack from those snapshots after a disaster is declared.",
+      "Pilot light, continuously replicating the database to the second Region while keeping application and web servers stopped and only launched on demand during failover."
+    ],
+    "prompt": "A company's compliance team requires that customer data always exist in a second Region with near-zero data loss, but the finance team has capped disaster recovery spend and does not want to pay for a fully running application tier in the second Region until an actual disaster occurs. Which DR strategy satisfies both requirements?",
+    "rationales": [
+      "Active-active satisfies the data currency requirement but runs a fully running application tier at production scale continuously in both Regions, which directly conflicts with the capped-spend constraint.",
+      "Warm standby keeps the application tier running continuously in the second Region, which is exactly the ongoing cost the finance team wants to avoid until a disaster actually happens.",
+      "Nightly snapshots leave up to 24 hours of data loss exposure, which does not meet a near-zero data loss requirement even though it satisfies the low-cost constraint.",
+      "Continuously replicating only the database keeps data loss near zero while application and web servers stay stopped until needed, which matches both the near-zero data loss requirement and the desire to avoid paying for a running application tier."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "Enable RDS Enhanced Monitoring on the database instance so the operations team receives finer-grained OS-level metrics about connection counts and CPU credits during a failover event.",
+      "Migrate the database to Amazon DynamoDB, which removes the connection-per-request pattern entirely because DynamoDB clients communicate over a stateless HTTP API instead of persistent connections.",
+      "Place Amazon RDS Proxy in front of the database so the application connects to the proxy endpoint, which pools connections and redirects new ones to the promoted standby during a failover.",
+      "Deploy Amazon ElastiCache for Redis in front of the database and configure the application to read cached query results from Redis instead of opening a connection to the database on every request."
+    ],
+    "prompt": "A legacy monolithic application opens a new database connection for every request and cannot be modified because its codebase is frozen. During Multi-AZ failovers, the application throws connection errors for several minutes because it does not retry or pool connections. The team must reduce the impact of failovers on this application without changing any application code. Which AWS service addresses this?",
+    "rationales": [
+      "Enhanced Monitoring only provides more detailed operating-system-level metrics for observability; it does not pool connections, retry failed connections, or change how quickly the application recovers from a failover.",
+      "Moving to DynamoDB would solve the connection pattern in principle, but it requires re-architecting the application's data access layer and query patterns around a different data model and API, which is a substantial code change the constraint does not allow.",
+      "RDS Proxy sits between the application and the database, pooling and reusing the underlying connections and automatically routing new connections to the newly promoted primary after a Multi-AZ failover. Because the application still connects to a single stable proxy endpoint, no code changes are required.",
+      "Adding a cache in front of the database would require rewriting the application's data access logic to check the cache and fall back to the database, which is exactly the code change the frozen codebase rules out. A cache also does not address connection-per-request behavior toward the database itself."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 7,
+    "options": [
+      "Nightly snapshots of the database and infrastructure-as-code templates are stored in the second Region, and every component is provisioned from scratch after a disaster is declared.",
+      "Only the database engine is continuously replicated to the second Region, and every other component, including load balancers and application servers, remains fully de-provisioned until failover.",
+      "Full production-scale copies of every tier run continuously in both Regions at the same time, actively serving live customer traffic in parallel from each Region.",
+      "A scaled-down but fully functional copy of every tier, including load balancers, application servers, and a replicated database, runs continuously and is scaled out on failover."
+    ],
+    "prompt": "A company is designing a warm standby disaster recovery environment in a second Region. Which set of components correctly reflects a warm standby, as opposed to pilot light or backup and restore?",
+    "rationales": [
+      "Storing nightly snapshots and provisioning everything from scratch after a disaster describes backup and restore, which has no continuously running components at all, unlike a warm standby.",
+      "Replicating only the database while leaving every other component de-provisioned describes a pilot light architecture, not a warm standby, because warm standby keeps every tier running at reduced scale rather than just the data layer.",
+      "Running full production-scale copies of every tier in both Regions simultaneously and actively serving live traffic from each describes multi-site active-active, not warm standby, which only runs a reduced-scale copy until failover.",
+      "A warm standby is defined by keeping a scaled-down but fully functional copy of every tier, including load balancers and application servers alongside the replicated database, running continuously so it only needs to be scaled out rather than built from nothing."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Amazon EFS Standard stores file data redundantly across multiple Availability Zones within a Region by design, while a standard EBS volume is replicated only within a single Availability Zone.",
+      "Amazon EBS volumes are automatically replicated across every Availability Zone in a Region, making them equivalent to EFS for multi-AZ shared access use cases.",
+      "Amazon EFS can only ever be mounted by just a single EC2 instance at a time, much like EBS, so neither storage service supports concurrent multi-AZ access from several instances at once at all.",
+      "Both Amazon EFS and Amazon EBS require manual snapshot copies to another Availability Zone before either service can be considered durable against an AZ failure."
+    ],
+    "prompt": "A solutions architect is comparing Amazon EFS and Amazon EBS for a fault-tolerant, shared file storage requirement. Which statement accurately describes their durability and availability characteristics?",
+    "rationales": [
+      "EFS Standard is designed to store data redundantly across multiple Availability Zones within a Region, while an EBS volume's data lives in a single Availability Zone unless it is explicitly snapshotted and copied elsewhere.",
+      "A standard EBS volume is tied to one Availability Zone and does not automatically replicate across zones, so it is not equivalent to EFS for a multi-AZ shared access requirement.",
+      "EFS is designed for concurrent access from many EC2 instances across multiple Availability Zones at once, which is a key difference from EBS, not a shared limitation between the two services.",
+      "EFS Standard's multi-AZ redundancy is built in and does not require a manual snapshot copy, unlike an EBS volume, which does need an explicit snapshot and restore to gain protection against an Availability Zone failure."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 9,
+    "options": [
+      "Store the files in Amazon S3, which provides eleven nines of durability within a Region, and enable S3 Cross-Region Replication to a second bucket in another Region.",
+      "Store the files on Amazon EFS Standard, which automatically stores data redundantly across multiple Availability Zones but only within one AWS Region.",
+      "Store the files on instance store volumes on EC2 instances distributed across multiple Availability Zones, relying on application-level replication between instances.",
+      "Store the files on an Amazon EBS volume with io2 Block Express, which is designed for 99.999% availability within a single Availability Zone."
+    ],
+    "prompt": "A media company stores master video files that must survive the loss of an entire AWS Region with minimal risk of permanent data loss, while keeping the files readily accessible for editing. Which storage design meets this durability requirement?",
+    "rationales": [
+      "S3 already provides eleven nines of durability within a Region, and adding Cross-Region Replication keeps a continuously updated copy in a second Region, directly meeting the requirement to survive a full Regional loss.",
+      "EFS Standard spreads file data across multiple Availability Zones for resilience within a Region, but that redundancy does not extend to another Region, so a full Regional outage would still make the files unavailable.",
+      "Instance store volumes are ephemeral and tied to the lifecycle of their EC2 instance, and building custom application-level replication for Regional durability is far less reliable than a managed cross-Region storage feature.",
+      "An io2 Block Express EBS volume is attached to a single Availability Zone, so even at its high availability rating it does not protect the files against the loss of an entire AWS Region."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 10,
+    "options": [
+      "Schedule configuration management runs during a defined weekly maintenance window so in-place changes only happen when traffic is low and rollback risk is somewhat reduced.",
+      "Grant the configuration management tool broader IAM permissions so it can automatically retry failed in-place changes until each instance converges to the desired configuration state.",
+      "Continue applying patches directly to running instances, but add a rollback script that reverts configuration management changes if a health check fails afterward.",
+      "Bake updates into a new Amazon Machine Image, then use Auto Scaling instance refresh to replace running instances with new ones launched from that image rather than modifying them."
+    ],
+    "prompt": "A team currently patches production EC2 instances in place by SSHing in and running configuration management scripts, which occasionally leaves instances in an inconsistent state after a failed run. The team wants to adopt immutable infrastructure practices to make deployments more reliable and fault-tolerant. What should they do instead?",
+    "rationales": [
+      "Scheduling the same in-place changes during a maintenance window reduces the blast radius of a bad run but does not eliminate the risk of partial, inconsistent updates, since instances are still mutated rather than replaced.",
+      "Retrying a failed in-place change automatically does not remove the underlying risk of instances drifting into an inconsistent state; it only makes the same mutable-update pattern retry more aggressively.",
+      "Adding a rollback script still relies on modifying instances in place, which is exactly the pattern that leaves instances in an inconsistent state after a failed run rather than replacing them with a known-good image.",
+      "Baking every update into a new AMI and replacing instances through instance refresh means each running instance is always launched from a known-good image, eliminating the risk of a partially applied in-place change and aligning with immutable infrastructure practice."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 11,
+    "options": [
+      "Lower the EC2 status check grace period so the Auto Scaling group evaluates the underlying hardware and instance reachability status more frequently and reacts faster to those specific issues.",
+      "Attach the Auto Scaling group to an Elastic Load Balancer and enable ELB health checks, so instance health is based on the load balancer's application-level checks instead of just EC2 status.",
+      "Replace EC2 status checks with CloudWatch billing alarms that notify the operations team by email whenever an instance's estimated hourly charge changes unexpectedly during a scaling event.",
+      "Increase the Auto Scaling group's desired capacity so extra instances compensate for any individual instance that hangs without needing to detect or replace it."
+    ],
+    "prompt": "An Auto Scaling group uses only the default EC2 status checks to determine instance health. An application-level bug periodically hangs the web server process while the underlying EC2 instance continues to report healthy status checks, so the Auto Scaling group never replaces the hung instances. What should the architect change?",
+    "rationales": [
+      "Shortening the grace period only changes how soon status checks begin being evaluated; it does not make EC2 status checks aware of an application-level hang, since they only detect underlying hardware and instance reachability issues.",
+      "Enabling ELB health checks makes the Auto Scaling group evaluate instance health based on the load balancer's application-level probe instead of just EC2 status, so a hung web server process that fails that probe is correctly detected and the instance is replaced.",
+      "CloudWatch billing alarms track cost metrics and are unrelated to instance health monitoring, so they would not help the Auto Scaling group detect or react to an application-level hang.",
+      "Adding more instances masks the symptom by diluting the impact of a hung instance but does not detect or replace the hung instance itself, leaving it running indefinitely and continuing to receive some traffic."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 12,
+    "options": [
+      "Use Auto Scaling instance refresh with a defined health check grace period and minimum healthy percentage, so the group replaces instances gradually and halts if too many become unhealthy.",
+      "Deploy the new application version to every instance simultaneously using a configuration management tool, then rely on the load balancer to remove any instance that later fails.",
+      "Schedule a recurring AWS Lambda function that checks every single instance's health hourly and pages the operations team whenever any one instance appears unhealthy right after a deployment.",
+      "Manually SSH into each instance after every deployment to confirm the application process is running, restarting it by hand if the deployment did not succeed."
+    ],
+    "prompt": "An operations team wants to reduce the manual effort involved in detecting and replacing EC2 instances that fail after a deployment, and to ensure a new application version is rolled out safely without a single bad instance taking down the whole fleet. Which automation approach best supports this goal?",
+    "rationales": [
+      "Auto Scaling instance refresh with a health check grace period and minimum healthy percentage replaces instances gradually and automatically pauses if too many fail their health check, which both automates instance replacement and prevents a bad deployment from taking down the whole fleet.",
+      "Deploying to every instance simultaneously means a bad application version can fail on the entire fleet at once before the load balancer's health checks catch up, offering no gradual rollout safeguard the way an instance refresh does.",
+      "An hourly notification still requires a person to read the alert and manually replace the failed instance, which does not remove the manual effort the team is trying to eliminate.",
+      "Manually SSHing into each instance after every deployment is itself the manual effort the team wants to reduce, and it does not scale or provide any automatic safeguard against a bad rollout."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 13,
+    "options": [
+      "Configure the NAT gateway with Auto Scaling so AWS automatically launches a replacement NAT gateway in a healthy Availability Zone whenever the original one fails.",
+      "Replace the NAT gateway with an internet gateway attached directly to the private subnets, removing the dependency on any NAT resource for outbound traffic.",
+      "Add a second default route in the same route table pointing to a backup NAT instance, so traffic automatically load-balances between the NAT gateway and the NAT instance.",
+      "Deploy one NAT gateway per Availability Zone and update each Availability Zone's private subnet route table to route through the NAT gateway in its own zone."
+    ],
+    "prompt": "A private subnet's route table sends all outbound internet-bound traffic to a single NAT gateway in one Availability Zone. When that Availability Zone experiences an outage, every private subnet across all three Availability Zones loses outbound connectivity, even though the affected instances themselves are healthy. What is the most effective fix?",
+    "rationales": [
+      "NAT gateways are managed, zonal resources and are not launched or replaced through Auto Scaling, so this is not a mechanism AWS provides for NAT gateway redundancy.",
+      "Attaching an internet gateway directly to a private subnet would make its instances publicly addressable, which removes the private subnet design entirely rather than fixing the NAT single point of failure.",
+      "A route table cannot load-balance traffic between two overlapping default routes to different targets, so adding a second default route to a NAT instance does not provide automatic failover in this way.",
+      "Deploying a NAT gateway in each Availability Zone and routing each zone's private subnets through its own local NAT gateway removes the cross-zone dependency, so the loss of one zone's NAT gateway only affects that zone instead of all three."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "Keep the database on the single EC2 instance but increase the backup frequency to nightly instead of weekly, reducing the amount of data that could be lost.",
+      "Move the EC2 instance into an Auto Scaling group with a minimum and maximum size of one, so AWS automatically relaunches the instance if it fails a health check.",
+      "Add a second EC2 instance running the same database engine in a different Availability Zone, and write a custom script that checks instance health and manually promotes the standby.",
+      "Migrate the database to Amazon RDS with Multi-AZ enabled, so AWS manages synchronous replication, automatic failover, and automated backups without custom scripting."
+    ],
+    "prompt": "A team migrated a legacy application to AWS by running its relational database on a single, self-managed EC2 instance in one Availability Zone, with backups taken manually by an engineer once a week. This is a known single point of failure. What is the most effective fix with the least ongoing operational effort?",
+    "rationales": [
+      "Increasing backup frequency reduces potential data loss somewhat but does not address the underlying single point of failure, since the database still runs on one instance in one Availability Zone with no failover capability.",
+      "Relaunching a fresh EC2 instance after a failure still means the database engine and its data must be reinitialized from scratch on the new instance, and it does not provide the synchronous replication or automatic failover that a managed Multi-AZ database offers.",
+      "Building a custom second instance and a hand-written health check and promotion script requires significant ongoing engineering and operational effort to build and maintain correctly, which is far more effort than using a managed alternative.",
+      "Migrating to RDS with Multi-AZ enabled offloads synchronous replication, automatic failover, and automated backups to AWS, removing the single point of failure with minimal ongoing operational effort compared with any self-managed approach."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "Amazon CloudTrail, to review the history of API calls made against the AWS account and identify which IAM principal most recently modified the affected services.",
+      "AWS Config, to continuously record configuration changes across the ECS and Lambda resources and flag any drift that might be contributing to the latency.",
+      "Amazon CloudWatch Logs Insights, to run ad hoc queries across each service's independent log group and manually correlate timestamps between services after the fact using request identifiers.",
+      "AWS X-Ray, to trace individual requests end-to-end across service boundaries and generate a service map that pinpoints which specific service or call is adding latency."
+    ],
+    "prompt": "A microservices application built on ECS and Lambda experiences intermittent slow responses, and the team cannot tell which downstream service call is causing the added latency because each service only logs its own request duration independently. Which AWS service should the team add to identify the failing or slow component?",
+    "rationales": [
+      "CloudTrail records management-plane API activity such as who changed a resource, which does not capture the per-request latency data needed to diagnose slow downstream calls.",
+      "AWS Config tracks resource configuration state and drift over time, which is unrelated to diagnosing per-request latency across microservice calls.",
+      "Manually correlating separate log groups by timestamp can approximate a trace but is slow and error-prone compared with a purpose-built distributed tracing service, and it does not produce a service dependency map.",
+      "AWS X-Ray instruments individual requests as they flow across ECS and Lambda service boundaries and builds a service map showing latency at each hop, which directly pinpoints which service is adding the delay."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 16,
+    "options": [
+      "Cross-Region Replication is what is required to reach eleven nines of durability for S3 Standard, because without an active replication rule S3 keeps each object in only one Availability Zone.",
+      "Amazon S3 Standard achieves eleven nines of object durability by synchronously storing redundant copies of each object across a minimum of three Availability Zones within the Region.",
+      "S3 Standard reaches eleven nines of durability by writing each object once to a single Availability Zone and relying on a nightly backup job to copy it to a second Region.",
+      "Enabling S3 Versioning is what provides eleven nines of durability for S3 Standard, since keeping every prior version of an object is how S3 protects against permanent data loss."
+    ],
+    "prompt": "Which statement accurately describes how Amazon S3 Standard storage achieves its high durability for stored objects?",
+    "rationales": [
+      "Cross-Region Replication is an optional feature for disaster recovery, latency, or compliance use cases, but S3's eleven-nines durability figure already applies within a single Region because of the built-in multi-AZ redundancy, independent of whether replication to another Region is configured.",
+      "S3 Standard is designed for 99.999999999 percent (eleven nines) durability by default, achieved by synchronously redundantly storing each object's data across a minimum of three Availability Zones in the Region before acknowledging the write. This protection applies without any extra configuration.",
+      "S3 does not store objects in a single Availability Zone by default, and durability is not achieved through periodic nightly backup jobs; the multi-AZ redundancy is applied synchronously at write time as part of the core storage design.",
+      "Versioning protects against accidental overwrites and deletions by retaining prior object versions, but it is a separate, optional feature from the underlying multi-AZ data redundancy that produces S3's eleven-nines durability figure."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 17,
+    "options": [
+      "Enable point-in-time recovery individually on each DynamoDB table and rely on each service's own default retention settings, since no single service spans all four data stores.",
+      "Migrate every workload's data into Amazon S3 so a single S3 Lifecycle policy can govern durability and retention for all four data stores from one location.",
+      "Require each team to write and maintain its own AWS Lambda function that copies snapshots or exports for its specific service to a separate backup account on a schedule.",
+      "Use AWS Backup to define a centralized backup plan with consistent schedules and retention rules that applies across EBS, RDS, EFS, and DynamoDB resources."
+    ],
+    "prompt": "A company runs workloads on Amazon EBS, Amazon RDS, Amazon EFS, and Amazon DynamoDB, and each team currently configures backup retention differently using each service's native backup feature, making it hard to enforce a consistent durability policy across the organization. What should the architect implement?",
+    "rationales": [
+      "Enabling point-in-time recovery only on DynamoDB and leaving the other three services on their own default settings does not create a consistent, centrally enforced policy across all four data stores.",
+      "Migrating relational, file, and NoSQL workloads into S3 is a disruptive data migration that changes how every service is used, which is a far more invasive and unnecessary way to standardize backup policy.",
+      "Having each team build and maintain a custom Lambda function for its own service perpetuates the inconsistency the company is trying to eliminate and adds ongoing engineering effort instead of removing it.",
+      "AWS Backup is a centralized service that can define one backup plan with a consistent schedule and retention policy applied uniformly across EBS, RDS, EFS, and DynamoDB resources, directly solving the inconsistency problem."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 18,
+    "options": [
+      "Warm standby: run a scaled-down but fully functional copy of the production stack continuously in the second Region, then scale every tier out to full capacity the moment failover is declared.",
+      "Pilot light: keep only the core database engine replicated to the second Region continuously, while every other application and web tier resource remains fully de-provisioned until failover starts.",
+      "Backup and restore: replicate data and infrastructure-as-code templates to the second Region on a schedule, then provision compute, networking, and application tiers from those templates after a disaster.",
+      "Multi-site active-active: operate full production capacity in both Regions at all times behind a global traffic routing layer so either Region can absorb 100% of demand without delay."
+    ],
+    "prompt": "A company runs its primary workload in one AWS Region and must recover in a second Region within 30 minutes after a regional outage, while keeping ongoing infrastructure costs moderate. Which disaster recovery strategy should the solutions architect implement?",
+    "rationales": [
+      "A continuously running, scaled-down duplicate of every tier only needs to scale out capacity, which comfortably meets a 30-minute recovery target while costing far less than running full production scale in both Regions.",
+      "Replicating only the database while leaving application and web servers fully de-provisioned means those tiers still need to be launched and configured from nothing, which is too slow for a 30-minute target.",
+      "Provisioning compute, networking, and application tiers from scratch after a disaster is declared typically takes hours, not minutes, so this approach cannot reliably meet a 30-minute recovery time.",
+      "Running full production capacity in both Regions at all times meets the recovery time easily but costs far more than the moderate spend the requirement calls for, making it unnecessarily expensive."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 19,
+    "options": [
+      "Deploy the text-to-speech engine behind an Application Load Balancer spanning three separate Availability Zones so any unhealthy engine instances get removed from rotation automatically.",
+      "Move the text-to-speech engine onto AWS Fargate so the containers are managed without EC2 instances, while the team continues to patch and operate the engine itself.",
+      "Package the text-to-speech engine into an Amazon Machine Image and use Auto Scaling to automatically replace any instance that fails its configured health check.",
+      "Replace the self-hosted engine with Amazon Polly, a purpose-built managed service for text-to-speech that AWS operates and scales without the team managing any underlying infrastructure."
+    ],
+    "prompt": "A company self-hosts an open-source text-to-speech engine on EC2 instances to generate voice narration for its application, and the team spends significant operational effort patching the engine and keeping it highly available across Availability Zones. Which change reduces this operational burden while improving reliability?",
+    "rationales": [
+      "Adding a load balancer across Availability Zones improves availability but does not remove the ongoing effort of patching and maintaining the self-hosted engine, so it only partially addresses the operational burden.",
+      "Moving to Fargate removes EC2 instance management, but the team would still be responsible for patching and operating the text-to-speech engine software itself, so most of the operational burden remains.",
+      "Auto Scaling with a custom AMI improves resiliency for the self-hosted engine, but the team still owns building, patching, and maintaining that image and the engine running on it, so the operational effort remains largely unchanged.",
+      "Amazon Polly is a purpose-built, fully managed text-to-speech service that AWS operates, patches, and scales for high availability, so replacing the self-hosted engine with it removes the team's operational burden entirely while improving reliability."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 20,
+    "options": [
+      "Scale the order intake service horizontally with more EC2 instances so a larger number of orders can be held in memory while the payment gateway responds.",
+      "Increase the timeout on the synchronous payment gateway call so intake waits longer before treating the request as failed and rejecting the order outright.",
+      "Insert an Amazon SQS queue between order intake and payment processing so orders are accepted and buffered even while the payment gateway is degraded, and processed once it recovers.",
+      "Add a second synchronous call to a backup payment gateway that runs immediately right after the first payment call fails, before any response ever reaches the waiting customer at all."
+    ],
+    "prompt": "An order-processing service occasionally experiences downstream payment-gateway outages, and when that happens the entire order pipeline stops accepting new orders because the payment call is made synchronously inline. Which distributed design pattern change would prevent the payment gateway's failure from cascading back to order intake?",
+    "rationales": [
+      "Adding more instances to hold orders in memory while waiting synchronously on the payment gateway does not remove the dependency, and any instance restart would lose the in-memory orders that were never durably queued.",
+      "A longer timeout only delays how long order intake waits before failing; it does not decouple the two services, so a prolonged payment-gateway outage still blocks order intake for the duration of every timeout.",
+      "A durable queue between the two components decouples order intake from payment processing, so orders keep being accepted and buffered even while the downstream gateway is unavailable, preventing the outage from cascading upstream.",
+      "Chaining a second synchronous call to a backup gateway still keeps order intake blocked on a downstream dependency, and it does not protect against both gateways being degraded at the same time the way a buffering queue does."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  }
+]

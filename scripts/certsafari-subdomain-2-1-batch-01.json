@@ -1,0 +1,425 @@
+[
+  {
+    "correct": [
+      1
+    ],
+    "number": 1,
+    "options": [
+      "All tiers must share the same EC2 instance type and Auto Scaling configuration to remain consistent, so the whole stack should be resized together.",
+      "Each tier can be scaled, deployed, and modified independently of the other tiers, so only the application tier's compute needs to be scaled out.",
+      "The database tier automatically absorbs excess load from the application tier because they share the same underlying VPC subnet.",
+      "The web tier's load balancer automatically increases the application tier's memory allocation whenever request latency crosses a threshold."
+    ],
+    "prompt": "A payments company runs a three-tier web application: a web tier behind a load balancer, an application tier processing business logic, and a database tier. During a marketing campaign, the application tier becomes the bottleneck while the web and database tiers have spare capacity. Which characteristic of a multi-tier architecture allows the team to address this without touching the other tiers?",
+    "rationales": [
+      "Tiers in a well-designed multi-tier architecture do not need matching instance types or scaling settings; forcing uniformity removes the independent-scaling benefit that lets teams size each tier for its own workload.",
+      "A core benefit of a multi-tier design is that each tier is a separately deployable and scalable unit, so identifying the application tier as the bottleneck means only that tier's Auto Scaling group or task count needs to grow.",
+      "Sharing a subnet is a networking detail and does not cause one tier to absorb another tier's compute load; load is not automatically redistributed between tiers based on network placement.",
+      "A load balancer distributes incoming connections across registered targets and does not adjust another tier's memory allocation; that would require separate Auto Scaling or resizing action on the application tier itself."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 2,
+    "options": [
+      "Merge the pricing, inventory, and loyalty points logic into the checkout service's own codebase so a single deployable unit handles the entire booking flow.",
+      "Have the checkout service directly query each of the other three services' private databases instead of calling their APIs, to avoid any network round-trip overhead.",
+      "Require all four services to be deployed together as a single release train so that their internal data models always stay perfectly synchronized.",
+      "Define a versioned, well-documented API contract for each service and call them independently over lightweight protocols such as HTTP, so any service can be updated or redeployed without requiring changes in the others as long as the contract is honored."
+    ],
+    "prompt": "A hotel booking platform's checkout microservice needs to call three other internal microservices — pricing, inventory, and loyalty points — in real time to complete a booking, and the response from all three is required before the checkout can return a confirmation to the user. The team wants to keep the microservices independently deployable and loosely coupled. Which practice best supports this goal for these specific real-time, response-required calls?",
+    "rationales": [
+      "Merging the logic into one codebase recreates a monolith, directly working against the goal of independently deployable microservices even though it might simplify a single real-time call.",
+      "Reaching directly into another service's private database couples the checkout service to that service's internal schema, so an internal refactor of pricing or inventory's database would break checkout, which is the opposite of loose coupling.",
+      "Forcing all four services into one release train reintroduces tight deployment coupling, meaning a change or bug in one service blocks releasing the others, which contradicts independent deployability.",
+      "A versioned API contract lets each microservice evolve, redeploy, and scale independently as long as it honors its published interface, which is the core mechanism for loose coupling between services that still need to interact synchronously."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 3,
+    "options": [
+      "AWS DataSync",
+      "Amazon API Gateway",
+      "AWS Storage Gateway",
+      "AWS Transfer Family"
+    ],
+    "prompt": "A B2B SaaS company allows partner organizations to upload large batch files over SFTP into an S3-backed pipeline, without requiring partners to install any AWS-specific tooling or manage their own SFTP servers. Which managed AWS service is purpose-built for this requirement?",
+    "rationales": [
+      "AWS DataSync automates data transfer between on-premises storage systems or other clouds and AWS storage using its own agent, which is a different pattern than exposing an SFTP endpoint to external partners.",
+      "API Gateway exposes HTTP, REST, and WebSocket APIs and has no built-in support for the SFTP protocol that partners already use for batch file uploads.",
+      "Storage Gateway connects on-premises applications to AWS storage using protocols like NFS, SMB, and iSCSI through a gateway appliance, which is not the SFTP-facing managed endpoint the partners need.",
+      "AWS Transfer Family provides fully managed SFTP, FTPS, and FTP(S) endpoints backed by S3 or EFS, letting external partners upload files with their existing SFTP clients while AWS operates the server side entirely."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "A FIFO queue, which preserves the exact order of messages within a message group and supports exactly-once processing.",
+      "A standard queue with a very long visibility timeout, which prevents any message from ever being delivered more than once.",
+      "A standard queue, which guarantees strict ordering of all messages and processes each message exactly once by default.",
+      "A FIFO queue with content-based deduplication disabled and no message group ID set on any of the published messages."
+    ],
+    "prompt": "A financial services company must guarantee that trade order messages are processed in the exact order they were submitted and that no trade is ever processed more than once, even though throughput is moderate. Which SQS queue configuration should the architect choose?",
+    "rationales": [
+      "FIFO queues are specifically designed to preserve strict ordering within a message group and provide exactly-once processing, which directly matches both the ordering and no-duplicate-processing requirements for trade orders.",
+      "A longer visibility timeout reduces the chance of a message being redelivered while still being processed, but it does not guarantee ordering and does not provide the exactly-once semantics that only a FIFO queue offers.",
+      "Standard queues provide best-effort ordering and at-least-once delivery, meaning messages can arrive out of order and can be delivered more than once, which fails both stated requirements.",
+      "A FIFO queue requires each message to carry a message group ID to maintain per-group ordering, so omitting it is not a valid way to use FIFO ordering guarantees for a stream of trade orders."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 5,
+    "options": [
+      "Gateway Load Balancer routing rules that distribute traffic to a fleet of third-party virtual appliances based on URL path.",
+      "Classic Load Balancer path-based stickiness that pins each unique URL path permanently to a single backend instance.",
+      "Application Load Balancer path-based routing rules that forward requests to different target groups based on the URL path.",
+      "Network Load Balancer listener rules that inspect the TCP payload to extract an HTTP path before forwarding to a target group."
+    ],
+    "prompt": "A company needs to select a load balancer for a new fleet of containerized microservices where routing decisions must be made based on the URL path (for example, /orders versus /customers) so that different target groups handle different paths within the same domain. Which load balancer capability directly supports this requirement?",
+    "rationales": [
+      "A Gateway Load Balancer is designed to distribute traffic transparently to third-party virtual appliances for inspection at the network layer, not to make Layer 7 path-based routing decisions for application traffic.",
+      "Classic Load Balancer stickiness binds a client session to a particular backend instance using a cookie, and it does not provide path-based routing rules to different target groups.",
+      "The Application Load Balancer operates at Layer 7 and supports content-based routing rules, including matching on URL path, to forward traffic to different target groups, which directly matches the stated requirement.",
+      "A Network Load Balancer operates at Layer 4 and routes based on IP protocol data rather than parsing HTTP paths, so it is not built to make routing decisions based on URL path content."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 6,
+    "options": [
+      "A stateful workload can always be scaled horizontally with no code changes, because Auto Scaling automatically replicates in-memory session data across every instance.",
+      "A stateful workload and a stateless workload behave identically for scaling purposes, since AWS Auto Scaling manages session continuity for both automatically.",
+      "A stateless workload requires sticky sessions on the load balancer to correctly route each user's requests back to the instance holding their session data.",
+      "A stateless workload stores no client session data on the instance handling the request, allowing any healthy instance in the fleet to serve any given request interchangeably."
+    ],
+    "prompt": "A company runs a session-heavy web application on a fleet of EC2 instances behind an Application Load Balancer, and the team is redesigning it to be stateless so any instance can serve any request. Which factual statement about stateless versus stateful workload design is correct?",
+    "rationales": [
+      "Auto Scaling does not automatically replicate in-memory session data between instances; a stateful workload generally requires sticky sessions or an external store to handle scaling correctly, so this claim misstates how scaling works for stateful designs.",
+      "Stateful and stateless workloads behave very differently under scaling: stateless designs scale cleanly because any instance can serve any request, while stateful designs need extra mechanisms to preserve session continuity, so AWS does not make this distinction disappear automatically.",
+      "Sticky sessions exist to route a user back to the specific instance holding their session state, which is a workaround needed for stateful designs; a truly stateless workload has no session data tied to a particular instance and does not need this mechanism.",
+      "This is the accurate definition: a stateless workload keeps no session-specific data local to the handling instance, so any instance in the fleet can correctly serve any incoming request, which is what enables straightforward horizontal scaling and instance replacement."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 7,
+    "options": [
+      "Enable Multi-AZ on the RDS instance so that a standby replica automatically takes over serving read queries during peak hours.",
+      "Move the reporting dashboard's queries to run against a read replica hosted on a separate on-premises server connected via VPN.",
+      "Increase the RDS instance's provisioned IOPS to handle more read throughput on the same single database instance.",
+      "Add an Amazon ElastiCache layer in front of the database to cache query results for the interval between hourly batch loads."
+    ],
+    "prompt": "A read-heavy reporting dashboard queries an Amazon RDS for PostgreSQL database directly, and query latency increases sharply during peak business hours even though the underlying data changes only once per hour via a batch load. The team wants to reduce load on the primary database and improve dashboard response times without changing the reporting queries. Which approach addresses this most directly?",
+    "rationales": [
+      "A Multi-AZ standby is for failover during an outage and is not used to serve live read traffic in normal operation, so it does not reduce load on the primary during a business-hours query spike.",
+      "RDS read replicas run within AWS and cannot be hosted on an on-premises server, and introducing a VPN hop for a reporting workload would add latency rather than reduce it.",
+      "Raising provisioned IOPS increases the ceiling of one instance's I/O throughput and adds ongoing cost, but it does not eliminate the repeated identical queries the way a cache layer does for data that barely changes.",
+      "Since the underlying data only changes once per hour, caching query results in ElastiCache for that interval serves repeated identical dashboard queries from memory instead of hitting the database, directly cutting peak-hour load without touching the queries themselves."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Amazon ECS with the Fargate launch type is replaced by ECS on EC2 using GPU-enabled instances, running the inference workload as an always-on service.",
+      "AWS Step Functions configured to run the inference workload as an Express Workflow triggered synchronously from API Gateway.",
+      "AWS Lambda with provisioned concurrency configured for the inference function, keeping a fixed number of execution environments always initialized.",
+      "Amazon API Gateway with response caching enabled so that repeated inference requests for different inputs return a cached result."
+    ],
+    "prompt": "A mobile app backend uses AWS Lambda functions behind API Gateway for most endpoints, but one endpoint runs a machine learning inference workload that needs a GPU and must stay warm to avoid multi-second cold starts for every request. Which compute choice fits this specific endpoint best?",
+    "rationales": [
+      "GPU acceleration is not available in Fargate, so running the workload on ECS with EC2 instances backed by GPU instance types as an always-on service directly meets both the GPU requirement and the need to avoid cold starts.",
+      "Step Functions orchestrates workflow steps and does not itself provide GPU compute; an Express Workflow still needs to invoke some underlying compute resource, which does not solve the GPU requirement on its own.",
+      "Provisioned concurrency keeps a set number of Lambda execution environments initialized to avoid cold starts, but standard Lambda execution environments do not provide GPU access, so it cannot satisfy the GPU requirement for this workload.",
+      "Response caching only helps when repeated requests share the same cache key, and it does not provide the underlying GPU compute needed to run inference for new inputs in the first place."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "Send the order to a single SQS queue and configure all three downstream consumers to poll and delete messages from that same queue.",
+      "Write each order directly into three separate SQS queues from the order service so that each downstream consumer polls its own dedicated queue.",
+      "Publish each order to an SNS topic and subscribe the Lambda function, the SQS queue, and the Firehose delivery stream to that single topic.",
+      "Have the order service call the Lambda function synchronously, then have that function forward the order to the queue and to the Firehose stream in sequence."
+    ],
+    "prompt": "A retail company needs every new order event to trigger three independent actions at the same time: updating an inventory database via a Lambda function, sending the order to a fulfillment queue, and archiving a copy to a data lake via Kinesis Data Firehose. Which architecture achieves this fan-out with the least coupling between the order service and the downstream consumers?",
+    "rationales": [
+      "A single SQS queue delivers each message to only one consumer that deletes it, so the other two consumers would never see that order; queues do not natively support multiple independent readers of the same message.",
+      "Writing to three queues directly means the order service must know about and call every downstream target itself, so adding a fourth consumer later requires changing the producer's code.",
+      "An SNS topic with multiple subscribers is the standard fan-out pattern: the publisher sends one message and SNS pushes an independent copy to each subscriber, so new consumers can be added later without changing the order service.",
+      "Chaining the calls inside the Lambda function creates tight coupling and a single point of failure, since the order service now depends on that function's availability and the function must know about every downstream target."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Design the services to be stateful and pin each user to a specific instance using sticky sessions on the load balancer for the duration of their visit.",
+      "Design the services to replicate session data between instances directly over the network using a custom peer-to-peer synchronization protocol.",
+      "Design the services to be stateless by externalizing session data to a shared store such as Amazon ElastiCache or DynamoDB instead of keeping it in instance memory.",
+      "Design the services to write session data to the local instance store volume so that it survives a restart of the application process on that instance."
+    ],
+    "prompt": "A company is migrating a monolithic order-management application to a microservices design. One requirement is that any service instance can be terminated by Auto Scaling at any time without losing in-progress session data for a user. Which design principle should the team apply to the services that hold this session data?",
+    "rationales": [
+      "Sticky sessions bind a user to one instance, so terminating that instance during a scale-in event still loses whatever session state was held only in its memory, which is exactly the failure mode the requirement rules out.",
+      "Custom peer-to-peer replication between instances adds significant operational complexity and failure modes compared with a managed shared store, and still risks losing recent writes during a sudden termination.",
+      "Externalizing state to a shared, durable store outside the instance is the definition of a stateless workload: any instance can serve any request and termination of one instance does not lose data, because the data never lived only in that instance's memory.",
+      "Instance store volumes are ephemeral and are wiped when the underlying instance is stopped or terminated, so session data written only there does not survive an Auto Scaling termination."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 11,
+    "options": [
+      "Configure Amazon Cognito user pools directly on the Lambda function's execution role, and use CloudWatch alarms to automatically throttle clients that exceed a request rate.",
+      "Configure an Application Load Balancer in front of API Gateway to perform authentication, and use CloudFront geo-restriction to apply the throttling limits per client.",
+      "Configure a Lambda authorizer or a JWT authorizer for authentication, usage plans with throttling limits per API key, and request validators bound to a JSON schema model.",
+      "Configure resource policies to restrict the source IP range, enable AWS WAF on the stage for rate limiting, and rely on the Lambda function to reject malformed payloads."
+    ],
+    "prompt": "A solutions architect is designing a REST API on Amazon API Gateway that must authenticate requests using a corporate identity provider, throttle abusive clients, and validate request payloads before invoking a backend Lambda function. Which set of API Gateway capabilities addresses these requirements without adding custom code inside the Lambda function itself?",
+    "rationales": [
+      "An execution role is an IAM construct for the function's own AWS permissions and cannot perform caller authentication, and CloudWatch alarms observe metrics but do not themselves enforce request throttling.",
+      "Putting an ALB in front of API Gateway is not a supported or standard pattern for this use case, and CloudFront geo-restriction blocks by region rather than throttling individual clients by request rate.",
+      "API Gateway natively supports authorizers (Lambda or JWT) for authentication, usage plans with per-key throttling and quotas for abuse control, and request validators against a model schema for payload validation, covering all three requirements at the API layer.",
+      "Restricting by source IP does not authenticate a corporate identity, and pushing payload validation back into the Lambda function fails the requirement to keep that logic out of the function."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 12,
+    "options": [
+      "Package the existing application into a Docker container image with its current dependencies and deploy it as a single ECS service, then decompose it into smaller services over time.",
+      "Rewrite the entire application from scratch as a set of independent microservices before creating any container images or ECS task definitions.",
+      "Deploy the WAR file directly onto ECS task definitions without a container image, since ECS can execute WAR files natively on the EC2 launch type.",
+      "Convert the application into an AWS Lambda function immediately, skipping containers entirely, since Lambda replaces the need for ECS in this scenario."
+    ],
+    "prompt": "A company is modernizing a monolithic Java application currently deployed as a single WAR file on a fixed set of EC2 instances. The team wants to move to a container-based deployment on Amazon ECS with minimal changes to the existing application code, while keeping the ability to later split the monolith into smaller services. Which migration approach fits this goal first?",
+    "rationales": [
+      "Containerizing the application largely as-is (a 'lift and shift into a container') gets it running on ECS quickly with minimal code change, and the resulting container boundary makes it easier to peel off individual services later without a risky big-bang rewrite.",
+      "A full rewrite into microservices before containerizing anything is a much larger, riskier effort than the team asked for and delays getting any part of the application onto ECS, contradicting the 'minimal changes first' goal.",
+      "ECS schedules and runs container images, not raw WAR files; a WAR file must be packaged into a container image with an appropriate application server before ECS can run it as a task.",
+      "Converting directly to Lambda requires re-architecting the application to fit an event-driven, stateless function model, which is a bigger and different change than the requested low-risk container migration onto ECS."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "Have the order service call the fulfillment queue, the Lambda function, and the ingestion pipeline directly with three separate synchronous API calls per order.",
+      "Publish each order event to an Amazon SNS topic and subscribe the fulfillment SQS queue, the Lambda function, and the ingestion pipeline endpoint to that topic.",
+      "Store each order event as a row in an Amazon RDS table and have the three downstream systems poll the table on a schedule to detect new orders.",
+      "Write each order event to a single Amazon SQS standard queue and configure all three downstream systems to poll and consume messages from that one queue."
+    ],
+    "prompt": "A retail company publishes a single 'new order placed' event and needs it delivered in parallel to three independent systems: a fulfillment queue that triggers picking and packing, a Lambda function that updates real-time inventory counts, and a data warehouse ingestion pipeline. Each system must receive its own copy of every event without the publisher needing to know about any of the subscribers. Which approach meets these requirements with the least custom code?",
+    "rationales": [
+      "Calling each downstream system directly and synchronously tightly couples the order service to the availability and latency of all three consumers, and adding a fourth consumer later would require changing the publisher's code rather than just adding a subscription.",
+      "An SNS topic implements the publish/subscribe fan-out pattern: the publisher sends one message to the topic, and SNS pushes an independent copy to every subscribed endpoint, including SQS queues, Lambda functions, and HTTPS endpoints, without the publisher needing any knowledge of who is listening.",
+      "Polling a shared database table for new rows adds latency, requires each consumer to track which rows it has already seen, and does not provide the built-in multi-subscriber delivery guarantees that a managed pub/sub service offers.",
+      "A single standard SQS queue delivers each message to only one consumer that successfully processes and deletes it, so the three systems would compete for messages instead of each receiving its own copy, which breaks the fan-out requirement."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1,
+      3
+    ],
+    "number": 14,
+    "options": [
+      "Amazon RDS Multi-AZ deployment for the catalog database so that a standby instance can take over automatically during a failover event.",
+      "Amazon API Gateway with response caching enabled in front of the origin API to serve repeated identical requests from a managed cache.",
+      "AWS Secrets Manager to store and automatically rotate the database credentials used by the catalog API's connection pool.",
+      "Amazon CloudFront configured with the API endpoint as its origin so that cacheable responses are served from edge locations close to users.",
+      "AWS Transfer Family configured with an SFTP endpoint so that catalog updates can be uploaded directly into the origin database."
+    ],
+    "prompt": "A media company serves a product catalog API that receives read-heavy traffic from users worldwide, and catalog data changes only a few times per day. Response times from the origin API are inconsistent during traffic spikes. Which combination of services reduces load on the origin and improves response consistency for these read requests? (Select TWO)",
+    "rationales": [
+      "Multi-AZ improves availability during an infrastructure failure by providing an automatic standby failover target, but it does not cache responses or reduce the read load reaching the origin.",
+      "API Gateway response caching stores responses for a configurable TTL and serves repeated requests without invoking the backend integration, which directly reduces origin load for read-heavy, infrequently changing data.",
+      "Secrets Manager addresses credential security and rotation, which is unrelated to caching read traffic or smoothing response times under load.",
+      "CloudFront caches responses at edge locations near end users, cutting both origin load and latency variability for a global read-heavy audience, which is the core purpose of an edge accelerator.",
+      "Transfer Family provides managed file transfer over protocols like SFTP for moving files into AWS storage, which has no role in caching or serving read traffic for an API."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "AWS Batch",
+      "Amazon ECS",
+      "AWS Elastic Beanstalk",
+      "Amazon EKS"
+    ],
+    "prompt": "A startup is deploying a set of containerized microservices and wants the platform team to standardize on the same Kubernetes APIs and tooling they already use for on-premises workloads, while AWS manages the Kubernetes control plane's availability. Which service should they choose?",
+    "rationales": [
+      "AWS Batch schedules and runs batch computing jobs across managed compute environments and is not a Kubernetes-compatible orchestrator.",
+      "Amazon ECS is AWS's own proprietary container orchestrator with its own task and service APIs, not the Kubernetes API, so it does not satisfy a requirement to keep using existing Kubernetes tooling.",
+      "Elastic Beanstalk is a platform-as-a-service that provisions underlying resources for a deployed application and does not expose Kubernetes APIs or orchestration.",
+      "Amazon EKS runs a managed, upstream-conformant Kubernetes control plane, so teams can reuse existing kubectl workflows, manifests, and Kubernetes-native tooling while AWS operates the control plane's availability and scaling."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "Amazon EventBridge",
+      "AWS Direct Connect",
+      "Amazon CloudFront",
+      "AWS Transfer Family"
+    ],
+    "prompt": "A global news site wants to reduce page load times for readers around the world and reduce the number of requests that reach its origin servers for static assets like images and JavaScript bundles. Which service is purpose-built for this requirement?",
+    "rationales": [
+      "Amazon EventBridge is a serverless event bus for routing events between applications and AWS services, not a content caching or delivery service.",
+      "AWS Direct Connect provides a dedicated private network connection between an on-premises data center and AWS, which is unrelated to caching content for public internet readers.",
+      "Amazon CloudFront is a content delivery network that caches static content at edge locations close to end users, which is exactly the purpose-built edge accelerator for reducing latency and origin load for global readers.",
+      "AWS Transfer Family provides managed SFTP, FTPS, and FTP endpoints for file transfer workflows and has no caching or edge delivery function."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Increase the EC2 instance type of each worker to a larger size so that more orders can be processed per second during traffic spikes.",
+      "Place an Amazon SQS standard queue between the order producers and the worker fleet, and have workers poll and delete messages after processing.",
+      "Configure an Application Load Balancer in front of the worker fleet to spread incoming order requests evenly across all currently healthy instances.",
+      "Write each incoming order to an Amazon S3 bucket and configure workers to list the bucket on a fixed schedule to discover new orders."
+    ],
+    "prompt": "An order-processing application writes each order directly to a fleet of EC2 worker instances over HTTP. During flash sales, the worker fleet is overwhelmed and orders are dropped before workers can catch up. A solutions architect must decouple order submission from order processing so that request spikes no longer cause data loss, and each order is processed by exactly one worker. What should the architect do?",
+    "rationales": [
+      "Vertical scaling raises the ceiling for a single instance but does not remove the tight coupling between producers and workers, and it does not protect against sudden spikes that exceed even the larger instance's capacity.",
+      "Amazon SQS buffers incoming orders durably and lets producers publish independently of how fast workers can consume, so a spike in submissions no longer risks dropped requests. Workers poll at their own pace and delete each message only after successful processing, giving reliable at-least-once handling.",
+      "A load balancer distributes live requests across instances but still requires a worker to be immediately available to accept the connection; it does not buffer or persist orders, so a spike that outpaces the fleet still causes failed or dropped requests.",
+      "Polling S3 on a fixed schedule introduces processing latency and does not guarantee that only one worker picks up a given order, so it neither decouples cleanly nor prevents duplicate processing the way a managed queue does."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 18,
+    "options": [
+      "Add a second primary instance and configure both instances to accept writes concurrently so the read load is naturally halved.",
+      "Increase the primary instance's storage size, since higher allocated storage automatically raises the CPU capacity available to the instance.",
+      "Create one or more RDS read replicas and route the leaderboard service's read queries to them while writes continue to go to the primary instance.",
+      "Enable Multi-AZ on the primary instance so that read queries are automatically load balanced between the primary and the standby instance."
+    ],
+    "prompt": "A gaming company's leaderboard service reads player scores from Amazon RDS for MySQL on nearly every API request, and the read traffic has grown to the point where the primary database instance's CPU is consistently above 80% even though writes remain low. The team wants to scale read capacity horizontally without changing how writes are handled. Which approach is most appropriate?",
+    "rationales": [
+      "A standard RDS instance does not support multiple concurrent writable primaries for a single database, so this configuration is not achievable with RDS and would also fail to preserve unchanged write handling.",
+      "Increasing storage size affects available disk space and, on some volume types, baseline IOPS, but it does not proportionally raise CPU capacity for query processing, so it does not address a CPU-bound read bottleneck.",
+      "RDS read replicas are built specifically to offload read traffic from a heavily-read primary instance, letting the leaderboard service scale reads horizontally across replicas while all writes remain on the primary unchanged.",
+      "The Multi-AZ standby is a passive failover target that is not available for read queries during normal operation, so it does not add usable read capacity for this workload."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 19,
+    "options": [
+      "Elastic Load Balancing with an Application Load Balancer only",
+      "Amazon Route 53 with weighted routing records",
+      "Amazon API Gateway",
+      "AWS Direct Connect with a dedicated virtual interface"
+    ],
+    "prompt": "A company operates an internal REST API that other teams call over HTTPS, and the platform team wants to enforce per-team request quotas, generate distinct API keys for each consuming team, and expose a versioned set of endpoints without managing any EC2 instances for the API layer itself. Which service should host this API layer?",
+    "rationales": [
+      "An Application Load Balancer alone distributes traffic to registered targets but has no native concept of API keys, usage plans, or quota enforcement, so it does not meet the per-team quota and key requirements by itself.",
+      "Route 53 is a DNS service used for routing traffic to endpoints such as weighted or failover records, and it has no capability to issue API keys or enforce request quotas.",
+      "API Gateway is a fully managed service for creating and publishing REST APIs, and it natively supports API keys, usage plans for per-team quotas and throttling, and stage-based versioning, all without provisioning any EC2 instances.",
+      "Direct Connect establishes a dedicated private network connection to AWS and has nothing to do with hosting or managing an API layer, API keys, or quotas."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 20,
+    "options": [
+      "A single Lambda function that performs transcoding, then thumbnail generation, then moderation sequentially within one invocation.",
+      "An event-driven architecture where an upload event triggers separate, independently invoked handlers for transcoding, thumbnail generation, and moderation.",
+      "A monolithic EC2 application where all three tasks run as sequential function calls within one process on every upload.",
+      "A cron job on a single EC2 instance that checks for new uploads once per hour and processes all three tasks together in one script."
+    ],
+    "prompt": "A social media platform needs to process user-uploaded videos: transcoding, thumbnail generation, and content moderation must each happen independently, and a failure in content moderation should not block or delay the transcoding step. Which architecture pattern best achieves this independence?",
+    "rationales": [
+      "Chaining all three steps sequentially inside one function invocation means an error or slowdown in the moderation step directly delays or fails the whole invocation, including work already done for transcoding.",
+      "An event-driven design where the upload event fans out to independently invoked handlers means each processing step runs and fails on its own, so a moderation failure has no ability to block or delay the separate transcoding handler.",
+      "A monolithic process calling all three tasks as sequential function calls has the same coupling problem: an exception in the moderation code path can halt or delay the entire request before it fully completes.",
+      "An hourly batch script processing all three tasks together introduces both unnecessary latency for near-real-time uploads and the same sequential coupling where one task's failure can affect the others in that run."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  }
+]

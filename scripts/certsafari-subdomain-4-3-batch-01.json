@@ -1,0 +1,419 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "Keep the current provisioned instance and purchase an Aurora Reserved Instance to lower the hourly rate for the same capacity.",
+      "Move to a smaller provisioned Aurora instance class that is undersized for the morning peak but cheaper during idle hours.",
+      "Stop the DB instance manually every evening and restart it again each morning before the analytics team begins its work.",
+      "Migrate the cluster to Aurora Serverless v2, which scales capacity automatically and bills for capacity actually consumed."
+    ],
+    "prompt": "A startup runs an internal analytics dashboard backed by Amazon Aurora PostgreSQL. Usage is heavily bursty: the team runs queries for a couple of hours each morning and the database sits almost completely idle for the rest of the day and on weekends. The company wants to stop paying for a fixed-size provisioned instance that is mostly idle while still keeping the same PostgreSQL-compatible engine and tooling. Which option is the most cost-effective fit?",
+    "rationales": [
+      "A Reserved Instance lowers the rate for continuously provisioned capacity, but the workload is idle most of the day, so the discount still pays for capacity that goes unused overnight and on weekends.",
+      "Undersizing the instance for the morning peak causes slow queries or throttling exactly when the team needs performance, trading cost savings for a degraded experience during active hours.",
+      "Manually stopping and starting the instance adds operational effort and risk of forgetting, and the cluster still resumes with the same fixed provisioned capacity rather than automatically matching the query load.",
+      "Aurora Serverless v2 automatically adjusts compute capacity in fine-grained increments to match query load and charges based on actual capacity used, which fits a workload that is busy for a few hours and idle the rest of the time."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "Rewrite the Lambda functions to use provisioned concurrency so fewer connections open at once during a sudden invocation burst.",
+      "Place RDS Proxy in front of the database so Lambda connects to the proxy, which pools and reuses a small set of connections.",
+      "Move the order-processing workload to Aurora Serverless v2 so the compute layer scales out and accepts more connections.",
+      "Increase the max_connections parameter in the DB parameter group so the existing instance can accept more simultaneous connections."
+    ],
+    "prompt": "A company runs an event-driven order-processing workload where dozens of short-lived AWS Lambda functions open a new connection to an Amazon RDS for PostgreSQL database on every invocation. During traffic spikes the database frequently hits its maximum connection limit, and the team's current workaround is repeatedly upgrading to a larger, more expensive DB instance class just to raise the connection ceiling. What is the more cost-effective fix?",
+    "rationales": [
+      "Provisioned concurrency keeps Lambda execution environments warm to reduce cold starts, but it does not pool or reduce the number of distinct database connections each invocation opens.",
+      "RDS Proxy maintains a warm, pooled set of database connections and multiplexes many short-lived Lambda connections onto them, which raises the effective connection ceiling without requiring a larger, costlier instance class.",
+      "Aurora Serverless v2 scales compute capacity, but it still enforces per-capacity connection limits and does not pool connections the way a dedicated proxy layer does.",
+      "Raising max_connections beyond what the instance's memory and CPU can support risks instability, and a materially higher limit still requires a bigger instance class on most RDS instance types, which is the expensive path the team is trying to avoid."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 3,
+    "options": [
+      "Cost and Usage Report",
+      "Cost allocation tags",
+      "Budgets",
+      "Cost Explorer"
+    ],
+    "prompt": "Which AWS cost management feature lets an organization apply key-value labels to resources such as RDS instances and DynamoDB tables so that costs can be filtered and grouped by team or project in billing reports?",
+    "rationales": [
+      "The Cost and Usage Report exports detailed line-item billing data, and while it can include tag columns, it is a reporting deliverable rather than the tagging feature that labels the resources.",
+      "Cost allocation tags are key-value labels applied to resources that, once activated in the billing console, let costs be filtered and grouped by team, project, or environment in reports.",
+      "Budgets tracks spending against a defined threshold and sends alerts, but it does not provide the tagging mechanism used to attribute costs to a specific team or project.",
+      "Cost Explorer visualizes and analyzes existing cost and usage data, including by tag once tags are activated, but it is not the feature that creates or applies the labels themselves."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 4,
+    "options": [
+      "Increase the frequency of manual DB snapshots to once per hour so the gap between restore points shrinks to sixty minutes.",
+      "Enable RDS Multi-AZ so the synchronous standby replica preserves an up-to-the-second copy of the data available for restoring the primary.",
+      "Export manual snapshots to Amazon S3 every few hours and retain them there for thirty days to reduce snapshot storage charges.",
+      "Enable automated backups with a 30-day retention window, which captures transaction logs to support point-in-time restore to any second."
+    ],
+    "prompt": "A healthcare application's compliance team requires the ability to restore its Amazon RDS for PostgreSQL database to any point in time within the last 30 days, down to the second, in case of accidental data corruption. The current process of manually snapshotting the database every few hours is costly to store and still leaves gaps between snapshots. Which built-in RDS capability meets the requirement more cost-effectively?",
+    "rationales": [
+      "Even hourly manual snapshots still leave up to a sixty-minute gap between restore points and require storing and managing many more snapshot copies, which increases cost without reaching per-second precision.",
+      "A Multi-AZ standby is a synchronous copy used for failover, not a historical restore point, so it cannot recover the database to an earlier point in time before corruption occurred.",
+      "Exporting manual snapshots to S3 can reduce some storage cost, but it still only preserves the discrete points in time when each snapshot was taken, not continuous per-second recovery.",
+      "RDS automated backups continuously capture transaction logs in addition to a daily snapshot, which enables restoring to any second within the configured retention period without the storage and gap problems of frequent manual snapshots."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 5,
+    "options": [
+      "Cost and Usage Report",
+      "Cost Explorer",
+      "Budgets",
+      "Cost allocation tags"
+    ],
+    "prompt": "A data engineering team wants to ingest AWS billing data at an hourly, resource-level granularity into their own data warehouse so they can build custom cost dashboards and run ad hoc SQL queries that AWS's built-in consoles do not support. Which AWS cost management deliverable should they configure?",
+    "rationales": [
+      "The Cost and Usage Report delivers the most granular billing dataset available, including hourly, resource-level line items, as files that can be loaded directly into a data warehouse for custom querying.",
+      "Cost Explorer offers built-in graphs and preconfigured reports for analyzing spend, but it exposes summarized views rather than the raw, hourly, resource-level dataset needed to build a custom external warehouse.",
+      "Budgets monitors spend against thresholds and triggers alerts or actions, but it does not export a granular line-item dataset that a data warehouse can ingest for ad hoc SQL analysis.",
+      "Cost allocation tags label resources so costs can later be grouped by team or project, but tags alone are not a data export mechanism and do not provide the hourly line-item detail requested."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 6,
+    "options": [
+      "Use AWS DataSync to copy the Oracle data files directly to Aurora storage, then run the application against the copied files.",
+      "Use AWS Database Migration Service alone in full-load mode to move the data, since DMS automatically rewrites Oracle schema objects to PostgreSQL.",
+      "Export the Oracle database with the mysqldump utility and import the resulting file directly into the Aurora PostgreSQL cluster.",
+      "Use the Schema Conversion Tool to convert the Oracle schema to PostgreSQL, then use AWS DMS to migrate and replicate the data."
+    ],
+    "prompt": "A company is migrating its on-premises Oracle database to Amazon Aurora PostgreSQL to reduce licensing costs. Because the source and target use different database engines, the team needs to convert schema objects such as stored procedures and data types before moving the actual data, and it wants to keep the source database available and minimize downtime during the cutover. Which combination of AWS services fits this migration?",
+    "rationales": [
+      "DataSync is built for file and object data transfer, not for migrating and translating a relational database's schema and rows between two different engines.",
+      "DMS migrates data but does not automatically convert or rewrite schema objects like stored procedures and data types between different database engines; that translation step still requires the Schema Conversion Tool.",
+      "mysqldump is a MySQL-specific export utility that cannot read an Oracle database or produce output compatible with PostgreSQL, so it cannot perform this migration at all.",
+      "The Schema Conversion Tool handles the engine-specific translation of schema objects between Oracle and PostgreSQL, and DMS then performs the actual data migration with ongoing replication so the source stays available until cutover, which is the standard pattern for a heterogeneous migration."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 7,
+    "options": [
+      "Amazon Timestream, a purpose-built time series database that stores recent and historical data in tiers and can automatically expire aged data.",
+      "Amazon Redshift, a data-warehouse service optimized for complex analytical joins across large batch-loaded historical datasets.",
+      "Amazon RDS for MySQL with a much larger, considerably more expensive instance class added to absorb the growing volume of incoming sensor readings.",
+      "Amazon DynamoDB with the sensor timestamp used as the partition key so every reading is distributed across a single hot partition."
+    ],
+    "prompt": "An industrial IoT company ingests millions of sensor readings per minute, each recorded with a timestamp, device ID, and metric value, and needs to run fast time-range queries and automatically expire data older than 90 days. Storing this volume in a general-purpose Amazon RDS instance is proving expensive to scale and requires custom scripts to delete old rows. Which AWS database is purpose-built for this workload at a lower cost?",
+    "rationales": [
+      "Timestream is purpose-built for time-series data, automatically manages storage tiers for recent versus historical data, and supports built-in data retention policies that expire old records without custom scripts, all at a lower cost than scaling a general-purpose relational instance.",
+      "Redshift is optimized for batch-loaded analytical workloads with complex joins, not for continuously ingesting millions of individual sensor readings per minute in near real time.",
+      "Continuously upsizing a general-purpose RDS instance to handle ever-growing time-series volume is the expensive path the company is already on, and it still requires custom scripts to delete aged rows.",
+      "Using the timestamp alone as the partition key concentrates all writes for the same time period onto one partition, creating a hot partition that throttles ingestion rather than distributing it."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Configure on-demand capacity mode so the table is billed per read and write request and automatically absorbs sudden traffic spikes.",
+      "Configure provisioned capacity with application auto scaling enabled so throughput adjusts gradually between a minimum and maximum you define.",
+      "Add DynamoDB Accelerator as an in-memory cache layer in front of a fixed-capacity table to absorb the overnight and spike traffic.",
+      "Configure provisioned capacity with a fixed high RCU and WCU ceiling sized for the largest expected spike so throughput is always guaranteed."
+    ],
+    "prompt": "A mobile gaming company launches a new DynamoDB table to store player session state. Traffic is highly unpredictable, with sudden 50x spikes during viral moments and near-zero traffic overnight, and the team wants to avoid manual capacity planning while paying only for the requests the application actually makes. Which capacity mode should they configure for the table?",
+    "rationales": [
+      "On-demand capacity mode bills per read and write request and scales automatically to handle sudden surges without any capacity planning, matching an unpredictable, spiky traffic pattern at the lowest ongoing cost.",
+      "Auto scaling adjusts provisioned throughput gradually based on utilization targets over minutes, so it lags behind a sudden 50x spike and still requires the team to plan and tune minimum and maximum thresholds.",
+      "An accelerator cache reduces read latency and load on the table but does not change how write capacity is billed, and it adds an extra cluster to manage and pay for on top of the underlying capacity mode problem.",
+      "Sizing a fixed provisioned ceiling for the worst-case 50x spike means paying for that peak capacity around the clock, including the near-zero overnight hours, which is the opposite of the pay-per-use goal."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "Take a nightly manual DB snapshot and restore it to a new instance each morning for the reporting team to query it.",
+      "Enable an RDS Multi-AZ deployment so the standby instance in another Availability Zone can also serve the reporting queries.",
+      "Create RDS read replicas and point the reporting tool at a replica's read-only endpoint instead of the primary instance.",
+      "Resize the primary DB instance to a much larger instance class so it has enough headroom to run reports and handle writes."
+    ],
+    "prompt": "A retail company runs nightly and ad-hoc reporting queries directly against its production Amazon RDS for MySQL primary instance. The reports are read-only, but running them during business hours causes noticeable slowdowns for the customer-facing application that writes to the same instance. The company wants a cost-effective way to isolate the reporting workload without duplicating the entire database stack or purchasing a second license. Which approach addresses this requirement?",
+    "rationales": [
+      "Restoring a snapshot each morning adds operational overhead and delay before reports can even run, and it still costs for a running instance without resolving the resource contention on the primary.",
+      "A Multi-AZ standby exists for automatic failover only; AWS does not permit querying it directly for read traffic, so it cannot offload the reporting workload.",
+      "Read replicas provide a separate read-only compute endpoint that offloads report and analytic queries away from the primary without duplicating writes or paying for a full standby license used only for reads.",
+      "Upsizing the primary instance class adds compute cost around the clock even though the extra capacity is only needed during report runs, and it still funnels both workloads through one instance."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Increase the manual snapshot schedule to run nightly and rely on the operations team to manually delete snapshots older than 35 days.",
+      "Enable cross-Region automated backup replication so a second copy of every snapshot is retained in another Region for 35 days.",
+      "Configure the automated backup retention period to 35 days and delete the redundant manual snapshots that duplicate that coverage.",
+      "Disable automated backups entirely and take one manual snapshot every 35 days so only a single snapshot is stored at a time."
+    ],
+    "prompt": "A fintech company's compliance policy requires 35 days of point-in-time recoverability for its Amazon RDS for PostgreSQL production database, and manual snapshots taken outside the automated backup window currently accumulate indefinitely and are driving up backup storage costs. What should the team do to meet the compliance window at the lowest ongoing storage cost?",
+    "rationales": [
+      "Nightly manual snapshots plus a manual deletion process still accumulate storage between cleanup runs and depend on a human process, which costs more and is less reliable than a retention setting DynamoDB and RDS manage automatically.",
+      "Cross-Region replication of every snapshot doubles the stored data and adds inter-Region transfer cost without addressing the root cause of unmanaged manual snapshots, making the storage bill higher rather than lower.",
+      "Setting the automated backup retention period to 35 days gives continuous point-in-time recoverability for exactly the compliance window, and removing the duplicate manual snapshots eliminates the storage they were adding on top of it.",
+      "Disabling automated backups removes the transaction-log-based point-in-time recovery the compliance requirement depends on, and a single snapshot every 35 days only restores to one moment rather than any point within the window."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 11,
+    "options": [
+      "Turn on RDS Performance Insights for every database instance so query-level performance metrics can be correlated with usage patterns.",
+      "Set up AWS Config rules across the accounts so any untagged database resource is automatically flagged as non-compliant for review.",
+      "Apply consistent cost allocation tags, such as project and team, to each resource so costs can be grouped by tag in Cost Explorer.",
+      "Enable AWS Trusted Advisor checks on each linked account so recommendations flag which database resources are the most expensive to operate."
+    ],
+    "prompt": "A company's finance team wants to see exactly how much of the monthly AWS bill is attributable to each product team's Amazon RDS and DynamoDB usage, broken out by project, across several linked accounts under one AWS Organizations management account. Which AWS cost management feature should the teams apply to their database resources to make this breakdown possible?",
+    "rationales": [
+      "Performance Insights reports database load and query performance metrics, which helps with tuning but has no connection to attributing dollar costs to a project or team.",
+      "Config rules can detect that a resource lacks a tag and flag it for governance, but detecting missing tags is not the same as producing the cost breakdown finance needs once tags exist.",
+      "Cost allocation tags attached consistently to RDS and DynamoDB resources let Cost Explorer and cost and usage data group and filter charges by the tag values, which is exactly the per-project, per-team breakdown finance is asking for.",
+      "Trusted Advisor surfaces general cost, security, and performance recommendations, but it does not group historical spend by project or team across linked accounts."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Amazon RDS for MySQL, since it offers the same native JSONB querying and custom data type support as PostgreSQL at a lower cost.",
+      "Amazon RDS for SQL Server, since its native JSON functions and custom type support come bundled with the license-included pricing option.",
+      "Amazon RDS for PostgreSQL, since it offers native JSONB querying, custom data types, and window functions at no additional license cost.",
+      "Amazon RDS for Oracle, since its enterprise feature set includes native JSON support and is available under a bring-your-own-license cost model."
+    ],
+    "prompt": "A team is standing up a new application on Amazon RDS and needs a relational engine that supports advanced native JSON querying, custom data types, and window functions, while avoiding any commercial database licensing fees. The team is choosing between the two open-source engine options RDS offers. Which engine should they select?",
+    "rationales": [
+      "MySQL stores JSON as a document type without PostgreSQL's indexed JSONB format and has much more limited support for custom data types, so it does not actually meet the stated feature requirement despite being open source.",
+      "SQL Server's license-included pricing bundles a commercial database license into the hourly rate, so it also fails the requirement to avoid commercial licensing fees.",
+      "PostgreSQL natively supports the JSONB binary JSON type, user-defined data types, and window functions, and as an open-source engine on RDS it carries no per-core license fee, which fits both the feature and cost requirement.",
+      "Oracle is a commercial engine, and even under a bring-your-own-license model the team must still pay for Oracle database licenses, which directly conflicts with the requirement to avoid commercial licensing costs."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "AWS Cost and Usage Report, which delivers a detailed line-item breakdown of every hourly charge to an Amazon S3 bucket for later analysis.",
+      "AWS Budgets, which lets the team set a cost threshold and forecast alert, then notifies them when spend is projected to cross it.",
+      "AWS Compute Optimizer, which analyzes historical utilization metrics and recommends more cost-efficient instance types for compute resources.",
+      "AWS Cost Explorer, which lets the team build custom visual reports and forecasts of historical database spend trends over a chosen date range."
+    ],
+    "prompt": "A team wants to be proactively notified by email whenever its combined Amazon RDS and DynamoDB spend for the month is forecasted to exceed a set dollar amount, so it can react before the bill arrives rather than analyzing the spend after the fact. Which AWS cost management tool is purpose-built for this alerting requirement?",
+    "rationales": [
+      "The Cost and Usage Report provides the most granular line-item billing data for offline analysis, but it is a data export, not an alerting mechanism.",
+      "AWS Budgets is designed specifically to track spend or usage against a threshold the team defines and to send proactive notifications, including forecast-based alerts, before the threshold is actually crossed.",
+      "Compute Optimizer focuses on right-sizing recommendations for compute resources based on utilization, and has no role in monitoring or alerting on overall spend.",
+      "Cost Explorer is built for visualizing and analyzing historical and forecasted spend interactively, but it does not push automatic email notifications when a threshold is crossed."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 14,
+    "options": [
+      "Convert the primary instance to a read replica and promote a smaller On-Demand instance to primary to reduce the hourly compute rate charged.",
+      "Migrate the cluster to Aurora Serverless v2 so capacity scales automatically per second and the team stops paying for a fixed instance class.",
+      "Purchase Reserved DB instances for the cluster's current instance class and commit to a one- or three-year term for a lower effective hourly rate.",
+      "Keep the cluster on On-Demand pricing and use AWS Compute Optimizer recommendations to periodically resize the instance class as usage patterns shift."
+    ],
+    "prompt": "A company runs a mission-critical Aurora MySQL cluster that has served a steady, predictable transaction volume 24/7 for the past two years, and forecasts show usage staying flat for the next year. The finance team wants to lower the compute bill for this database without changing the current instance class or performance characteristics. Which purchasing approach best meets this requirement?",
+    "rationales": [
+      "Demoting the primary and promoting a smaller instance changes the cluster's performance characteristics and write capacity, which violates the requirement to keep the same instance class and performance profile.",
+      "Serverless scaling is built for variable or unpredictable demand and adds per-second billing overhead on top of the same underlying capacity; a flat, already right-sized workload gains no scaling benefit from it.",
+      "A steady, predictable workload with a stable instance class is exactly the profile Reserved DB instances are priced for, trading a one- or three-year commitment for a meaningfully lower effective hourly rate than On-Demand.",
+      "Staying on On-Demand pricing leaves the cluster paying the highest per-hour rate, and resizing tools address instance class fit rather than the commitment discount the flat, predictable workload could earn."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 15,
+    "options": [
+      "Enable Amazon RDS read replicas and configure Lambda to distribute new connections randomly across the primary instance and each replica.",
+      "Place Amazon RDS Proxy in front of the database so Lambda functions connect to the proxy, which pools and reuses database connections.",
+      "Increase the RDS instance class to the next size so the higher maximum connection limit accommodates the peak number of concurrent executions.",
+      "Configure each Lambda function to open its own connection pool using a bundled connection-pooling library inside the function's runtime code."
+    ],
+    "prompt": "A serverless order-processing application invokes an AWS Lambda function for every incoming order, and each function instance opens its own connection to the backend Amazon RDS for MySQL database. During flash-sale traffic spikes, the number of concurrent Lambda executions grows quickly and the database starts rejecting new connections because its connection limit is exhausted. Which change addresses this cost-effectively without redesigning the application?",
+    "rationales": [
+      "Read replicas serve read traffic and are not a substitute for connection management on the primary, and randomly distributing new writes and reads across instances risks reading stale data and does not pool connections.",
+      "RDS Proxy sits between the application and the database, pooling and reusing a smaller set of physical connections so many concurrent Lambda executions can share them, which resolves connection exhaustion without changing application code or instance size.",
+      "A larger instance class raises the connection ceiling somewhat but also raises the ongoing compute bill around the clock, and a large enough burst of concurrent Lambda executions can still exhaust an even higher fixed limit.",
+      "Each Lambda execution environment is short-lived and isolated, so a pool built inside the function code cannot be shared across concurrent invocations and still results in one physical database connection per execution during a spike."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 16,
+    "options": [
+      "Enable auto scaling on provisioned capacity with a wide target utilization range so throughput adjusts during the spikes.",
+      "Switch the table to on-demand capacity mode so it automatically scales throughput to match traffic and bills per request.",
+      "Add a DynamoDB Accelerator (DAX) cluster in front of the table to absorb the extra read and write load during sales days.",
+      "Provision fixed read and write capacity units sized for the flash-sale peak so the table never throttles during the event."
+    ],
+    "prompt": "An online retailer runs a flash-sale promotion once per quarter that drives its DynamoDB order-table traffic from a baseline of a few hundred requests per second to well over ten thousand requests per second within minutes, then back down just as quickly. The team wants to avoid manually adjusting throughput settings before each sale and wants to pay only for the read and write requests the table actually processes. Which DynamoDB configuration meets this requirement most cost-effectively?",
+    "rationales": [
+      "Auto scaling on provisioned capacity reacts on a delay of a few minutes and can still throttle during a sudden spike, and it keeps billing for provisioned capacity above baseline even when traffic is low.",
+      "On-demand capacity mode automatically scales throughput to match incoming traffic and bills per request, which fits a workload that swings from a low baseline to a sharp quarterly spike without any manual capacity planning.",
+      "DAX accelerates read latency by caching results, but it does not change how write capacity is provisioned or billed, so it does not solve the throughput-to-cost mismatch during a write-heavy spike.",
+      "Provisioning fixed capacity for the flash-sale peak means paying for that much throughput around the clock even though the peak lasts only a short time each quarter, defeating the cost goal."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 17,
+    "options": [
+      "Amazon RDS for PostgreSQL with Reserved Instance pricing, since committing to steady capacity in advance keeps the per-request cost predictable.",
+      "Amazon RDS for MySQL with a Multi-AZ deployment, since the relational engine can store the session data and failover automatically during spikes.",
+      "Amazon Aurora PostgreSQL with read replicas added manually whenever the operations team notices rising user session traffic.",
+      "Amazon DynamoDB in on-demand capacity mode, since the managed key-value model fits the pattern and bills per request without a DBA."
+    ],
+    "prompt": "A mobile app team is building a new feature that stores user session state as simple key-value pairs, looked up by a single session ID. Traffic is unpredictable and could grow from a few thousand to several million daily active users without warning, and the team has no dedicated database administrator to manage patching or capacity. Which database choice is the most cost-effective for this access pattern?",
+    "rationales": [
+      "Reserved Instance pricing requires committing to a fixed capacity level in advance, which works against a workload whose scale is unpredictable and could spike well beyond the reserved size.",
+      "A relational engine adds unnecessary schema and join overhead for a simple key-value lookup, and Multi-AZ protects against instance failure rather than absorbing unpredictable throughput growth cost-effectively.",
+      "Manually adding read replicas whenever traffic rises requires ongoing operator attention and lags behind sudden growth, which is exactly the administrative burden the team wants to avoid.",
+      "DynamoDB's key-value model matches simple lookups by session ID, on-demand mode absorbs unpredictable swings in daily active users automatically, and there is no instance patching or capacity planning to manage."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 18,
+    "options": [
+      "Use AWS Database Migration Service alone to replicate the Oracle database to a new Amazon RDS for Oracle instance, converting engines later.",
+      "Export the Oracle database with native Data Pump, transfer the files with AWS DataSync, and import them into Aurora PostgreSQL after full downtime.",
+      "Use the AWS Schema Conversion Tool to convert the Oracle schema to Aurora PostgreSQL, then use AWS DMS to load and replicate data until cutover.",
+      "Provision an Amazon RDS for PostgreSQL read replica of the Oracle source directly and promote it to primary once replication catches up."
+    ],
+    "prompt": "A retailer's licensing costs for a large on-premises Oracle database are becoming unsustainable, and the team wants to migrate the schema and data to a lower-cost, open-source-compatible engine in AWS while keeping the source database available and minimizing application downtime during the cutover. Which combination of AWS services should they use for this migration?",
+    "rationales": [
+      "Replicating to another Oracle instance is a homogeneous migration that keeps the same licensing costs the project is trying to eliminate, and converting the engine afterward still requires a separate heterogeneous migration step later.",
+      "A native export, file transfer, and import is a one-time batch process that requires taking the source offline for the export and leaves the application down for the full transfer and load window rather than minimizing downtime.",
+      "The Schema Conversion Tool handles the heterogeneous engine change from Oracle's schema and code to PostgreSQL-compatible equivalents, and DMS then performs the initial load plus ongoing change data capture so the source stays available until a brief cutover.",
+      "Amazon RDS read replicas require the same database engine as the source, so a PostgreSQL replica of an Oracle source is not a supported configuration and cannot be created or promoted this way."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 19,
+    "options": [
+      "Switch the catalog table's storage engine settings to increase the buffer pool size available for caching data in memory.",
+      "Add an Amazon ElastiCache (Redis) layer that caches the frequent catalog query results so most reads never reach the database.",
+      "Enable RDS Performance Insights so the team can see which catalog queries run most often and manually optimize their SQL.",
+      "Add more RDS read replicas so the repeated catalog queries can be spread out across several database instances instead of just one."
+    ],
+    "prompt": "An e-commerce site's product catalog page issues the same handful of read queries against Amazon RDS for MySQL millions of times per day, since most shoppers browse the same popular items. To reduce load-driven database costs without changing the underlying relational schema, which approach should the team add in front of the database?",
+    "rationales": [
+      "Increasing the buffer pool size can speed up reads that still reach the instance, but it does not stop the same query from being re-executed against the database engine each time a shopper loads the page.",
+      "An in-memory cache like ElastiCache Redis stores the results of the repeated catalog queries so subsequent identical requests are served from cache instead of hitting the database, cutting both load and the read capacity the team must pay for.",
+      "Performance Insights is a monitoring tool that helps identify slow or frequent queries, but it does not itself reduce the number of times those queries hit the database.",
+      "Adding more read replicas still sends every repeated query to a database instance and multiplies the cost of provisioned compute, rather than eliminating the redundant reads entirely."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 20,
+    "options": [
+      "Enable a Multi-AZ deployment for the primary instance so the standby instance in another Availability Zone serves the dashboard's read queries.",
+      "Increase the provisioned IOPS on the primary instance's storage so the added I/O throughput absorbs both writes and reporting queries.",
+      "Resize the primary instance to the next larger instance class so the extra vCPU and memory handle the combined read and write workload.",
+      "Create one or more read replicas and point the analytics dashboard's connection string at a replica instead of the primary instance."
+    ],
+    "prompt": "An SaaS company's Amazon RDS for PostgreSQL primary instance shows high CPU utilization because an internal analytics dashboard runs heavy read queries against it throughout the business day, competing with the application's transactional writes. The team needs a cost-effective way to offload the reporting queries without changing the write capacity of the primary instance. What should they implement?",
+    "rationales": [
+      "A classic Multi-AZ standby exists for automatic failover and is not accessible for application read queries during normal operation, so it cannot absorb the dashboard's reporting load the way a read replica can.",
+      "Raising provisioned IOPS increases storage throughput but does not separate the reporting workload from the primary's CPU, so the dashboard's queries keep competing directly with transactional writes for the same compute resources.",
+      "A larger instance class raises the hourly cost for the entire cluster around the clock just to absorb a workload that only runs during business hours, which is a more expensive fix than adding a targeted replica.",
+      "Read replicas serve read-only copies of the data and let reporting traffic run against a replica instead of the primary, offloading the dashboard's queries without changing the primary's write capacity or requiring a larger instance."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions",
+    "total": 20
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "correct": [
+      0
+    ],
+    "number": 1,
+    "options": [
+      "Configure a failover routing policy with a primary record pointed at us-east-1 and a secondary record pointed at us-west-2, both associated with Route 53 health checks on the primary endpoint.",
+      "Configure latency-based routing records for both Regions so Route 53 always sends each user to whichever Region currently returns the lowest measured network latency for that user.",
+      "Configure weighted routing records with a 100/0 traffic split between the two Regions, and adjust the weights manually whenever the operations team observes a primary Region outage.",
+      "Configure geolocation routing records that map United States-based users to us-east-1 and all other users to us-west-2, based on the resolver's inferred geographic location, regardless of either endpoint's current health."
+    ],
+    "prompt": "A company runs a primary web application in us-east-1 and a fully provisioned standby in us-west-2. Business requirements state that all traffic must go to the primary Region, and DNS should automatically redirect users to the standby only when the primary's health check fails. Which Route 53 configuration meets this requirement?",
+    "rationales": [
+      "Failover routing is designed exactly for this active-passive pattern: it sends all traffic to the primary record and automatically shifts to the secondary record only when the associated health check reports the primary as unhealthy.",
+      "Latency-based routing sends users to whichever endpoint is fastest for them regardless of health, so it would not keep all traffic on the primary and only shift to the standby on failure.",
+      "A weighted split needs a person to notice the outage and change the weight manually, which contradicts the requirement for Route 53 to redirect traffic automatically when the primary becomes unhealthy.",
+      "Geolocation routing splits traffic by the requester's location rather than by health, so users outside the United States would always be sent to the standby even while the primary is healthy."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "Weighted routing is purpose-built for primary/DR failover because it lets Route 53 detect endpoint health and shift all traffic to the secondary weight when the primary fails.",
+      "Failover routing is purpose-built for this scenario, using primary and secondary records tied to a health check so traffic shifts only when the primary is unhealthy.",
+      "Failover routing and weighted routing produce identical behavior in Route 53, and the only real difference between them is the field name used in the record configuration.",
+      "Weighted routing requires manual weight changes made by an operator whenever a health check fails, so it is a poor fit for fully automated primary/DR failover."
+    ],
+    "prompt": "A team is choosing between Route 53 weighted routing and failover routing for a primary/DR architecture where all traffic should normally go to one Region and shift to a second Region only when the primary becomes unhealthy. Which statement is accurate?",
+    "rationales": [
+      "Weighted routing distributes traffic according to fixed proportional weights and does not automatically move all traffic to another record purely because a health check fails; that automatic all-or-nothing behavior is what failover routing provides instead.",
+      "Failover routing is designed specifically for active-passive architectures: it associates a primary and secondary record with a health check on the primary, and Route 53 automatically shifts traffic to the secondary only when that health check fails.",
+      "The two policies behave differently: weighted routing splits traffic proportionally by weight, while failover routing sends all traffic to a primary record and shifts to a secondary only on a health check failure, so they are not equivalent.",
+      "Needing an operator to change weights manually after every health check failure is exactly why weighted routing is not the correct choice for fully automated failover, since it does not respond to health checks on its own."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 3,
+    "options": [
+      "Create a failover routing policy with a primary record pointing to the us-east-1 ALB and a secondary record pointing to the us-west-2 ALB, each associated with a health check that polls the ALB endpoint over HTTP.",
+      "Create a latency-based routing policy with records for both ALB endpoints so that Route 53 always returns the ALB in the Region closest to the requesting client, regardless of ALB health.",
+      "Create a weighted routing policy that assigns a 100 percent weight to the us-east-1 ALB record and a 0 percent weight to the us-west-2 ALB record, then rely on Auto Scaling capacity policies to adjust the weights automatically.",
+      "Create a simple routing policy that returns both ALB IP addresses in every DNS response and let client-side retry logic fall back to the second address when the first connection times out."
+    ],
+    "prompt": "A retail website runs an active-passive setup: a primary fleet in us-east-1 behind an Application Load Balancer, and a matching but idle-capacity fleet in us-west-2. The company wants DNS to automatically stop directing traffic to us-east-1 and send all traffic to us-west-2 whenever the primary ALB stops responding to HTTP checks, with no manual intervention required. Which Route 53 configuration meets this requirement?",
+    "rationales": [
+      "A failover routing policy is built exactly for this active-passive pattern: Route 53 monitors the primary record's health check and automatically stops returning it once the primary ALB fails checks, serving the secondary record instead. No manual DNS change or application logic is needed.",
+      "Latency-based routing chooses a record based on network latency between the client and each Region, not on endpoint health, so it can keep sending clients to an unhealthy us-east-1 ALB. It optimizes for performance, not for automatic failover.",
+      "Weighted routing distributes traffic by fixed percentages that an operator or automation must update; it has no built-in mechanism that reacts to ALB health, and Auto Scaling does not adjust Route 53 record weights. Traffic would keep going to the failed primary until someone changed the weights.",
+      "Simple routing has no concept of health checks and returns the configured records unconditionally, so recovery would depend entirely on the client's own retry behavior rather than on DNS-level failover. Many clients do not implement that kind of fallback logic."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 4,
+    "options": [
+      "Enable ALB access logging to Amazon S3 so the operations team can review historical request patterns and identify when an Availability Zone-level failure began affecting production traffic.",
+      "Increase the instance size of the existing EC2 instances in the single Availability Zone so the ALB has more compute capacity to route traffic to during a spike or partial instance failure.",
+      "Register the ALB's target groups with EC2 instances in subnets across at least two Availability Zones, and span the Auto Scaling group across those same Availability Zones.",
+      "Add a second ALB in the same single Availability Zone and configure Route 53 weighted routing between the two ALBs so requests split across two separate load balancer nodes in that zone."
+    ],
+    "prompt": "A web application runs on EC2 instances placed in a single Availability Zone behind an Application Load Balancer. During a recent AZ-level power event, the ALB had no healthy targets to route requests to and the site went down entirely, even though the ALB itself remained reachable. Which architecture change most directly eliminates this single point of failure?",
+    "rationales": [
+      "Access logging only provides visibility into past request activity for later analysis; it does not add any redundant capacity and would not have kept the site available during the outage.",
+      "Making the instances larger increases capacity per instance but does nothing to protect against the failure of the entire Availability Zone those instances sit in, so the same power event would still take down every target.",
+      "Spreading targets and the Auto Scaling group across at least two Availability Zones means that if one AZ fails, the ALB still has healthy targets to route to in the surviving AZ, which directly removes the single-AZ dependency that caused the outage.",
+      "A second ALB located in the same single Availability Zone would fail alongside the first ALB during an AZ-level event, so splitting traffic between two load balancers in one AZ does not address the underlying single point of failure."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "Pilot light, keeping only the database continuously replicated to a second Region while application servers remain stopped until a failover event is manually triggered by on-call staff.",
+      "Backup and restore, relying on cross-Region snapshot copies and infrastructure templates that are provisioned into a live environment only once a disaster has been declared.",
+      "Warm standby, running a reduced-capacity copy of the stack in a second Region that must be scaled up to full capacity before it can absorb production traffic.",
+      "Multi-site active-active, running full production capacity concurrently in two or more Regions behind a global routing layer that shifts traffic instantly if one Region fails."
+    ],
+    "prompt": "A global trading platform cannot tolerate any noticeable downtime or failover delay, even during a full Regional outage, and must continue serving both new and existing user sessions from whichever Region is healthy. Which DR approach should the architecture use?",
+    "rationales": [
+      "Pilot light requires launching and configuring application servers from a stopped state during failover, which introduces a noticeable delay that this zero-downtime requirement cannot tolerate.",
+      "Backup and restore provisions the environment from scratch after a disaster is declared, which takes far longer than this platform's zero-downtime requirement allows.",
+      "Warm standby still needs time to scale its reduced-capacity environment up to full production capacity before it can absorb all traffic, which is too slow for a workload requiring no noticeable failover delay.",
+      "Multi-site active-active keeps full production capacity live in multiple Regions simultaneously, so a global routing layer can shift traffic instantly to a healthy Region with no scale-up delay, matching the zero-downtime requirement."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 6,
+    "options": [
+      "Place Amazon RDS Proxy in front of the Aurora cluster so Lambda connects to the proxy's pooled, multiplexed connections instead of opening a new database connection per invocation.",
+      "Increase the Aurora DB instance class to the largest available size so the underlying max_connections parameter scales high enough to absorb every concurrent Lambda invocation without any connection pooling layer.",
+      "Configure Lambda provisioned concurrency so a fixed pool of execution environments is kept warm, reducing the rate at which new database connections are opened during spikes.",
+      "Move the connection logic into an Amazon SQS queue so incoming order requests are buffered and processed by a fixed set of EC2 workers that each hold a single database connection."
+    ],
+    "prompt": "A serverless order-processing workload invokes an AWS Lambda function thousands of times per second, and each invocation opens a new connection to an Amazon Aurora MySQL database. During traffic spikes, the database rejects connections because the maximum connection limit is exceeded. What should the solutions architect implement to resolve this without redesigning the application logic?",
+    "rationales": [
+      "RDS Proxy sits between the application and the database, pooling and multiplexing a small number of actual database connections across many Lambda invocations, which directly resolves connection exhaustion without changing application code.",
+      "A bigger instance class raises the connection ceiling somewhat, but Lambda's invocation-scale connection churn can still exceed even a large instance's limit, and this raises cost without solving the underlying one-connection-per-invocation pattern.",
+      "Provisioned concurrency keeps execution environments warm and can reduce cold-start connection churn somewhat, but it does not pool or limit database connections the way a dedicated proxy does, so the connection limit can still be exceeded under a real spike.",
+      "Introducing a queue and a separate worker fleet is a valid decoupling pattern in general, but it requires redesigning the application's processing flow, which the requirement explicitly rules out."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 7,
+    "options": [
+      "The ALB terminates the failing instance directly and requests that the associated Auto Scaling group launch a fresh replacement instance in that same Availability Zone right away.",
+      "The ALB marks the instance unhealthy based on the failed target group health check and stops routing new requests to it, continuing to send traffic only to the remaining healthy targets.",
+      "The ALB reduces the failing instance's traffic weight by half rather than removing it entirely, so it keeps serving a reduced share of requests until it recovers.",
+      "The ALB ignores the target group health check result because the EC2 instance status check reports healthy, and keeps distributing requests evenly across every registered target regardless."
+    ],
+    "prompt": "An Application Load Balancer distributes traffic across a target group of EC2 instances in three Availability Zones. One instance starts failing its application health check due to a memory leak, but its underlying EC2 instance status checks still report healthy. What does the ALB do?",
+    "rationales": [
+      "The ALB does not terminate instances or issue commands to an Auto Scaling group; it only removes unhealthy targets from its own routing rotation, leaving instance lifecycle actions to Auto Scaling's own health check configuration.",
+      "The ALB evaluates its own configured target group health check independently of EC2 instance status checks, so a failing application-level check causes it to stop routing new requests to that target while keeping the rest of the fleet in rotation.",
+      "The ALB does not implement partial traffic weighting for unhealthy targets; a target that fails its health check is removed from rotation entirely rather than receiving a reduced share of requests.",
+      "The ALB's routing decisions are based on its own target group health check results, not on EC2 instance status checks, so a failing application check is not ignored just because the instance itself reports as healthy."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 8,
+    "options": [
+      "Migrate the application to AWS Lambda so each invocation opens a fresh, short-lived database connection instead of relying on a single persistent connection string.",
+      "Rewrite the application's data access layer to catch connection exceptions and implement exponential backoff retries directly against the database's Multi-AZ endpoint on every reconnect attempt.",
+      "Place Amazon RDS Proxy in front of the database so it absorbs the brief interruption during failover and preserves application connections without requiring code changes.",
+      "Configure the database security group to allow connections from a wider IP range, so the application can reconnect faster after the standby instance is promoted."
+    ],
+    "prompt": "A legacy on-premises application was lifted and shifted onto EC2 with minimal changes, and it connects to a relational database using a hardcoded connection string with no built-in retry logic. The team wants the application to survive an RDS Multi-AZ failover without modifying the application's connection handling code. What should they add?",
+    "rationales": [
+      "Migrating a legacy lift-and-shift application to Lambda is a significant application redesign, which is far more invasive than the requirement of avoiding connection-handling code changes.",
+      "Rewriting the data access layer to add retry logic would work, but it requires modifying application code, which directly conflicts with the stated requirement to avoid changing the application's connection handling.",
+      "RDS Proxy sits transparently between the application and the database, maintaining a pool of connections and automatically routing around a brief Multi-AZ failover interruption, so the application keeps its existing connections without any code change.",
+      "Widening the security group's allowed IP range has no effect on how quickly or reliably the application reconnects after failover; it only changes which sources are permitted to attempt a connection."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "Adopt a pilot light strategy: keep only the database replicating continuously in the secondary Region while application servers remain fully stopped, and provision the compute fleet from AMIs only after a disaster is declared.",
+      "Adopt a backup and restore strategy: schedule frequent AMI and database snapshots to the secondary Region and launch the full environment from those snapshots only after a disaster is declared.",
+      "Adopt a warm standby strategy: run a scaled-down but fully functional copy of the application stack in the secondary Region with a live, continuously replicating database, then scale it out to full capacity on failover.",
+      "Adopt a multi-site active-active strategy: run full-scale production stacks in both Regions simultaneously behind Route 53 weighted routing, splitting live customer traffic between them at all times."
+    ],
+    "prompt": "A company runs a critical order-processing application in one AWS Region. Leadership now requires that after a regional disruption, the application resume in a secondary Region within about 10 minutes with the database immediately queryable and only seconds of data lag. Today the company only keeps AMIs and database backups copied to the secondary Region, and no infrastructure runs there. Which change best meets the stated recovery time requirement while still controlling ongoing cost?",
+    "rationales": [
+      "Leaving application servers fully stopped means compute must still be provisioned and configured from AMIs before any traffic can be served, which typically takes longer than a 10-minute window even though the database is already replicating. This approach targets a looser recovery time objective than the one described here.",
+      "Restoring an entire environment from snapshots after a disaster is declared involves provisioning infrastructure from scratch and restoring data, which realistically takes hours rather than minutes. This strategy is the slowest and cheapest option, not one that meets a 10-minute target.",
+      "Keeping a scaled-down application stack running continuously alongside a live, replicating database means only a scale-out step is needed at failover, which comfortably fits a roughly 10-minute recovery time objective. It also avoids paying for full-scale duplicate capacity that sits idle, which is the cost control the scenario asks for.",
+      "Running full-scale production in both Regions at all times would easily satisfy the recovery time goal, but it means paying for two complete production environments continuously, which conflicts with the requirement to control ongoing cost."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "AWS Systems Manager Automation runs a runbook that recreates the DB instance in another Availability Zone from the most recent automated snapshot and updates the security group.",
+      "The application driver retries against a hardcoded list of both instances' IP addresses until one connection succeeds, since RDS itself does not manage that endpoint resolution automatically during any failover.",
+      "RDS automatically promotes the synchronously replicated standby instance and flips the DB instance's CNAME endpoint to resolve to the new primary, so the application reconnects using the same connection string.",
+      "Amazon Route 53 detects the failed database port through a TCP health check and instantly repoints a weighted routing record to the standby instance's private IP address."
+    ],
+    "prompt": "A three-tier application connects to an Amazon RDS for PostgreSQL instance using its DB instance endpoint. The database has Multi-AZ enabled. During an unplanned outage of the primary AZ, how does the application keep working with minimal manual intervention?",
+    "rationales": [
+      "Recreating the instance from a snapshot is a much slower, backup-and-restore-style recovery path and is not how Multi-AZ failover works; Multi-AZ promotes an already-running standby instead.",
+      "The application does not need hardcoded IP addresses or custom retry logic against multiple hosts, because RDS resolves failover through its managed DNS endpoint rather than requiring the driver to track instance IPs.",
+      "RDS Multi-AZ keeps a synchronously replicated standby and, on failover, promotes it and updates the DB instance's DNS CNAME to resolve to the new primary, so the application keeps using the same endpoint with no code change needed.",
+      "Route 53 is not involved in RDS Multi-AZ failover; RDS manages the failover and endpoint resolution internally without any DNS record pointed at a database's private IP address."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 11,
+    "options": [
+      "X-Ray stores centralized application log files collected from every microservice and provides a full-text search interface across all aggregated entries.",
+      "X-Ray automatically provisions redundant compute capacity in a second Availability Zone whenever it detects a latency increase in a traced microservice.",
+      "X-Ray traces individual requests as they travel across microservices and generates a service map that shows latency and error rates for each downstream call.",
+      "X-Ray continuously scans application source code repositories for security vulnerabilities and produces a prioritized list of findings for each microservice."
+    ],
+    "prompt": "Which capability does AWS X-Ray provide for a distributed application composed of multiple microservices?",
+    "rationales": [
+      "Centralized log storage and full-text search across log entries is the role of a service such as Amazon CloudWatch Logs, not X-Ray, which focuses on distributed request tracing rather than log aggregation.",
+      "X-Ray is an observability tool that reports on request behavior; it has no capability to provision or scale infrastructure itself in response to what it observes.",
+      "X-Ray instruments requests end to end across the services they pass through, assembling that data into a service map and per-segment timing and error information, which is exactly the workload visibility capability described here.",
+      "Scanning source code repositories for vulnerabilities is the role of a static application security testing tool, not X-Ray, which works with runtime request traces rather than source code."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 12,
+    "options": [
+      "Submit a Service Quotas increase request for the EC2 vCPU quota in the secondary Region ahead of time, sized to cover the instance count and type needed at full capacity.",
+      "Reduce the desired capacity target used during the DR test so the scale-out event requests fewer instances than the secondary Region's current default vCPU quota currently allows.",
+      "Configure the Auto Scaling group's health check grace period to a longer value so newly launched replacement instances have more time to pass checks before being marked unhealthy.",
+      "Switch the standby Auto Scaling group to launch Spot Instances instead of On-Demand Instances, since Spot Instances are assumed to draw from a separate, effectively unlimited quota."
+    ],
+    "prompt": "A company runs a warm standby environment in a secondary Region sized at 20 percent of production capacity. Its DR runbook calls for scaling the standby Auto Scaling group up to full production capacity within minutes of a declared disaster. During a recent DR test, the scale-out stalled because the secondary Region's default EC2 vCPU service quota was too low to launch the additional instances. Which action prevents this from recurring?",
+    "rationales": [
+      "Requesting the vCPU quota increase in advance, sized for the full failover fleet, ensures the account can actually launch the required number and type of instances the moment a disaster is declared, which is exactly what caused the test to stall.",
+      "Lowering the desired capacity used during testing would let the test pass, but it does not resolve the actual problem: the DR runbook still requires scaling to full production capacity, which would hit the same quota ceiling during a real disaster.",
+      "A longer health check grace period only affects how long Auto Scaling waits before marking a launched instance unhealthy; it does not change whether the account is permitted to launch enough instances in the first place, so the underlying quota limit remains.",
+      "Spot Instances draw from their own separate EC2 vCPU-based service quotas rather than being exempt from quotas entirely, so switching purchasing options does not remove the risk of hitting a limit during a large scale-out."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 13,
+    "options": [
+      "Backup and restore, storing periodic snapshots and infrastructure-as-code templates in a second Region and provisioning the environment only after a disaster is declared.",
+      "Pilot light, keeping the database continuously replicated and running in a second Region while application servers stay stopped until they are needed.",
+      "Warm standby, keeping a continuously running scaled-down copy of the environment in a second Region so every tier only needs to be scaled up quickly after a failure is declared.",
+      "Multi-site active-active, running identical full-capacity stacks in two Regions simultaneously with a global routing layer distributing live production traffic."
+    ],
+    "prompt": "A startup runs a low-priority internal reporting application. The business can tolerate up to 24 hours of data loss and up to 24 hours of downtime if the primary Region becomes unavailable, and wants to minimize ongoing infrastructure spend for disaster recovery. Which DR strategy best fits these requirements?",
+    "rationales": [
+      "Backup and restore has the lowest ongoing cost of the four strategies because nothing runs in the second Region until a disaster is declared, and its typical multi-hour recovery time comfortably fits within a 24-hour RTO and RPO.",
+      "Pilot light keeps the database instance running continuously in the second Region, which adds ongoing cost that is not justified when the business can tolerate a full day of downtime and data loss.",
+      "Warm standby keeps infrastructure running continuously in the second Region, which costs more than this low-priority workload's generous 24-hour recovery objectives require.",
+      "Active-active runs full production capacity in both Regions at all times, which is by far the most expensive option and is unnecessary for a workload with a 24-hour recovery tolerance."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "A Classic Load Balancer, which supports both TCP and HTTP traffic on the same listener and is the recommended default choice for any new low-latency workload.",
+      "A Gateway Load Balancer, which is designed to distribute traffic to fleets of third-party virtual appliances such as firewalls rather than to application backend targets.",
+      "An Application Load Balancer, which operates at the application layer and provides content-based routing rules along with support for HTTP header inspection and sticky sessions.",
+      "A Network Load Balancer, which operates at the transport layer, supports static IP addresses per zone, and is designed for ultra-low-latency, high-throughput TCP traffic."
+    ],
+    "prompt": "A financial trading application needs a load balancer for a TCP-based protocol that requires an extremely low, consistent latency, a static IP address per Availability Zone for allow-listing by partner firewalls, and fast failover between zones. Which load balancer type best fits these requirements?",
+    "rationales": [
+      "The Classic Load Balancer is a legacy load balancer type that AWS does not recommend for new workloads, and it lacks the static per-zone IP address feature this scenario needs.",
+      "The Gateway Load Balancer is intended for routing traffic through third-party network appliances like firewalls, not for load balancing an application's own TCP traffic to backend targets.",
+      "The Application Load Balancer is designed for HTTP/HTTPS content-based routing and does not provide the static per-zone IP addresses or the lowest possible transport-layer latency this TCP-based requirement calls for.",
+      "The Network Load Balancer operates at the transport layer, offers a static IP address per Availability Zone that partner firewalls can allow-list, and is purpose-built for ultra-low-latency TCP traffic with fast zonal failover."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "Multi-AZ redundancy protects against a Regional-scale event, such as the loss of an entire Region, in the same way that multi-Region redundancy does, so the two are interchangeable.",
+      "Multi-Region redundancy is required for absolutely every single production workload out there right now, because a single Region can experience an outage at any time no matter how many Availability Zones its own design uses.",
+      "Neither multi-AZ nor multi-Region redundancy is ever necessary if a workload uses Amazon S3 for storage, because S3 alone provides sufficient availability for any application tier.",
+      "Multi-AZ redundancy protects against the loss of a data center or a single zone, while multi-Region redundancy is reserved for workloads that must also survive a Regional-scale disruption or meet data-residency needs."
+    ],
+    "prompt": "A solutions architect is deciding whether a workload needs multi-Region redundancy or whether multi-AZ redundancy within a single Region is sufficient. Which statement correctly frames this decision?",
+    "rationales": [
+      "Multi-AZ redundancy protects against the loss of a single zone but does not protect against an event affecting an entire Region, which is exactly the scenario multi-Region redundancy is designed to address, so the two are not interchangeable.",
+      "AWS does not mandate multi-Region redundancy for every production workload; most workloads achieve their availability targets with a well-designed multi-AZ architecture within a single Region, and multi-Region is reserved for stricter requirements.",
+      "Using Amazon S3 for storage improves durability for the data stored there, but it does not make the rest of an application's compute, database, and networking tiers highly available on its own, so redundancy decisions for those tiers are still needed.",
+      "This correctly frames the trade-off: multi-AZ deployment protects against the loss of a single Availability Zone or data center, while multi-Region redundancy is the right choice when a workload must also survive a Regional-scale disruption or has specific data-residency or business continuity requirements."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 16,
+    "options": [
+      "Take automated database snapshots on a fixed six-hour schedule and copy each completed snapshot over to the secondary Region, restoring from the latest available copy during a disaster.",
+      "Use continuous, near-real-time replication such as a Multi-AZ or cross-Region read replica configuration that keeps the secondary database only seconds to minutes behind the primary.",
+      "Rely on AWS Backup's default daily backup plan to capture the database state once every 24 hours and retain each recovery point for a full 15 days afterward.",
+      "Export a full database dump once per day during a low-traffic window, transfer the file to the secondary Region using AWS DataSync, and restore it after a disaster."
+    ],
+    "prompt": "A financial services company defines its recovery point objective as a maximum of 15 minutes of data loss for its transactional database in the event of a disaster. Which replication approach for the DR database meets this RPO?",
+    "rationales": [
+      "A six-hour snapshot schedule can leave up to six hours of unreplicated transactions at the moment of a disaster, which is far beyond the 15-minute data loss tolerance.",
+      "Continuous, near-real-time replication keeps the secondary database only seconds to minutes behind the primary, which comfortably satisfies a 15-minute recovery point objective.",
+      "A default daily backup plan captures the database state once every 24 hours, so up to a full day of data could be lost, which is far outside the stated 15-minute recovery point objective.",
+      "A once-daily export means up to 24 hours of transactions could be lost if a disaster occurs shortly before the next scheduled export, which does not meet the 15-minute requirement."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Keep the database on the single EC2 instance but increase the backup frequency to nightly instead of weekly, reducing the amount of data that could be lost.",
+      "Migrate the database to Amazon RDS with Multi-AZ enabled, so AWS manages synchronous replication, automatic failover, and automated backups without custom scripting.",
+      "Add a second EC2 instance running the same database engine in a different Availability Zone, and write a custom script that checks instance health and manually promotes the standby.",
+      "Move the EC2 instance into an Auto Scaling group with a minimum and maximum size of one, so AWS automatically relaunches the instance if it fails a health check."
+    ],
+    "prompt": "A team migrated a legacy application to AWS by running its relational database on a single, self-managed EC2 instance in one Availability Zone, with backups taken manually by an engineer once a week. This is a known single point of failure. What is the most effective fix with the least ongoing operational effort?",
+    "rationales": [
+      "Increasing backup frequency reduces potential data loss somewhat but does not address the underlying single point of failure, since the database still runs on one instance in one Availability Zone with no failover capability.",
+      "Migrating to RDS with Multi-AZ enabled offloads synchronous replication, automatic failover, and automated backups to AWS, removing the single point of failure with minimal ongoing operational effort compared with any self-managed approach.",
+      "Building a custom second instance and a hand-written health check and promotion script requires significant ongoing engineering and operational effort to build and maintain correctly, which is far more effort than using a managed alternative.",
+      "Relaunching a fresh EC2 instance after a failure still means the database engine and its data must be reinitialized from scratch on the new instance, and it does not provide the synchronous replication or automatic failover that a managed Multi-AZ database offers."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 18,
+    "options": [
+      "Multi-site active-active, since running full production capacity in both Regions simultaneously is the only strategy AWS recommends when a specific RTO number is defined.",
+      "Pilot light with application servers left fully de-provisioned, since replicating only the database is sufficient to guarantee a 4-hour recovery for the entire application stack.",
+      "Backup and restore, since restoring compute, networking, and application tiers entirely from infrastructure templates and snapshots can typically be completed well within 4 hours for any workload size.",
+      "Warm standby, since a scaled-down copy of the environment is already running continuously and only needs to be scaled out to full capacity, which is faster than provisioning from scratch."
+    ],
+    "prompt": "A retailer's e-commerce platform must be back online within 4 hours of a regional disaster being declared, and the finance team wants to avoid the ongoing cost of running a duplicate production-scale environment. Which DR strategy meets the 4-hour recovery time objective?",
+    "rationales": [
+      "AWS does not prescribe active-active as the only valid strategy for any given RTO number; it is one option among several, and it runs full production capacity continuously in both Regions, which the finance team explicitly wants to avoid.",
+      "Leaving application servers fully de-provisioned means they must still be launched and configured from nothing during failover, which adds meaningful time and is not guaranteed to complete within 4 hours on its own.",
+      "Provisioning an entire environment from infrastructure templates and snapshots from scratch does not reliably complete within 4 hours as complexity grows, and it risks exceeding the RTO for larger production workloads.",
+      "A warm standby environment is already running and only needs to scale its existing tiers up to full capacity, which is faster than provisioning from nothing and fits within a 4-hour recovery window without paying for full duplicate production capacity at all times."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 19,
+    "options": [
+      "Availability Zones share a single physical facility and power source within a Region, and only their networking equipment is kept physically independent from each other for fault isolation.",
+      "Every AWS Region contains exactly one Availability Zone, and high availability across zones is achieved instead by deploying resources into two separate Regions.",
+      "An AWS Region contains multiple, physically separate Availability Zones, each with independent power and networking, connected to the others by high-bandwidth, low-latency links.",
+      "An Availability Zone is a synonym for an AWS Region, and AWS uses the two terms interchangeably when describing the geographic placement of its infrastructure."
+    ],
+    "prompt": "A team new to AWS asks how Availability Zones relate to an AWS Region. Which statement correctly describes this relationship?",
+    "rationales": [
+      "Availability Zones are intentionally built with independent power, cooling, and physical facilities, not just separate networking, so that a failure in one zone's infrastructure does not directly affect another zone.",
+      "AWS Regions contain multiple Availability Zones, typically three or more, and multi-AZ deployment within a single Region is the standard way to achieve high availability without needing a second Region.",
+      "This correctly describes AWS global infrastructure: a Region is made up of multiple Availability Zones that are physically isolated with independent power and networking but linked by fast, low-latency connections for replication and failover.",
+      "Region and Availability Zone are distinct, well-defined terms; a Region is a geographic area made up of multiple Availability Zones, so the two are not interchangeable."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 20,
+    "options": [
+      "The Auto Scaling group requires a manual configuration change to add a fourth Availability Zone before it can launch any replacement instances to cover the lost capacity at all.",
+      "The Auto Scaling group detects the reduced healthy instance count and launches replacement instances in the two remaining healthy Availability Zones to restore desired capacity.",
+      "The Auto Scaling group reduces its desired capacity setting to match the instances lost, permanently lowering the target instance count until an operator manually restores it.",
+      "The Auto Scaling group pauses all scaling activity until the affected Availability Zone recovers, since it cannot launch instances into any other configured zone while one is impaired."
+    ],
+    "prompt": "An Auto Scaling group is configured with a desired capacity of six instances spread across three Availability Zones, two per zone. One entire Availability Zone becomes unavailable due to a power event. What happens to the application's capacity?",
+    "rationales": [
+      "The group already spans three configured Availability Zones, so it does not need any manual configuration change to launch replacement instances into the two zones that remain healthy.",
+      "Auto Scaling continuously compares the healthy instance count against desired capacity and launches new instances in the remaining healthy Availability Zones to make up the shortfall, which is exactly why spanning multiple zones improves fault tolerance.",
+      "Auto Scaling does not lower the desired capacity setting on its own when instances become unhealthy; desired capacity stays at the value configured, and the group tries to maintain it.",
+      "Auto Scaling does not pause when one configured zone becomes impaired; it continues to evaluate the group's health and can still launch instances into any of the group's other configured, healthy Availability Zones."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures",
+    "total": 20
+  }
+]

@@ -1,0 +1,1202 @@
+[
+  {
+    "correct": [
+      1
+    ],
+    "number": 1,
+    "options": [
+      "Take manual database snapshots every hour and store them in Amazon S3 so the team can restore the cluster after a failure.",
+      "Add an Aurora Replica in a second Availability Zone and enable it as a failover target so Aurora can perform automatic failover.",
+      "Create a cross-Region Aurora Global Database secondary cluster and configure the application to poll it for primary-cluster health.",
+      "Enable Aurora Serverless v2 scaling on the existing single-AZ instance so capacity increases automatically if the instance becomes degraded."
+    ],
+    "prompt": "A financial services company runs its core transaction ledger on Amazon Aurora PostgreSQL. The database currently sits in a single Availability Zone, and the company's disaster recovery policy requires that a database failure must not cause data loss and that failover to a healthy copy must happen automatically within seconds, without any manual intervention. Which change should the solutions architect make to the Aurora cluster?",
+    "rationales": [
+      "Hourly manual snapshots restored from S3 involve a restore process that takes minutes and loses any transactions since the last snapshot, which fails both the no-data-loss requirement and the seconds-scale automatic failover requirement.",
+      "An Aurora Replica in a different Availability Zone shares the same underlying Aurora storage volume, which already replicates data across multiple AZs, and Aurora can automatically promote that replica to the writer role within seconds of a failure, meeting both the zero-data-loss and automatic-failover requirements.",
+      "A Global Database secondary cluster is designed for cross-Region disaster recovery with typical recovery times measured in about a minute, and promoting it requires an explicit management action rather than the automatic, second-scale in-Region failover this requirement calls for, and polling for health does not itself trigger failover.",
+      "Aurora Serverless v2 auto-scaling adjusts compute capacity up or down based on load within a single instance, but it does not create an additional copy of the data in another Availability Zone, so a failure of that single instance still leaves no automatic failover target."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 2,
+    "options": [
+      "Increase the S3 bucket's provisioned request capacity so the origin can absorb the growing request volume at a lower per-request rate.",
+      "Enable S3 Cross-Region Replication to every AWS Region so viewers always read from a bucket copy located physically nearest to them.",
+      "Place Amazon CloudFront in front of the S3 bucket so repeat requests are served from edge caches instead of going back to the origin each time.",
+      "Move the media files to Amazon EBS volumes attached to web servers in each Region so requests never leave a single account's network."
+    ],
+    "prompt": "A media company serves large video and image files from an S3 bucket to a global audience, and most requests repeatedly fetch the same popular titles. Origin data transfer and request costs from S3 have grown significantly as traffic has scaled. Which strategic change best reduces this cost while improving delivery speed for viewers far from the bucket's Region?",
+    "rationales": [
+      "S3 does not offer a provisioned request-capacity tier with a lower per-request rate; S3 scales automatically and pricing per request stays the same regardless of volume.",
+      "Cross-Region Replication keeps copies of objects in multiple buckets but still routes each viewer's request to a specific bucket rather than caching at the edge, and it adds its own ongoing storage and replication cost across every Region.",
+      "CloudFront caches frequently requested objects at edge locations close to viewers, which cuts repeated trips back to the S3 origin, lowers origin data transfer and request costs, and reduces latency for a global audience.",
+      "EBS volumes are block storage attached to a single EC2 instance and cannot serve as an internet-facing origin for a global media library, and this approach abandons S3's durability and scalability entirely."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 3,
+    "options": [
+      "Elastic throughput mode",
+      "Bursting throughput mode",
+      "Max I/O performance mode",
+      "Provisioned throughput mode"
+    ],
+    "prompt": "Which Amazon EFS throughput mode is recommended for workloads with spiky or unpredictable throughput that are difficult to forecast in advance?",
+    "rationales": [
+      "Elastic throughput mode automatically scales a file system's throughput up or down to match spiky or hard-to-forecast workload activity, without requiring any capacity to be pre-provisioned.",
+      "Bursting throughput mode ties available throughput to the amount of data stored in the file system rather than to actual unpredictable demand, so it does not scale as flexibly for spiky workloads as Elastic mode does.",
+      "Max I/O is a performance mode for highly parallelized access patterns, not a throughput mode, and AWS recommends General Purpose performance mode with Elastic throughput for most workloads instead.",
+      "Provisioned throughput mode requires specifying a fixed throughput level in advance, which fits workloads with known, forecastable performance needs rather than unpredictable ones."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "AWS Backup, which defines backup plans with schedules and retention rules that apply centrally across EBS, RDS, DynamoDB, and other resources.",
+      "Separate native snapshot schedules per service: EBS Snapshot Lifecycle for volumes, RDS automated backups, and DynamoDB on-demand backups.",
+      "AWS Storage Gateway, which presents on-premises applications with cloud-backed storage volumes, file shares, and virtual tape libraries.",
+      "Amazon Data Lifecycle Manager, which automates creation, retention, and deletion of snapshots specifically for EBS volumes and EBS-backed AMIs."
+    ],
+    "prompt": "A solutions architect is designing a backup strategy that must automatically apply consistent backup policies with defined retention rules across Amazon EBS volumes, RDS databases, and DynamoDB tables in the same account, all managed from a single console. Which AWS service should the architect use to centralize this?",
+    "rationales": [
+      "AWS Backup is a centralized backup management service purpose-built to define a single backup plan with schedule and retention rules that automatically applies across multiple supported services, matching the cross-service, single-console requirement directly.",
+      "Configuring each service's native backup feature separately works but creates three independent policies to maintain and audit, which is the opposite of the single centralized management the architect wants.",
+      "Storage Gateway bridges on-premises environments to AWS storage services and is unrelated to defining backup schedules and retention across native AWS compute and database resources.",
+      "Data Lifecycle Manager only automates snapshot management for EBS volumes and AMIs, so it cannot extend the same policy to RDS or DynamoDB and would leave those services unmanaged."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 5,
+    "options": [
+      "Enable SSE-S3 default encryption so AWS manages the keys and rotation transparently, with no key policy or CloudTrail key-level detail available to the account.",
+      "Use SSE-KMS with a customer managed key, scope a key policy's kms:Decrypt statement to the security team's role, and enable a configurable rotation period.",
+      "Enable the AWS managed key for S3 and accept its fixed yearly rotation schedule, since the account cannot edit that key's policy at all.",
+      "Use SSE-C so clients generate, transmit, and manage their own raw encryption keys with every PUT and GET request sent to the bucket."
+    ],
+    "prompt": "A healthcare analytics company stores patient records in Amazon S3 and must guarantee that only its security team can decrypt the objects, with a full audit trail of every decrypt call and the ability to revoke access instantly by disabling a single resource. The team also wants to define a custom rotation schedule for the underlying cryptographic material. Which encryption approach satisfies these requirements?",
+    "rationales": [
+      "SSE-S3 encrypts objects with AWS-owned keys that the account cannot control or restrict, so there is no way to scope decrypt permission to a specific team or track calls in CloudTrail with key-level granularity.",
+      "A customer managed KMS key lets the team write a key policy scoping kms:Decrypt to their own IAM role, logs every cryptographic operation to CloudTrail, supports instant revocation by disabling the key, and exposes a configurable rotation period, meeting every stated requirement.",
+      "AWS managed keys rotate on a fixed yearly schedule that AWS controls, and their default key policy grants broad account-level access rather than a scoped policy for one team, so the custom schedule and fine-grained control requirements are not met.",
+      "SSE-C requires the application to transmit and manage raw key material on every request, which removes AWS KMS auditing and rotation entirely and shifts key custody risk onto the client."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 6,
+    "options": [
+      "Purchase Reserved DB instances for the cluster's current instance class and commit to a one- or three-year term for a lower effective hourly rate.",
+      "Migrate the cluster to Aurora Serverless v2 so capacity scales automatically per second and the team stops paying for a fixed instance class.",
+      "Keep the cluster on On-Demand pricing and use AWS Compute Optimizer recommendations to periodically resize the instance class as usage patterns shift.",
+      "Convert the primary instance to a read replica and promote a smaller On-Demand instance to primary to reduce the hourly compute rate charged."
+    ],
+    "prompt": "A company runs a mission-critical Aurora MySQL cluster that has served a steady, predictable transaction volume 24/7 for the past two years, and forecasts show usage staying flat for the next year. The finance team wants to lower the compute bill for this database without changing the current instance class or performance characteristics. Which purchasing approach best meets this requirement?",
+    "rationales": [
+      "A steady, predictable workload with a stable instance class is exactly the profile Reserved DB instances are priced for, trading a one- or three-year commitment for a meaningfully lower effective hourly rate than On-Demand.",
+      "Serverless scaling is built for variable or unpredictable demand and adds per-second billing overhead on top of the same underlying capacity; a flat, already right-sized workload gains no scaling benefit from it.",
+      "Staying on On-Demand pricing leaves the cluster paying the highest per-hour rate, and resizing tools address instance class fit rather than the commitment discount the flat, predictable workload could earn.",
+      "Demoting the primary and promoting a smaller instance changes the cluster's performance characteristics and write capacity, which violates the requirement to keep the same instance class and performance profile."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 7,
+    "options": [
+      "Subscribe every account to individual AWS Budgets alerts and manually total the threshold notifications received for each team on a spreadsheet",
+      "Enable detailed CloudWatch billing alarms per account and manually aggregate the alarm history into a per-team total using a hand-built custom dashboard query",
+      "Apply cost allocation tags to resources and view the tagged, consolidated spend by team and project in AWS Cost Explorer's grouping and filter options",
+      "Enable AWS Trusted Advisor checks and read the cost optimization category, which lists per-team spend recommendations across the organization"
+    ],
+    "prompt": "A company runs workloads across multiple AWS accounts under an AWS Organizations structure and wants to break down monthly spend by internal team and by project, using data that is already available in the AWS Billing console without exporting anything to an external system. Which combination of AWS cost management capabilities should the company use?",
+    "rationales": [
+      "AWS Budgets sends threshold alerts when spend approaches a limit, but per-account manual tallying of those alerts is not a spend breakdown by team and project, and it does not scale cleanly across an AWS Organizations structure.",
+      "CloudWatch billing alarms only trigger on estimated charges crossing a numeric threshold; they carry no team or project dimension, so aggregating alarm history cannot reconstruct a per-team cost breakdown.",
+      "Cost allocation tags attach team and project metadata to billable resources, and AWS Cost Explorer can then group and filter consolidated organization-wide spend by those tags directly in the console, matching the requirement without any external export.",
+      "AWS Trusted Advisor's cost optimization checks flag things like idle or underused resources; it does not break down historical spend by team or project, so it cannot produce the team-level cost breakdown being asked for."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 8,
+    "options": [
+      "A storage-optimized instance family, built around high sequential throughput to local NVMe storage, is designed for workloads such as distributed file systems.",
+      "A compute-optimized instance family, built around a high ratio of vCPUs to memory, is designed for CPU-bound workloads such as video encoding and batch processing.",
+      "A memory-optimized instance family, built around a large amount of RAM per vCPU, is designed for workloads such as in-memory databases and real-time analytics.",
+      "A general-purpose instance family, built around a balanced ratio of vCPU, memory, and network resources, is designed for workloads with no single dominant bottleneck."
+    ],
+    "prompt": "An engineering team is choosing an EC2 instance family for a fleet that performs real-time video encoding. Profiling shows the workload is almost entirely bound by vCPU throughput and needs comparatively little memory per vCPU. Which instance family best matches this profile?",
+    "rationales": [
+      "A storage-optimized family is built around fast local disk throughput for I/O-heavy workloads, which does not address a workload whose constraint is vCPU throughput rather than storage access.",
+      "A compute-optimized family is correct because its high vCPU-to-memory ratio is built for CPU-bound work like video encoding, which is exactly the bottleneck the profiling data shows.",
+      "A memory-optimized family devotes proportionally more RAM per vCPU, which suits workloads that hold large working sets in memory, not a workload whose bottleneck is CPU throughput with light memory needs.",
+      "A general-purpose family balances vCPU, memory, and network evenly for workloads without a dominant bottleneck, which does not match a workload that profiling shows is almost entirely CPU-bound."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 9,
+    "options": [
+      "AWS Trusted Advisor, which scans existing accounts after creation and generates a report of cost, performance, and security recommendations to apply manually.",
+      "Amazon CloudWatch, which collects metrics and logs from resources already running in an account but does not provision the account or its guardrails.",
+      "AWS Systems Manager, which patches operating systems and manages configuration drift on EC2 instances after an account and its resources already exist.",
+      "AWS Control Tower, which sets up a landing zone with preconfigured organizational units, guardrails, and centralized logging for newly provisioned accounts."
+    ],
+    "prompt": "A company is expanding from a single AWS account to dozens of accounts for different business units and wants new accounts provisioned with a consistent baseline of guardrails, logging, and account structure from day one. Which service is purpose-built for this?",
+    "rationales": [
+      "AWS Trusted Advisor evaluates existing accounts after the fact and produces recommendations for a human to act on, rather than provisioning new accounts with a consistent baseline.",
+      "Amazon CloudWatch collects operational metrics and logs from resources that are already running and plays no role in provisioning accounts or their governance baseline.",
+      "AWS Systems Manager manages configuration and patching on resources within an account that already exists and does not provision new accounts or organizational guardrails.",
+      "This is correct because AWS Control Tower automates a landing zone with baseline organizational units, guardrails, and centralized logging applied consistently as new accounts are provisioned."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 10,
+    "options": [
+      "Configure the NAT gateway with Auto Scaling so AWS automatically launches a replacement NAT gateway in a healthy Availability Zone whenever the original one fails.",
+      "Replace the NAT gateway with an internet gateway attached directly to the private subnets, removing the dependency on any NAT resource for outbound traffic.",
+      "Add a second default route in the same route table pointing to a backup NAT instance, so traffic automatically load-balances between the NAT gateway and the NAT instance.",
+      "Deploy one NAT gateway per Availability Zone and update each Availability Zone's private subnet route table to route through the NAT gateway in its own zone."
+    ],
+    "prompt": "A private subnet's route table sends all outbound internet-bound traffic to a single NAT gateway in one Availability Zone. When that Availability Zone experiences an outage, every private subnet across all three Availability Zones loses outbound connectivity, even though the affected instances themselves are healthy. What is the most effective fix?",
+    "rationales": [
+      "NAT gateways are managed, zonal resources and are not launched or replaced through Auto Scaling, so this is not a mechanism AWS provides for NAT gateway redundancy.",
+      "Attaching an internet gateway directly to a private subnet would make its instances publicly addressable, which removes the private subnet design entirely rather than fixing the NAT single point of failure.",
+      "A route table cannot load-balance traffic between two overlapping default routes to different targets, so adding a second default route to a NAT instance does not provide automatic failover in this way.",
+      "Deploying a NAT gateway in each Availability Zone and routing each zone's private subnets through its own local NAT gateway removes the cross-zone dependency, so the loss of one zone's NAT gateway only affects that zone instead of all three."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 11,
+    "options": [
+      "Front the fleet with AWS Global Accelerator using its static anycast IPs, which route over the AWS backbone to the nearest healthy endpoint",
+      "Publish a Route 53 latency-based record for each Region and rely on client DNS caching to redirect players during a regional outage",
+      "Attach an Elastic IP address to a single EC2 instance in the primary Region and scale that instance vertically as player counts grow",
+      "Front the fleet with Amazon CloudFront and configure a custom origin pointing at the game servers behind a Network Load Balancer deployed in each Region"
+    ],
+    "prompt": "A studio runs a multiplayer game that exchanges fast UDP state updates with players worldwide. Client devices hardcode the server IP addresses in firmware, so the endpoint must not change, and traffic should always take the fastest healthy path across AWS Regions during a regional failure. Which approach meets these requirements?",
+    "rationales": [
+      "This is correct because Global Accelerator issues fixed anycast IP addresses that never change and continuously steers traffic over the AWS global network to the closest healthy Regional endpoint, which suits UDP game traffic and hardcoded client IPs.",
+      "DNS-based latency routing depends on resolvers and clients respecting TTLs, and cached records on devices can keep sending traffic to an impaired Region long after failover, which conflicts with hardcoded IPs that never re-resolve.",
+      "A single instance with one Elastic IP is a single point of failure with no cross-Region failover, and vertical scaling has a hard ceiling that cannot absorb global multiplayer growth.",
+      "CloudFront is an HTTP/HTTPS content delivery service built around caching and edge distributions, not a fit for raw UDP game-state traffic, and it does not provide the fixed low-level IP addresses this scenario needs."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 12,
+    "options": [
+      "Enable IAM Identity Center in the production account and build a permission set that the auditing firm's external identity provider signs users into directly.",
+      "Create an IAM role in the production account with a trust policy naming the auditor's account, then let auditors call sts:AssumeRole to obtain temporary, read-only scoped credentials.",
+      "Share the production account's root user credentials with the auditing firm for the engagement, then rotate the root password once the audit work has been completed.",
+      "Create an individual IAM user in the production account for each auditor, attach a read-only managed policy, and require the team to rotate every user's access keys every 90 days by hand."
+    ],
+    "prompt": "A company's security team must grant a third-party auditing firm temporary, read-only access to CloudTrail logs and IAM configuration data in the production AWS account. The auditors already manage their own separate AWS account and the access must not require long-term credentials in the production account. Which approach meets this requirement with the least ongoing operational overhead?",
+    "rationales": [
+      "IAM Identity Center centralizes workforce access to accounts a business already manages under AWS Organizations; wiring an external firm's separate identity provider into the audited account's Identity Center instance adds federation setup overhead the scenario does not call for.",
+      "A cross-account IAM role with a trust policy scoped to the auditor's account lets the auditors assume the role via AWS STS and receive short-lived credentials, with no standing user or keys to manage or leak. Revoking access is as simple as removing the trust relationship.",
+      "Sharing root credentials violates the principle of least privilege and AWS security best practice, since the root user has unrestricted access to the entire account far beyond what an audit requires. Root credentials should never be distributed to external parties.",
+      "Creating per-auditor IAM users introduces long-term credentials and a key-rotation burden that the requirement explicitly rules out. It also requires manual user lifecycle management every time an auditor joins or leaves the engagement."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 13,
+    "options": [
+      "Provision a gp3 volume and raise its IOPS and throughput settings independently of the 200 GiB size, since gp3 scales performance without resizing storage.",
+      "Provision a st1 volume and rely on its baseline throughput credits, since HDD-backed volumes deliver higher sustained IOPS than any SSD-backed volume type offers.",
+      "Provision a gp2 volume and increase the volume size, since gp2 performance scales automatically in proportion to how many gibibytes are allocated on the volume.",
+      "Provision an io1 volume and pay separately for the added IOPS, since gp3 already includes higher baseline performance at no extra cost beyond its per-GiB price."
+    ],
+    "prompt": "A team runs a transactional application on a single EC2 instance using a General Purpose SSD volume. Current traffic requires 6,000 IOPS and 500 MiB/s throughput, and the team expects both figures to grow over the next year, but the 200 GiB volume size is already sufficient for their dataset. Which action meets the higher performance target without wasting spend on unneeded capacity?",
+    "rationales": [
+      "gp3 lets you provision IOPS (up to 16,000) and throughput (up to 1,000 MiB/s) independently of volume size, so the team can raise performance to meet growth without paying for unneeded capacity.",
+      "st1 volumes max out at 500 IOPS per volume, well below every SSD-backed EBS type, so the claim that HDD delivers higher sustained IOPS than SSD volumes is false and st1 cannot meet the target.",
+      "gp2 IOPS scale with the provisioned size at a fixed baseline ratio, so reaching 6,000 IOPS would force the team to allocate far more storage than the 200 GiB they actually need, wasting spend.",
+      "This describes a real trade-off, but it argues for switching to the more expensive io1 volume when gp3 already provides the needed IOPS and throughput increase at a lower cost, making it the wrong choice here."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 14,
+    "options": [
+      "Request the certificate with email validation, since email-validated certificates renew fully unattended with no DNS record required.",
+      "Import a third-party certificate into ACM and set a recurring reminder to manually renew and re-import it before each expiration date.",
+      "Request the certificate with DNS validation and keep its CNAME validation record in place in the domain's DNS zone so ACM can renew it automatically.",
+      "Generate a self-signed certificate through ACM and attach it directly to the ALB's HTTPS listener, relying on ACM's managed renewal process for that cert."
+    ],
+    "prompt": "A SaaS provider terminates TLS on an Application Load Balancer using a certificate issued through AWS Certificate Manager. The security team wants to avoid any manual work related to certificate expiration for this listener going forward. What should they configure to achieve this?",
+    "rationales": [
+      "Email-validated certificates still require someone to click a renewal confirmation link sent to the domain contact before each expiration, so it is not a fully hands-off renewal path like DNS validation.",
+      "Certificates imported into ACM from a third-party issuer are not eligible for ACM's managed renewal, so the team would still need to manually obtain and re-import a new certificate before each expiration.",
+      "ACM certificates issued with DNS validation renew automatically as long as the validation CNAME record remains in the DNS zone, removing manual intervention entirely for the life of the domain.",
+      "ACM does not issue self-signed certificates for this use case, and only certificates ACM itself issued and validated qualify for automatic managed renewal."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 15,
+    "options": [
+      "AWS Batch, because it manages job queues and compute environments, dynamically provisioning the optimal EC2 or Spot capacity for queued batch jobs and scaling it back down after.",
+      "Amazon EC2 Auto Scaling, because it maintains a group of long-running instances at a desired capacity but does not manage job queues or job-to-instance scheduling directly.",
+      "AWS Lambda, because it runs short, event-driven functions with a maximum execution duration, which does not suit long-running genomics jobs submitted in large batches.",
+      "Amazon ECS with the EC2 launch type, because it schedules containerized tasks onto a cluster the team must size and manage rather than automatically provisioning batch compute capacity."
+    ],
+    "prompt": "A research team submits large genomics analysis jobs in bursts of hundreds at a time. Each job runs to completion and then stops, jobs must wait in a queue when compute is unavailable, and the team wants AWS to automatically provision the optimal amount and type of compute for the queued jobs and terminate it once finished. Which service fits this pattern?",
+    "rationales": [
+      "AWS Batch manages job queues and compute environments together, automatically choosing the quantity and type of EC2 or Spot capacity needed to run queued jobs and scaling that capacity down once the jobs complete.",
+      "EC2 Auto Scaling keeps a group of instances at a target capacity based on metrics or schedules, but it has no built-in concept of a job queue or per-job compute provisioning like AWS Batch does.",
+      "Lambda functions are capped at a maximum execution duration and are designed for short, event-driven invocations, which does not match large, potentially long-running genomics analysis jobs.",
+      "ECS on the EC2 launch type requires the team to size and manage the underlying cluster capacity themselves rather than having compute automatically provisioned and torn down per queued job."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "Provision fixed read and write capacity units sized for the flash-sale peak so the table never throttles during the event.",
+      "Add a DynamoDB Accelerator (DAX) cluster in front of the table to absorb the extra read and write load during sales days.",
+      "Switch the table to on-demand capacity mode so it automatically scales throughput to match traffic and bills per request.",
+      "Enable auto scaling on provisioned capacity with a wide target utilization range so throughput adjusts during the spikes."
+    ],
+    "prompt": "An online retailer runs a flash-sale promotion once per quarter that drives its DynamoDB order-table traffic from a baseline of a few hundred requests per second to well over ten thousand requests per second within minutes, then back down just as quickly. The team wants to avoid manually adjusting throughput settings before each sale and wants to pay only for the read and write requests the table actually processes. Which DynamoDB configuration meets this requirement most cost-effectively?",
+    "rationales": [
+      "Provisioning fixed capacity for the flash-sale peak means paying for that much throughput around the clock even though the peak lasts only a short time each quarter, defeating the cost goal.",
+      "DAX accelerates read latency by caching results, but it does not change how write capacity is provisioned or billed, so it does not solve the throughput-to-cost mismatch during a write-heavy spike.",
+      "On-demand capacity mode automatically scales throughput to match incoming traffic and bills per request, which fits a workload that swings from a low baseline to a sharp quarterly spike without any manual capacity planning.",
+      "Auto scaling on provisioned capacity reacts on a delay of a few minutes and can still throttle during a sudden spike, and it keeps billing for provisioned capacity above baseline even when traffic is low."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 17,
+    "options": [
+      "A compute-optimized family, since it delivers the highest vCPU-to-RAM ratio of any EC2 family and is the standard recommendation whenever cost per workload is the deciding factor.",
+      "A storage-optimized family, since high-throughput local NVMe storage reduces the amount of data an in-memory engine needs to keep resident in RAM at any given time.",
+      "A memory-optimized family, since it delivers a higher ratio of RAM to vCPU than general-purpose or compute-optimized families for the same cost, matching a memory-bound workload.",
+      "A general-purpose family, since balancing vCPU and RAM in equal proportion is the most cost-efficient choice for any workload unless the bottleneck has been formally profiled."
+    ],
+    "prompt": "An in-memory analytics engine holds a large working data set entirely in RAM and is bottlenecked on available memory rather than CPU or network throughput. The team wants to control cost by picking the instance family that best matches this profile before right-sizing the exact size. Which family should they choose?",
+    "rationales": [
+      "Compute-optimized instances favor a high vCPU-to-RAM ratio for CPU-bound work like batch processing or media transcoding, which is the opposite profile from a workload that is bottlenecked on available memory.",
+      "Storage-optimized instances provide high local disk throughput and IOPS for data-intensive workloads such as NoSQL databases, but local disk does not substitute for the RAM an in-memory engine needs to hold its working set.",
+      "Memory-optimized instances are built to deliver a large amount of RAM per vCPU, so paying for that family avoids paying for vCPU capacity the workload does not need while still supplying the memory it is bottlenecked on.",
+      "General-purpose instances balance vCPU and RAM for workloads without a dominant bottleneck, so choosing this family for a workload already known to be memory-bound pays for balance the workload cannot use."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 18,
+    "options": [
+      "Replace the single large instance with several larger instances and rely on vertical scaling alone to absorb additional session load per instance.",
+      "Enable sticky sessions on the load balancer so that each user's requests are always routed back to the exact same instance that holds their session data.",
+      "Continue storing session data on local disk but add a scheduled job that copies each instance's session files to every other running instance.",
+      "Refactor the application to be stateless by moving session data out of the instances and into a shared store such as Amazon ElastiCache or DynamoDB."
+    ],
+    "prompt": "A web application currently runs on a single large EC2 instance that stores user session data in local memory files on the instance's disk. The company wants to scale the application horizontally behind a load balancer so that any request can be served by any instance, and instances can be added or removed automatically without losing active user sessions. What change should the architect make to the application design?",
+    "rationales": [
+      "Vertical scaling increases the capacity of individual instances but does not enable horizontal scaling or remove the local dependency on instance disk for session data, so instances still cannot be freely interchanged behind the load balancer.",
+      "Sticky sessions keep a user pinned to one instance, which still ties session availability to that specific instance's lifecycle; if that instance is terminated during scale-in, the session data stored locally on it is still lost.",
+      "Periodically copying session files between instances adds replication lag and operational complexity, and it does not provide the consistent, low-latency shared access that a stateless design with a centralized store gives every instance.",
+      "Moving session state into a shared, external store like ElastiCache or DynamoDB makes the application instances stateless, so any instance can serve any request, the load balancer can distribute traffic freely, and instances can be added or terminated by Auto Scaling without losing session data."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 19,
+    "options": [
+      "AWS Auto Scaling, which sets target-tracking scaling policies across EC2 Auto Scaling groups, DynamoDB tables, and ECS services from one place",
+      "Amazon EC2 Auto Scaling, which manages scaling policies for EC2 Auto Scaling groups and can be extended with custom AWS Lambda functions to also scale DynamoDB and ECS",
+      "Amazon CloudWatch composite alarms, which combine metrics from EC2, DynamoDB, and ECS into a single alarm that triggers a Lambda function to adjust capacity",
+      "AWS Compute Optimizer, which continuously analyzes utilization metrics across EC2, DynamoDB, and ECS and automatically adjusts capacity to its recommended values"
+    ],
+    "prompt": "A company runs a fleet of Amazon EC2 instances behind a load balancer for its web tier, a DynamoDB table with provisioned throughput for its order data, and an Amazon ECS service on Fargate for a background worker. The company wants a single AWS feature to automatically scale the EC2 fleet, the DynamoDB table's read/write capacity, and the ECS service's task count, all using target-tracking policies defined against each resource's own relevant metric. Which capability should the architect use?",
+    "rationales": [
+      "AWS Auto Scaling is correct because it provides a unified interface for setting target-tracking scaling policies across several scalable AWS resources, including EC2 Auto Scaling groups, DynamoDB tables, and ECS services, from a single console or API surface.",
+      "Amazon EC2 Auto Scaling only manages the scaling of EC2 Auto Scaling groups; it has no native ability to scale DynamoDB or ECS, and bolting on custom Lambda functions to cover those resources is not the built-in multi-resource capability the scenario asks for.",
+      "Composite alarms combine the state of existing CloudWatch alarms into one alarm for alerting purposes, but building a custom Lambda-driven scaling pipeline around them is a manual construction, not an existing unified target-tracking scaling capability.",
+      "AWS Compute Optimizer generates rightsizing recommendations for compute and related resources based on utilization history, but it does not create or manage live target-tracking scaling policies that automatically adjust capacity in real time."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 20,
+    "options": [
+      "X-Ray continuously scans application source code repositories for security vulnerabilities and produces a prioritized list of findings for each microservice.",
+      "X-Ray traces individual requests as they travel across microservices and generates a service map that shows latency and error rates for each downstream call.",
+      "X-Ray stores centralized application log files collected from every microservice and provides a full-text search interface across all aggregated entries.",
+      "X-Ray automatically provisions redundant compute capacity in a second Availability Zone whenever it detects a latency increase in a traced microservice."
+    ],
+    "prompt": "Which capability does AWS X-Ray provide for a distributed application composed of multiple microservices?",
+    "rationales": [
+      "Scanning source code repositories for vulnerabilities is the role of a static application security testing tool, not X-Ray, which works with runtime request traces rather than source code.",
+      "X-Ray instruments requests end to end across the services they pass through, assembling that data into a service map and per-segment timing and error information, which is exactly the workload visibility capability described here.",
+      "Centralized log storage and full-text search across log entries is the role of a service such as Amazon CloudWatch Logs, not X-Ray, which focuses on distributed request tracing rather than log aggregation.",
+      "X-Ray is an observability tool that reports on request behavior; it has no capability to provision or scale infrastructure itself in response to what it observes."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 21,
+    "options": [
+      "Deploy an Amazon ElastiCache for Redis cluster in front of the primary database and configure the dashboard to query cached results instead of the source tables.",
+      "Create an Amazon RDS read replica and point the reporting dashboard's connection string at the replica endpoint, so read traffic is served independently of the primary.",
+      "Resize the primary RDS instance to a larger instance class and attach Provisioned IOPS storage so the single instance can absorb both workloads at once.",
+      "Enable Multi-AZ for the primary RDS instance, since the standby instance in a different Availability Zone automatically serves read queries from the reporting dashboard."
+    ],
+    "prompt": "A company runs a reporting dashboard that executes heavy analytical queries against the same Amazon RDS for MySQL instance that serves the production application. The reporting queries are degrading application performance during business hours. The company wants to isolate the reporting workload without rewriting the application or migrating to a new database engine. What should a solutions architect recommend?",
+    "rationales": [
+      "A cache in front of the database serves previously seen key lookups quickly, but ad hoc analytical reporting queries are not simple repeated key lookups and would mostly miss the cache. This does not solve the problem of heavy queries competing for the primary instance's resources.",
+      "An RDS read replica maintains an asynchronously updated copy of the primary instance that can serve read-only queries on its own endpoint. Pointing the reporting dashboard at the replica offloads its query load from the primary without any application rewrite or engine change.",
+      "Resizing the instance and adding Provisioned IOPS increases the capacity of the single instance handling both workloads, but the two workloads still compete for the same resources. This raises cost without architecturally isolating the reporting queries from production traffic.",
+      "A Multi-AZ standby instance exists purely for automatic failover and cannot be queried directly for read traffic under normal operation. Enabling Multi-AZ improves availability but does nothing to offload the reporting workload from the primary instance."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 22,
+    "options": [
+      "A higher maximum message size limit on the queue, since larger size limits automatically route failing messages to a separate holding area.",
+      "A dead-letter queue with a maxReceiveCount redrive policy, so messages that fail processing that many times are moved out of the main queue automatically.",
+      "A shorter message retention period on the main queue, so failing messages expire and disappear from the queue faster than they currently do.",
+      "A FIFO queue with content-based deduplication, so any message that fails is automatically deduplicated and discarded after the first failure."
+    ],
+    "prompt": "A subscription service processes customer sign-up requests as Lambda functions triggered from an SQS queue. Occasionally, a malformed message causes the function to fail repeatedly, and the team wants to isolate these problematic messages after a set number of failed processing attempts so they do not block other messages from being processed. Which SQS feature should they configure?",
+    "rationales": [
+      "The maximum message size setting controls how large a message payload can be and has no effect on routing failing messages anywhere; this is not a real behavior of that setting.",
+      "Configuring a dead-letter queue with a redrive policy and a maxReceiveCount threshold automatically moves a message out of the main queue once it has failed processing that many times, isolating problem messages without blocking the rest of the queue.",
+      "Shortening retention only changes how long an untouched message survives before automatic deletion; it does not target specifically the messages that are failing processing versus healthy ones.",
+      "Content-based deduplication in a FIFO queue prevents duplicate message bodies from being enqueued within a deduplication interval; it has no relationship to isolating messages that repeatedly fail processing."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 23,
+    "options": [
+      "Create a network ACL rule on the load balancer's subnet that denies port 443 traffic containing SQL keywords, since network ACLs can inspect packet payload content for known attack signatures in each request.",
+      "Enable Amazon Macie on the S3 bucket that stores application access logs, and configure it to scan incoming HTTP request bodies for SQL keywords before the load balancer forwards them to targets.",
+      "Create an AWS WAF web ACL with a rule that matches SQL injection patterns, attach it to the load balancer, and set the rule action to block so matching requests are rejected before reaching targets.",
+      "Configure Amazon GuardDuty to analyze VPC Flow Logs for the load balancer's subnet, and create an automated response that terminates the underlying EC2 instances whenever an injection attempt is detected."
+    ],
+    "prompt": "A company hosts a customer-facing web application behind an Application Load Balancer. Security logs show repeated attempts to inject malicious SQL statements through the application's search form. The company wants to block these requests before they reach the application, without modifying the application code, and wants ongoing visibility into which requests were blocked. What should the solutions architect implement?",
+    "rationales": [
+      "Network ACLs filter traffic based on source and destination IP address, port, and protocol; they cannot inspect the content of a packet's payload for SQL keywords. This approach would not be able to distinguish malicious search-form submissions from legitimate ones.",
+      "Macie discovers and classifies sensitive data already stored in Amazon S3, such as PII in log files; it does not inspect live HTTP request bodies in transit or block traffic before it reaches an application target. Scanning stored logs after the fact would not prevent the requests from reaching the application.",
+      "AWS WAF inspects HTTP and HTTPS requests against rules, including managed rule groups that match SQL injection patterns, and can block matching requests at the load balancer before they reach the application, with metrics and sampled requests for visibility. This directly meets the requirement without any application code change.",
+      "GuardDuty analyzes CloudTrail events, VPC Flow Logs, and DNS logs for signs of compromise such as unusual API calls, but it does not inspect HTTP request content for SQL injection patterns or block requests in line. Automatically terminating instances also does not stop the malicious requests from being sent."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 24,
+    "options": [
+      "Attach Throughput Optimized HDD st1 volumes, purpose-built for large sequential workloads such as big data processing, delivering up to 500 MiB/s per volume at HDD pricing.",
+      "Attach General Purpose SSD gp2 volumes, since gp2 throughput scales automatically with volume size and requires no capacity planning for large streaming workloads.",
+      "Attach Provisioned IOPS io2 Block Express volumes, since the highest available IOPS ceiling always yields the highest throughput regardless of whether access is sequential or random.",
+      "Attach Cold HDD sc1 volumes, which provide the same 500 MiB/s throughput ceiling as st1 at a lower cost since both are optimized for infrequent sequential access."
+    ],
+    "prompt": "A media company runs an Amazon EMR cluster that performs large sequential reads and writes over multi-gigabyte log files during nightly batch processing. The workload is throughput-bound rather than IOPS-bound, and cost efficiency matters more than achieving the lowest possible latency. Which EBS volume type is the best fit for the cluster's core node storage?",
+    "rationales": [
+      "st1 volumes are the HDD-backed tier designed specifically for large, sequential, throughput-bound workloads like big data and log processing, and they deliver strong per-volume throughput at a lower cost than SSD-backed tiers.",
+      "gp2 throughput is capped well below st1's ceiling and gp2 is priced for general transactional use, so it costs more than an HDD tier while delivering less sustained throughput for this streaming pattern.",
+      "io2 Block Express is optimized for random small-block IOPS at sub-millisecond latency, and paying for that IOPS ceiling does not translate into higher throughput for a sequential, throughput-bound workload — it just adds cost.",
+      "sc1 tops out at a lower maximum throughput than st1 per volume, so it cannot match st1's ceiling even though both are HDD-backed and intended for infrequently accessed, sequential data."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 25,
+    "options": [
+      "Enable reserved concurrency for the function, because reserving concurrent executions guarantees capacity is available but does not change the CPU power given to each invocation.",
+      "Increase the function's memory allocation, because Lambda allocates CPU power proportionally to configured memory, so more memory raises available vCPU and can shorten duration.",
+      "Increase the function's timeout setting, because a longer timeout gives the CPU-bound resizing operation more wall-clock time to finish without changing its allocated compute.",
+      "Move the function's code into a Lambda layer, because layers share common libraries across functions but do not affect the CPU or memory available to a single invocation."
+    ],
+    "prompt": "A Lambda function that processes uploaded images is CPU-bound during resizing and currently runs at the default 128 MB memory setting, resulting in long durations and high total cost. Monitoring shows the function is not I/O-bound. What is the most effective way to improve performance and reduce total cost?",
+    "rationales": [
+      "Reserved concurrency guarantees a pool of concurrent execution slots for the function but has no effect on the CPU or memory allocated to any single invocation, so it would not speed up the resizing work.",
+      "Lambda allocates CPU power in direct proportion to the configured memory, so raising memory on a CPU-bound function increases available compute and can substantially cut duration, often lowering total billed cost despite the higher rate.",
+      "Increasing the timeout only extends how long the function is allowed to run before being terminated; it does not add CPU power, so a CPU-bound resize would still run at the same slow rate and cost more per invocation.",
+      "Lambda layers package shared code and dependencies for reuse across functions, but using a layer does not change the memory-to-CPU ratio applied to the function's own invocations."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 26,
+    "options": [
+      "An Availability Zone is a geographic area that contains several independent Regions, each with its own separate power, cooling, and networking infrastructure.",
+      "Availability Zones and Regions are interchangeable terms for the same physical data center, differing only in the marketing language used in AWS documentation.",
+      "A Region is a geographic area containing multiple, isolated Availability Zones connected by low-latency links, and each zone has independent power and cooling.",
+      "Every AWS Region contains exactly one Availability Zone, so achieving multi-zone redundancy always requires deploying resources into a second Region."
+    ],
+    "prompt": "Which statement accurately describes the relationship between AWS Availability Zones and AWS Regions?",
+    "rationales": [
+      "This reverses the actual relationship: an Availability Zone is one or more discrete data centers within a Region, not a geographic area containing multiple Regions.",
+      "Availability Zones and Regions describe different levels of AWS's physical infrastructure hierarchy and are not interchangeable names for the same thing.",
+      "This is correct because a Region is a geographic area made up of multiple physically separated and isolated Availability Zones with independent power, cooling, and networking, connected by low-latency links.",
+      "AWS Regions contain multiple Availability Zones by design specifically so that workloads can achieve redundancy within a single Region rather than requiring a second one."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 27,
+    "options": [
+      "Replace the Site-to-Site VPN with AWS Transit Gateway Connect, which removes the internet-based data transfer charge because traffic stays inside the AWS backbone.",
+      "Enable AWS Global Accelerator in front of the on-premises endpoint so traffic between the data center and AWS routes over the AWS global network at a lower rate.",
+      "Provision an AWS Direct Connect dedicated connection sized to the expected throughput, since it prices high-volume sustained traffic lower per gigabyte than internet-based transfer.",
+      "Add a second Site-to-Site VPN connection from the same on-premises device to AWS, and rely on equal-cost multi-path routing to double the available tunnel throughput."
+    ],
+    "prompt": "A financial services firm transfers roughly 8 TB of data between its on-premises data center and AWS every day, and this volume is expected to grow steadily as more workloads migrate. The current Site-to-Site VPN connection over the public internet meets the volume today, but its throughput is becoming a bottleneck and its cost is rising as usage grows. The firm can tolerate several weeks of lead time to provision new connectivity. Which option provides the most cost-effective connectivity for this sustained, high-volume traffic pattern?",
+    "rationales": [
+      "Transit Gateway Connect is a way to attach SD-WAN or third-party appliances to a transit gateway over GRE; traffic reaching AWS through it from on-premises still needs an underlying network path such as Direct Connect or VPN, so it does not itself waive data transfer charges.",
+      "Global Accelerator optimizes routing for internet-facing applications reaching end users through AWS edge locations, and it is not a mechanism for connecting an on-premises data center to a VPC.",
+      "Direct Connect provides a dedicated private network connection with data transfer pricing that is materially lower per gigabyte than internet-based VPN transfer once volume is sustained and high, which fits an 8 TB per day workload with weeks of provisioning lead time available.",
+      "Adding a second VPN tunnel over the public internet increases available throughput somewhat, but each tunnel is still capped at its own per-tunnel limit and continues to bill at internet-based VPN data transfer rates, so the growing per-gigabyte cost problem is not solved."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 28,
+    "options": [
+      "An Application Load Balancer, which operates at the application layer and provides content-based routing rules along with support for HTTP header inspection and sticky sessions.",
+      "A Gateway Load Balancer, which is designed to distribute traffic to fleets of third-party virtual appliances such as firewalls rather than to application backend targets.",
+      "A Classic Load Balancer, which supports both TCP and HTTP traffic on the same listener and is the recommended default choice for any new low-latency workload.",
+      "A Network Load Balancer, which operates at the transport layer, supports static IP addresses per zone, and is designed for ultra-low-latency, high-throughput TCP traffic."
+    ],
+    "prompt": "A financial trading application needs a load balancer for a TCP-based protocol that requires an extremely low, consistent latency, a static IP address per Availability Zone for allow-listing by partner firewalls, and fast failover between zones. Which load balancer type best fits these requirements?",
+    "rationales": [
+      "The Application Load Balancer is designed for HTTP/HTTPS content-based routing and does not provide the static per-zone IP addresses or the lowest possible transport-layer latency this TCP-based requirement calls for.",
+      "The Gateway Load Balancer is intended for routing traffic through third-party network appliances like firewalls, not for load balancing an application's own TCP traffic to backend targets.",
+      "The Classic Load Balancer is a legacy load balancer type that AWS does not recommend for new workloads, and it lacks the static per-zone IP address feature this scenario needs.",
+      "The Network Load Balancer operates at the transport layer, offers a static IP address per Availability Zone that partner firewalls can allow-list, and is purpose-built for ultra-low-latency TCP traffic with fast zonal failover."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 29,
+    "options": [
+      "Add a route in each private subnet's route table for 0.0.0.0/0 pointing to the NAT gateway in the same Availability Zone, so traffic keeps flowing if another zone's NAT gateway fails.",
+      "Attach an internet gateway directly to each private subnet, and assign public IP addresses to the application servers so their outbound calls originate from a public address instead of a shared NAT device.",
+      "Configure a single NAT gateway in one Availability Zone, and add a route from every private subnet in both zones to that one NAT gateway to reduce the number of Elastic IP addresses used.",
+      "Add a route in each private subnet's route table for 0.0.0.0/0 pointing to the internet gateway directly, and rely on network ACLs to block all unsolicited inbound connections from external hosts."
+    ],
+    "prompt": "A company runs backend application servers in private subnets across two Availability Zones in a VPC. The servers need outbound internet access to download software patches and call external APIs, but must never be directly reachable from the internet. A NAT gateway already exists in the public subnet of each Availability Zone. What should a solutions architect do to route the private subnet traffic correctly while maintaining high availability?",
+    "rationales": [
+      "Routing each private subnet's default route to the NAT gateway in its own Availability Zone keeps outbound traffic within the zone and preserves connectivity even if a NAT gateway in another zone becomes unavailable. This is the standard highly available NAT design for private subnets that need outbound-only internet access.",
+      "Attaching an internet gateway and public IP addresses to instances in a private subnet makes them directly reachable from the internet, which is exactly what the requirement to keep them unreachable rules out. It also removes the isolation that the public/private subnet design is meant to provide.",
+      "Routing both Availability Zones through a single NAT gateway creates a single point of failure: if that zone's NAT gateway or the zone itself goes down, private subnet instances in the other zone lose outbound connectivity too. This does not meet the high-availability requirement.",
+      "Pointing a private subnet's default route at an internet gateway gives instances a direct path to and from the internet, which contradicts the requirement that the servers never be directly reachable. Network ACLs filter by IP, port, and protocol and cannot substitute for removing the direct route."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 30,
+    "options": [
+      "Purchase a certificate from an external certificate authority, import the certificate and private key into AWS Certificate Manager, and attach it to the listener.",
+      "Request a private certificate from AWS Private Certificate Authority and attach it directly to the public load balancer listener that serves internet traffic.",
+      "Request a public certificate through AWS Certificate Manager using DNS validation, and attach the resulting certificate directly to the load balancer's HTTPS listener.",
+      "Generate a self-signed certificate using OpenSSL on an EC2 instance, then upload the certificate file to the load balancer's HTTPS listener configuration by hand each time it nears expiry."
+    ],
+    "prompt": "A company is deploying a public-facing Application Load Balancer for a new HTTPS website. The security team wants the TLS certificate on the listener to renew itself automatically before expiration, with no certificate files to track or manually reinstall. Which approach satisfies this requirement?",
+    "rationales": [
+      "Certificates imported into ACM from an external certificate authority are explicitly not eligible for ACM managed renewal, so the team would still need to track the expiration date and manually re-import a renewed certificate. This does not meet the automatic renewal requirement.",
+      "A private certificate issued by AWS Private Certificate Authority is meant for internal trust chains, not public internet clients, so browsers would not trust it on a public-facing listener. It also is not the standard managed-renewal path for public HTTPS traffic.",
+      "A public ACM certificate requested with DNS validation and associated with an AWS service like an Application Load Balancer is eligible for ACM's managed renewal, which reissues the certificate automatically before expiration with no manual steps. This is the path that removes certificate tracking entirely.",
+      "A self-signed certificate is not trusted by browsers for a public website, and Application Load Balancer listeners do not accept manually uploaded certificate files this way, with no automatic renewal mechanism at all. This approach fails both trust and automation requirements."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 31,
+    "options": [
+      "A Site-to-Site VPN connection linking the VPC to an on-premises data center, routing S3 traffic through the corporate network.",
+      "An internet-facing Application Load Balancer placed in front of the bucket to proxy requests from the private subnet servers.",
+      "A gateway VPC endpoint for S3 with an endpoint policy scoping access to the required buckets, attached to the private route table.",
+      "A NAT gateway added to the private subnet's route table so traffic reaches the public S3 endpoint through the internet gateway path."
+    ],
+    "prompt": "A company runs internal applications on EC2 instances in a private subnet that must read and write objects in Amazon S3 without traversing the public internet or a NAT gateway, while an IAM policy also restricts which specific buckets those instances can reach. What should the architect configure?",
+    "rationales": [
+      "A Site-to-Site VPN connects a VPC to an on-premises network and has no direct role in providing private connectivity from EC2 instances to S3 within the same VPC.",
+      "An ALB is designed to distribute HTTP/HTTPS traffic to registered targets like EC2 instances or containers; it is not a mechanism for privately routing traffic from a VPC to the S3 service.",
+      "A gateway VPC endpoint for S3 provides private connectivity to S3 without internet or NAT traffic, and its endpoint policy can restrict access to specific bucket ARNs, satisfying both the private path and the bucket-scoping requirement.",
+      "A NAT gateway still routes traffic out through the internet gateway to reach S3's public endpoints, which does not meet the requirement to avoid the public internet path entirely."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 32,
+    "options": [
+      "Amazon EBS gp3 volumes attached to each instance keep the files local and fast, and Multi-Attach lets every instance in all three zones share one volume.",
+      "Amazon EFS provides a shared, POSIX-compliant file system that can be mounted concurrently by all instances across every Availability Zone in the Region.",
+      "Amazon FSx for Windows File Server deployed as a single-AZ file system gives every Linux instance concurrent file access across all three Availability Zones.",
+      "Amazon S3 with a bucket mounted as a local drive on each instance lets every EC2 instance read and write files using standard file system calls."
+    ],
+    "prompt": "A company runs a content management application on a fleet of Amazon EC2 instances spread across three Availability Zones behind an Application Load Balancer. All instances must read and write to the same set of files concurrently, and the fleet size changes automatically based on traffic. Which storage solution satisfies this requirement?",
+    "rationales": [
+      "gp3 volumes do not support Multi-Attach, and EBS Multi-Attach in general only works for instances within a single Availability Zone, so it cannot provide shared access across three zones.",
+      "Amazon EFS is a regional, POSIX-compliant file system that can be mounted concurrently from EC2 instances in any Availability Zone within the Region, matching the multi-AZ, auto-scaling fleet in this scenario.",
+      "FSx for Windows File Server uses the SMB protocol built for Windows workloads and a single-AZ deployment does not span multiple zones, so it does not fit a multi-AZ Linux fleet needing concurrent access.",
+      "Amazon S3 is accessed through its HTTP API rather than standard POSIX file system calls, so a bucket cannot be mounted as a local drive for applications expecting ordinary read/write file operations."
+    ],
+    "subdomain": "Subdomain 3.1: Determine high-performing and/or scalable storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 33,
+    "options": [
+      "Creating an S3 bucket in a new AWS Region, since bucket creation is restricted to root user credentials for auditing purposes.",
+      "Attaching a service control policy to an organizational unit, since only the root user can modify AWS Organizations policy attachments.",
+      "Changing the account's support plan and closing the AWS account, both of which remain root-user-only actions regardless of IAM policies attached elsewhere.",
+      "Launching an EC2 instance in a private subnet, since instance launches always require the elevated privileges only the root user possesses."
+    ],
+    "prompt": "Which of the following tasks in an AWS account can only be performed by the root user and cannot be delegated to an IAM user or role?",
+    "rationales": [
+      "Creating an S3 bucket is available to any IAM principal granted the appropriate s3:CreateBucket permission and is not restricted to the root user.",
+      "Attaching a service control policy to an organizational unit can be performed by any sufficiently permissioned IAM principal in the management account, not only the root user.",
+      "This is correct because certain actions, including changing the account's support plan and closing the account, are restricted to the root user and cannot be delegated through IAM policies attached to any other identity.",
+      "Launching an EC2 instance is a routine action that IAM users and roles can perform once granted the appropriate ec2 permissions; it does not require root user credentials."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 34,
+    "options": [
+      "Export the Oracle database with the mysqldump utility and import the resulting file directly into the Aurora PostgreSQL cluster.",
+      "Use AWS Database Migration Service alone in full-load mode to move the data, since DMS automatically rewrites Oracle schema objects to PostgreSQL.",
+      "Use the Schema Conversion Tool to convert the Oracle schema to PostgreSQL, then use AWS DMS to migrate and replicate the data.",
+      "Use AWS DataSync to copy the Oracle data files directly to Aurora storage, then run the application against the copied files."
+    ],
+    "prompt": "A company is migrating its on-premises Oracle database to Amazon Aurora PostgreSQL to reduce licensing costs. Because the source and target use different database engines, the team needs to convert schema objects such as stored procedures and data types before moving the actual data, and it wants to keep the source database available and minimize downtime during the cutover. Which combination of AWS services fits this migration?",
+    "rationales": [
+      "mysqldump is a MySQL-specific export utility that cannot read an Oracle database or produce output compatible with PostgreSQL, so it cannot perform this migration at all.",
+      "DMS migrates data but does not automatically convert or rewrite schema objects like stored procedures and data types between different database engines; that translation step still requires the Schema Conversion Tool.",
+      "The Schema Conversion Tool handles the engine-specific translation of schema objects between Oracle and PostgreSQL, and DMS then performs the actual data migration with ongoing replication so the source stays available until cutover, which is the standard pattern for a heterogeneous migration.",
+      "DataSync is built for file and object data transfer, not for migrating and translating a relational database's schema and rows between two different engines."
+    ],
+    "subdomain": "Subdomain 4.3: Design cost-optimized database solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 35,
+    "options": [
+      "Create a gateway VPC endpoint for Amazon S3 and add a route to it, so traffic to S3 leaves the VPC without passing through the NAT gateway at all.",
+      "Move all instances that write to S3 into a public subnet so they can reach the S3 endpoint directly over the internet gateway instead of the NAT gateway.",
+      "Increase the NAT gateway's allocated bandwidth so the same data volume is processed at a lower effective per-gigabyte rate for S3 traffic.",
+      "Create an interface VPC endpoint for Amazon S3 in each Availability Zone and pay its hourly and per-GB processing charges instead of the NAT charge."
+    ],
+    "prompt": "Instances in a private subnet write large volumes of data to Amazon S3 every hour. All of this traffic currently routes through a NAT gateway to reach the S3 public endpoint over the internet, generating significant NAT data processing charges. What change removes this NAT cost without changing the private subnet's routing to the internet for other services?",
+    "rationales": [
+      "A gateway endpoint for S3 is free to use and adds a prefix-list route so traffic destined for S3 stays on the AWS network and bypasses the NAT gateway entirely, eliminating the NAT processing charge for that traffic.",
+      "Moving instances to a public subnet exposes them to direct internet reachability and changes the security posture of the workload, which is a larger and riskier change than simply routing S3 traffic off the NAT gateway.",
+      "NAT gateway bandwidth scales automatically and there is no tiered discount for higher throughput, so this does not reduce the per-gigabyte data processing charge that applies to traffic it handles.",
+      "S3 is only reachable through a gateway endpoint, not an interface endpoint, and even where interface endpoints apply they carry their own hourly and per-GB charges that would not clearly beat the NAT cost."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 36,
+    "options": [
+      "Place Amazon RDS Proxy in front of the Aurora cluster so Lambda connects to the proxy's pooled, multiplexed connections instead of opening a new database connection per invocation.",
+      "Move the connection logic into an Amazon SQS queue so incoming order requests are buffered and processed by a fixed set of EC2 workers that each hold a single database connection.",
+      "Increase the Aurora DB instance class to the largest available size so the underlying max_connections parameter scales high enough to absorb every concurrent Lambda invocation without any connection pooling layer.",
+      "Configure Lambda provisioned concurrency so a fixed pool of execution environments is kept warm, reducing the rate at which new database connections are opened during spikes."
+    ],
+    "prompt": "A serverless order-processing workload invokes an AWS Lambda function thousands of times per second, and each invocation opens a new connection to an Amazon Aurora MySQL database. During traffic spikes, the database rejects connections because the maximum connection limit is exceeded. What should the solutions architect implement to resolve this without redesigning the application logic?",
+    "rationales": [
+      "RDS Proxy sits between the application and the database, pooling and multiplexing a small number of actual database connections across many Lambda invocations, which directly resolves connection exhaustion without changing application code.",
+      "Introducing a queue and a separate worker fleet is a valid decoupling pattern in general, but it requires redesigning the application's processing flow, which the requirement explicitly rules out.",
+      "A bigger instance class raises the connection ceiling somewhat, but Lambda's invocation-scale connection churn can still exceed even a large instance's limit, and this raises cost without solving the underlying one-connection-per-invocation pattern.",
+      "Provisioned concurrency keeps execution environments warm and can reduce cold-start connection churn somewhat, but it does not pool or limit database connections the way a dedicated proxy does, so the connection limit can still be exceeded under a real spike."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 37,
+    "options": [
+      "AWS Budgets, which tracks spend or usage against a defined threshold and sends notifications but does not itemize historical billing detail.",
+      "AWS Cost and Usage Report, which delivers the most granular, itemized billing data, including hourly resource and usage-type detail, to an S3 bucket.",
+      "Amazon CloudWatch, which monitors operational metrics such as NAT gateway bytes processed but does not report billing or cost line items.",
+      "AWS Cost Explorer, which visualizes historical spend trends with filtering by service and Region but does not expose hourly resource-level line items."
+    ],
+    "prompt": "A network engineer wants to identify exactly which resource-level line items, such as NAT gateway data processing or Direct Connect data transfer-out, drove an unexpected spike in last month's bill, broken down hour by hour with resource and usage type detail. Which AWS cost management tool is purpose-built to deliver that level of granular, itemized billing data?",
+    "rationales": [
+      "Budgets is a monitoring and alerting tool that compares actual or forecasted spend against a set threshold; it does not provide a historical itemized breakdown of what generated a past charge.",
+      "The Cost and Usage Report is AWS's most detailed billing export, capable of hourly granularity down to individual resource IDs and usage types, which makes it the right tool for a line-item investigation of what drove a spike.",
+      "CloudWatch reports operational and performance metrics like NAT gateway bytes processed, which is useful context, but it is not a billing tool and does not report costs at all.",
+      "Cost Explorer is well suited to visualizing spend trends and forecasts with filters like service or linked account, but its finest granularity does not reach the individual hourly resource-level detail this investigation needs."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 38,
+    "options": [
+      "Vertical scaling: move the job to a larger instance type with more vCPUs and memory to complete the same single-threaded workload faster.",
+      "Vertical scaling: attach an additional Elastic Network Interface to the existing instance so the job can process data over two network paths at once.",
+      "Horizontal scaling: split the job into an Auto Scaling group that scales out based on the number of messages in an SQS queue.",
+      "Horizontal scaling: add more EC2 instances of the same size behind an Application Load Balancer to distribute the nightly job across the fleet."
+    ],
+    "prompt": "A company runs a batch reporting job that currently executes on a single large EC2 instance every night, and the job's runtime has grown as data volume increases. The team wants to reduce runtime without redesigning the job's single-threaded architecture in the short term. Which scaling approach directly addresses this?",
+    "rationales": [
+      "A single-threaded job's runtime is bound by single-core performance and memory bandwidth on one instance, so moving to a larger instance type with a faster or additional cores it can actually use reduces wall-clock time without any redesign of the job itself.",
+      "Adding a second network interface increases available network paths but does nothing for a workload that is not network-bound and was not written to use multiple interfaces, so runtime is unaffected.",
+      "Scaling out based on queue depth requires the job to already be decomposed into independent units of work it can pull from a queue, which is exactly the redesign the team wants to avoid in the short term.",
+      "An unmodified single-threaded job cannot be transparently distributed across a fleet by a load balancer, since the job has no logic to divide its work across multiple hosts; the ALB would just route to whichever instance happens to run it."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 39,
+    "options": [
+      "Throughput Optimized HDD (st1), because it is priced for sustained sequential throughput and costs roughly half as much per GB as SSD volumes",
+      "General Purpose SSD (gp3), because it lets the team provision IOPS and throughput independently of volume size at the lowest SSD price point",
+      "Provisioned IOPS SSD (io2), because it delivers the highest sustained IOPS ceiling needed for latency-sensitive transactional database workloads",
+      "Cold HDD (sc1), because it offers the lowest cost per GB of any EBS volume type for data that is accessed only a few times per month"
+    ],
+    "prompt": "A data warehousing team runs a nightly batch job that performs large, sequential reads and writes across multi-terabyte datasets on Amazon EC2 instances. The job is throughput-sensitive rather than IOPS-sensitive, and the team wants to minimize the EBS cost per GB while still meeting the sustained throughput the job needs. Which EBS volume type should the team attach to these instances?",
+    "rationales": [
+      "Throughput Optimized HDD (st1) is priced and tuned specifically for large, sequential, throughput-heavy workloads like nightly batch scans over multi-terabyte datasets, and it costs substantially less per GB than SSD-backed volumes while still meeting the sustained throughput target.",
+      "General Purpose SSD (gp3) is a strong general-purpose choice and does let IOPS and throughput scale independently of size, but it is priced as SSD storage and costs more per GB than an HDD volume purpose-built for sequential throughput at this scale.",
+      "Provisioned IOPS SSD (io2) is built for random-access, IOPS-sensitive transactional workloads such as databases, which is the opposite profile of this sequential, throughput-sensitive batch job, and it is priced well above the team's cost target.",
+      "Cold HDD (sc1) is the cheapest EBS type but is tuned for infrequently accessed, less throughput-demanding data, so it cannot sustain the throughput a nightly multi-terabyte sequential batch job needs on every run."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 40,
+    "options": [
+      "AWS prompts the user to choose which of the two conflicting group policies should take effect before evaluating the delete request.",
+      "The request is allowed, because AWS evaluates policies in the order groups were created and applies whichever policy was attached most recently.",
+      "The request is allowed, because having at least one explicit allow statement takes precedence over any deny statement from a different group.",
+      "The request is denied, because an explicit deny in any applicable policy always overrides an allow when AWS evaluates the combined permissions."
+    ],
+    "prompt": "An IAM user is a member of two groups. One group's policy explicitly allows s3:DeleteObject on a bucket, and the other group's policy explicitly denies s3:DeleteObject on the same bucket. When the user attempts to delete an object, what is the result?",
+    "rationales": [
+      "AWS does not prompt principals to choose between conflicting policies; policy evaluation is deterministic and resolves automatically according to IAM's evaluation logic.",
+      "Policy evaluation does not consider attachment order or group creation time; the presence of an explicit deny determines the outcome regardless of when policies were created.",
+      "Having an allow statement does not override a conflicting explicit deny; IAM evaluation logic gives the deny statement precedence whenever one applies to the request.",
+      "This is correct because AWS IAM policy evaluation treats an explicit deny in any applicable policy as final, overriding any allow granted by another policy attached to the same principal."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 41,
+    "options": [
+      "Write each order directly into three separate SQS queues from the order service so that each downstream consumer polls its own dedicated queue.",
+      "Send the order to a single SQS queue and configure all three downstream consumers to poll and delete messages from that same queue.",
+      "Have the order service call the Lambda function synchronously, then have that function forward the order to the queue and to the Firehose stream in sequence.",
+      "Publish each order to an SNS topic and subscribe the Lambda function, the SQS queue, and the Firehose delivery stream to that single topic."
+    ],
+    "prompt": "A retail company needs every new order event to trigger three independent actions at the same time: updating an inventory database via a Lambda function, sending the order to a fulfillment queue, and archiving a copy to a data lake via Kinesis Data Firehose. Which architecture achieves this fan-out with the least coupling between the order service and the downstream consumers?",
+    "rationales": [
+      "Writing to three queues directly means the order service must know about and call every downstream target itself, so adding a fourth consumer later requires changing the producer's code.",
+      "A single SQS queue delivers each message to only one consumer that deletes it, so the other two consumers would never see that order; queues do not natively support multiple independent readers of the same message.",
+      "Chaining the calls inside the Lambda function creates tight coupling and a single point of failure, since the order service now depends on that function's availability and the function must know about every downstream target.",
+      "An SNS topic with multiple subscribers is the standard fan-out pattern: the publisher sends one message and SNS pushes an independent copy to each subscriber, so new consumers can be added later without changing the order service."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 42,
+    "options": [
+      "A same-Region read replica, which serves read-only queries and requires the application to manually redirect writes to a newly promoted replica if the source instance fails.",
+      "Multi-AZ deployment, which synchronously replicates data to a standby instance in another Availability Zone and performs automatic failover during an outage.",
+      "A cross-region read replica, which asynchronously copies data to a secondary Region and can be promoted manually if the primary Region fails.",
+      "Amazon ElastiCache in front of the database, which caches frequently read rows so queries continue to succeed while the primary instance recovers."
+    ],
+    "prompt": "A company's Amazon RDS for PostgreSQL database backs a critical order-processing application. The company needs the database to automatically fail over to a standby in a different Availability Zone within the same Region if the primary instance becomes unavailable, with minimal manual intervention. Which feature should the solutions architect enable?",
+    "rationales": [
+      "A same-Region read replica improves read scaling but is not automatically promoted on primary failure; promoting it to accept writes is a manual action with its own downtime. It does not meet the automatic-failover requirement.",
+      "Multi-AZ keeps a synchronously replicated standby ready in a separate Availability Zone and automatically redirects the database endpoint to it during a primary-instance failure. This matches the requirement for automatic, same-Region failover with minimal manual work.",
+      "A cross-region read replica is designed for disaster recovery across Regions or read scaling, and promotion to a standalone writable instance is a manual, multi-minute operation. It does not provide automatic same-Region failover.",
+      "A cache stores previously read data but does not accept writes on behalf of a failed database and has no mechanism to keep an order-processing application's transactional writes durable. It does not provide failover for the database itself."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 43,
+    "options": [
+      "Create a VPC peering connection between the factory's network and the VPC so traffic routes directly without touching any gateway device.",
+      "Set up AWS PrivateLink with an interface endpoint so the factory network reaches the VPC's private IP addresses through the endpoint service.",
+      "Configure an AWS Site-to-Site VPN connection over the existing internet uplink, since IPsec tunnels can be established within minutes with no new hardware.",
+      "Provision an AWS Direct Connect dedicated connection with a private virtual interface for consistent bandwidth outside the public internet."
+    ],
+    "prompt": "A manufacturing company is moving a data warehouse workload to AWS and needs to transfer tens of terabytes nightly between its factory data center and a VPC, with consistent low latency and dedicated bandwidth that does not compete with the company's regular internet traffic. The company can tolerate a multi-week lead time for provisioning and wants to avoid the variable latency of a connection routed over the public internet. Which connectivity option best fits these requirements?",
+    "rationales": [
+      "VPC peering connects two VPCs to each other using private IP addressing; it has no mechanism for connecting an on-premises data center, so it cannot serve as the link between the factory and the VPC at all.",
+      "PrivateLink connects a VPC to specific services through interface endpoints; it is not a mechanism for extending an on-premises data center's network into a VPC over a dedicated line.",
+      "Site-to-Site VPN is quick to provision and encrypts traffic, but it still traverses the public internet over IPsec tunnels, so it cannot guarantee the consistent latency and dedicated bandwidth the nightly transfer needs.",
+      "Direct Connect is correct because a dedicated connection with a private virtual interface gives the company its own physical link with predictable, consistent bandwidth and latency to the VPC, bypassing the public internet entirely and fitting a workload that already tolerates the longer provisioning lead time."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 44,
+    "options": [
+      "Use AWS IAM Identity Center to authenticate the mobile application's customers against a corporate directory, then assign each customer a permission set that grants direct access to the S3 bucket.",
+      "Use a Cognito identity pool to handle customer sign-up and sign-in directly, then configure a Cognito user pool to exchange the identity pool's session tokens for temporary IAM credentials scoped to S3.",
+      "Use a single Cognito user pool for both authentication and AWS credential exchange, since user pools issue IAM-scoped temporary credentials directly to authenticated app users without needing a separate identity pool at all.",
+      "Use a Cognito user pool to handle customer sign-up and sign-in, then configure a Cognito identity pool that accepts the user pool's tokens and exchanges them for temporary IAM credentials scoped to the S3 upload permissions."
+    ],
+    "prompt": "A company is building a mobile application that must let customers sign up and sign in with an email address and password, and after authentication the app must obtain temporary AWS credentials so it can upload photos directly to an Amazon S3 bucket. Which combination of Amazon Cognito components should the solutions architect use?",
+    "rationales": [
+      "IAM Identity Center is designed for workforce access to AWS accounts and business applications through a corporate or external directory, not for authenticating a public mobile application's customers, so it is not the appropriate service for this consumer-facing sign-up flow.",
+      "This reverses the roles of the two components: identity pools do not provide sign-up or sign-in functionality, and user pools do not exchange session tokens for AWS credentials. Sign-up and sign-in belong to the user pool, and credential exchange belongs to the identity pool.",
+      "A user pool issues JSON web tokens after authentication, but it does not issue temporary AWS IAM credentials on its own; that exchange is the specific job of an identity pool, which is required to grant the app access to call S3.",
+      "A user pool is a user directory that handles sign-up, sign-in, and issues authentication tokens after a successful login. An identity pool takes those tokens as a trusted identity provider and exchanges them for temporary IAM credentials, which is exactly the pairing needed to authenticate customers and then let the app call S3 directly."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 45,
+    "options": [
+      "AWS WAF with a rule group that inspects requests for SQL injection patterns, attached to the CloudFront distribution or Application Load Balancer.",
+      "Amazon GuardDuty, since it analyzes VPC Flow Logs and DNS query logs to identify and automatically block SQL injection payloads in real time.",
+      "A network ACL rule that denies inbound traffic on port 443 from the source IP addresses most frequently associated with SQL injection attempts.",
+      "AWS Shield Advanced, since it inspects HTTP request bodies for malicious SQL syntax and blocks matching requests before they ever reach the backend application tier servers."
+    ],
+    "prompt": "A retail company's public-facing application has recently been hit by requests containing malicious SQL fragments injected into search form fields, aimed at extracting customer data from the backend database. Which service should the architect place in front of the application to inspect and block these requests?",
+    "rationales": [
+      "AWS WAF evaluates the content of web requests, including query strings and body fields, against rules that detect SQL injection patterns, and can block matching requests at the CloudFront distribution, ALB, or API Gateway layer.",
+      "GuardDuty is a threat-detection service that analyzes logs such as VPC Flow Logs, DNS logs, and CloudTrail events for anomalous account and network activity; it does not inspect HTTP request bodies for injection payloads.",
+      "Blocking specific source IPs at the network ACL layer does not inspect request content, so it cannot detect SQL injection patterns and is easily bypassed by attackers rotating source addresses.",
+      "Shield Advanced focuses on mitigating distributed denial-of-service attacks at the network, transport, and application layers; it does not parse request content for SQL injection signatures the way AWS WAF does."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 46,
+    "options": [
+      "Multi-site active-active, since running full production capacity in both Regions simultaneously is the only strategy AWS recommends when a specific RTO number is defined.",
+      "Pilot light with application servers left fully de-provisioned, since replicating only the database is sufficient to guarantee a 4-hour recovery for the entire application stack.",
+      "Warm standby, since a scaled-down copy of the environment is already running continuously and only needs to be scaled out to full capacity, which is faster than provisioning from scratch.",
+      "Backup and restore, since restoring compute, networking, and application tiers entirely from infrastructure templates and snapshots can typically be completed well within 4 hours for any workload size."
+    ],
+    "prompt": "A retailer's e-commerce platform must be back online within 4 hours of a regional disaster being declared, and the finance team wants to avoid the ongoing cost of running a duplicate production-scale environment. Which DR strategy meets the 4-hour recovery time objective?",
+    "rationales": [
+      "AWS does not prescribe active-active as the only valid strategy for any given RTO number; it is one option among several, and it runs full production capacity continuously in both Regions, which the finance team explicitly wants to avoid.",
+      "Leaving application servers fully de-provisioned means they must still be launched and configured from nothing during failover, which adds meaningful time and is not guaranteed to complete within 4 hours on its own.",
+      "A warm standby environment is already running and only needs to scale its existing tiers up to full capacity, which is faster than provisioning from nothing and fits within a 4-hour recovery window without paying for full duplicate production capacity at all times.",
+      "Provisioning an entire environment from infrastructure templates and snapshots from scratch does not reliably complete within 4 hours as complexity grows, and it risks exceeding the RTO for larger production workloads."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 47,
+    "options": [
+      "Manual DB snapshots taken once daily during a maintenance window, then restored to whichever snapshot is closest in time to the corruption event.",
+      "Automated backups with a retention period of at least one day, which capture transaction logs and enable restore to any second in that window.",
+      "Cross-Region snapshot copies scheduled every six hours to a disaster recovery Region, restoring from whichever copy is most recent.",
+      "A cross-AZ read replica that continuously streams committed transactions for a fast failover target during a regional outage event."
+    ],
+    "prompt": "A company runs a production Amazon RDS for PostgreSQL database and needs to recover to any point in time within the last 24 hours after an accidental data corruption event, with minimal data loss. Which native RDS capability should the team enable to support this recovery pattern?",
+    "rationales": [
+      "Daily manual snapshots only allow restoration to the exact moments the snapshots were taken, so up to a full day of transactions between snapshots would be lost, which does not meet a fine-grained recovery need.",
+      "RDS automated backups capture daily snapshots plus continuous transaction logs, letting the team restore to any specific second within the retention window and minimizing data loss after corruption.",
+      "Cross-Region snapshot copies protect against a Regional disaster and support restoring from the last copied snapshot, but the six-hour interval cannot achieve second-level point-in-time recovery.",
+      "A read replica improves availability and read scaling but replicates corrupted writes just like the primary, so it cannot roll back to a clean point in time before the corruption occurred."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 48,
+    "options": [
+      "AWS Step Functions, using a state machine that defines the sequence of steps, retry behavior, and wait states for the workflow.",
+      "AWS Lambda, using one long-running function that internally calls each of the five steps in sequence within a single invocation.",
+      "Amazon EventBridge, using a single rule that matches shipment events and invokes all five processing steps in parallel.",
+      "Amazon SQS, using a single queue where each processing step reads and re-enqueues the message to advance it to the next step."
+    ],
+    "prompt": "A logistics company is building a shipment-processing workflow with five sequential steps: validate the order, reserve inventory, charge payment, schedule the carrier, and send a confirmation. Some steps can fail and need automatic retries, some require waiting for an external callback before continuing, and the team wants to visualize the state of any given shipment without writing custom state-tracking code. Which AWS service is designed for this use case?",
+    "rationales": [
+      "AWS Step Functions is built for orchestrating multi-step workflows: a state machine models each step, built-in retry and error-handling configuration covers steps that can fail, wait states handle external callbacks, and the console provides visual execution tracking per workflow instance without custom tracking code.",
+      "A single long-running Lambda function is constrained by its maximum execution duration, does not natively support waiting for external callbacks without complex polling, and provides no built-in visualization of which step a given shipment is on.",
+      "EventBridge is well suited to routing events to targets based on rules, but invoking all five steps in parallel from one rule does not preserve the required sequential order, and it offers no built-in per-execution visual state tracking for a multi-step workflow.",
+      "Using a single SQS queue and re-enqueuing messages to represent workflow progress requires the team to build and maintain custom state-tracking logic themselves, and SQS has no native concept of steps, retries per stage, or visual workflow state."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 49,
+    "options": [
+      "Buy a Compute Savings Plan sized to the fleet's average usage, which discounts hourly spend but still bills continuously whether jobs sit queued or not.",
+      "Launch the fleet on Spot Instances spanning several instance types and Availability Zones through an Auto Scaling group using a capacity-optimized allocation strategy for the queue.",
+      "Purchase Standard Reserved Instances for a one-year term, locking the fleet into one fixed instance family and Availability Zone for the entire commitment period regardless of demand.",
+      "Run the fleet On-Demand and configure AWS Budgets to alert the finance team whenever hourly compute spend crosses a forecasted threshold each week."
+    ],
+    "prompt": "A media company runs a batch video-transcoding pipeline that pulls jobs from an SQS queue. Each job checkpoints its progress and can resume cleanly if interrupted, and the whole fleet can sit idle for hours without breaking any SLA. The company wants to minimize compute cost for this fleet without committing to a fixed term or fixed capacity. Which purchasing approach should the fleet use?",
+    "rationales": [
+      "A Compute Savings Plan still obligates the account to pay its committed hourly rate even during the hours the fleet sits idle, which works against a workload that pauses for extended stretches without an SLA to honor.",
+      "Spot Instances are correct here because the checkpointed, interruption-tolerant jobs can absorb reclamation events, and spreading the fleet across instance types and zones with a capacity-optimized strategy minimizes interruption while avoiding any term commitment.",
+      "A one-year Reserved Instance commitment locks in fixed capacity and a fixed location for a workload that is described as intermittently idle for hours, which wastes the reserved capacity and does not match the stated goal of no fixed commitment.",
+      "Running On-Demand with budget alerts only adds visibility into spend after the fact; it does not lower the per-hour rate the fleet already pays, so it fails to minimize cost the way a purchasing option would."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 50,
+    "options": [
+      "Grant full access to all services within the account, since restricting permissions upfront slows down engineers and increases support ticket volume.",
+      "Attach the AdministratorAccess managed policy to every new role initially, then plan to remove unused permissions later once usage patterns become clear.",
+      "Start with no permissions granted, then add only the specific actions and resources each role needs to perform its job, expanding scope only when a real need arises.",
+      "Copy the permissions from an existing senior engineer's role to every new hire, since experienced staff already have the broadest access the team needs."
+    ],
+    "prompt": "When designing IAM policies for a new engineering team, which approach best reflects the principle of least privilege?",
+    "rationales": [
+      "Granting full access to speed up onboarding directly contradicts least privilege and expands the impact of any mistake or compromised credential across the entire account.",
+      "Starting from AdministratorAccess and removing permissions later leaves broad access in place for an unknown period and depends on someone remembering to trim it, which routinely does not happen.",
+      "This is correct because least privilege means starting from zero permissions and adding only what a role demonstrably needs, which keeps the blast radius of a compromised credential as small as possible.",
+      "Copying a senior engineer's broad permission set onto a new hire propagates over-permissioning rather than scoping access to the new role's actual responsibilities."
+    ],
+    "subdomain": "Subdomain 1.1: Design secure access to AWS resources"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 51,
+    "options": [
+      "Create an Amazon RDS read replica of the MySQL instance and point the reporting queries at the replica endpoint.",
+      "Enable Multi-AZ deployment for the RDS instance and route reporting queries to the standby instance during business hours.",
+      "Place Amazon ElastiCache for Redis in front of the RDS instance and cache the results of every reporting query.",
+      "Migrate the database to Amazon DynamoDB and rewrite the reporting queries to use scan operations against the new table."
+    ],
+    "prompt": "A retail company runs a MySQL database on Amazon RDS that backs its order-processing application. Reporting analysts now run large, long-running SQL queries against the same instance, and these queries are slowing down order writes during business hours. A solutions architect must offload the reporting workload without adding application-level caching or changing the database engine. Which action meets this requirement with the least operational effort?",
+    "rationales": [
+      "An RDS read replica uses asynchronous replication to maintain a separate, independently readable copy of the database, so long-running analytical queries can run against the replica endpoint without competing with the primary instance for write resources. This directly separates read-heavy reporting traffic from the order-processing write path with minimal setup.",
+      "The Multi-AZ standby instance exists purely for automatic failover and is not accessible for read traffic in standard RDS Multi-AZ deployments, so queries cannot be routed to it during normal operation. This does not offload reporting load at all.",
+      "A cache in front of RDS speeds up repeated identical reads of small result sets, but large, varied analytical reporting queries generally produce distinct results each time and would still need to hit the source database, so this does not solve the write contention problem.",
+      "Migrating a relational, transactional order-processing schema to DynamoDB and rewriting queries as scans is a major re-architecture effort, and DynamoDB scans are inefficient for ad hoc analytical reporting compared with SQL. This far exceeds the least-effort requirement."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 52,
+    "options": [
+      "Manual scaling through the console to update desired capacity by hand whenever an operator observes elevated CPU utilization on the Auto Scaling group's instances.",
+      "A scheduled scaling action that changes the desired capacity at fixed times of day, which adjusts group size on a calendar basis rather than reacting to live CPU utilization at all.",
+      "A simple scaling policy that adds one instance whenever a single CloudWatch alarm breaches a static CPU threshold, waiting for the cooldown period before it evaluates again.",
+      "A target tracking scaling policy set to a 50 percent average CPU utilization target, which automatically manages the CloudWatch alarms and adjusts capacity to hold that target."
+    ],
+    "prompt": "An application behind an Application Load Balancer experiences unpredictable traffic spikes. The team wants the Auto Scaling group to automatically add or remove instances so that average CPU utilization across the group stays close to 50 percent, without manually defining CloudWatch alarm thresholds. Which Auto Scaling configuration should they use?",
+    "rationales": [
+      "Manual scaling requires an operator to observe metrics and adjust capacity by hand, which does not meet the requirement for the group to automatically respond to changing CPU utilization.",
+      "Scheduled scaling changes capacity at predetermined times and does not respond to actual CPU utilization, so it cannot hold a live utilization target during unpredictable spikes.",
+      "Simple scaling reacts to a single alarm breach and then waits out a cooldown period before taking another action, which requires manually defining thresholds rather than automatically tracking a target value.",
+      "Target tracking scaling lets you specify a target metric value, such as 50 percent average CPU utilization, and Auto Scaling creates and manages the underlying CloudWatch alarms and scaling adjustments automatically to maintain it."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 53,
+    "options": [
+      "AWS Systems Manager Parameter Store, which stores plain and encrypted string parameters but has no built-in database credential rotation capability.",
+      "AWS Secrets Manager, which offers native rotation templates for Amazon RDS that create and apply new database credentials on a defined rotation schedule.",
+      "AWS Key Management Service, which manages cryptographic keys used for encryption operations rather than storing or rotating literal credential values.",
+      "AWS Identity and Access Management, which manages users, roles, and permission policies rather than storing or rotating database usernames and passwords."
+    ],
+    "prompt": "Which AWS service is purpose-built to store database credentials and automatically rotate them on a schedule using built-in integration with Amazon RDS, without requiring the application team to write custom rotation logic?",
+    "rationales": [
+      "Parameter Store can hold secret values as SecureString parameters, but it does not include native automatic rotation integration with RDS the way Secrets Manager does, so the team would need to build that rotation logic themselves. It does not meet the built-in rotation requirement.",
+      "Secrets Manager includes prebuilt Lambda rotation templates for RDS and other supported databases, letting it automatically update the stored secret and the database user's password on a schedule without custom rotation code. This is the service designed specifically for this workflow.",
+      "KMS manages encryption keys used to protect data, and it can encrypt secrets stored elsewhere, but it does not store or rotate application-level credentials such as database usernames and passwords. It solves key management, not credential storage.",
+      "IAM governs access to AWS resources through users, roles, and policies, and it has no mechanism for storing or rotating database login credentials. Database authentication credentials fall outside what IAM is designed to manage."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 54,
+    "options": [
+      "Deploy a NAT gateway in the public subnet of each Availability Zone and route each zone's own private route table to that zone's NAT gateway",
+      "Deploy one NAT gateway in a single Availability Zone and point the private route tables in both zones at that shared NAT gateway to route all outbound traffic",
+      "Attach an internet gateway directly to the private subnets and rely on default security group rules to block all inbound connections from the internet",
+      "Assign a public Elastic IP address to each application server and configure host-based firewall rules to drop any unsolicited inbound connection attempts"
+    ],
+    "prompt": "Application servers running in private subnets across two Availability Zones need to download OS patches from the internet, but nothing on the internet should be able to initiate a connection to them. The solution must not create a single point of failure across zones. What should a solutions architect implement?",
+    "rationales": [
+      "This is correct because a NAT gateway per Availability Zone, referenced only by that zone's own private route table, gives outbound-only internet access while keeping each zone's egress path independent so one zone's NAT failure does not take down the other.",
+      "A single shared NAT gateway becomes a single point of failure and a cross-Availability-Zone dependency: if that zone or the NAT gateway itself has an outage, the private subnets in the other zone lose outbound connectivity too.",
+      "An internet gateway attached to a subnet makes that subnet public by definition and enables direct inbound reachability from the internet, which violates the requirement that nothing external can initiate connections.",
+      "Giving each server a public IP address exposes it directly to internet-originated connection attempts, and relying solely on host firewalls to compensate is a weaker and riskier substitute for keeping the servers in a private subnet."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 55,
+    "options": [
+      "AWS Global Accelerator, since anycast IP addresses route inspection traffic over the AWS global network to whichever appliance in the fleet is currently closest and healthiest.",
+      "A Network Load Balancer, since transport-layer balancing across static IP addresses is the standard way to front a fleet of inline packet-inspection appliances at high throughput levels today.",
+      "An Application Load Balancer, since content-based routing at the HTTP layer lets the appliance fleet inspect and forward encrypted traffic without decrypting it first.",
+      "A Gateway Load Balancer, since it distributes traffic to the appliance fleet using GENEVE encapsulation and returns inspected packets to their original flow through a single VPC endpoint."
+    ],
+    "prompt": "A security team wants to insert a fleet of third-party intrusion-detection virtual appliances transparently in the path of VPC traffic, so that packets are inspected and then forwarded on to their original destination without the appliances terminating connections. Which service should sit in front of that appliance fleet?",
+    "rationales": [
+      "This service accelerates traffic to application endpoints over the AWS global network using anycast IPs, but it is not a mechanism for inserting inline packet-inspection appliances into a traffic path.",
+      "Transport-layer balancing can front many kinds of TCP fleets, but it does not provide the GENEVE-based bump-in-the-wire forwarding that transparently returns inspected packets to their original destination.",
+      "Application-layer balancing routes based on decrypted HTTP content and is not designed to transparently pass arbitrary inspected traffic back to its original flow, which this use case requires.",
+      "This balancer type is purpose-built for exactly this pattern: it distributes flows to a scalable fleet of virtual appliances using GENEVE encapsulation and returns traffic to its original destination after inspection."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 56,
+    "options": [
+      "Proactively request a service quota increase for EC2 vCPUs and any other constrained resources in the secondary Region so full failover capacity is available before it is needed.",
+      "Reduce the production Region's service quota to match the secondary Region's current quota, so both Regions stay within identical limits during normal operation.",
+      "Configure AWS Auto Scaling to automatically request quota increases from AWS Support the moment a scaling activity is blocked by an insufficient service quota.",
+      "Switch the standby environment to use Spot Instances exclusively, since Spot Instance capacity is not subject to the same account-level service quotas as On-Demand Instance capacity in that Region."
+    ],
+    "prompt": "A company maintains a warm standby environment in a secondary Region sized at 10% of production capacity. During a failover drill, scaling the standby environment up to full production capacity fails because the account's EC2 vCPU service quota in that Region is too low. What should the architect do to prevent this during a real disaster?",
+    "rationales": [
+      "Service quota increases must be requested and approved ahead of time; requesting the needed vCPU and related quotas for the secondary Region before a disaster ensures the standby environment can actually scale to full capacity when failover is triggered.",
+      "Lowering the production Region's quota does not raise the secondary Region's quota and would instead risk constraining the primary environment, which does not solve the standby capacity problem at all.",
+      "There is no built-in mechanism for Auto Scaling to automatically request and receive a quota increase from AWS Support in real time during a scaling event, so this cannot be relied on during an active disaster.",
+      "Spot Instances are still governed by their own vCPU-based service quotas in a Region, so switching purchase options does not remove the risk of hitting a quota limit during a large scale-out."
+    ],
+    "subdomain": "Subdomain 2.2: Design highly available and/or fault-tolerant architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 57,
+    "options": [
+      "An Application Load Balancer with listener rules that route paths directly to the Lambda functions and container backend target groups.",
+      "Amazon CloudFront configured with multiple origins so that each backend microservice is reachable through a distinct cache behavior path.",
+      "A fleet of EC2 instances running an open-source reverse proxy that developers configure manually for throttling and key validation.",
+      "Amazon API Gateway, configured with usage plans, API keys, and REST API resources that integrate with the Lambda and container backends."
+    ],
+    "prompt": "A company is exposing a set of backend microservices as a public REST API. Requirements include request throttling per client, request/response transformation, API key management for third-party developers, and integration with AWS Lambda and container-based backends without provisioning any API-layer servers. Which AWS service should the architect select as the front door for this API?",
+    "rationales": [
+      "An Application Load Balancer can route HTTP paths to Lambda and container targets, but it has no concept of API keys, usage plans, or per-client throttling, and it lacks built-in request/response transformation, so it does not satisfy the developer-facing API management requirements.",
+      "CloudFront is an edge content delivery network for caching and accelerating content close to users; it can front multiple origins but does not provide API key issuance, usage-plan throttling, or payload transformation, which are core API management needs here.",
+      "Self-managing a proxy fleet on EC2 to reimplement throttling and key validation requires provisioning, patching, and scaling servers, which directly contradicts the requirement to avoid running API-layer infrastructure.",
+      "Amazon API Gateway is the purpose-built managed service for creating REST APIs: it provides usage plans and API keys for per-client throttling, built-in request and response transformation via mapping templates, and native integrations with Lambda and container backends, all without managing servers."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 58,
+    "options": [
+      "Product images in Amazon EBS as block storage, and the shared application mount on Amazon S3 as object storage mounted directly by each instance's operating system.",
+      "Product images in Amazon EFS as file storage, and the shared application mount on Amazon EBS as block storage attached simultaneously to every instance.",
+      "Product images in Amazon S3 as object storage, and the shared application mount on Amazon EBS as block storage shared concurrently across all instances.",
+      "Product images in Amazon S3 as object storage, and the shared application mount on Amazon EFS as file storage accessible from multiple instances at once."
+    ],
+    "prompt": "An e-commerce platform stores product images, application binaries deployed to EC2 instances via a shared mount used by multiple instances concurrently, and transaction logs for a relational database engine. Which storage type pairing correctly matches product images and the shared application mount to their appropriate AWS storage service?",
+    "rationales": [
+      "EBS volumes attach to a single instance at a time in nearly all cases and are not object storage, and S3 does not natively mount as a POSIX file system for concurrent instance access, so this pairing inverts both storage types incorrectly.",
+      "EFS is file storage rather than the best fit for storing large volumes of individual product image objects served over the web, and a standard EBS volume cannot be attached to multiple instances simultaneously for shared read/write access.",
+      "S3 correctly fits the images, but a standard EBS volume is designed to attach to a single EC2 instance and cannot be shared concurrently across an entire fleet the way the shared mount requires.",
+      "S3 is object storage well suited to storing discrete files like product images accessed over HTTP, and EFS is a file system built for concurrent, shared read/write access from many EC2 instances at once, which matches both requirements correctly."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 59,
+    "options": [
+      "Switch the DynamoDB table's capacity mode from on-demand to provisioned and raise the provisioned read capacity units to reduce the per-request latency the table returns.",
+      "Deploy an Amazon ElastiCache for Memcached cluster and rewrite the entire data access layer to check the cache first before falling back to a DynamoDB query on every single cache miss.",
+      "Enable DynamoDB Streams on the table and have a downstream Lambda function precompute responses so future reads are served from the function instead of the table.",
+      "Add Amazon DynamoDB Accelerator (DAX) in front of the table, which provides a managed, DynamoDB API-compatible cache that handles invalidation and cluster management automatically."
+    ],
+    "prompt": "An application reads the same set of frequently accessed items from an Amazon DynamoDB table millions of times per day. Read latency to DynamoDB is already in the single-digit millisecond range, but the company wants to reduce it further into the microsecond range without rewriting the data access layer or managing a separate caching cluster's invalidation logic. What should the solutions architect recommend?",
+    "rationales": [
+      "Raising provisioned read capacity units increases the throughput DynamoDB can sustain, but it does not change the underlying single-digit-millisecond latency characteristic of a direct DynamoDB read. It cannot get latency down into the microsecond range on its own.",
+      "ElastiCache for Memcached can reduce latency, but it requires rewriting the application's data access code to check the cache and manually manage invalidation logic, which the company explicitly wants to avoid. This adds engineering effort DAX does not require.",
+      "DynamoDB Streams captures item-level changes for downstream processing such as triggers, not for serving low-latency reads back to the application. Building a separate precomputation pipeline is a significant custom engineering effort compared to enabling a managed cache.",
+      "DAX is a managed, in-memory cache built specifically for DynamoDB that speaks the same API, so the data access layer needs no rewrite, and it handles cache population and invalidation internally. This delivers microsecond read latency for frequently accessed items without operational overhead."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 60,
+    "options": [
+      "An Application Load Balancer listener with host-based routing rules that match the Host header and forward it to the matching tenant's target group",
+      "A separate Auto Scaling group per tenant with no load balancer, relying on Route 53 weighted records to split traffic evenly between the two fleets",
+      "An Application Load Balancer with one target group and a Lambda function invoked per request to manually redirect traffic based on the domain name",
+      "A Network Load Balancer listener bound to a single port that forwards every incoming connection to one shared target group holding both tenants' instances"
+    ],
+    "prompt": "A SaaS company hosts separate customer-facing web applications at tenant-a.example.com and tenant-b.example.com, both served by identical fleets of EC2 instances behind the same load balancer. Traffic for each domain must be routed to that tenant's own target group without deploying a separate load balancer per customer. What should the architect configure?",
+    "rationales": [
+      "This is correct because an Application Load Balancer can inspect the HTTP Host header and apply host-based listener rules, forwarding requests for each domain to that tenant's own dedicated target group from a single load balancer.",
+      "Removing the load balancer and relying on weighted Route 53 records splits traffic by a fixed weight, not by which tenant domain was requested, so it does not guarantee each tenant only reaches its own fleet.",
+      "Adding a Lambda function to manually redirect every request duplicates work the Application Load Balancer's built-in host-based routing already performs natively, adding latency and operational overhead for no benefit.",
+      "A Network Load Balancer routes at the connection level and cannot read the HTTP Host header, so it cannot separate tenant-a and tenant-b traffic into different target groups on its own."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures"
+  }
+]

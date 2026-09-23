@@ -1,0 +1,401 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "A separate Auto Scaling group per tenant with no load balancer, relying on Route 53 weighted records to split traffic evenly between the two fleets",
+      "An Application Load Balancer with one target group and a Lambda function invoked per request to manually redirect traffic based on the domain name",
+      "A Network Load Balancer listener bound to a single port that forwards every incoming connection to one shared target group holding both tenants' instances",
+      "An Application Load Balancer listener with host-based routing rules that match the Host header and forward it to the matching tenant's target group"
+    ],
+    "prompt": "A SaaS company hosts separate customer-facing web applications at tenant-a.example.com and tenant-b.example.com, both served by identical fleets of EC2 instances behind the same load balancer. Traffic for each domain must be routed to that tenant's own target group without deploying a separate load balancer per customer. What should the architect configure?",
+    "rationales": [
+      "Removing the load balancer and relying on weighted Route 53 records splits traffic by a fixed weight, not by which tenant domain was requested, so it does not guarantee each tenant only reaches its own fleet.",
+      "Adding a Lambda function to manually redirect every request duplicates work the Application Load Balancer's built-in host-based routing already performs natively, adding latency and operational overhead for no benefit.",
+      "A Network Load Balancer routes at the connection level and cannot read the HTTP Host header, so it cannot separate tenant-a and tenant-b traffic into different target groups on its own.",
+      "This is correct because an Application Load Balancer can inspect the HTTP Host header and apply host-based listener rules, forwarding requests for each domain to that tenant's own dedicated target group from a single load balancer."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 2,
+    "options": [
+      "A Network Load Balancer requires every target to be registered by instance ID, while an Application Load Balancer can only register targets using their private IP address.",
+      "Both load balancer types read the HTTP host header to select a target group, differing only in that the Network Load Balancer also terminates TLS at the load balancer.",
+      "A Network Load Balancer picks a target using a flow hash of the protocol and source/destination, while an Application Load Balancer evaluates listener rules against the request.",
+      "A Network Load Balancer parses the HTTP request line and headers to choose a target, while an Application Load Balancer relies purely on a hash of the TCP source and destination ports."
+    ],
+    "prompt": "A solutions architect is comparing Elastic Load Balancing options for a new workload and needs to explain how a Network Load Balancer selects a target for an incoming TCP connection, in contrast to how an Application Load Balancer makes its routing decision. Which statement correctly describes this difference?",
+    "rationales": [
+      "Both load balancer types support registering targets by instance ID, IP address, or Lambda function depending on the target type configured, so this restriction on registration methods for each type does not reflect how target groups actually work.",
+      "A Network Load Balancer does not parse HTTP host headers at all, since it operates below the application layer, so this description of shared host-header routing behavior between the two types is incorrect.",
+      "This is correct: a Network Load Balancer works at the transport layer and uses a flow hash based on protocol, source IP and port, and destination IP and port to pin a connection to one target for its lifetime, while an Application Load Balancer works at the application layer and evaluates listener rules, such as path or host conditions, against the actual HTTP request.",
+      "This reverses the two load balancers' capabilities: a Network Load Balancer has no visibility into HTTP request content, and an Application Load Balancer does far more than hash TCP ports since it evaluates full listener rules against the request."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 3,
+    "options": [
+      "A Network Load Balancer, which operates at the connection level and provides a static IP address per Availability Zone while preserving client IPs",
+      "A Gateway Load Balancer, which is designed to front third-party HTTP proxy appliances and distributes web traffic across those appliances transparently",
+      "A Classic Load Balancer, which supports both TCP and HTTP protocols on the same listener and automatically assigns a static IP to every zone",
+      "An Application Load Balancer, which operates at the HTTP layer and can inspect the custom TCP protocol's headers to make per-request routing decisions"
+    ],
+    "prompt": "A financial trading platform terminates a custom TCP protocol on port 8443 and needs the load balancer to preserve client source IP addresses, sustain millions of requests per second with sub-millisecond added latency, and expose a fixed IP address per Availability Zone for allow-listing by partner firewalls. Which load balancer type should be used?",
+    "rationales": [
+      "This is correct because a Network Load Balancer works at the transport layer, handling extreme throughput with minimal added latency, preserving the original client IP address, and supporting a static IP address per Availability Zone that partners can allow-list.",
+      "A Gateway Load Balancer is purpose-built to insert and scale third-party network appliances such as firewalls inline with traffic, not to terminate a custom application protocol directly for client-facing trading connections.",
+      "The Classic Load Balancer is a legacy load balancer that AWS does not recommend for new workloads, and it does not offer the static per-Availability-Zone IP addresses or the ultra-low latency this custom TCP workload requires.",
+      "An Application Load Balancer operates at the HTTP layer and parses HTTP requests to route them, so it cannot inspect or route an arbitrary custom TCP protocol that is not HTTP-formatted traffic."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "Create a gateway VPC endpoint for Amazon S3 and add a route to it in the private subnet's route table so S3 API calls stay on the AWS network.",
+      "Assign each instance an Elastic IP address and attach an internet gateway to the VPC so the instances can reach the public S3 API endpoint directly.",
+      "Attach a NAT gateway in a public subnet and update the private route table to send 0.0.0.0/0 traffic through it so instances can reach the public S3 endpoint.",
+      "Create a Site-to-Site VPN connection between the VPC and the on-premises data center and route S3 API traffic out through the customer gateway device."
+    ],
+    "prompt": "An application running in private subnets of a VPC needs to call the Amazon S3 API to read configuration objects. Security policy prohibits the instances from having public IP addresses or routing any traffic through an internet gateway or NAT device, but the calls must still reach the S3 API over AWS's private network. Which solution meets this requirement?",
+    "rationales": [
+      "A gateway VPC endpoint for S3 is correct because it adds a prefix-list route that keeps S3 API traffic entirely on the AWS private network, reaching the service without an internet gateway, NAT device, or public IP address on the instances.",
+      "Assigning Elastic IP addresses and attaching an internet gateway directly contradicts the stated policy against public IP addresses and internet gateway routing for these instances.",
+      "A NAT gateway still sends traffic out toward the internet-routable S3 endpoint through an internet gateway, which violates the requirement to avoid internet gateways and NAT devices even though the instances themselves stay private.",
+      "A Site-to-Site VPN connects the VPC to an on-premises network over IPsec tunnels and has no role in reaching the AWS-hosted S3 API, so it does not provide a path to the service at all."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 5,
+    "options": [
+      "An internet gateway attached to the private subnet, paired with a security group rule that only permits outbound traffic to Amazon S3's IP ranges",
+      "An AWS Direct Connect connection from the VPC to the nearest AWS Region, used exclusively to reach the regional Amazon S3 service endpoint",
+      "A gateway VPC endpoint for Amazon S3, with a route added to the private subnet's route table that sends S3-bound traffic through the endpoint",
+      "A NAT gateway deployed in the private subnet itself, configured with a route table entry that forwards all outbound traffic to Amazon S3"
+    ],
+    "prompt": "Application servers in a private subnet with no internet gateway or NAT gateway need to read and write objects in Amazon S3 frequently, and the company wants to avoid both NAT data processing charges and any path that leaves the AWS network. What should the architect configure?",
+    "rationales": [
+      "Attaching an internet gateway to the subnet would make it public by definition and route traffic over the internet rather than AWS's private backbone, contradicting the requirement to stay off the internet entirely.",
+      "Direct Connect provisions a dedicated network connection from an on-premises location into AWS and is unrelated to how resources already inside a VPC reach S3, so it does not apply to this same-Region, same-VPC scenario.",
+      "This is correct because a gateway VPC endpoint for S3 adds a route table entry that sends traffic to S3 over AWS's private network at no per-gigabyte NAT processing charge, without requiring internet access from the subnet.",
+      "A NAT gateway must sit in a subnet with a route to an internet gateway to function, and it still bills for data processed, which is exactly the per-gigabyte cost this scenario is trying to avoid."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 6,
+    "options": [
+      "Amazon CloudFront configured with a custom origin pointing at the on-premises file server, caching CAD files closer to AWS Regions",
+      "AWS Transit Gateway configured with a single VPN attachment, aggregating all data center traffic through one encrypted internet tunnel",
+      "AWS Site-to-Site VPN with an accelerated endpoint, which routes its IPsec tunnels through AWS Global Accelerator to reduce internet variability",
+      "AWS Direct Connect, which establishes a dedicated private connection from the data center into AWS with consistent bandwidth and latency"
+    ],
+    "prompt": "A manufacturing company transfers large CAD files between its data center and AWS every day and has found that performance over its existing internet-based VPN connection is inconsistent and too slow for the file sizes involved. The company needs a private, high-bandwidth connection with predictable throughput and latency that does not traverse the public internet. Which service should it provision?",
+    "rationales": [
+      "CloudFront caches content at edge locations for content delivery to end users and is not designed to speed up bulk, one-off transfers of large working files from a data center into AWS storage.",
+      "Routing everything through a Transit Gateway VPN attachment still relies on an internet-based IPsec tunnel underneath, which keeps the same throughput and latency variability the company is trying to eliminate.",
+      "An accelerated Site-to-Site VPN still tunnels IPsec traffic over the public internet for at least part of the path and remains subject to more variability than a dedicated private connection, so it does not match the consistency requirement.",
+      "This is correct because Direct Connect provides a dedicated, private physical network connection between on-premises infrastructure and AWS, bypassing the public internet entirely and delivering the consistent bandwidth and latency this scenario requires."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 7,
+    "options": [
+      "Publish the metering API as a VPC endpoint service behind a Network Load Balancer, so customers connect through AWS PrivateLink interface endpoints",
+      "Attach an AWS Transit Gateway to the vendor's VPC and every customer VPC, and rely on Transit Gateway route tables to isolate each customer's traffic",
+      "Establish a VPC peering connection between the vendor's VPC and every customer VPC, then restrict access using security group rules on the API instances",
+      "Configure AWS Site-to-Site VPN tunnels from the vendor's VPC to each customer VPC over the public internet, encrypting traffic with IPsec end to end"
+    ],
+    "prompt": "An independent software vendor runs a metering API in its own VPC and wants hundreds of customer VPCs, some belonging to other AWS accounts, to reach that API privately over AWS's network. The vendor does not want to manage IP routing or CIDR overlap with every customer, and customers must not gain network-level access to anything else inside the vendor's VPC. Which approach fits best?",
+    "rationales": [
+      "This is correct because AWS PrivateLink lets the vendor expose only the metering API through a VPC endpoint service, and each customer connects through an interface endpoint in their own VPC without any CIDR coordination or network-level reach into the rest of the vendor's VPC.",
+      "Transit Gateway is built for hub-and-spoke connectivity between many VPCs that need routed network reachability, which is more than this scenario needs and still requires active CIDR and route table planning across every attached VPC.",
+      "VPC peering connects the full address spaces of both VPCs, requires non-overlapping CIDR ranges with every customer, and depends on security groups alone to prevent broader network access, which does not scale cleanly to hundreds of accounts.",
+      "Site-to-Site VPN tunnels over the internet add per-customer configuration overhead and still route at the network layer, exposing more of the topology than the single private API endpoint this scenario calls for."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 8,
+    "options": [
+      "CloudFront encrypts data in transit between viewers and the origin but forwards every request to S3 without any caching behavior",
+      "CloudFront moves the S3 bucket's underlying storage to the edge location closest to each viewer, eliminating the need for an origin bucket entirely",
+      "CloudFront load-balances requests across multiple S3 buckets in different Regions and rewrites the origin path on every single request",
+      "CloudFront caches copies of the objects at edge locations near viewers, so repeat requests are served from a nearby cache instead of the origin"
+    ],
+    "prompt": "Which statement correctly describes how Amazon CloudFront improves the performance of a public website whose static assets are stored in Amazon S3?",
+    "rationales": [
+      "CloudFront does provide HTTPS encryption between viewers and edge locations, but its core performance benefit comes specifically from caching objects at the edge, not from forwarding every request straight through to the origin.",
+      "CloudFront never relocates or replaces the origin bucket's storage; the S3 bucket remains the single source of truth, and CloudFront only stores temporary cached copies of objects at edge locations.",
+      "CloudFront is not a multi-bucket load balancer that rewrites origin paths per request; a distribution is configured with one or more defined origins and serves cached content from edge locations instead.",
+      "This is correct because CloudFront distributes cached copies of origin objects across globally distributed edge locations, so a viewer's request for previously fetched content is served from the nearby cache rather than crossing the network back to the S3 origin."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "Create exactly three /22 subnets, one per Availability Zone, with public and private resources sharing the same route table and CIDR range within each zone",
+      "Carve the VPC into multiple /24 subnets, allocate public and private /24 subnets per zone, and leave unused blocks unassigned for future tiers",
+      "Split the VPC into two /21 subnets, one for all public-facing resources and one for all private resources, with no per-Availability-Zone separation",
+      "Create a single /20 subnet spanning all three Availability Zones so every instance draws from one shared address pool regardless of tier or zone"
+    ],
+    "prompt": "A company is designing a new VPC with a /20 CIDR block for a three-tier application (web, application, and database) that must scale across three Availability Zones and leave headroom for future tiers. Which subnet design best meets this requirement?",
+    "rationales": [
+      "A single /22 per Availability Zone still leaves public and private resources on the same CIDR range and route table, which prevents applying different route tables or NACLs to web versus database tiers within a zone.",
+      "This is correct because splitting the /20 into multiple /24 subnets per Availability Zone gives each tier its own routable block with distinct route tables, and reserving unused /24 blocks leaves headroom to add tiers or Availability Zones later without renumbering.",
+      "Collapsing every tier's resources into two subnets with no per-Availability-Zone split removes the isolation needed for independent route tables and health checks per zone, undermining multi-AZ resilience.",
+      "A subnet in a VPC maps to exactly one Availability Zone, so a single /20 subnet cannot span three zones at all, which makes this design technically impossible to deploy as described."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Deploy one Network Load Balancer with a separate listener port for each service and instruct clients to append the correct port to every request URL",
+      "Deploy one Application Load Balancer with a single target group containing every service's instances and let each instance inspect the path itself",
+      "Deploy one Application Load Balancer with a listener rule per path prefix, forwarding each rule to its own target group with a dedicated health check",
+      "Deploy three separate Classic Load Balancers, one per service, and place a Route 53 alias record in front of all three pointing to the same domain name"
+    ],
+    "prompt": "A company is splitting a monolithic web application into services for /orders, /inventory, and /accounts, each running on its own Auto Scaling group behind a single public entry point. Requests must be routed to the correct service's target group based on the URL path, and each service needs independent health checks. Which load balancer configuration meets this requirement?",
+    "rationales": [
+      "A Network Load Balancer operates at the connection level and does not inspect HTTP paths, so routing by path would require clients to know and append service-specific ports, which breaks a single clean public entry point.",
+      "Placing every service's instances in one target group loses per-service health checks and forces application code to do routing that the load balancer's listener rules are meant to handle, adding unnecessary complexity.",
+      "This is correct because an Application Load Balancer evaluates listener rules with path conditions and forwards matching requests to the target group configured for that rule, and each target group carries its own independent health check.",
+      "Classic Load Balancers cannot route on URL path, and stitching three of them together behind one domain name does not give a single load balancer entry point with centralized path-based routing rules."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 11,
+    "options": [
+      "Publish a Route 53 latency-based record for each Region and rely on client DNS caching to redirect players during a regional outage",
+      "Attach an Elastic IP address to a single EC2 instance in the primary Region and scale that instance vertically as player counts grow",
+      "Front the fleet with Amazon CloudFront and configure a custom origin pointing at the game servers behind a Network Load Balancer deployed in each Region",
+      "Front the fleet with AWS Global Accelerator using its static anycast IPs, which route over the AWS backbone to the nearest healthy endpoint"
+    ],
+    "prompt": "A studio runs a multiplayer game that exchanges fast UDP state updates with players worldwide. Client devices hardcode the server IP addresses in firmware, so the endpoint must not change, and traffic should always take the fastest healthy path across AWS Regions during a regional failure. Which approach meets these requirements?",
+    "rationales": [
+      "DNS-based latency routing depends on resolvers and clients respecting TTLs, and cached records on devices can keep sending traffic to an impaired Region long after failover, which conflicts with hardcoded IPs that never re-resolve.",
+      "A single instance with one Elastic IP is a single point of failure with no cross-Region failover, and vertical scaling has a hard ceiling that cannot absorb global multiplayer growth.",
+      "CloudFront is an HTTP/HTTPS content delivery service built around caching and edge distributions, not a fit for raw UDP game-state traffic, and it does not provide the fixed low-level IP addresses this scenario needs.",
+      "This is correct because Global Accelerator issues fixed anycast IP addresses that never change and continuously steers traffic over the AWS global network to the closest healthy Regional endpoint, which suits UDP game traffic and hardcoded client IPs."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Deploy AWS Global Accelerator with static anycast IP addresses that route TCP traffic to the nearest healthy regional endpoint without caching any objects.",
+      "Provision a Direct Connect connection from the company's office to the VPC so internal engineering traffic reaches AWS over a dedicated fiber link.",
+      "Deploy a CloudFront distribution with the S3 bucket as its origin so edge locations near each viewer serve cached copies of the thumbnails and assets.",
+      "Configure Route 53 latency-based routing so each viewer's DNS query resolves to the Region measured as lowest latency, without caching content anywhere."
+    ],
+    "prompt": "A media startup serves video thumbnails and static UI assets from an S3 bucket in us-east-1 to a worldwide audience, and users far from that Region report slow page loads. The team wants a managed layer that caches copies of these objects close to each viewer and integrates directly with the existing S3 bucket as its origin. Which service should sit in front of the bucket to meet this requirement?",
+    "rationales": [
+      "AWS Global Accelerator improves routing to the nearest healthy Region using anycast IPs, but it proxies traffic to compute or load balancer endpoints rather than caching static objects, so it does not solve the latency problem for cached assets the way an edge cache does.",
+      "Direct Connect provides a dedicated private link between an on-premises network and AWS, which is unrelated to speeding up delivery of publicly served static assets to end users scattered around the globe.",
+      "Amazon CloudFront is correct here because it caches origin content, including S3-hosted static assets, at edge locations worldwide, so repeat requests are served from a nearby point of presence instead of crossing the internet back to us-east-1.",
+      "Route 53 latency-based routing only changes which Region a DNS query resolves to; it does not cache or replicate the objects themselves, so viewers still fetch every object from the single origin Region."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 13,
+    "options": [
+      "Add a private virtual interface with an IPsec VPN running over the Direct Connect connection for encryption, and configure a separate Site-to-Site VPN over the internet as a failover path",
+      "Terminate TLS at the on-premises router before traffic enters the Direct Connect connection, and configure AWS Global Accelerator as the automatic failover path for the link",
+      "Enable Amazon S3 server-side encryption on all objects transferred over the Direct Connect connection, and provision a second identical Direct Connect connection in the same location",
+      "Rely on the physical isolation of the dedicated Direct Connect line as sufficient protection, and configure BGP route propagation to automatically reroute through Amazon CloudFront during an outage"
+    ],
+    "prompt": "A company has provisioned a single AWS Direct Connect connection between its data center and a VPC to carry sensitive traffic. Direct Connect traffic is not encrypted by default, and the company also needs resilient connectivity that keeps working if the Direct Connect connection itself fails. Which combination of actions addresses both requirements?",
+    "rationales": [
+      "This is correct because layering an IPsec VPN over the Direct Connect private virtual interface encrypts the sensitive traffic in transit, and a separate internet-based Site-to-Site VPN provides an independent failover path if the Direct Connect connection goes down.",
+      "Terminating TLS purely on-premises does not protect traffic across the Direct Connect link end to end into the VPC, and Global Accelerator directs traffic to application endpoints rather than serving as a failover path for a private network connection.",
+      "S3 server-side encryption protects data at rest in the bucket and does nothing to encrypt traffic while it is traveling across the Direct Connect link, and a second connection in the same location does not add encryption either.",
+      "Physical isolation of the circuit does not equal encryption of the data on it, and CloudFront is a content delivery service for caching HTTP content, not a mechanism for rerouting private network traffic during a Direct Connect outage."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "Put every tier in a private subnet with no internet gateway or NAT gateway anywhere in the VPC, and reach the payment API over a Site-to-Site VPN connection.",
+      "Put all three tiers in one public subnet routed to an internet gateway, and rely on security group rules alone to block inbound access to the internal tiers.",
+      "Put the web tier in a private subnet behind a NAT gateway, and put the application and database tiers in public subnets routed to an internet gateway.",
+      "Put the web tier in public subnets routed to an internet gateway, and put the application and database tiers in private subnets routed through a NAT gateway."
+    ],
+    "prompt": "A solutions architect is designing a new three-tier VPC for a web application: internet-facing web servers, internal application servers, and a database. The web tier must be reachable from the internet, the application and database tiers must never receive inbound traffic from the internet, and the application tier still needs outbound internet access to call a third-party payment API. How should the architect lay out the subnets and routing?",
+    "rationales": [
+      "With no internet gateway or NAT gateway anywhere, the application tier has no route to a public endpoint like a third-party payment API, and a Site-to-Site VPN only reaches the specific on-premises network on its other end, not the public internet.",
+      "Placing every tier in one public subnet exposes the application and database instances to direct internet routing at the network layer, and depending on security groups alone as the only control leaves no defense-in-depth against a misconfigured rule.",
+      "This layout is inverted: it exposes the application and database tiers to inbound internet routing while denying the web tier the direct reachability the internet-facing role requires.",
+      "Public subnets for the web tier route to an internet gateway so it stays reachable from clients, while private subnets for the application and database tiers route outbound traffic through a NAT gateway, giving the application tier internet access for the payment API without ever accepting inbound connections."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "Set up AWS PrivateLink with an interface endpoint so the factory network reaches the VPC's private IP addresses through the endpoint service.",
+      "Configure an AWS Site-to-Site VPN connection over the existing internet uplink, since IPsec tunnels can be established within minutes with no new hardware.",
+      "Provision an AWS Direct Connect dedicated connection with a private virtual interface for consistent bandwidth outside the public internet.",
+      "Create a VPC peering connection between the factory's network and the VPC so traffic routes directly without touching any gateway device."
+    ],
+    "prompt": "A manufacturing company is moving a data warehouse workload to AWS and needs to transfer tens of terabytes nightly between its factory data center and a VPC, with consistent low latency and dedicated bandwidth that does not compete with the company's regular internet traffic. The company can tolerate a multi-week lead time for provisioning and wants to avoid the variable latency of a connection routed over the public internet. Which connectivity option best fits these requirements?",
+    "rationales": [
+      "PrivateLink connects a VPC to specific services through interface endpoints; it is not a mechanism for extending an on-premises data center's network into a VPC over a dedicated line.",
+      "Site-to-Site VPN is quick to provision and encrypts traffic, but it still traverses the public internet over IPsec tunnels, so it cannot guarantee the consistent latency and dedicated bandwidth the nightly transfer needs.",
+      "Direct Connect is correct because a dedicated connection with a private virtual interface gives the company its own physical link with predictable, consistent bandwidth and latency to the VPC, bypassing the public internet entirely and fitting a workload that already tolerates the longer provisioning lead time.",
+      "VPC peering connects two VPCs to each other using private IP addressing; it has no mechanism for connecting an on-premises data center, so it cannot serve as the link between the factory and the VPC at all."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "A gateway endpoint creates an elastic network interface with a private IP address in each subnet, while an interface endpoint only modifies the VPC's route tables to add a prefix list.",
+      "Both endpoint types create elastic network interfaces billed per hour, differing only in that the gateway endpoint additionally requires a Direct Connect connection to function.",
+      "A gateway endpoint adds a route table entry and supports only S3 and DynamoDB, while an interface endpoint creates a network interface with a private IP for other services.",
+      "A gateway endpoint and an interface endpoint are two marketing names for the same underlying resource, and AWS lets you pick either name when creating any VPC endpoint."
+    ],
+    "prompt": "A solutions architect is choosing between a gateway VPC endpoint and an interface VPC endpoint while designing private connectivity from a VPC to AWS services. Which statement correctly distinguishes the two endpoint types?",
+    "rationales": [
+      "This swaps the mechanisms: it is the interface endpoint that creates the elastic network interface with a private IP, while the gateway endpoint is the one that works purely through a route table entry and prefix list.",
+      "Gateway endpoints do not create network interfaces and are not billed on an hourly basis the way interface endpoints are, and neither endpoint type has any dependency on a Direct Connect connection.",
+      "This is correct: a gateway endpoint works by adding a route in the subnet's route table pointing at a prefix list for the service and is available only for Amazon S3 and DynamoDB, while an interface endpoint provisions an elastic network interface with a private IP address in the subnet and backs AWS PrivateLink connectivity to a much broader set of AWS and partner services.",
+      "The two names describe genuinely different underlying resources with different mechanisms and service coverage, and the AWS console requires selecting the correct endpoint type based on which services it supports, so they are not interchangeable labels."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Deploy a Gateway Load Balancer inline in front of both ECS services so every request is inspected by a third-party virtual appliance before forwarding.",
+      "Deploy an Application Load Balancer with listener rules that route by URL path, sending /orders and /inventory to their own target groups.",
+      "Deploy a Network Load Balancer with a single TCP listener on port 443 and one target group shared by both the orders and inventory ECS services.",
+      "Deploy two separate Classic Load Balancers, one addressed by a distinct DNS name for orders and another distinct DNS name for inventory traffic."
+    ],
+    "prompt": "A team runs a containerized application on Amazon ECS with two microservices: /orders and /inventory, each running as a separate service with its own target group. Requests to both paths arrive over HTTPS on the same public domain name, and the team wants a single load balancer that inspects each request's URL path and forwards it to the matching microservice's target group. Which load balancer configuration meets this requirement?",
+    "rationales": [
+      "A Gateway Load Balancer is designed to route traffic through third-party virtual security appliances for inspection, not to perform path-based routing between application microservices, so it does not fit this use case.",
+      "An Application Load Balancer operates at the application layer and evaluates listener rules, including path-based routing, so it can inspect the /orders and /inventory paths in each request and forward to the correct microservice's target group from a single load balancer.",
+      "A Network Load Balancer operates at the transport layer using a flow hash and has no visibility into HTTP paths, so it cannot distinguish /orders from /inventory requests to route them to separate target groups.",
+      "Two Classic Load Balancers with separate DNS names would require the client to know which name to call for each path, which fails the requirement for a single load balancer serving both paths under one domain name."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 18,
+    "options": [
+      "Create three separate internet-facing Application Load Balancers per Region and publish all of their DNS names to clients for manual failover selection.",
+      "Create an Amazon CloudFront distribution with three custom origins, one per Region, and rely on origin failover to move traffic between them on outage.",
+      "Create an AWS Global Accelerator standard accelerator with the three Regional load balancers registered behind its two static anycast IPs.",
+      "Create a Route 53 weighted routing policy across the three Regional load balancer DNS names and lower the record TTL so clients pick up changes fast."
+    ],
+    "prompt": "A multiplayer game backend runs identical fleets of EC2 instances behind Network Load Balancers in three AWS Regions and communicates over a custom UDP protocol. The operator wants two fixed entry-point IP addresses that clients can hardcode, with traffic automatically steered to the closest healthy Regional fleet and rerouted within seconds if a Region degrades. Which approach satisfies this requirement?",
+    "rationales": [
+      "Publishing three separate DNS names removes any single fixed entry point and pushes the failover decision onto client-side logic, which does not meet the requirement for two static IPs with automatic health-based rerouting.",
+      "CloudFront is built for HTTP/HTTPS content caching and does not proxy arbitrary UDP game traffic to custom origins, so it cannot serve as the entry point for a custom UDP protocol regardless of its origin failover feature.",
+      "Global Accelerator is correct because it hands out two static anycast IP addresses at the AWS edge and continuously health-checks the registered Network Load Balancer endpoints, shifting traffic to the nearest healthy Region within seconds, which matches both the fixed-IP and fast-failover requirements.",
+      "Route 53 weighted routing resolves DNS to different load balancer names rather than providing fixed IP addresses, and DNS-based failover is bounded by resolver caching behavior even with a low TTL, so it reacts more slowly than an anycast accelerator."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 19,
+    "options": [
+      "Assign a public Elastic IP address to each application server and configure host-based firewall rules to drop any unsolicited inbound connection attempts",
+      "Attach an internet gateway directly to the private subnets and rely on default security group rules to block all inbound connections from the internet",
+      "Deploy a NAT gateway in the public subnet of each Availability Zone and route each zone's own private route table to that zone's NAT gateway",
+      "Deploy one NAT gateway in a single Availability Zone and point the private route tables in both zones at that shared NAT gateway to route all outbound traffic"
+    ],
+    "prompt": "Application servers running in private subnets across two Availability Zones need to download OS patches from the internet, but nothing on the internet should be able to initiate a connection to them. The solution must not create a single point of failure across zones. What should a solutions architect implement?",
+    "rationales": [
+      "Giving each server a public IP address exposes it directly to internet-originated connection attempts, and relying solely on host firewalls to compensate is a weaker and riskier substitute for keeping the servers in a private subnet.",
+      "An internet gateway attached to a subnet makes that subnet public by definition and enables direct inbound reachability from the internet, which violates the requirement that nothing external can initiate connections.",
+      "This is correct because a NAT gateway per Availability Zone, referenced only by that zone's own private route table, gives outbound-only internet access while keeping each zone's egress path independent so one zone's NAT failure does not take down the other.",
+      "A single shared NAT gateway becomes a single point of failure and a cross-Availability-Zone dependency: if that zone or the NAT gateway itself has an outage, the private subnets in the other zone lose outbound connectivity too."
+    ],
+    "subdomain": "Subdomain 3.4: Determine high-performing and/or scalable network architectures",
+    "total": 19
+  }
+]

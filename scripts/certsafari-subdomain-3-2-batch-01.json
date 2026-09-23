@@ -1,0 +1,401 @@
+[
+  {
+    "correct": [
+      0
+    ],
+    "number": 1,
+    "options": [
+      "Amazon ECS with the Fargate launch type, because Fargate is a serverless compute engine that runs containers without requiring the team to provision or manage EC2 instances.",
+      "AWS Elastic Beanstalk on an EC2 environment, because it automates deployment onto EC2 instances that the team still provisions, patches, and scales as part of the environment.",
+      "Amazon ECS with the EC2 launch type, because it lets the team choose specific instance types and sizes for the cluster, giving full control over the underlying host fleet.",
+      "Amazon EKS with self-managed node groups, because it lets the team run standard Kubernetes while manually provisioning and patching the EC2 worker nodes in the cluster."
+    ],
+    "prompt": "A startup wants to run containerized microservices on AWS but has a small operations team and does not want to provision, patch, or scale the underlying EC2 servers that host the containers. Which compute option meets this requirement?",
+    "rationales": [
+      "The Fargate launch type for ECS removes the need to provision, patch, or scale EC2 instances; AWS manages the underlying compute so the team only defines tasks and their resource needs.",
+      "Elastic Beanstalk's EC2 environment still runs application code on EC2 instances that the team provisions and maintains as part of the environment, so server management is not eliminated.",
+      "The EC2 launch type requires the team to select, provision, and patch the EC2 instances that back the ECS cluster, which is exactly the operational burden the startup wants to avoid.",
+      "Self-managed node groups in EKS place responsibility for provisioning, patching, and scaling the underlying EC2 worker nodes on the customer, adding operational overhead rather than removing it."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "AWS CloudFormation, because it can provision the underlying EC2, DynamoDB, and Aurora resources declaratively but does not itself monitor metrics or execute live scaling actions.",
+      "AWS Auto Scaling, because it lets you create scaling plans that apply target tracking across multiple resource types, including EC2, DynamoDB, and Aurora, from a single console.",
+      "Amazon CloudWatch alarms, because they can trigger a notification when a metric crosses a threshold but do not define or apply scaling plans across multiple AWS services.",
+      "Amazon EC2 Auto Scaling, because it manages Auto Scaling groups of EC2 instances and their launch templates but does not configure scaling for DynamoDB or Aurora resources."
+    ],
+    "prompt": "A company wants a single place to configure scaling for resources across several services at once, including EC2 Auto Scaling groups, DynamoDB tables, and Aurora replicas, using one set of scaling plans. Which capability provides this unified, cross-service scaling configuration?",
+    "rationales": [
+      "CloudFormation provisions and updates resource configurations as infrastructure as code, but it does not monitor live metrics or automatically execute ongoing scaling decisions the way a scaling plan does.",
+      "AWS Auto Scaling is the umbrella service that lets you build scaling plans applying target tracking recommendations across multiple resource types at once, including EC2, DynamoDB, and Aurora, from a unified interface.",
+      "CloudWatch alarms detect threshold breaches and can invoke actions, but on their own they do not constitute a cross-service scaling plan spanning EC2, DynamoDB, and Aurora together.",
+      "Amazon EC2 Auto Scaling only manages the scaling of EC2 instances within Auto Scaling groups; it has no mechanism to configure scaling for DynamoDB tables or Aurora read replicas."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 3,
+    "options": [
+      "Enable provisioned concurrency on the function so that pre-initialized execution environments are kept warm and available for incoming invocations",
+      "Move the image-resizing workload to AWS Fargate, since Fargate tasks always provide more raw CPU capacity per invocation than an AWS Lambda function",
+      "Increase the Lambda function's configured timeout value to the maximum allowed so that the CPU-bound resizing work has more wall-clock time to finish",
+      "Increase the function's memory, since Lambda allocates CPU power proportionally to memory, which speeds up this CPU-bound resizing work"
+    ],
+    "prompt": "A team deploys an AWS Lambda function that resizes images uploaded to Amazon S3. Under the current 128 MB memory configuration, invocations regularly hit the timeout limit even though the function code has not changed. CloudWatch metrics show that the function is consistently constrained on CPU rather than waiting on any external call. What should the team do to resolve the timeouts most directly?",
+    "rationales": [
+      "Provisioned concurrency eliminates cold-start initialization latency for functions with unpredictable traffic, but it does not change the CPU power available during execution, so it does not address a workload that is bottlenecked on CPU while already running.",
+      "Fargate task CPU is explicitly configured per task definition and is not inherently greater than a maximally configured Lambda function's CPU allocation, so migrating platforms is an unnecessary architecture change when raising memory solves the same problem directly.",
+      "Extending the timeout only delays when the invocation gets killed; it does not give the function any additional CPU power, so a genuinely CPU-bound resize operation still runs at the same slow speed and may still exceed even a longer limit under heavier images.",
+      "Raising the memory allocation is correct because AWS Lambda allocates CPU power proportional to the configured memory, so a CPU-bound task like image resizing finishes faster with more memory, directly addressing a CPU-constrained bottleneck rather than a latency or capacity issue."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "A target tracking scaling policy set to a 50 percent average CPU utilization target, which automatically manages the CloudWatch alarms and adjusts capacity to hold that target.",
+      "Manual scaling through the console to update desired capacity by hand whenever an operator observes elevated CPU utilization on the Auto Scaling group's instances.",
+      "A simple scaling policy that adds one instance whenever a single CloudWatch alarm breaches a static CPU threshold, waiting for the cooldown period before it evaluates again.",
+      "A scheduled scaling action that changes the desired capacity at fixed times of day, which adjusts group size on a calendar basis rather than reacting to live CPU utilization at all."
+    ],
+    "prompt": "An application behind an Application Load Balancer experiences unpredictable traffic spikes. The team wants the Auto Scaling group to automatically add or remove instances so that average CPU utilization across the group stays close to 50 percent, without manually defining CloudWatch alarm thresholds. Which Auto Scaling configuration should they use?",
+    "rationales": [
+      "Target tracking scaling lets you specify a target metric value, such as 50 percent average CPU utilization, and Auto Scaling creates and manages the underlying CloudWatch alarms and scaling adjustments automatically to maintain it.",
+      "Manual scaling requires an operator to observe metrics and adjust capacity by hand, which does not meet the requirement for the group to automatically respond to changing CPU utilization.",
+      "Simple scaling reacts to a single alarm breach and then waits out a cooldown period before taking another action, which requires manually defining thresholds rather than automatically tracking a target value.",
+      "Scheduled scaling changes capacity at predetermined times and does not respond to actual CPU utilization, so it cannot hold a live utilization target during unpredictable spikes."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "Amazon ECS, which orchestrates the placement and lifecycle of containerized application tasks across a cluster of EC2 instances or Fargate capacity",
+      "AWS Lambda, which runs short-lived, stateless functions in response to events without requiring the team to provision or manage any cluster of servers",
+      "AWS Batch, which schedules independent containerized or EC2-based jobs onto a fleet of compute resources sized to each job's individual vCPU and memory needs",
+      "Amazon EMR provisions and manages an EC2 cluster preconfigured with distributed frameworks such as Apache Spark for large-scale data processing"
+    ],
+    "prompt": "A genomics research team runs a data-processing pipeline that must partition a multi-terabyte dataset across many worker nodes, run distributed Apache Spark jobs against it, and write intermediate results back to Amazon S3 during a multi-hour cluster session. The team wants a managed big-data framework rather than building and patching Spark on raw EC2 instances themselves. Which AWS service is purpose-built for this workload?",
+    "rationales": [
+      "Amazon ECS orchestrates the placement of containerized application tasks on a cluster, but it does not include a built-in distributed big-data processing framework, so the team would need to build that layer itself rather than get it preconfigured.",
+      "AWS Lambda functions are limited in maximum execution duration and are not designed to hold a persistent, coordinated cluster state for a multi-hour distributed Spark session, making it unsuitable for this sustained big-data workload.",
+      "AWS Batch schedules independent jobs onto right-sized compute resources but does not itself provide a distributed data-processing framework like Spark for partitioning and jointly processing a single multi-terabyte dataset across worker nodes.",
+      "Amazon EMR is correct because it provisions and manages a cluster of EC2 instances that comes preconfigured with distributed processing frameworks such as Apache Spark, which is exactly the managed big-data platform this multi-hour partitioned processing workload needs."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 6,
+    "options": [
+      "Invoke all three downstream services synchronously from the order API using direct HTTPS calls, and retry any service that returns an error until it succeeds",
+      "Publish each order to an Amazon SNS topic, and subscribe one Amazon SQS queue per downstream system so each service polls its own independent queue",
+      "Write each order as a row in an Amazon DynamoDB table, and have each downstream service run a scheduled poll against the table to detect newly inserted orders",
+      "Publish each order directly to a single Amazon SQS standard queue, and have all three downstream services poll and delete messages from that shared queue"
+    ],
+    "prompt": "An order-processing application publishes a message each time a customer places an order. Three independent systems must all react to every new order: a fulfillment service that reserves inventory, a billing service that charges the customer, and an analytics pipeline that loads the order into a data warehouse. The teams want each downstream system to keep processing at its own pace without one slow consumer blocking or dropping messages for the others. Which design meets this requirement?",
+    "rationales": [
+      "Synchronous direct calls from the order API tightly couple the caller to the availability and processing speed of all three downstream services, so a slow or failing service directly blocks the order flow rather than isolating each consumer's pace.",
+      "This fan-out pattern is correct because the topic replicates each message to every subscribed queue, giving each downstream system its own independent, durable buffer so one slow or backed-up consumer cannot block or cause message loss for the others.",
+      "Polling a table on a schedule adds unnecessary latency and read cost compared with an event-driven queue, and it does not inherently guarantee that a slow consumer's polling delay leaves the other consumers unaffected, so it is a weaker fit than dedicated per-service queues.",
+      "A single shared standard queue delivers each message to only one consumer that successfully processes and deletes it, so the other two services would never see that order; this does not satisfy the requirement that all three systems react to every order."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 7,
+    "options": [
+      "Memory optimized instances, because they provide large RAM pools for caching working sets in memory but do not specialize in high-throughput local disk I/O for a replicated cluster.",
+      "Storage optimized instances, because they provide directly attached NVMe SSD storage tuned for high random I/O throughput and low latency, which suits a replicated NoSQL cluster.",
+      "General purpose instances, because they balance compute, memory, and network resources evenly but do not offer the high local-disk random IOPS this database workload depends on.",
+      "Compute optimized instances, because they maximize vCPU throughput for CPU-bound processing but provide comparatively limited local storage performance for a disk-heavy database."
+    ],
+    "prompt": "A gaming company runs a self-managed NoSQL database cluster on EC2 that requires very high random-access IOPS from local disk and low storage latency, with data replicated across nodes so instance-local durability is not a concern. Which instance family best matches this requirement?",
+    "rationales": [
+      "Memory optimized instances add RAM capacity for caching but the requirement here is fast, high-volume local disk access, which memory optimized instances are not specifically built to provide.",
+      "Storage optimized instances include locally attached NVMe SSDs designed for very high random I/O operations per second and low latency, which is the defining requirement of this disk-heavy replicated NoSQL cluster.",
+      "General purpose instances offer a balanced mix of resources for varied workloads, but their local storage throughput does not match the high random IOPS a storage optimized family delivers for this database.",
+      "Compute optimized instances prioritize sustained CPU throughput over local storage performance, so they would leave the database's disk I/O requirement as the limiting factor."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 8,
+    "options": [
+      "AWS Fargate for Amazon ECS, which runs each conversion as a container task without requiring the team to provision or manage any EC2 instances",
+      "Amazon EC2 Auto Scaling with a scheduled scaling policy that launches a fixed fleet of instances every night to process the queued video files",
+      "AWS Batch, which evaluates each queued job's vCPU and memory needs and provisions a matching mix of EC2 or Spot Instances to run it",
+      "Amazon EMR, which provisions a managed Hadoop cluster of EC2 instances to distribute large-scale data processing jobs across worker nodes"
+    ],
+    "prompt": "A media company runs a nightly job that converts thousands of video files stored in Amazon S3 into multiple resolutions. Each conversion job requires a different amount of vCPU and memory depending on the source file size, jobs can queue for hours without violating any SLA, and the company wants AWS to select instance types and provision compute automatically based on the resource requirements of each queued job. Which service should the solutions architect use to run these jobs?",
+    "rationales": [
+      "Fargate removes server management, but it does not perform the job-queuing and automatic instance-type selection based on varying per-job vCPU and memory needs that this scenario specifically asks for, which is the core capability AWS Batch provides.",
+      "A scheduled Auto Scaling policy launches a predetermined, fixed fleet size at a set time rather than sizing compute per job based on each job's individual vCPU and memory footprint, so it does not satisfy the dynamic resource-matching requirement.",
+      "AWS Batch is correct because it dynamically computes the optimal quantity and type of compute resources based on the volume and specific resource requirements of the batch jobs submitted, which matches a workload with variable per-job vCPU and memory needs and no strict latency requirement.",
+      "Amazon EMR is designed for distributed big-data frameworks such as Hadoop and Spark that partition a dataset across a cluster, not for independently sized batch conversion jobs, so it does not match the per-job resource-matching requirement described."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "Storage optimized instances, because they provide high-throughput local NVMe storage for I/O-intensive workloads but do not prioritize the sustained CPU performance transcoding needs.",
+      "Compute optimized instances, because they provide a high ratio of vCPU to memory and deliver sustained full CPU performance for demanding, CPU-bound batch processing like transcoding.",
+      "Memory optimized instances, because they allocate proportionally more RAM per vCPU, which benefits in-memory databases and caching layers rather than a pure CPU-bound transcoding job.",
+      "Burstable performance instances, because they accumulate CPU credits during idle periods and throttle once those credits run out, which is unsuitable for sustained high-CPU batch work."
+    ],
+    "prompt": "A media company runs a fleet of EC2 instances that transcode video files in parallel batches. The workload is CPU-bound with modest memory needs, and engineers want consistently high, sustained CPU performance at the lowest cost per vCPU. Which instance family should the solutions architect select?",
+    "rationales": [
+      "Storage optimized instances are tuned for high sequential or random I/O throughput to local disks, which does not address a CPU-bound transcoding bottleneck and leaves the compute requirement unmet.",
+      "Compute optimized instances are built for workloads that need a high vCPU-to-memory ratio and can sustain full CPU throughput for long periods. Video transcoding is exactly this profile, so this family minimizes cost per unit of sustained CPU work.",
+      "Memory optimized instances devote more of their resources to RAM rather than CPU throughput. Since the transcoding workload has modest memory needs and is bottlenecked on CPU, this family would overpay for memory the job does not use.",
+      "Burstable instances rely on a CPU credit balance and throttle performance once credits are exhausted under sustained load. A continuous batch transcoding job would exhaust credits quickly and suffer degraded throughput."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 10,
+    "options": [
+      "Increase the function's timeout setting, because a longer timeout gives the CPU-bound resizing operation more wall-clock time to finish without changing its allocated compute.",
+      "Increase the function's memory allocation, because Lambda allocates CPU power proportionally to configured memory, so more memory raises available vCPU and can shorten duration.",
+      "Enable reserved concurrency for the function, because reserving concurrent executions guarantees capacity is available but does not change the CPU power given to each invocation.",
+      "Move the function's code into a Lambda layer, because layers share common libraries across functions but do not affect the CPU or memory available to a single invocation."
+    ],
+    "prompt": "A Lambda function that processes uploaded images is CPU-bound during resizing and currently runs at the default 128 MB memory setting, resulting in long durations and high total cost. Monitoring shows the function is not I/O-bound. What is the most effective way to improve performance and reduce total cost?",
+    "rationales": [
+      "Increasing the timeout only extends how long the function is allowed to run before being terminated; it does not add CPU power, so a CPU-bound resize would still run at the same slow rate and cost more per invocation.",
+      "Lambda allocates CPU power in direct proportion to the configured memory, so raising memory on a CPU-bound function increases available compute and can substantially cut duration, often lowering total billed cost despite the higher rate.",
+      "Reserved concurrency guarantees a pool of concurrent execution slots for the function but has no effect on the CPU or memory allocated to any single invocation, so it would not speed up the resizing work.",
+      "Lambda layers package shared code and dependencies for reuse across functions, but using a layer does not change the memory-to-CPU ratio applied to the function's own invocations."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 11,
+    "options": [
+      "Configure a simple scaling policy that adds one instance whenever a CloudWatch alarm for CPU utilization above 50% enters the alarm state",
+      "Configure a target tracking scaling policy on the Auto Scaling group using the average CPU utilization metric with a target value of 50%",
+      "Configure a step scaling policy with multiple CPU utilization thresholds, each mapped to a specific number of instances to add or remove",
+      "Configure a scheduled scaling policy that increases the desired capacity of the Auto Scaling group at fixed times each day based on historical traffic"
+    ],
+    "prompt": "A web application runs behind an Application Load Balancer on an Amazon EC2 Auto Scaling group. Traffic is unpredictable throughout the day, and the operations team wants the group to add or remove instances automatically so that average CPU utilization across the group stays close to 50%, without the team having to define scaling thresholds or step adjustments manually. Which Auto Scaling configuration meets this requirement?",
+    "rationales": [
+      "Simple scaling reacts to a single alarm with a fixed adjustment and then waits out a cooldown period before evaluating again, requiring manual threshold and increment configuration rather than continuously tracking a target metric value.",
+      "A target tracking policy is correct because the operator only specifies a target value for a metric such as average CPU utilization, and Amazon EC2 Auto Scaling automatically creates and manages the CloudWatch alarms and capacity adjustments needed to keep the metric near that target.",
+      "Step scaling requires the team to manually define multiple thresholds and corresponding capacity adjustments, which is exactly the manual threshold definition the operations team wants to avoid, unlike a target tracking policy.",
+      "Scheduled scaling adjusts desired capacity at predetermined times derived from historical patterns, which does not react to real-time unpredictable CPU load and still requires the team to define the schedule and capacity values manually."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 12,
+    "options": [
+      "Amazon EC2 Auto Scaling, because it maintains a group of long-running instances at a desired capacity but does not manage job queues or job-to-instance scheduling directly.",
+      "Amazon ECS with the EC2 launch type, because it schedules containerized tasks onto a cluster the team must size and manage rather than automatically provisioning batch compute capacity.",
+      "AWS Lambda, because it runs short, event-driven functions with a maximum execution duration, which does not suit long-running genomics jobs submitted in large batches.",
+      "AWS Batch, because it manages job queues and compute environments, dynamically provisioning the optimal EC2 or Spot capacity for queued batch jobs and scaling it back down after."
+    ],
+    "prompt": "A research team submits large genomics analysis jobs in bursts of hundreds at a time. Each job runs to completion and then stops, jobs must wait in a queue when compute is unavailable, and the team wants AWS to automatically provision the optimal amount and type of compute for the queued jobs and terminate it once finished. Which service fits this pattern?",
+    "rationales": [
+      "EC2 Auto Scaling keeps a group of instances at a target capacity based on metrics or schedules, but it has no built-in concept of a job queue or per-job compute provisioning like AWS Batch does.",
+      "ECS on the EC2 launch type requires the team to size and manage the underlying cluster capacity themselves rather than having compute automatically provisioned and torn down per queued job.",
+      "Lambda functions are capped at a maximum execution duration and are designed for short, event-driven invocations, which does not match large, potentially long-running genomics analysis jobs.",
+      "AWS Batch manages job queues and compute environments together, automatically choosing the quantity and type of EC2 or Spot capacity needed to run queued jobs and scaling that capacity down once the jobs complete."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "AWS Elastic Beanstalk, because it manages application deployment onto EC2 or containers using its own configuration model rather than the Kubernetes API the team relies on.",
+      "Amazon EKS, because it runs a managed Kubernetes control plane and is compatible with standard Kubernetes APIs, tooling, and manifests the team already maintains in-house.",
+      "AWS Batch, because it schedules and provisions compute for queued batch jobs and is designed for job scheduling, not for running Kubernetes-based long-lived services.",
+      "Amazon ECS, because it orchestrates containers using AWS-native task definitions and services, which are not Kubernetes APIs and would require rewriting existing manifests."
+    ],
+    "prompt": "A platform team already operates several production workloads on self-managed Kubernetes clusters and has deep in-house Kubernetes tooling, manifests, and operator experience. They are migrating to AWS and want a managed container orchestrator that lets them keep using standard Kubernetes APIs and existing manifests with minimal rework. Which service should they choose?",
+    "rationales": [
+      "Elastic Beanstalk deploys applications using its own environment and configuration abstractions, not the Kubernetes API, so it would not preserve the team's existing Kubernetes manifests and tooling.",
+      "Amazon EKS provides a managed Kubernetes control plane that is conformant with upstream Kubernetes, so existing manifests, kubectl workflows, and Kubernetes-specific tooling carry over with minimal changes.",
+      "AWS Batch is built for scheduling and provisioning compute for discrete, queued batch jobs rather than for running long-lived services through the Kubernetes API the team depends on.",
+      "Amazon ECS uses its own task definition and service model rather than the Kubernetes API, so migrating existing Kubernetes manifests and operators to ECS would require substantial rework."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "Amazon EKS with self-managed EC2 worker nodes, which lets the team retain full control over the operating system and patching schedule of each worker",
+      "AWS Batch with an EC2 compute environment, which schedules containerized jobs onto a fleet of EC2 instances that AWS Batch provisions and scales for the team",
+      "ECS with the EC2 launch type places containers onto an Auto Scaling group of instances that the team registers into the ECS cluster and must patch",
+      "Amazon ECS with the Fargate launch type, which runs containers without requiring the team to provision or manage EC2 instances or a control plane"
+    ],
+    "prompt": "A company is containerizing a monolithic application and wants to run it on AWS with the least amount of operational overhead for managing the container orchestration layer itself. The team does not want to provision, patch, or scale a fleet of worker instances or a self-managed control plane, and they want AWS to run the underlying compute for the containers on their behalf. Which combination of services meets this requirement?",
+    "rationales": [
+      "EKS with self-managed EC2 worker nodes requires the team to provision, patch, and scale the worker fleet itself, which is exactly the operational overhead the company wants to avoid, even though EKS itself manages the Kubernetes control plane.",
+      "AWS Batch with an EC2 compute environment is built for scheduling discrete batch jobs rather than hosting a long-running monolithic application as a service, and it still runs jobs on EC2 instances rather than fully removing instance management.",
+      "The ECS EC2 launch type still requires the team to provision, patch, and scale the underlying Auto Scaling group of EC2 instances that host the containers, so it does not eliminate instance-level operational overhead.",
+      "ECS with Fargate is correct because Fargate is a serverless compute engine for containers where AWS provisions and manages the underlying compute capacity, so the team never provisions, patches, or scales EC2 instances or a control plane."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "AWS DataSync, because it transfers large datasets between on-premises storage, other clouds, and AWS storage services but does not execute distributed processing jobs.",
+      "Amazon Athena, because it runs ad hoc SQL queries directly against data in S3 using a serverless query engine rather than executing custom distributed Spark applications.",
+      "Amazon EMR, because it provisions and manages a distributed Hadoop and Spark cluster that elastically resizes and runs large-scale data processing jobs directly against S3.",
+      "AWS Glue, because it runs serverless extract, transform, and load jobs on a managed Spark environment, but is aimed at lighter ETL rather than a large custom Spark cluster."
+    ],
+    "prompt": "A retailer stores petabytes of clickstream logs in Amazon S3 and needs to run large-scale distributed Apache Spark jobs to transform and aggregate this data on a managed, elastically sized cluster, without operating the cluster software themselves. Which service should they use?",
+    "rationales": [
+      "AWS DataSync automates and accelerates moving large datasets between storage systems and AWS, but it has no capability to execute distributed data processing jobs itself.",
+      "Amazon Athena executes ad hoc SQL queries against data stored in S3 using a serverless query engine, which does not provide the custom distributed Spark processing the retailer needs.",
+      "Amazon EMR provisions a managed, elastically sized cluster running Hadoop, Spark, and related big data frameworks, letting the retailer run large-scale distributed transformations directly against data in S3 without managing cluster software.",
+      "AWS Glue provides serverless ETL built on a managed Spark environment, which suits defined extract-transform-load jobs but is not intended as a general-purpose, elastically sized custom Spark cluster for large-scale processing."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 16,
+    "options": [
+      "Publish each order event to a single shared SQS queue that fulfillment, billing, and analytics all poll together, dividing messages between the three consumers.",
+      "Have the checkout service call the fulfillment, billing, and analytics services directly over synchronous HTTP APIs, so each downstream service scales with the checkout rate.",
+      "Write each order event to a shared database table that fulfillment, billing, and analytics each query on a schedule to detect and process new order rows.",
+      "Publish each order event to an SNS topic with a separate SQS queue subscribed for fulfillment, billing, and analytics, so each service polls and scales its own queue."
+    ],
+    "prompt": "An e-commerce platform publishes an order-placed event once per order. Fulfillment, billing, and analytics each need their own independent copy of every event, processed at their own pace and scaled independently of one another and of the checkout service that publishes the event. Which architecture decouples these components while giving each one its own durable, independently scalable event stream?",
+    "rationales": [
+      "A single shared SQS queue delivers each message to only one consumer, so fulfillment, billing, and analytics would compete for and split the order events rather than each receiving every event independently.",
+      "Direct synchronous HTTP calls couple the checkout service to the availability and latency of every downstream service, so a slow or failed consumer blocks or fails the checkout request instead of decoupling the components.",
+      "Polling a shared database table on a schedule adds latency, requires custom tracking of which rows each consumer has already processed, and does not provide the built-in per-consumer durability of a queue-based fanout.",
+      "SNS fanout to per-consumer SQS queues gives fulfillment, billing, and analytics each a durable, independent copy of every order event, and each queue can be scaled and consumed at its own pace, fully decoupling the services."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 17,
+    "options": [
+      "Amazon CloudWatch composite alarms, which combine metrics from EC2, DynamoDB, and ECS into a single alarm that triggers a Lambda function to adjust capacity",
+      "Amazon EC2 Auto Scaling, which manages scaling policies for EC2 Auto Scaling groups and can be extended with custom AWS Lambda functions to also scale DynamoDB and ECS",
+      "AWS Auto Scaling, which sets target-tracking scaling policies across EC2 Auto Scaling groups, DynamoDB tables, and ECS services from one place",
+      "AWS Compute Optimizer, which continuously analyzes utilization metrics across EC2, DynamoDB, and ECS and automatically adjusts capacity to its recommended values"
+    ],
+    "prompt": "A company runs a fleet of Amazon EC2 instances behind a load balancer for its web tier, a DynamoDB table with provisioned throughput for its order data, and an Amazon ECS service on Fargate for a background worker. The company wants a single AWS feature to automatically scale the EC2 fleet, the DynamoDB table's read/write capacity, and the ECS service's task count, all using target-tracking policies defined against each resource's own relevant metric. Which capability should the architect use?",
+    "rationales": [
+      "Composite alarms combine the state of existing CloudWatch alarms into one alarm for alerting purposes, but building a custom Lambda-driven scaling pipeline around them is a manual construction, not an existing unified target-tracking scaling capability.",
+      "Amazon EC2 Auto Scaling only manages the scaling of EC2 Auto Scaling groups; it has no native ability to scale DynamoDB or ECS, and bolting on custom Lambda functions to cover those resources is not the built-in multi-resource capability the scenario asks for.",
+      "AWS Auto Scaling is correct because it provides a unified interface for setting target-tracking scaling policies across several scalable AWS resources, including EC2 Auto Scaling groups, DynamoDB tables, and ECS services, from a single console or API surface.",
+      "AWS Compute Optimizer generates rightsizing recommendations for compute and related resources based on utilization history, but it does not create or manage live target-tracking scaling policies that automatically adjust capacity in real time."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 18,
+    "options": [
+      "An Availability Zone is a geographic area containing multiple Regions, and each Region shares a single power source and network backbone with the others",
+      "A Region is a geographic area containing multiple isolated Availability Zones, each made up of one or more discrete data centers with independent power and networking",
+      "An Availability Zone spans multiple geographic areas across different continents, while a Region is limited to a single physical data center building",
+      "A Region and an Availability Zone are interchangeable terms for the same physical grouping of data centers, differing only in the terminology used by different AWS services"
+    ],
+    "prompt": "Which statement accurately describes a distinction between AWS Regions and Availability Zones within the AWS global infrastructure?",
+    "rationales": [
+      "This reverses the actual hierarchy: a Region contains multiple Availability Zones, not the other way around, and each Availability Zone has independent power and networking rather than sharing a single source with other Regions.",
+      "This is correct because an AWS Region is a geographic area that contains multiple Availability Zones, and each Availability Zone consists of one or more discrete data centers with redundant power, networking, and connectivity, isolated from failures in other zones.",
+      "This inverts the real definitions: an Availability Zone is one or more data centers within a single Region, and a Region itself spans a geographic area, so neither entity matches the scope described in this option.",
+      "Region and Availability Zone are distinct architectural concepts with a defined hierarchy, not interchangeable synonyms, since a Region is composed of multiple physically separated Availability Zones rather than naming the same grouping."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 19,
+    "options": [
+      "SNS and SQS both require a consumer to continuously poll for new messages, differing only in the maximum message size each service allows per published event.",
+      "SNS is a durable queue that holds messages until a consumer polls and deletes them, while SQS pushes each published message out instantly to every registered subscriber in real time.",
+      "SNS and SQS both push messages instantly to every subscriber, differing only in whether message delivery order is guaranteed across multiple subscribers.",
+      "SNS is a publish/subscribe service that pushes each message to every subscribed endpoint, while SQS is a queue that holds messages until a single consumer polls and deletes them."
+    ],
+    "prompt": "Which statement correctly describes the difference between Amazon SNS and Amazon SQS as messaging building blocks?",
+    "rationales": [
+      "SNS does not require polling since it pushes messages to subscribers, so describing both services as poll-based misstates how SNS delivers messages to its subscribers.",
+      "This reverses the two services: SQS is the durable queue that holds messages for polling consumers, while SNS is the push-based publish/subscribe service, not the other way around.",
+      "SQS is not a push-based service; consumers must poll an SQS queue to retrieve messages, so describing both services as instantly pushing messages misstates SQS's delivery model.",
+      "SNS is a publish/subscribe service that pushes a copy of each published message to every subscribed endpoint, while SQS is a message queue that retains messages until a consumer polls and processes them."
+    ],
+    "subdomain": "Subdomain 3.2: Design high-performing and elastic compute solutions",
+    "total": 19
+  }
+]

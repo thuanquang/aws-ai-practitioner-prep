@@ -1,0 +1,422 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "Amazon EFS used as the primary data store, with each shipment's status written as an individual file keyed by shipment ID.",
+      "Amazon Redshift configured as the primary transactional store for real-time single-record shipment status writes and lookups.",
+      "Amazon RDS for PostgreSQL with complex multi-table joins optimized through additional indexes on every possible shipment attribute.",
+      "Amazon DynamoDB as the primary data store for key-based shipment status lookups, optionally paired with DynamoDB Accelerator for microsecond read latency on hot keys."
+    ],
+    "prompt": "A logistics company's shipment tracking service needs sub-millisecond lookups of a shipment's current status, keyed by shipment ID, and status updates happen frequently from many independent trucks reporting location. The access pattern is almost entirely simple key-based lookups and writes rather than complex joins. Which database and caching combination best fits this access pattern for high performance at scale?",
+    "rationales": [
+      "EFS is a file system meant for shared file access patterns, not a purpose-built low-latency key-value store, and using individual files per shipment status would not deliver the sub-millisecond lookup performance required here.",
+      "Amazon Redshift is a data warehouse optimized for large-scale analytical queries over historical data, not for low-latency single-record transactional reads and writes in an operational shipment-tracking path.",
+      "A relational database optimized for complex joins is not the best fit for a workload described as almost entirely simple key-based lookups and writes, and stacking indexes on every attribute adds write overhead without matching the actual access pattern.",
+      "DynamoDB is a managed NoSQL database built for high-throughput, low-latency key-based access patterns like looking up a shipment by its ID, and DAX adds an in-memory caching layer in front of it for microsecond read performance on frequently accessed keys."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "A stateful workload can always be scaled horizontally with no code changes, because Auto Scaling automatically replicates in-memory session data across every instance.",
+      "A stateless workload stores no client session data on the instance handling the request, allowing any healthy instance in the fleet to serve any given request interchangeably.",
+      "A stateful workload and a stateless workload behave identically for scaling purposes, since AWS Auto Scaling manages session continuity for both automatically.",
+      "A stateless workload requires sticky sessions on the load balancer to correctly route each user's requests back to the instance holding their session data."
+    ],
+    "prompt": "A company runs a session-heavy web application on a fleet of EC2 instances behind an Application Load Balancer, and the team is redesigning it to be stateless so any instance can serve any request. Which factual statement about stateless versus stateful workload design is correct?",
+    "rationales": [
+      "Auto Scaling does not automatically replicate in-memory session data between instances; a stateful workload generally requires sticky sessions or an external store to handle scaling correctly, so this claim misstates how scaling works for stateful designs.",
+      "This is the accurate definition: a stateless workload keeps no session-specific data local to the handling instance, so any instance in the fleet can correctly serve any incoming request, which is what enables straightforward horizontal scaling and instance replacement.",
+      "Stateful and stateless workloads behave very differently under scaling: stateless designs scale cleanly because any instance can serve any request, while stateful designs need extra mechanisms to preserve session continuity, so AWS does not make this distinction disappear automatically.",
+      "Sticky sessions exist to route a user back to the specific instance holding their session state, which is a workaround needed for stateful designs; a truly stateless workload has no session data tied to a particular instance and does not need this mechanism."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 3,
+    "options": [
+      "Increase the read replica count on the primary database until read latency drops to an acceptable level, without introducing any caching layer.",
+      "Disable all caching entirely and rely on Amazon CloudFront alone to serve every catalog read request from the origin database directly.",
+      "Place an Amazon ElastiCache cluster in front of the database and configure a time-to-live on cached catalog entries so they expire and refresh automatically.",
+      "Store the catalog data only in AWS Secrets Manager, since secrets are automatically cached in memory by the SDK for all read operations."
+    ],
+    "prompt": "An online learning platform's course catalog API is read thousands of times per second but updated only a few times per day by content editors. The team wants to reduce database load for reads while keeping the underlying data source simple, and they want cached data automatically evicted after a configurable time so it never gets too stale. Which combination of design choices addresses this?",
+    "rationales": [
+      "Adding more read replicas can help distribute read load but each replica still executes the actual query against real data rather than serving from a fast in-memory cache, and it does not provide the automatic time-based expiry the team wants.",
+      "CloudFront can cache content, but the option explicitly disables caching and states requests still go to the origin database directly, which does nothing to reduce the database read load the team is trying to solve.",
+      "An ElastiCache layer with a configured TTL on catalog entries serves the vast majority of read traffic from an in-memory cache instead of the database, and the TTL ensures entries expire and are refreshed automatically so responses do not become too stale after an editor's update.",
+      "Secrets Manager is designed to store and rotate sensitive credentials, not general application catalog data, and any SDK-level caching it performs is unrelated to serving high-volume application read traffic."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "AWS Step Functions, using a state machine that defines the sequence of steps, retry behavior, and wait states for the workflow.",
+      "Amazon SQS, using a single queue where each processing step reads and re-enqueues the message to advance it to the next step.",
+      "Amazon EventBridge, using a single rule that matches shipment events and invokes all five processing steps in parallel.",
+      "AWS Lambda, using one long-running function that internally calls each of the five steps in sequence within a single invocation."
+    ],
+    "prompt": "A logistics company is building a shipment-processing workflow with five sequential steps: validate the order, reserve inventory, charge payment, schedule the carrier, and send a confirmation. Some steps can fail and need automatic retries, some require waiting for an external callback before continuing, and the team wants to visualize the state of any given shipment without writing custom state-tracking code. Which AWS service is designed for this use case?",
+    "rationales": [
+      "AWS Step Functions is built for orchestrating multi-step workflows: a state machine models each step, built-in retry and error-handling configuration covers steps that can fail, wait states handle external callbacks, and the console provides visual execution tracking per workflow instance without custom tracking code.",
+      "Using a single SQS queue and re-enqueuing messages to represent workflow progress requires the team to build and maintain custom state-tracking logic themselves, and SQS has no native concept of steps, retries per stage, or visual workflow state.",
+      "EventBridge is well suited to routing events to targets based on rules, but invoking all five steps in parallel from one rule does not preserve the required sequential order, and it offers no built-in per-execution visual state tracking for a multi-step workflow.",
+      "A single long-running Lambda function is constrained by its maximum execution duration, does not natively support waiting for external callbacks without complex polling, and provides no built-in visualization of which step a given shipment is on."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 5,
+    "options": [
+      "Amazon ECS on EC2 with a long-running service task that polls for new files every few seconds.",
+      "AWS Lambda, triggered directly by the S3 event notification, billed only for the invocation duration.",
+      "Amazon EC2 with an Auto Scaling group scaled to a minimum and maximum of one instance running continuously.",
+      "AWS Direct Connect combined with an on-premises server that processes the file once it arrives."
+    ],
+    "prompt": "A finance team needs a nightly job that runs a short Python script to reconcile transaction totals. The job runs for about two minutes, has unpredictable invocation triggers from an S3 upload event, and the team does not want to manage any servers or pay for idle compute between runs. Which compute option best fits these requirements?",
+    "rationales": [
+      "A long-running ECS service still keeps compute active continuously to poll for files, incurring idle cost and requiring cluster management rather than running only on demand.",
+      "Lambda can be invoked directly by an S3 event notification, runs only for the duration of the short script, requires no server management, and incurs no charge while idle, matching every stated constraint.",
+      "A continuously running EC2 instance incurs cost even when idle between nightly triggers and requires the team to patch and manage the underlying server, which the requirements explicitly want to avoid.",
+      "Direct Connect is a private network link and does not provide compute at all, and routing the job to an on-premises server reintroduces server management the team wants to avoid."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 6,
+    "options": [
+      "Amazon CloudFront, which caches content at edge locations and is designed primarily for HTTP-based content delivery.",
+      "Network Load Balancer, which operates at the transport layer and can pass through TCP traffic with very low latency.",
+      "Application Load Balancer, which operates at the application layer and routes HTTP/HTTPS requests based on path or host headers.",
+      "AWS Global Accelerator configured to terminate TLS at each of its two static anycast IP addresses before forwarding to targets."
+    ],
+    "prompt": "A software vendor runs a legacy application on EC2 instances behind a load balancer, and the application maintains long-lived TCP connections and requires that client traffic be preserved at the network layer with extremely low latency, without terminating TLS at the load balancer. Which AWS load balancer type is most appropriate?",
+    "rationales": [
+      "CloudFront is a content delivery network optimized for caching and delivering HTTP-based content at the edge, not for proxying long-lived, low-level TCP connections to backend instances.",
+      "A Network Load Balancer operates at Layer 4 and is designed for extreme performance and low latency with long-lived TCP connections, and it can pass encrypted traffic straight through to targets without terminating TLS itself.",
+      "An Application Load Balancer operates at Layer 7 and inspects HTTP/HTTPS requests, which is not suited for a raw long-lived TCP workload that needs transport-layer pass-through rather than application-layer routing.",
+      "Global Accelerator improves routing to endpoints using the AWS global network and anycast IPs, but it does not terminate TLS itself, and using it does not change the fact the workload needs Layer 4 pass-through rather than a global accelerator layer."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 7,
+    "options": [
+      "A FIFO queue, which preserves the exact order of messages within a message group and supports exactly-once processing.",
+      "A FIFO queue with content-based deduplication disabled and no message group ID set on any of the published messages.",
+      "A standard queue with a very long visibility timeout, which prevents any message from ever being delivered more than once.",
+      "A standard queue, which guarantees strict ordering of all messages and processes each message exactly once by default."
+    ],
+    "prompt": "A financial services company must guarantee that trade order messages are processed in the exact order they were submitted and that no trade is ever processed more than once, even though throughput is moderate. Which SQS queue configuration should the architect choose?",
+    "rationales": [
+      "FIFO queues are specifically designed to preserve strict ordering within a message group and provide exactly-once processing, which directly matches both the ordering and no-duplicate-processing requirements for trade orders.",
+      "A FIFO queue requires each message to carry a message group ID to maintain per-group ordering, so omitting it is not a valid way to use FIFO ordering guarantees for a stream of trade orders.",
+      "A longer visibility timeout reduces the chance of a message being redelivered while still being processed, but it does not guarantee ordering and does not provide the exactly-once semantics that only a FIFO queue offers.",
+      "Standard queues provide best-effort ordering and at-least-once delivery, meaning messages can arrive out of order and can be delivered more than once, which fails both stated requirements."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 8,
+    "options": [
+      "Elastic Load Balancing with an Application Load Balancer only",
+      "AWS Direct Connect with a dedicated virtual interface",
+      "Amazon Route 53 with weighted routing records",
+      "Amazon API Gateway"
+    ],
+    "prompt": "A company operates an internal REST API that other teams call over HTTPS, and the platform team wants to enforce per-team request quotas, generate distinct API keys for each consuming team, and expose a versioned set of endpoints without managing any EC2 instances for the API layer itself. Which service should host this API layer?",
+    "rationales": [
+      "An Application Load Balancer alone distributes traffic to registered targets but has no native concept of API keys, usage plans, or quota enforcement, so it does not meet the per-team quota and key requirements by itself.",
+      "Direct Connect establishes a dedicated private network connection to AWS and has nothing to do with hosting or managing an API layer, API keys, or quotas.",
+      "Route 53 is a DNS service used for routing traffic to endpoints such as weighted or failover records, and it has no capability to issue API keys or enforce request quotas.",
+      "API Gateway is a fully managed service for creating and publishing REST APIs, and it natively supports API keys, usage plans for per-team quotas and throttling, and stage-based versioning, all without provisioning any EC2 instances."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 9,
+    "options": [
+      "Attach an EC2 Auto Scaling group to the worker fleet with a target tracking policy based on the SQS queue's ApproximateNumberOfMessagesVisible metric.",
+      "Reduce the visibility timeout on the queue to one second so that a failed processing attempt is retried by another worker almost immediately.",
+      "Increase the SQS message retention period to 14 days so that backlogged orders are not deleted before a worker can process them.",
+      "Switch the queue from a standard queue to a FIFO queue so that messages are delivered to workers in strict publish order."
+    ],
+    "prompt": "An order processing application places jobs onto a queue for a fleet of worker instances. During flash sales, order volume spikes 20x within minutes and workers cannot keep up, causing the queue backlog to grow for hours after the sale ends. Which change reduces the backlog most directly while keeping producers and consumers decoupled?",
+    "rationales": [
+      "Scaling the worker fleet based on queue depth adds processing capacity in proportion to the actual backlog, which is the direct lever for draining a growing queue while producers keep publishing independently of consumer capacity.",
+      "An extremely short visibility timeout causes messages to become visible again before a worker finishes processing them, producing duplicate processing and wasted capacity rather than draining the backlog faster.",
+      "Retention only controls how long an unprocessed message survives before being discarded; it does not add any processing capacity, so the backlog keeps growing at the same rate.",
+      "FIFO ordering does not increase throughput and in fact caps standard throughput unless high-throughput mode is enabled, so it does not address a capacity shortfall on the consumer side."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Amazon S3 with server-side encryption enabled on the bucket",
+      "AWS Systems Manager Parameter Store standard parameters",
+      "AWS Secrets Manager",
+      "AWS Key Management Service customer managed keys"
+    ],
+    "prompt": "A company's Lambda function reads database credentials from environment variables that were hardcoded at deployment time, and the security team wants credentials rotated automatically on a schedule without redeploying the function each time. Which service should store and manage these credentials?",
+    "rationales": [
+      "S3 with server-side encryption protects data at rest in an object store but has no concept of a rotating secret or credential lifecycle management.",
+      "Standard Parameter Store parameters can hold configuration values securely but do not include built-in automatic rotation for database credentials the way Secrets Manager does, so it does not meet the rotation requirement out of the box.",
+      "Secrets Manager is purpose-built for credentials like database passwords and includes native automatic rotation on a schedule, letting the Lambda function retrieve the current value at runtime instead of embedding it at deploy time.",
+      "KMS manages encryption keys used to encrypt data, but it does not store or rotate application credentials such as a database username and password by itself."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 11,
+    "options": [
+      "A design where a single SQS standard queue is shared by all three consumers, and whichever consumer receives a message first deletes it after processing.",
+      "A design where events are written only to an on-premises database, and the three consumers connect to that database over a Direct Connect link to read new rows.",
+      "A design where the alerting consumer processes every event first and then forwards a copy synchronously to the storage and machine learning consumers in sequence.",
+      "An event-driven design where each consumer reads from a durable, independently offset-tracked stream so it can process and replay recent events at its own pace without affecting the other consumers."
+    ],
+    "prompt": "A healthcare analytics company ingests continuous patient monitoring events from thousands of devices and must run several independent consumers against the same event stream: one for real-time alerting, one for storage in a data lake, and one for a machine learning feature pipeline, each needing to replay recent events independently at its own pace. Which architecture pattern best fits this requirement?",
+    "rationales": [
+      "A standard SQS queue delivers each message to only one consumer that then deletes it, so the other two consumers would never see that event, and none of them could replay past events since they are removed after one read.",
+      "Routing all reads through an on-premises database over Direct Connect adds unnecessary latency and infrastructure dependency, and a plain database table does not inherently provide per-consumer offset tracking or stream replay semantics.",
+      "Chaining consumers sequentially through the alerting service creates tight coupling and a single point of failure, and it prevents the storage and machine learning consumers from processing independently or replaying at their own pace.",
+      "A durable event stream with independent offset tracking per consumer (the pattern services like Kinesis Data Streams provide) lets each consumer read, process, and replay the same events at its own pace, exactly matching the requirement for three independent consumers with replay needs."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Horizontal scaling: add more EC2 instances of the same size behind an Application Load Balancer to distribute the nightly job across the fleet.",
+      "Vertical scaling: attach an additional Elastic Network Interface to the existing instance so the job can process data over two network paths at once.",
+      "Vertical scaling: move the job to a larger instance type with more vCPUs and memory to complete the same single-threaded workload faster.",
+      "Horizontal scaling: split the job into an Auto Scaling group that scales out based on the number of messages in an SQS queue."
+    ],
+    "prompt": "A company runs a batch reporting job that currently executes on a single large EC2 instance every night, and the job's runtime has grown as data volume increases. The team wants to reduce runtime without redesigning the job's single-threaded architecture in the short term. Which scaling approach directly addresses this?",
+    "rationales": [
+      "An unmodified single-threaded job cannot be transparently distributed across a fleet by a load balancer, since the job has no logic to divide its work across multiple hosts; the ALB would just route to whichever instance happens to run it.",
+      "Adding a second network interface increases available network paths but does nothing for a workload that is not network-bound and was not written to use multiple interfaces, so runtime is unaffected.",
+      "A single-threaded job's runtime is bound by single-core performance and memory bandwidth on one instance, so moving to a larger instance type with a faster or additional cores it can actually use reduces wall-clock time without any redesign of the job itself.",
+      "Scaling out based on queue depth requires the job to already be decomposed into independent units of work it can pull from a queue, which is exactly the redesign the team wants to avoid in the short term."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 13,
+    "options": [
+      "Use Amazon ElastiCache to cache static assets at edge locations near users, and use Amazon CloudFront to cache the repeated database lookup results in memory.",
+      "Use a single Amazon S3 bucket with versioning enabled to serve static assets faster and to store cached copies of the repeated database query results.",
+      "Use Amazon RDS read replicas placed in each AWS Region to cache both the static assets and the repeated database lookup results closer to users.",
+      "Use Amazon CloudFront to cache static assets at edge locations near users, and use Amazon ElastiCache to cache the repeated database lookup results in memory."
+    ],
+    "prompt": "A media company serves a product catalog application to a global audience. Two problems have emerged: static images and videos load slowly for users far from the origin region, and a set of frequently repeated database lookups for product details is adding unnecessary load to the backend database on every page view. The architect wants to address latency for static assets and reduce repeated database load for the same lookups, using two purpose-built caching services. Which pairing is correct?",
+    "rationales": [
+      "This reverses the two services: ElastiCache is an in-memory data store for application and database caching, not an edge content delivery network, and CloudFront distributes cached content at edge locations rather than caching arbitrary database query results.",
+      "S3 with versioning is an object storage feature for keeping multiple copies of an object over time; it does not provide edge caching for global latency reduction, nor does it function as an in-memory cache for repeated query results.",
+      "Read replicas reduce load on a primary database for read queries but are full relational database copies, not an edge or in-memory cache, and they do nothing to accelerate delivery of static images and videos to distant users.",
+      "Amazon CloudFront is the CDN that caches static content such as images and videos at edge locations close to users, cutting latency for global audiences, while Amazon ElastiCache provides an in-memory cache layer that stores frequently repeated query results so the backend database is not hit on every request."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 14,
+    "options": [
+      "Target tracking scaling policies apply new capacity only during the next daily maintenance window rather than immediately after the alarm triggers.",
+      "The Application Load Balancer discards a portion of in-flight requests every time the Auto Scaling group's desired capacity setting changes.",
+      "New instances take time to complete their application startup and pass the load balancer's health checks before they begin receiving traffic, during which existing instances remain under load.",
+      "Auto Scaling groups can only launch one new instance per scaling activity, so CPU-based scaling can never add enough capacity to relieve a spike."
+    ],
+    "prompt": "A company runs an Auto Scaling group behind an Application Load Balancer. During a load test, the team observes that new instances are launched when average CPU exceeds 70%, but users still see elevated latency for the first minute or two after each scale-out event before it improves. What is the most likely explanation for this behavior?",
+    "rationales": [
+      "Target tracking policies react to the monitored metric and adjust capacity as needed in near real time; they are not gated behind a daily maintenance window.",
+      "An Application Load Balancer does not discard in-flight requests as a side effect of a changing desired capacity; it continues routing to healthy registered targets normally throughout a scaling event.",
+      "Even after a scale-out is triggered, new instances need to boot, initialize the application, and pass health checks before the load balancer routes traffic to them, so existing instances continue absorbing the full load during that startup window, which explains the observed lag before latency improves.",
+      "Auto Scaling groups can launch multiple instances in a single scaling activity based on the policy's calculated capacity change, so a one-instance-at-a-time limitation is not the cause of this delay."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 15,
+    "options": [
+      "Create one or more Amazon RDS read replicas and point the reporting dashboards at the replica endpoints instead of the primary DB instance.",
+      "Move the reporting dashboards to query an Amazon S3 export of the database taken once per day instead of querying RDS directly.",
+      "Enable Multi-AZ deployment for the primary DB instance and direct the reporting dashboards to query the standby instance for those reports.",
+      "Increase the storage IOPS allocated to the primary DB instance so it has enough throughput to handle both writes and reporting queries."
+    ],
+    "prompt": "An e-commerce application's Amazon RDS for MySQL database is experiencing high CPU utilization because reporting dashboards run heavy analytical SELECT queries against the same database instance that handles customer checkout writes. Checkout latency degrades whenever the dashboards run. The team needs to offload the read-only reporting traffic without changing how writes are handled. What should they implement?",
+    "rationales": [
+      "RDS read replicas are purpose-built to offload read-only query traffic from the primary instance; the reporting dashboards can query the replica's separate endpoint using asynchronously replicated data, leaving the primary instance free to handle checkout writes with lower contention.",
+      "A once-daily S3 export gives dashboards stale data that is unsuitable for anything needing current figures, and building an export pipeline is a heavier, less direct solution than simply querying a replica that stays continuously in sync.",
+      "A Multi-AZ standby instance exists purely for failover and synchronous durability; it is not readable and cannot serve query traffic, so it cannot be used to offload reporting workloads the way a read replica can.",
+      "Raising IOPS can relieve a storage throughput bottleneck, but it does not separate the reporting workload from the primary instance's CPU, so heavy analytical scans still contend directly with checkout transactions on the same instance."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "Amazon ECS with the EC2 launch type, using an Auto Scaling group with a launch template that the team configures and patches.",
+      "AWS Elastic Beanstalk with a Docker platform, where the team manually selects and resizes the underlying EC2 instance fleet.",
+      "Amazon ECS with the AWS Fargate launch type, which runs each task on serverless compute capacity that AWS provisions and manages.",
+      "Amazon EKS with self-managed worker nodes, where the team installs the Kubernetes control plane components on EC2 instances directly."
+    ],
+    "prompt": "A team is containerizing an existing application and wants to run the containers on AWS without provisioning, patching, or scaling any underlying EC2 instances themselves, while still using Amazon ECS as the container orchestrator. Which combination of services meets this requirement?",
+    "rationales": [
+      "The EC2 launch type still requires the team to size, patch, and scale the underlying Auto Scaling group of container instances themselves, which is the operational burden the requirement explicitly wants to avoid.",
+      "Elastic Beanstalk with manually sized EC2 instances still leaves the team responsible for the underlying instance fleet and does not orchestrate containers through Amazon ECS, so it does not satisfy either stated requirement.",
+      "The Fargate launch type lets Amazon ECS run containers on serverless compute that AWS provisions, patches, and scales behind the scenes, so the team defines task definitions and never manages an EC2 fleet, which is exactly what the no-server-management requirement calls for.",
+      "Self-managed EKS worker nodes put the team in charge of provisioning and patching the EC2 instances that back the Kubernetes nodes, and it also does not use Amazon ECS as the orchestrator, which the requirement specifies."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 17,
+    "options": [
+      "Create one or more RDS read replicas and route the leaderboard service's read queries to them while writes continue to go to the primary instance.",
+      "Enable Multi-AZ on the primary instance so that read queries are automatically load balanced between the primary and the standby instance.",
+      "Increase the primary instance's storage size, since higher allocated storage automatically raises the CPU capacity available to the instance.",
+      "Add a second primary instance and configure both instances to accept writes concurrently so the read load is naturally halved."
+    ],
+    "prompt": "A gaming company's leaderboard service reads player scores from Amazon RDS for MySQL on nearly every API request, and the read traffic has grown to the point where the primary database instance's CPU is consistently above 80% even though writes remain low. The team wants to scale read capacity horizontally without changing how writes are handled. Which approach is most appropriate?",
+    "rationales": [
+      "RDS read replicas are built specifically to offload read traffic from a heavily-read primary instance, letting the leaderboard service scale reads horizontally across replicas while all writes remain on the primary unchanged.",
+      "The Multi-AZ standby is a passive failover target that is not available for read queries during normal operation, so it does not add usable read capacity for this workload.",
+      "Increasing storage size affects available disk space and, on some volume types, baseline IOPS, but it does not proportionally raise CPU capacity for query processing, so it does not address a CPU-bound read bottleneck.",
+      "A standard RDS instance does not support multiple concurrent writable primaries for a single database, so this configuration is not achievable with RDS and would also fail to preserve unchanged write handling."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 18,
+    "options": [
+      "Product images in Amazon EBS as block storage, and the shared application mount on Amazon S3 as object storage mounted directly by each instance's operating system.",
+      "Product images in Amazon S3 as object storage, and the shared application mount on Amazon EFS as file storage accessible from multiple instances at once.",
+      "Product images in Amazon S3 as object storage, and the shared application mount on Amazon EBS as block storage shared concurrently across all instances.",
+      "Product images in Amazon EFS as file storage, and the shared application mount on Amazon EBS as block storage attached simultaneously to every instance."
+    ],
+    "prompt": "An e-commerce platform stores product images, application binaries deployed to EC2 instances via a shared mount used by multiple instances concurrently, and transaction logs for a relational database engine. Which storage type pairing correctly matches product images and the shared application mount to their appropriate AWS storage service?",
+    "rationales": [
+      "EBS volumes attach to a single instance at a time in nearly all cases and are not object storage, and S3 does not natively mount as a POSIX file system for concurrent instance access, so this pairing inverts both storage types incorrectly.",
+      "S3 is object storage well suited to storing discrete files like product images accessed over HTTP, and EFS is a file system built for concurrent, shared read/write access from many EC2 instances at once, which matches both requirements correctly.",
+      "S3 correctly fits the images, but a standard EBS volume is designed to attach to a single EC2 instance and cannot be shared concurrently across an entire fleet the way the shared mount requires.",
+      "EFS is file storage rather than the best fit for storing large volumes of individual product image objects served over the web, and a standard EBS volume cannot be attached to multiple instances simultaneously for shared read/write access."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 19,
+    "options": [
+      "Amazon SQS standard queue",
+      "Amazon EventBridge Scheduler",
+      "AWS Step Functions",
+      "AWS Systems Manager Automation"
+    ],
+    "prompt": "A team is building a workflow that must run a sequence of steps for each incoming loan application: validate documents, call a third-party credit check API, wait for a manual approval step that can take days, and then either approve or reject the application. Some steps can take a long time and the whole workflow must be visualized and retried on a per-step basis. Which service is best suited to orchestrate this workflow?",
+    "rationales": [
+      "A standard queue is a decoupling buffer between producers and consumers; it has no concept of a multi-step state machine, long-running wait states, or a visual workflow history.",
+      "EventBridge Scheduler invokes targets on a schedule or one-time basis, which handles timing but does not coordinate a multi-step branching workflow with per-step retries.",
+      "Step Functions coordinates multi-step workflows as state machines, supports long-running wait states for human approval steps lasting days, provides built-in per-state retry and error handling, and gives a visual execution history for each run.",
+      "Systems Manager Automation runs predefined operational runbooks against AWS resources and is intended for infrastructure operations tasks, not general-purpose business workflow orchestration with human approval steps."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 20,
+    "options": [
+      "AWS Transfer Family",
+      "AWS Direct Connect",
+      "Amazon CloudFront",
+      "Amazon EventBridge"
+    ],
+    "prompt": "A global news site wants to reduce page load times for readers around the world and reduce the number of requests that reach its origin servers for static assets like images and JavaScript bundles. Which service is purpose-built for this requirement?",
+    "rationales": [
+      "AWS Transfer Family provides managed SFTP, FTPS, and FTP endpoints for file transfer workflows and has no caching or edge delivery function.",
+      "AWS Direct Connect provides a dedicated private network connection between an on-premises data center and AWS, which is unrelated to caching content for public internet readers.",
+      "Amazon CloudFront is a content delivery network that caches static content at edge locations close to end users, which is exactly the purpose-built edge accelerator for reducing latency and origin load for global readers.",
+      "Amazon EventBridge is a serverless event bus for routing events between applications and AWS services, not a content caching or delivery service."
+    ],
+    "subdomain": "Subdomain 2.1: Design scalable and loosely coupled architectures",
+    "total": 20
+  }
+]

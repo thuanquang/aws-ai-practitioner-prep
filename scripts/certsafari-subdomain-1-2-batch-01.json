@@ -1,0 +1,418 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "AWS Site-to-Site VPN, which creates an encrypted IPsec tunnel between an on-premises gateway and a virtual private gateway over the public internet, with bandwidth that varies with internet conditions.",
+      "AWS Transit Gateway, which acts as a central hub that connects multiple VPCs and on-premises networks together through a single gateway, without changing the underlying connection medium used.",
+      "Amazon Route 53 Resolver, which forwards DNS queries between an on-premises network and a VPC over a configured set of inbound and outbound resolver endpoints for name resolution.",
+      "AWS Direct Connect, which establishes a dedicated private network connection from an on-premises location to AWS through a Direct Connect partner, bypassing the public internet entirely."
+    ],
+    "prompt": "A company needs a network connection between its on-premises data center and its AWS VPC that provides consistent, dedicated bandwidth and lower, more predictable latency than a connection routed over the public internet. Which AWS connectivity option best meets this requirement?",
+    "rationales": [
+      "Site-to-Site VPN is a good option for encrypted connectivity, but its traffic still travels over the public internet, so its available bandwidth and latency vary with general internet conditions rather than offering the dedicated, consistent performance requested.",
+      "Transit Gateway simplifies connecting many VPCs and on-premises networks through one hub, but it is a routing construct that sits on top of an existing connection method such as VPN or Direct Connect; it does not itself provide a dedicated low-latency path.",
+      "Route 53 Resolver forwards DNS queries between on-premises networks and a VPC; it addresses name resolution, not the underlying network path's bandwidth or latency characteristics that the company is trying to improve.",
+      "Direct Connect provides a dedicated, physical network connection that does not traverse the public internet, giving it consistent bandwidth and more predictable, typically lower latency than an internet-routed connection, which is exactly what the requirement calls for."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "The private subnet is missing a NAT gateway route, so response packets cannot reach the internet gateway; attach a NAT gateway and update the route table.",
+      "The network ACL is stateless, so return traffic on ephemeral ports must be explicitly permitted outbound; add an outbound rule allowing the 1024-65535 range to the client CIDR.",
+      "The security group is stateless, so the instances need an explicit outbound rule for ephemeral ports; the network ACL configuration has no bearing on the response path at all here.",
+      "The instances require an Elastic IP directly attached to the network interface, because inbound rules that use 0.0.0.0/0 only forward to public IP addresses."
+    ],
+    "prompt": "A web tier sits in a private subnet behind a network ACL that allows inbound traffic on port 443 from 0.0.0.0/0, but has no outbound rule for high-numbered ports. The security group on the instances allows all outbound traffic. Users report that HTTPS responses never reach their browsers. What is the most likely cause and correct fix?",
+    "rationales": [
+      "A NAT gateway is used by private subnets to initiate outbound connections to the internet, not to return responses to inbound HTTPS requests that already reached the instance. This is unrelated to the described symptom.",
+      "Network ACLs are stateless, so a rule that permits inbound traffic does not automatically permit the corresponding outbound return traffic. Adding an outbound rule for the ephemeral port range restores the response path without weakening the inbound restriction.",
+      "Security groups are stateful, so a reply to an already-allowed inbound request is automatically permitted outbound regardless of outbound rules. This option misassigns statelessness to the wrong control and would not explain the symptom.",
+      "Security group and NACL rules evaluate traffic based on IP addresses and ports, not on whether an Elastic IP is attached; an instance can receive and respond to public traffic through a load balancer or NAT without one."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 3,
+    "options": [
+      "AWS Trusted Advisor, which reviews S3 storage for cost and security best practices, including scanning object contents for sensitive personal data.",
+      "Amazon GuardDuty, which scans the contents of S3 objects using managed data classifiers to flag any file containing names or identification numbers.",
+      "AWS Config, which evaluates S3 bucket policies against managed rules and reports on object-level content that matches personally identifiable data patterns.",
+      "Amazon Macie, which uses machine learning and pattern matching to scan S3 objects and identify sensitive data types such as PII and financial information."
+    ],
+    "prompt": "A healthcare startup stores patient intake forms as objects in an S3 bucket and needs to discover which objects contain personally identifiable information such as names and social security numbers, so those objects can be moved to a more restricted bucket. Which service is purpose-built for this discovery task?",
+    "rationales": [
+      "Trusted Advisor surfaces cost, performance, and security configuration recommendations like open buckets or unused resources, but it has no capability to scan object content for sensitive data patterns.",
+      "GuardDuty focuses on threat detection from account activity and network logs, including some S3 access-pattern findings, but it does not inspect object contents for PII the way a data-classification service does.",
+      "AWS Config evaluates resource configurations, such as whether a bucket policy is public, against rules; it does not read or classify the contents of the objects stored inside a bucket.",
+      "Macie is designed specifically to discover and classify sensitive data in S3, using machine learning and pattern matching to detect PII, credentials, and financial data so it can be remediated or relocated."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 4,
+    "options": [
+      "IAM Identity Center requires every employee to also have a native IAM user created in the management account before single sign-on can be enabled.",
+      "IAM Identity Center only supports authentication against AWS-managed Simple AD and cannot federate with an external identity provider such as Microsoft Entra ID.",
+      "IAM Identity Center can federate with an external provider like Microsoft Entra ID and assign permission sets that grant access to AWS accounts and applications.",
+      "IAM Identity Center can grant access to multiple AWS accounts but cannot extend single sign-on to third-party SaaS applications like Salesforce."
+    ],
+    "prompt": "A company plans to give its 500 employees single sign-on access to several AWS accounts as well as SaaS applications such as Salesforce, using their existing Microsoft Entra ID (Azure AD) identities, without creating separate IAM users for each employee. Which statement about the recommended approach is correct?",
+    "rationales": [
+      "IAM Identity Center is designed specifically to avoid needing individual native IAM users per employee; users authenticate through the connected identity source instead of through per-account IAM user credentials.",
+      "IAM Identity Center supports multiple identity source options, including its own built-in directory, AWS Managed Microsoft AD, and federation with external providers such as Microsoft Entra ID or Okta, not only Simple AD.",
+      "IAM Identity Center supports federation with external identity providers, including Microsoft Entra ID, and lets administrators assign permission sets that grant employees single sign-on access to multiple AWS accounts and to supported SaaS applications.",
+      "IAM Identity Center includes an application assignment capability that extends single sign-on to supported third-party SaaS applications, in addition to granting access across multiple AWS accounts."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 5,
+    "options": [
+      "A network ACL rule with a low rule number that explicitly denies inbound traffic from the offending IP address ranges, applied to the affected subnets.",
+      "A route table entry that routes traffic from the offending IP ranges to a black-hole target, applied only within each instance's security group.",
+      "An IAM policy attached to the instance role that denies network-level requests originating from the specified IP address ranges.",
+      "A security group rule attached to each instance in the subnet that denies inbound traffic from the offending IP ranges ahead of the other allow rules entirely."
+    ],
+    "prompt": "A company wants to block all traffic from a specific set of external IP addresses that have been repeatedly scanning its VPC, at the subnet boundary, before the traffic reaches any security group. The block should apply to every instance in the subnet without editing each instance's own rules. Which control should the architect configure?",
+    "rationales": [
+      "Network ACLs operate at the subnet boundary and evaluate numbered rules in order, so an explicit deny rule with a low number blocks the specified IPs for every instance in the subnet before traffic reaches any security group.",
+      "Route tables determine where traffic is directed based on destination, not source IP filtering, and a black-hole route configured this way is not a real route table construct for blocking specific inbound source ranges.",
+      "IAM policies control which API actions a principal can perform against AWS services; they have no mechanism for filtering network packets based on source IP address.",
+      "Security groups only support allow rules, not deny rules, and they would need to be edited on every instance individually rather than applying once at the subnet level as requested."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "AWS Directory Service, creating a Simple AD directory that the mobile app queries over LDAP to authenticate users before granting S3 access.",
+      "AWS Secrets Manager, storing a shared access key that the mobile app retrieves at launch and uses to sign requests directly to the photos bucket.",
+      "Amazon Cognito, using a user pool for sign-up and sign-in with social identity providers and an identity pool to vend scoped temporary AWS credentials.",
+      "IAM Identity Center, configuring the mobile app as a registered application so each user authenticates against the AWS-managed corporate directory service."
+    ],
+    "prompt": "A mobile app development team wants users to sign up and sign in with email and password, plus offer Google and Facebook login, and receive temporary AWS credentials scoped to only their own uploaded photos in an S3 bucket. Which service should they build this on?",
+    "rationales": [
+      "AWS Directory Service provisions managed Active Directory infrastructure for enterprise identity needs; it is not built for consumer mobile sign-up flows or vending temporary per-user AWS credentials.",
+      "Distributing a shared long-term access key inside a mobile app is a serious credential exposure risk and provides no per-user scoping, which conflicts directly with the requirement to limit access to each user's own photos.",
+      "Cognito user pools handle sign-up, sign-in, and federation with providers like Google and Facebook, while an associated identity pool exchanges the resulting tokens for temporary IAM credentials scoped to that specific user's resources.",
+      "IAM Identity Center is designed for workforce access to AWS accounts and business applications through a corporate directory, not for consumer-facing mobile app sign-up with social logins."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 7,
+    "options": [
+      "Whether the EC2 instances in the new private subnet have been assigned Elastic IP addresses to reach the NAT gateway.",
+      "Whether the NAT gateway's own security group has an inbound rule allowing traffic from the new private subnet's CIDR block.",
+      "Whether the new private subnet's route table has a route sending 0.0.0.0/0 traffic to the NAT gateway's ID in the public subnet.",
+      "Whether the network ACL attached to the public subnet containing the NAT gateway denies all outbound traffic on port 22 specifically."
+    ],
+    "prompt": "After adding a new private subnet, EC2 instances in it cannot reach the NAT gateway even though the NAT gateway itself is healthy and the security groups allow all outbound traffic. What should the architect check first?",
+    "rationales": [
+      "Instances in a private subnet reaching the internet through a NAT gateway must not have public or Elastic IP addresses of their own; that is the entire point of routing through NAT rather than directly.",
+      "NAT gateways are managed by AWS and do not use a configurable security group the way EC2 instances do, so this is not a setting the architect can check or that would explain the failure.",
+      "Each subnet needs its own route table entry directing outbound internet traffic to the NAT gateway; a newly created subnet often uses the default route table, which may lack this route, cutting off internet-bound traffic entirely.",
+      "Port 22 is unrelated to general outbound internet reachability through a NAT gateway, and a NACL rule about SSH would not explain instances being unable to reach the NAT gateway for typical outbound traffic."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 8,
+    "options": [
+      "AWS Systems Manager Parameter Store standard tier, storing the password as a SecureString and manually updating the value whenever the team wants to rotate it themselves.",
+      "Amazon EC2 instance metadata, embedding the database password as user data so the application reads it during boot without hitting an external service.",
+      "AWS KMS, encrypting the configuration file that contains the password so the credential can only be decrypted at runtime by the instance's IAM role.",
+      "AWS Secrets Manager, configuring automatic rotation with a Lambda rotation function so the application retrieves the current credential through the Secrets Manager API."
+    ],
+    "prompt": "An application's database password is currently embedded in a configuration file on the EC2 instance and never changes. The security team requires that the credential be rotated automatically on a fixed schedule and that the application retrieve the current value at runtime via an API call rather than reading a static file. Which service meets this requirement?",
+    "rationales": [
+      "Parameter Store can hold an encrypted SecureString value and applications can retrieve it via API, but it has no built-in automatic rotation workflow, so it does not satisfy the requirement for scheduled rotation without added custom tooling.",
+      "Instance metadata user data is set at launch time and is not intended for storing or automatically rotating live secrets; the password would still be a long-lived static value baked into the instance configuration.",
+      "Encrypting the configuration file with KMS protects the file at rest, but the password remains a static, unrotated value embedded in a file rather than one retrieved dynamically and automatically rotated.",
+      "Secrets Manager supports scheduled automatic rotation using a Lambda function that updates the credential in both the database and the secret, and applications retrieve the current value on demand through the Secrets Manager API rather than a static file."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 9,
+    "options": [
+      "Assign each application server a public IP address and rely on a restrictive security group to block all unsolicited inbound connections from the internet at any time.",
+      "Configure a customer gateway and Site-to-Site VPN connection so the servers reach the internet through the on-premises network's existing firewall.",
+      "Place the application servers in the public subnet and attach an internet gateway route, since a security group alone can prevent unwanted inbound access.",
+      "Deploy a NAT gateway in a public subnet and route the private subnet's default outbound traffic through it, keeping the instances without public IP addresses."
+    ],
+    "prompt": "Application servers in a private subnet need outbound access to download OS patches from the internet, but must never be directly reachable from the internet. Which design meets this requirement most cost-effectively for a single-AZ workload?",
+    "rationales": [
+      "A public IP still makes an instance addressable from the internet, so any security group misconfiguration or added rule exposes it directly; this does not match the requirement that servers never be directly reachable.",
+      "Routing internet-bound patch traffic through an on-premises VPN adds latency and depends on the corporate network's own internet egress, which is a roundabout and costly substitute for a NAT gateway.",
+      "Placing servers in the public subnet with an internet gateway route makes them internet-facing by design; a security group only filters traffic and does not remove the direct reachability the requirement disallows.",
+      "A NAT gateway in a public subnet lets private instances initiate outbound connections such as patch downloads while remaining unreachable from the internet, because NAT only allows return traffic for connections the instance started."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Place the load balancer, application servers, and database all in public subnets, relying entirely on security groups to prevent any unwanted direct external access.",
+      "Place the load balancer and application servers in private subnets, and the database in a public subnet so administrators can connect to it directly.",
+      "Place the load balancer in public subnets, the application servers in private subnets, and the database in private subnets with no direct route to the internet.",
+      "Place all three tiers in a single private subnet with no internet gateway route, and expose the application externally using only a NAT gateway."
+    ],
+    "prompt": "An architect is designing a three-tier web application: a public-facing load balancer, an application server fleet, and a database. Which subnet placement enforces the strongest network segmentation while still allowing the application to function?",
+    "rationales": [
+      "Placing every tier in public subnets means the application servers and database are addressable from the internet by design, which weakens segmentation even if security groups are configured tightly, since it relies on a single control layer.",
+      "Putting the load balancer in a private subnet defeats its purpose of receiving public traffic, and placing the database in a public subnet directly contradicts the goal of shielding data stores from the internet.",
+      "Putting only the load balancer in public subnets while keeping application servers and the database in private subnets, with the database subnets having no internet route, limits direct internet exposure to just the layer that must be reachable.",
+      "A NAT gateway only enables outbound traffic from a private subnet to the internet; it cannot receive inbound requests from external users, so this design would not let the application serve traffic at all."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 11,
+    "options": [
+      "Encrypt the configuration file that contains the credentials using an AWS KMS customer managed key, and grant the application's IAM role permission to decrypt the file each time the application starts.",
+      "Store the database credentials in AWS Secrets Manager, enable automatic rotation using its built-in RDS rotation function, and update the application to call the Secrets Manager API to retrieve the current credentials at runtime.",
+      "Store the database credentials as SecureString parameters in AWS Systems Manager Parameter Store, and configure a scheduled Lambda function to rotate them using the same built-in rotation workflow that Secrets Manager provides for RDS.",
+      "Store the database credentials as environment variables in the EC2 instance's user data script, and redeploy the instance from an updated launch template whenever the credentials need to rotate."
+    ],
+    "prompt": "An application running on Amazon EC2 connects to an Amazon RDS for MySQL database using a username and password that are currently stored in a configuration file deployed with the application code. The security team wants to remove the credentials from the codebase, rotate them automatically on a schedule, and have the application retrieve the current credentials at runtime without any code deployment when a rotation occurs. Which approach meets these requirements?",
+    "rationales": [
+      "Encrypting the configuration file protects it at rest, but the credentials remain embedded in a deployed file, and changing them still requires updating and redeploying that file. This does not provide automatic, scheduled rotation independent of deployments.",
+      "Secrets Manager can store database credentials, rotate them on a schedule using a built-in rotation function for supported RDS engines, and applications retrieve the current value through the Secrets Manager API at runtime, so a rotation never requires a code or configuration deployment.",
+      "Parameter Store can hold encrypted SecureString values, but it does not include Secrets Manager's built-in RDS rotation function; a custom Lambda function would have to implement the full rotation logic itself, so describing it as the same built-in workflow misstates how Parameter Store rotation actually works.",
+      "Storing credentials as environment variables in user data still embeds them in instance configuration, and requiring a redeploy from a new launch template every time the password changes fails the requirement that rotation happen without a code or configuration deployment."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "AWS Global Accelerator, which reduces variability by routing trading data over the AWS global network directly from the data center without a VPN or circuit.",
+      "Amazon CloudFront, which caches trading data at edge locations near the data center so subsequent transfers avoid crossing the public internet.",
+      "AWS Direct Connect, which provides a dedicated physical network connection with consistent bandwidth and latency that bypasses the public internet entirely.",
+      "AWS Site-to-Site VPN, which provides consistent, guaranteed bandwidth over the public internet by prioritizing IPsec traffic ahead of every other internet user."
+    ],
+    "prompt": "A financial services firm moves 10 Gbps of consistent, latency-sensitive trading data between its data center and AWS every day, and needs predictable network performance that does not vary with public internet congestion. Which connectivity option best fits this requirement?",
+    "rationales": [
+      "Global Accelerator improves routing for traffic entering the AWS network from end users over the internet using anycast IPs; it does not establish a private connection from an on-premises data center and still depends on the public internet path.",
+      "CloudFront caches content at edge locations to speed up delivery to end users, but trading data between a data center and AWS is not cacheable web content, so CloudFront does not apply here.",
+      "Direct Connect uses a dedicated physical circuit that does not traverse the public internet, giving the firm the consistent bandwidth and predictable latency needed for high-volume, latency-sensitive trading traffic.",
+      "Site-to-Site VPN still routes encrypted traffic over the shared public internet, so it cannot guarantee the bandwidth or latency consistency the firm needs regardless of how the IPsec traffic is prioritized."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 13,
+    "options": [
+      "AWS Systems Manager Parameter Store standard tier, since it stores configuration values with optional KMS encryption at no additional charge for standard parameters.",
+      "AWS Secrets Manager, since every stored value incurs a per-secret monthly charge and enables automatic rotation regardless of whether that rotation is actually required.",
+      "AWS Certificate Manager, since it stores arbitrary configuration values alongside TLS certificates and exposes them through the same public API.",
+      "Amazon S3 with server-side encryption, since it is the only AWS storage service capable of encrypting values with a customer managed KMS key."
+    ],
+    "prompt": "A team needs to store a non-secret application configuration value, such as a feature-flag toggle, that changes rarely and does not require automatic rotation. Which choice minimizes cost while still supporting encrypted storage and IAM-based access control?",
+    "rationales": [
+      "Parameter Store standard tier stores configuration and secret values, supports SecureString encryption with KMS, and has no additional charge for standard parameters, making it the cost-efficient choice for a low-churn, non-rotating value.",
+      "Secrets Manager charges per secret per month and is built around rotation workflows; for a value that changes rarely and needs no rotation, it costs more than necessary without adding meaningful benefit.",
+      "AWS Certificate Manager is a service for provisioning and managing TLS/SSL certificates; it has no feature for storing arbitrary application configuration values.",
+      "S3 with server-side encryption can store encrypted objects, but it is not the only encrypted key-value storage option, and using it for a single small config value adds unnecessary access-pattern and lifecycle overhead compared to Parameter Store."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "GuardDuty discovers and classifies sensitive data stored in S3 buckets, while Macie detects anomalous account and network activity from CloudTrail and VPC Flow Logs directly.",
+      "GuardDuty and Macie both analyze CloudTrail and VPC Flow Logs for threats directly, differing only in the retention period applied to their findings.",
+      "GuardDuty and Macie both scan S3 object contents directly for PII, differing only in the AWS Region where each service is available to customers.",
+      "GuardDuty detects anomalous account and network activity from logs such as CloudTrail and VPC Flow Logs, while Macie discovers and classifies sensitive data stored in S3."
+    ],
+    "prompt": "Which statement correctly distinguishes how Amazon GuardDuty and Amazon Macie are used within a security architecture?",
+    "rationales": [
+      "This reverses the two services' actual purposes: GuardDuty does not scan S3 object content for sensitive data, and Macie does not analyze CloudTrail or VPC Flow Logs for anomalous account activity.",
+      "Macie does not analyze CloudTrail or VPC Flow Logs for network and account threats; that log-based anomaly detection is GuardDuty's role, so this description does not reflect either service accurately.",
+      "GuardDuty does not scan S3 object contents for PII; that data-classification task belongs to Macie, so describing both services as performing the same content scan is incorrect.",
+      "GuardDuty is a threat-detection service that continuously monitors logs like CloudTrail, VPC Flow Logs, and DNS queries for anomalous behavior, while Macie uses machine learning to discover and classify sensitive data such as PII within S3."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 15,
+    "options": [
+      "Two separate AWS Direct Connect connections terminating in different Regions, with manual failover triggered by an operator whenever the primary link degrades.",
+      "A single AWS Direct Connect connection with a service level agreement that guarantees automatic rerouting through the public internet during any outage.",
+      "A Site-to-Site VPN as the primary connection, with a second Site-to-Site VPN tunnel to the same customer gateway serving as the automatic backup.",
+      "A primary AWS Direct Connect connection paired with a Site-to-Site VPN configured as a backup route over the same virtual private gateway or Transit Gateway."
+    ],
+    "prompt": "A company needs a reliable, dedicated connection between its data center and AWS for a steady 5 Gbps of production traffic, but also wants an automatic encrypted backup path that takes over if the primary connection fails, without manual intervention. Which combination should the architect design?",
+    "rationales": [
+      "Two Direct Connect connections improve resiliency but still share the same connection type and provider dependencies, and requiring a manual operator trigger does not meet the requirement for automatic failover.",
+      "Direct Connect itself has no built-in feature that reroutes traffic over the public internet automatically during an outage; achieving that requires a separately configured VPN backup path, which this option omits.",
+      "Using VPN for both the primary and backup path meets the automatic failover goal but does not provide the dedicated, consistent bandwidth of Direct Connect that the steady 5 Gbps production requirement calls for.",
+      "Pairing Direct Connect for steady dedicated bandwidth with a Site-to-Site VPN as a backup lets routing protocols like BGP automatically fail over to the encrypted VPN path if the dedicated connection goes down, without manual steps."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 16,
+    "options": [
+      "Add an explicit deny rule for the malicious IP address to the security group attached to the instances, since security groups evaluate allow and deny rules statefully for both inbound and outbound traffic.",
+      "Attach a second security group with an inbound deny rule for the malicious IP address on top of the existing group, since AWS combines multiple attached security groups by applying their most restrictive combined rule set.",
+      "Remove the subnet route table's entry to the internet gateway for the malicious IP address's CIDR block specifically, since a custom static route can be scoped to filter traffic from one source address.",
+      "Add an explicit deny rule for the malicious IP address to the subnet's network ACL with a lower rule number than the existing allow rules, since network ACLs evaluate stateless rules in numeric order for both directions."
+    ],
+    "prompt": "A security team discovers that a single external IP address is repeatedly scanning ports on instances within a specific subnet. The team wants to explicitly deny all traffic from that IP address at the subnet boundary, on top of the existing security group rules already applied to the instances, and wants the block to apply to both inbound and outbound traffic without depending on connection state. Which control should they configure?",
+    "rationales": [
+      "Security groups only support allow rules; there is no explicit deny rule type, so this configuration is not possible as described. They are also stateful and operate at the instance level, not the subnet boundary the team wants to control.",
+      "Security groups do not support deny rules at all, so a second group cannot add one. When multiple security groups are attached to an instance, AWS combines their allow rules permissively, not by taking the most restrictive combination.",
+      "Route table entries determine where traffic is forwarded, such as to an internet gateway or NAT gateway; they do not filter or block traffic based on a specific source IP address. Removing a route would not stop traffic already permitted by security groups and NACLs from that address.",
+      "Network ACLs operate at the subnet boundary, are stateless, and evaluate numbered rules in order, so an explicit deny rule placed ahead of the allow rules blocks the address in both directions regardless of connection state. This matches the requirement for a subnet-level, state-independent block layered on top of security groups."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Move the static access keys into AWS Secrets Manager and have the function retrieve them at startup instead of reading an environment variable directly.",
+      "Remove the static keys and attach an IAM execution role to the Lambda function, granting it only the DynamoDB permissions the function actually needs.",
+      "Encrypt the environment variable containing the access keys using a customer managed KMS key so the credentials are protected at rest.",
+      "Rotate the static access keys every 24 hours using a scheduled script, while continuing to load them from the environment variable at runtime."
+    ],
+    "prompt": "A Lambda function needs to read and write items in a DynamoDB table. The development team currently has the function's code load a static AWS access key and secret key pair from an environment variable to sign requests. A security review flags this as a risk. What is the recommended fix?",
+    "rationales": [
+      "Storing the keys in Secrets Manager improves how they are protected at rest, but the function would still be using a long-lived IAM user's access key instead of the temporary, auto-managed credentials an execution role provides.",
+      "An IAM execution role attached to a Lambda function provides temporary, automatically rotated credentials scoped by a least-privilege policy, removing the need for any long-lived access key entirely.",
+      "Encrypting the environment variable protects the stored value, but the underlying access key is still a long-lived credential that must be managed and rotated manually, unlike credentials from an execution role.",
+      "Rotating static keys on a schedule reduces exposure time but still leaves a long-lived credential in the environment variable between rotations, and it adds operational overhead that an execution role avoids completely."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 18,
+    "options": [
+      "Amazon S3 gateway endpoint",
+      "VPC peering connection",
+      "AWS Direct Connect gateway",
+      "NAT instance"
+    ],
+    "prompt": "A solutions architect wants EC2 instances in a private subnet to read and write objects in Amazon S3 without traversing the public internet and without provisioning a NAT gateway. Which VPC feature satisfies this requirement?",
+    "rationales": [
+      "A gateway endpoint adds a route table entry that sends S3 traffic privately within the AWS network, avoiding the internet and removing the need for a NAT gateway or NAT instance for that traffic.",
+      "VPC peering connects two VPCs to each other and has no role in reaching an AWS public service like S3 privately from within a single VPC.",
+      "A Direct Connect gateway extends an on-premises network into AWS over a dedicated line and is unrelated to giving instances already inside a VPC private access to S3.",
+      "A NAT instance still routes S3 traffic out to the public internet and requires ongoing management and scaling, which is exactly the extra infrastructure the requirement wants to avoid."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 19,
+    "options": [
+      "AWS WAF, which inspects API Gateway request logs for credential reuse patterns and automatically revokes any IAM role session found to be compromised.",
+      "AWS Secrets Manager, which monitors credential usage patterns across services and rotates any access key flagged as originating from a suspicious IP.",
+      "Amazon Macie, which continuously scans CloudTrail management events to identify compromised IAM credentials being reused from unfamiliar geographic regions worldwide.",
+      "Amazon GuardDuty, which continuously analyzes CloudTrail, VPC Flow Logs, and DNS logs using threat intelligence to flag anomalous account and instance behavior."
+    ],
+    "prompt": "A security team notices unusual API activity in CloudTrail logs, including calls originating from an EC2 instance's credentials being used from an IP address associated with a known malicious host. They want continuous, managed detection of this kind of anomaly across their accounts without deploying and maintaining their own detection infrastructure. Which service should they enable?",
+    "rationales": [
+      "AWS WAF filters and inspects web requests to protected resources like CloudFront or API Gateway; it has no capability to analyze CloudTrail logs or revoke IAM role sessions based on credential misuse.",
+      "Secrets Manager stores and rotates secrets on a schedule the administrator defines, but it does not monitor CloudTrail for suspicious usage patterns or automatically react to detected anomalies.",
+      "Macie is built to discover and classify sensitive data such as PII in S3 buckets using machine learning; it does not analyze CloudTrail events for anomalous IAM credential usage across accounts.",
+      "GuardDuty is a managed threat-detection service that continuously analyzes CloudTrail management and data events, VPC Flow Logs, and DNS query logs against threat intelligence feeds to surface exactly this kind of anomalous credential use."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 20,
+    "options": [
+      "Restrict the security group's inbound rule for port 22 to the specific CIDR range of a bastion host or the corporate VPN, removing the 0.0.0.0/0 source.",
+      "Move the instances into a public subnet with an Elastic IP, so administrators can connect through a stable address instead of a dynamic one each time they connect.",
+      "Change the network ACL for the subnet to deny all inbound traffic on port 22, while leaving the security group's 0.0.0.0/0 rule for port 22 completely unchanged.",
+      "Disable the security group entirely for these instances, since network ACLs alone are sufficient to control which sources can reach port 22."
+    ],
+    "prompt": "Administrators currently SSH directly into EC2 instances from their home IP addresses, and the security group allows inbound TCP port 22 from 0.0.0.0/0. An audit flags this as excessive exposure. Which change most directly reduces the attack surface while preserving administrator access?",
+    "rationales": [
+      "Narrowing the security group's source for port 22 to a bastion host or VPN CIDR removes the open exposure to the entire internet while still letting authorized administrators reach the instances through the approved path.",
+      "Giving the instances a public IP and moving them to a public subnet increases their internet exposure rather than reducing it, and does nothing to narrow who is allowed to reach port 22.",
+      "Adding a NACL deny rule while leaving the security group open to 0.0.0.0/0 still leaves an overly permissive rule in place and adds an extra layer to manage instead of fixing the actual excessive security group rule.",
+      "Every EC2 instance must have at least one security group, and removing it would not be permitted; relying on network ACLs alone also loses the per-instance granularity that security groups provide."
+    ],
+    "subdomain": "Subdomain 1.2: Design secure workloads and applications",
+    "total": 20
+  }
+]

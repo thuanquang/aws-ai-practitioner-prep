@@ -1,0 +1,415 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "A VPC endpoint for the game backend, which gives clients a private path into the VPC without traversing the public internet at all.",
+      "Amazon CloudFront, which caches HTTP and HTTPS responses at edge locations to reduce latency for repeat requests to the same content.",
+      "AWS Direct Connect from each player's location, which provides a dedicated low-latency line directly into the nearest AWS Region.",
+      "AWS Global Accelerator, which anycasts static IP addresses at AWS edge locations and routes traffic onto the AWS network for TCP and UDP workloads."
+    ],
+    "prompt": "A multiplayer game backend uses a custom UDP protocol and serves players worldwide who currently connect to the nearest regional deployment over the public internet, with noticeable latency spikes during peak hours. The team wants to route players onto the AWS global network closer to their entry point to improve consistency, and the workload is not HTTP-based. Which service best fits this need?",
+    "rationales": [
+      "VPC endpoints provide private connectivity between a VPC and AWS services or other VPCs, not a path for public internet players to reach an application with reduced latency.",
+      "CloudFront is built around caching HTTP and HTTPS content and is not designed for a stateful, non-cacheable UDP game protocol, so it would not address this latency problem.",
+      "Direct Connect requires a physical, provisioned connection from a specific location and cannot be deployed per individual player, making it impractical for a globally distributed consumer audience.",
+      "Global Accelerator provisions static anycast IPs at AWS edge locations and carries traffic over the AWS backbone from the nearest entry point, and it explicitly supports non-HTTP TCP and UDP protocols such as a custom game protocol."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 2,
+    "options": [
+      "Attach a Site-to-Site VPN between every pair of VPCs to replace peering, since VPN connections have no per-attachment or per-hour charges.",
+      "Create a full mesh of VPC peering connections between every pair of VPCs so each one can reach every other one directly without an intermediate hop.",
+      "Adopt AWS Transit Gateway as a central hub so each VPC and the Direct Connect connection attach once instead of requiring a full mesh of point-to-point links.",
+      "Keep using VPC peering but route all inter-VPC traffic through one designated hub VPC that re-peers with every other VPC on the company's behalf."
+    ],
+    "prompt": "A company is growing from 3 VPCs to a planned 15 VPCs across multiple accounts, all of which need to exchange traffic with each other and with an on-premises network through a single Direct Connect connection. Managing dozens of individual point-to-point connections is becoming operationally expensive. What should the network team adopt to control both operational and connectivity cost as the VPC count grows?",
+    "rationales": [
+      "Site-to-Site VPN connections do carry hourly and data transfer charges, and building a full mesh of VPN tunnels between VPCs is both costlier and more complex to manage than a Transit Gateway hub.",
+      "A full peering mesh across 15 VPCs requires over a hundred individual connections, and VPC peering does not support transitive routing, so each pair still needs its own explicit connection and route table entries.",
+      "Transit Gateway acts as a hub-and-spoke router with one attachment per VPC and one attachment for Direct Connect, replacing an otherwise quadratically growing mesh and keeping both operational effort and attachment count manageable at this scale.",
+      "VPC peering is non-transitive, so a hub VPC cannot forward traffic between two other peered VPCs on their behalf; each spoke would still need a direct peering connection to every VPC it talks to."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 3,
+    "options": [
+      "Create an interface VPC endpoint for Amazon S3 powered by AWS PrivateLink, and update the security group to allow the instances to reach its private IP addresses.",
+      "Move the EC2 instances into the public subnet and assign each one an Elastic IP address so that S3 traffic reaches the bucket directly over the internet gateway.",
+      "Create a gateway VPC endpoint for Amazon S3 and add a route to it in the private subnet route tables so that S3 traffic no longer passes through the NAT gateway.",
+      "Increase the bandwidth of the existing NAT gateway by requesting a service quota increase so the same volume of S3 traffic is processed more efficiently."
+    ],
+    "prompt": "A media company runs EC2 instances in private subnets that read and write large video files to an Amazon S3 bucket in the same Region throughout the day. All of this traffic currently exits through the VPC's NAT gateway, and the NAT gateway's per-gigabyte data processing charge has become one of the largest line items on the monthly bill. The traffic must stay off the public internet. Which change removes this charge for the S3 traffic?",
+    "rationales": [
+      "S3 also supports interface endpoints, but those carry their own hourly charge plus a per-gigabyte data processing fee, so trading a free gateway endpoint for a billed interface endpoint does not reduce cost the way this scenario requires.",
+      "Moving the instances into a public subnet with Elastic IP addresses exposes them to direct internet reachability, which violates the requirement to keep traffic off the public internet, and it still does not remove a data transfer charge.",
+      "A gateway VPC endpoint for S3 routes S3 traffic privately within the VPC at no additional charge and bypasses the NAT gateway entirely, which removes both the per-gigabyte processing fee and the need to reach S3 over the public internet.",
+      "NAT gateway throughput scales automatically and has no separate bandwidth quota to request; the per-gigabyte data processing fee applies to the volume of traffic processed regardless of how efficiently the gateway handles it."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 4,
+    "options": [
+      "Route steady production and batch traffic over the higher-throughput Direct Connect connection, and retain the VPN as lower-bandwidth failover for resilience.",
+      "Keep sending all traffic over the VPN connection and hold the Direct Connect connection idle in reserve until the VPN completely stops working.",
+      "Provision a second Direct Connect connection at the same speed purely to double available bandwidth, and decommission the VPN as redundant.",
+      "Split every workload evenly across the VPN and Direct Connect connections regardless of traffic type, to keep both links utilized at similar levels."
+    ],
+    "prompt": "A retailer's on-premises data center already has a Site-to-Site VPN connection to AWS that occasionally saturates during nightly batch transfers, causing jobs to run past their window. The company later provisions a 1 Gbps Direct Connect connection to AWS for steady-state production traffic, but wants to keep the existing VPN active as encrypted backup connectivity rather than removing it. What is the most cost-appropriate bandwidth strategy going forward?",
+    "rationales": [
+      "Sending steady-state and batch traffic over the higher-capacity Direct Connect connection uses the bandwidth the company already pays for, while keeping the VPN as backup preserves encrypted failover connectivity without leaving either link unused.",
+      "Leaving the newly provisioned Direct Connect connection idle wastes its port-hour charge and does nothing to solve the VPN saturation problem that prompted the upgrade in the first place.",
+      "A second Direct Connect connection adds substantial recurring port-hour cost and removing the VPN eliminates a distinct, independent failure path, which reduces resilience rather than improving cost efficiency.",
+      "Evenly splitting traffic ignores that the two links have very different throughput and reliability characteristics, and it would route some production traffic onto the lower-capacity VPN unnecessarily during batch windows."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 5,
+    "options": [
+      "Replace the Application Load Balancer with a Network Load Balancer so requests are distributed without regard to which zone the backend instance is in.",
+      "Enable S3 Transfer Acceleration on the application tier's storage bucket so inter-tier calls between the application and database are compressed in transit.",
+      "Use Availability Zone-aware routing or affinity so each application server preferentially talks to a database replica or connection in its own zone.",
+      "Consolidate the database into a single Availability Zone while keeping application servers spread across two zones for higher read throughput."
+    ],
+    "prompt": "A three-tier application places its application servers and database instances across two Availability Zones for resilience. A cost review shows that most inter-tier traffic between application servers and the database crosses Availability Zone boundaries, generating recurring cross-AZ data transfer charges. Without reducing the number of Availability Zones used, what change most directly reduces this cost?",
+    "rationales": [
+      "Swapping load balancer types changes how client requests are distributed to targets but does not influence the zone-to-zone path that application servers take when calling the database, so the cross-AZ charge remains.",
+      "S3 Transfer Acceleration optimizes uploads to S3 over long distances using CloudFront edge locations; it has no effect on direct application-to-database traffic between EC2 instances in a VPC.",
+      "Keeping the call path within the same Availability Zone whenever a same-zone option exists avoids the per-gigabyte cross-AZ data transfer charge while still leaving both zones active for resilience.",
+      "Consolidating the database into one zone removes the multi-AZ failover the architecture was built for and would make every application server outside that zone incur cross-AZ traffic instead of only some of them."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "Replace the NAT gateway with an internet gateway attached directly to the private subnets so instances reach the internet without any translation step.",
+      "Attach a Transit Gateway to the VPC and send all outbound internet traffic through the transit gateway instead of through any NAT gateway.",
+      "Deploy a NAT gateway in each Availability Zone and route each private subnet to the NAT gateway that shares its own zone, keeping the traffic path local.",
+      "Enlarge the elastic IP allocation on the existing NAT gateway and request a bandwidth increase so it can absorb traffic from the other two zones for free."
+    ],
+    "prompt": "An application runs across three Availability Zones in one VPC. All private-subnet traffic currently exits through a single NAT gateway placed in one Availability Zone, which generates cross-AZ data processing charges for the other two zones. The team wants to cut those charges while keeping outbound internet access resilient to a single zone failing. What should they configure?",
+    "rationales": [
+      "An internet gateway only provides connectivity for resources with public IP addresses and cannot translate addresses for instances in a private subnet, so this would break outbound access entirely.",
+      "A Transit Gateway routes traffic between VPCs and on-premises networks; it has no route to the public internet on its own and does not replace the function a NAT gateway performs for private-subnet egress.",
+      "One NAT gateway per Availability Zone keeps outbound traffic inside its own zone, which avoids the cross-AZ data processing charge and removes the single point of failure. This is the standard pattern for balancing NAT cost against resilience.",
+      "A NAT gateway's bandwidth scales automatically and cannot be manually enlarged, and traffic crossing an Availability Zone boundary to reach it is still billed as cross-AZ regardless of the gateway's capacity."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 7,
+    "options": [
+      "AWS Cost Explorer, which visualizes historical spend trends with filtering by service and Region but does not expose hourly resource-level line items.",
+      "AWS Budgets, which tracks spend or usage against a defined threshold and sends notifications but does not itemize historical billing detail.",
+      "AWS Cost and Usage Report, which delivers the most granular, itemized billing data, including hourly resource and usage-type detail, to an S3 bucket.",
+      "Amazon CloudWatch, which monitors operational metrics such as NAT gateway bytes processed but does not report billing or cost line items."
+    ],
+    "prompt": "A network engineer wants to identify exactly which resource-level line items, such as NAT gateway data processing or Direct Connect data transfer-out, drove an unexpected spike in last month's bill, broken down hour by hour with resource and usage type detail. Which AWS cost management tool is purpose-built to deliver that level of granular, itemized billing data?",
+    "rationales": [
+      "Cost Explorer is well suited to visualizing spend trends and forecasts with filters like service or linked account, but its finest granularity does not reach the individual hourly resource-level detail this investigation needs.",
+      "Budgets is a monitoring and alerting tool that compares actual or forecasted spend against a set threshold; it does not provide a historical itemized breakdown of what generated a past charge.",
+      "The Cost and Usage Report is AWS's most detailed billing export, capable of hourly granularity down to individual resource IDs and usage types, which makes it the right tool for a line-item investigation of what drove a spike.",
+      "CloudWatch reports operational and performance metrics like NAT gateway bytes processed, which is useful context, but it is not a billing tool and does not report costs at all."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Create a gateway VPC endpoint for Amazon S3 and add a route to it, so traffic to S3 leaves the VPC without passing through the NAT gateway at all.",
+      "Create an interface VPC endpoint for Amazon S3 in each Availability Zone and pay its hourly and per-GB processing charges instead of the NAT charge.",
+      "Move all instances that write to S3 into a public subnet so they can reach the S3 endpoint directly over the internet gateway instead of the NAT gateway.",
+      "Increase the NAT gateway's allocated bandwidth so the same data volume is processed at a lower effective per-gigabyte rate for S3 traffic."
+    ],
+    "prompt": "Instances in a private subnet write large volumes of data to Amazon S3 every hour. All of this traffic currently routes through a NAT gateway to reach the S3 public endpoint over the internet, generating significant NAT data processing charges. What change removes this NAT cost without changing the private subnet's routing to the internet for other services?",
+    "rationales": [
+      "A gateway endpoint for S3 is free to use and adds a prefix-list route so traffic destined for S3 stays on the AWS network and bypasses the NAT gateway entirely, eliminating the NAT processing charge for that traffic.",
+      "S3 is only reachable through a gateway endpoint, not an interface endpoint, and even where interface endpoints apply they carry their own hourly and per-GB charges that would not clearly beat the NAT cost.",
+      "Moving instances to a public subnet exposes them to direct internet reachability and changes the security posture of the workload, which is a larger and riskier change than simply routing S3 traffic off the NAT gateway.",
+      "NAT gateway bandwidth scales automatically and there is no tiered discount for higher throughput, so this does not reduce the per-gigabyte data processing charge that applies to traffic it handles."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 9,
+    "options": [
+      "Provision an AWS Direct Connect dedicated connection sized to the expected throughput, since it prices high-volume sustained traffic lower per gigabyte than internet-based transfer.",
+      "Enable AWS Global Accelerator in front of the on-premises endpoint so traffic between the data center and AWS routes over the AWS global network at a lower rate.",
+      "Add a second Site-to-Site VPN connection from the same on-premises device to AWS, and rely on equal-cost multi-path routing to double the available tunnel throughput.",
+      "Replace the Site-to-Site VPN with AWS Transit Gateway Connect, which removes the internet-based data transfer charge because traffic stays inside the AWS backbone."
+    ],
+    "prompt": "A financial services firm transfers roughly 8 TB of data between its on-premises data center and AWS every day, and this volume is expected to grow steadily as more workloads migrate. The current Site-to-Site VPN connection over the public internet meets the volume today, but its throughput is becoming a bottleneck and its cost is rising as usage grows. The firm can tolerate several weeks of lead time to provision new connectivity. Which option provides the most cost-effective connectivity for this sustained, high-volume traffic pattern?",
+    "rationales": [
+      "Direct Connect provides a dedicated private network connection with data transfer pricing that is materially lower per gigabyte than internet-based VPN transfer once volume is sustained and high, which fits an 8 TB per day workload with weeks of provisioning lead time available.",
+      "Global Accelerator optimizes routing for internet-facing applications reaching end users through AWS edge locations, and it is not a mechanism for connecting an on-premises data center to a VPC.",
+      "Adding a second VPN tunnel over the public internet increases available throughput somewhat, but each tunnel is still capped at its own per-tunnel limit and continues to bill at internet-based VPN data transfer rates, so the growing per-gigabyte cost problem is not solved.",
+      "Transit Gateway Connect is a way to attach SD-WAN or third-party appliances to a transit gateway over GRE; traffic reaching AWS through it from on-premises still needs an underlying network path such as Direct Connect or VPN, so it does not itself waive data transfer charges."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Multi-account billing through AWS Organizations, which consolidates invoices across accounts but does not break down cost within a single shared account.",
+      "AWS Trusted Advisor, which flags underutilized network resources such as idle NAT gateways but does not attribute costs to specific teams.",
+      "Cost allocation tags, applied consistently to network resources and activated in Billing so costs can be grouped and reported per project team.",
+      "AWS Budgets, configured with an alert threshold that notifies the finance department when total account spend exceeds a fixed monthly amount."
+    ],
+    "prompt": "A finance department needs to attribute AWS network spend, such as NAT gateway and data transfer charges, to individual project teams that share the same VPC and AWS account. Which AWS cost management feature should they apply to the relevant resources to support this breakdown?",
+    "rationales": [
+      "Consolidated billing under AWS Organizations combines charges from multiple accounts onto one invoice and enables volume discounts, but it does not solve attribution of costs generated by multiple teams inside the same account.",
+      "Trusted Advisor surfaces cost-saving and best-practice recommendations, such as identifying an idle NAT gateway, but it has no mechanism for attributing ongoing spend to individual teams sharing an account.",
+      "Cost allocation tags let resources be labeled with metadata such as a project or team name, and once activated in Billing, Cost Explorer and cost reports can group and filter spend by those tags, which is exactly what per-team attribution within one account requires.",
+      "AWS Budgets tracks spend against a threshold and sends alerts, but a budget alert on total account spend does not break the cost down by which project team generated it."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 11,
+    "options": [
+      "Move the media files to Amazon EBS volumes attached to web servers in each Region so requests never leave a single account's network.",
+      "Increase the S3 bucket's provisioned request capacity so the origin can absorb the growing request volume at a lower per-request rate.",
+      "Place Amazon CloudFront in front of the S3 bucket so repeat requests are served from edge caches instead of going back to the origin each time.",
+      "Enable S3 Cross-Region Replication to every AWS Region so viewers always read from a bucket copy located physically nearest to them."
+    ],
+    "prompt": "A media company serves large video and image files from an S3 bucket to a global audience, and most requests repeatedly fetch the same popular titles. Origin data transfer and request costs from S3 have grown significantly as traffic has scaled. Which strategic change best reduces this cost while improving delivery speed for viewers far from the bucket's Region?",
+    "rationales": [
+      "EBS volumes are block storage attached to a single EC2 instance and cannot serve as an internet-facing origin for a global media library, and this approach abandons S3's durability and scalability entirely.",
+      "S3 does not offer a provisioned request-capacity tier with a lower per-request rate; S3 scales automatically and pricing per request stays the same regardless of volume.",
+      "CloudFront caches frequently requested objects at edge locations close to viewers, which cuts repeated trips back to the S3 origin, lowers origin data transfer and request costs, and reduces latency for a global audience.",
+      "Cross-Region Replication keeps copies of objects in multiple buckets but still routes each viewer's request to a specific bucket rather than caching at the edge, and it adds its own ongoing storage and replication cost across every Region."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Request an increase to the branch office's public internet circuit speed only, since a Site-to-Site VPN connection's throughput is limited exclusively by the customer gateway's uplink.",
+      "Migrate the branch office connection to AWS PrivateLink so branch office traffic reaches the VPC through an interface endpoint instead of a VPN tunnel.",
+      "Attach the VPN connection to a transit gateway and establish multiple Site-to-Site VPN connections from the branch office, using equal-cost multi-path routing across the added tunnels.",
+      "Replace the Site-to-Site VPN with a VPC peering connection between the branch office network and the VPC to remove the per-tunnel throughput ceiling entirely."
+    ],
+    "prompt": "A logistics company connects a branch office to its AWS environment using a single AWS Site-to-Site VPN connection. Traffic has grown to the point where the single connection's per-tunnel throughput ceiling is regularly saturated during business hours, and the company wants to increase available bandwidth quickly without the multi-week procurement and installation process that a new dedicated line would require. Which approach increases available bandwidth while keeping the solution VPN-based?",
+    "rationales": [
+      "Each Site-to-Site VPN tunnel has its own throughput ceiling that is independent of the customer gateway's raw internet uplink speed, so increasing the branch office's internet circuit alone does not raise the per-tunnel limit that is being saturated.",
+      "PrivateLink exposes a specific service through an interface endpoint inside a VPC; it is not a way to terminate a branch office network connection or carry general branch-to-VPC traffic.",
+      "Attaching multiple VPN connections to a transit gateway and spreading traffic across the resulting tunnels with equal-cost multi-path routing adds bandwidth beyond a single tunnel's ceiling in days rather than the weeks a new dedicated circuit typically needs.",
+      "VPC peering connects two VPCs directly and has no mechanism for terminating an on-premises branch office network connection, so it cannot take the place of a Site-to-Site VPN in this scenario."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "Create S3 Cross-Region Replication to every AWS Region where the application has users, so each Region's traffic is served from a local copy of the bucket.",
+      "Put Amazon CloudFront in front of the S3 bucket as a content delivery network so repeat requests for the same assets are served from edge locations instead of the origin bucket.",
+      "Move the assets into Amazon EFS and mount the file system from EC2 instances in every Region so requests no longer leave the AWS network to reach S3.",
+      "Enable AWS Global Accelerator on the S3 bucket so requests from every Region are routed over the AWS global network directly to the bucket's Regional endpoint."
+    ],
+    "prompt": "A media streaming startup serves video thumbnails and static web assets to a global audience directly from an Amazon S3 bucket in a single Region. Data transfer out to the internet from that bucket has become one of the largest recurring charges on the AWS bill, and users in distant Regions also experience higher latency loading the assets. Which change reduces both the data transfer cost and the latency for this traffic?",
+    "rationales": [
+      "Replicating the bucket to every Region where users are located multiplies storage cost and adds ongoing replication data transfer charges to each destination Region, which is a far more expensive way to reduce latency than caching at the edge.",
+      "CloudFront caches assets at edge locations close to users, so repeat requests are served from the edge instead of the origin bucket, which cuts both the data transfer out charge from the origin and the latency users experience loading the same assets.",
+      "Amazon EFS is a file system meant to be mounted from compute within a Region, not a global content delivery mechanism, and moving static assets there would require running EC2 instances in every Region just to serve them.",
+      "Global Accelerator improves routing to a Regional endpoint over the AWS global network and carries its own data transfer premium, but it does not cache content at the edge the way a CDN does, so it does not reduce the repeated data transfer out charge from the origin bucket."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 14,
+    "options": [
+      "Route outbound traffic through a small EC2 instance configured as a NAT instance, with source/destination checks disabled and monitored for routine patching.",
+      "Route outbound traffic through a NAT gateway placed in each Availability Zone the VPC uses, so traffic never leaves its own Availability Zone before reaching the internet.",
+      "Route outbound traffic through a managed NAT gateway, which bills a per-hour charge plus a per-gigabyte data processing charge on every byte transferred.",
+      "Route outbound traffic through AWS Global Accelerator so that requests leave the VPC over the AWS global network instead of the public internet."
+    ],
+    "prompt": "A startup runs a low-traffic internal reporting tool in a single non-production VPC used only during business hours by a five-person analytics team. Outbound internet traffic averages under 5 GB per day, and the team is comfortable performing routine patching in exchange for lower monthly infrastructure spend. Which approach to outbound internet access minimizes cost for this workload?",
+    "rationales": [
+      "A NAT instance is billed at standard EC2 rates with no separate per-gigabyte data processing fee, so for a workload generating only a few gigabytes a day its flat, small hourly cost undercuts a managed NAT gateway, in exchange for the team accepting patching and scaling responsibility.",
+      "Adding a NAT gateway in every Availability Zone multiplies the fixed hourly charge across zones, which increases cost rather than reducing it, and this workload's problem is overall spend on a tiny traffic volume, not cross-zone data transfer.",
+      "A managed NAT gateway charges its own hourly fee plus a per-gigabyte data processing charge on top of standard data transfer pricing, and that combined fixed-plus-variable cost is higher than a minimal EC2 instance for a workload this small.",
+      "Global Accelerator adds its own fixed hourly charge plus a data transfer premium for improving global application performance, and it is not a substitute for routing outbound traffic from a private subnet to the internet."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 15,
+    "options": [
+      "Deploy a NAT gateway in each Availability Zone and update the route tables in every private subnet to send outbound traffic through the NAT gateway in its own Availability Zone.",
+      "Move the NAT gateway into a Transit Gateway attachment shared across all three Availability Zones so that every subnet reaches it through the same regional route table entry.",
+      "Replace the NAT gateway with a fleet of NAT instances running across all three Availability Zones behind an Auto Scaling group, and configure health checks to redirect traffic during an outage.",
+      "Keep the single NAT gateway in place and attach a second Elastic IP address to it so that traffic from the other Availability Zones can be load balanced across both addresses."
+    ],
+    "prompt": "A retail company runs application servers across three Availability Zones in a VPC. All outbound internet traffic from the private subnets currently routes through a single NAT gateway deployed in one Availability Zone. The company has noticed a significant increase in inter-AZ data transfer charges and is concerned that an outage in that single Availability Zone would eliminate outbound internet connectivity for instances in the other two Availability Zones. Which change addresses both the cost and availability concerns with the least operational complexity?",
+    "rationales": [
+      "Deploying a NAT gateway in each Availability Zone and routing each private subnet through the NAT gateway in its own zone keeps outbound traffic from crossing Availability Zone boundaries, which removes the inter-AZ data transfer charge and eliminates the single point of failure, all using a fully managed service.",
+      "NAT gateways are not attached to a transit gateway and a transit gateway does not provide outbound internet access; transit gateways interconnect VPCs and on-premises networks, which is a different problem from this VPC's own internet egress.",
+      "A fleet of NAT instances across all three zones could fix availability if deployed per zone, but it trades a managed service for EC2 instances the team must patch, scale, and monitor, which is far more operational complexity than the per-AZ NAT gateway approach requires.",
+      "A NAT gateway is a single managed resource tied to one Availability Zone; attaching a second Elastic IP address does not create a second gateway or extend the resource into another zone, so the outage risk and the inter-AZ traffic pattern are both unchanged."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 16,
+    "options": [
+      "Configure a Direct Connect gateway and associate all 40 VPCs with it so inter-VPC traffic routes through the Direct Connect gateway instead of peering.",
+      "Continue using VPC peering connections, but consolidate the existing pairwise connections into a single peering connection shared by all 40 VPCs.",
+      "Attach all the VPCs to a single AWS Transit Gateway and manage routing between them through a small number of transit gateway route tables instead of a full mesh of peering.",
+      "Enable VPC peering route propagation so traffic between two VPCs that are not directly peered is automatically forwarded through an intermediate VPC."
+    ],
+    "prompt": "A company has grown to 40 VPCs across multiple AWS accounts that all need to communicate with each other and with a shared services VPC. The network team currently maintains VPC peering connections between VPCs that need to talk to each other, and the number of peering connections and route table entries has become difficult to manage as new VPCs are added. Which change reduces this operational and routing complexity going forward?",
+    "rationales": [
+      "A Direct Connect gateway is built to connect Direct Connect connections to VPCs across accounts and Regions; it does not provide routing between VPCs that have no on-premises connectivity involved.",
+      "A VPC peering connection is inherently one-to-one between exactly two VPCs; there is no form of peering connection that multiple VPCs can share, so the existing pairwise connections cannot be consolidated into a single one.",
+      "A transit gateway acts as a central hub that every VPC attaches to once, replacing an ever-growing mesh of point-to-point peering connections with a small set of transit gateway route tables that scale far more simply as VPCs are added.",
+      "VPC peering is explicitly non-transitive, so traffic cannot be automatically forwarded through an intermediate VPC to reach a VPC that is not directly peered, regardless of any route propagation setting."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 17,
+    "options": [
+      "Run a NAT instance on a small EC2 instance that can be stopped outside business hours, trading managed high availability for a lower and controllable cost.",
+      "Deploy a managed NAT gateway, which bills a fixed hourly rate around the clock regardless of whether the development VPC is actively used.",
+      "Provision a Direct Connect connection to route the package downloads through a dedicated line back to an on-premises internet breakout.",
+      "Deploy one NAT gateway per Availability Zone to match production standards, even though the development VPC has a single active subnet."
+    ],
+    "prompt": "A startup runs a low-traffic development VPC that only needs outbound internet access for occasional package downloads during business hours. The team wants to minimize the fixed hourly charge for this connectivity and is comfortable managing the compute layer themselves. Which approach best fits this requirement?",
+    "rationales": [
+      "A self-managed NAT instance has no fixed hourly service charge beyond the underlying EC2 instance, and that instance can be stopped when not needed, which matches an intermittent, cost-sensitive development workload.",
+      "A managed NAT gateway bills continuously per hour it exists, whether or not traffic passes through it, so it carries a higher baseline cost for a resource that is idle most of the day.",
+      "Direct Connect requires a dedicated physical connection with port-hour and data transfer fees intended for steady, high-volume traffic, and it is far more expensive and complex than this occasional-use case needs.",
+      "Multiple NAT gateways multiply the same fixed hourly charge across every zone, which increases cost further and is unnecessary for a single-subnet development environment with no resilience requirement."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 18,
+    "options": [
+      "Move the Secrets Manager calls to a scheduled AWS Lambda function running in the public subnet so the NAT gateway is no longer in the data path.",
+      "Cache the retrieved credentials permanently in application memory so Secrets Manager is called only once and the NAT charge becomes negligible over time.",
+      "Create an interface VPC endpoint for Secrets Manager so the API calls resolve to a private IP address inside the VPC and never traverse the NAT gateway.",
+      "Create a gateway VPC endpoint for Secrets Manager and add a route table entry pointing application subnets at that endpoint's prefix list."
+    ],
+    "prompt": "A private-subnet application makes frequent calls to AWS Secrets Manager to retrieve database credentials. All of this API traffic currently exits through a NAT gateway and back in over the internet, adding measurable NAT data processing charges for a service that never needs public internet reachability. What is the most cost-effective way to remove this NAT dependency?",
+    "rationales": [
+      "Running the calls from a public subnet exposes the function to a different network path and still does not solve the private application's own outbound routing to Secrets Manager.",
+      "Permanently caching credentials avoids rotation and reduces call volume, but it does not address the routing problem and undermines the security benefit of Secrets Manager's automatic credential rotation.",
+      "Secrets Manager supports PrivateLink through an interface endpoint, which places an elastic network interface with a private IP in the VPC so calls stay on the AWS network and avoid the NAT gateway's per-GB charge.",
+      "Gateway endpoints only support Amazon S3 and DynamoDB, so Secrets Manager cannot be reached through this mechanism and no such route can be created for it."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 19,
+    "options": [
+      "Cost allocation tags",
+      "AWS Budgets",
+      "AWS Cost Explorer",
+      "AWS Cost and Usage Report"
+    ],
+    "prompt": "Which AWS cost management tool provides the most granular, itemized record of usage and costs, delivered on a recurring schedule to an Amazon S3 bucket for detailed analysis with services such as Amazon Athena or Amazon QuickSight?",
+    "rationales": [
+      "Cost allocation tags let charges be grouped and filtered by tag key in tools like Cost Explorer, but tags alone do not produce a scheduled, itemized report delivered to S3.",
+      "Budgets tracks spending or usage against a threshold and sends alerts when that threshold is exceeded or forecasted to be exceeded; it is not a source of itemized line-level billing data.",
+      "Cost Explorer visualizes and forecasts spending trends through a built-in graphical interface and API, but it does not deliver a raw, itemized dataset file to S3 for external querying.",
+      "The Cost and Usage Report is AWS's most detailed cost and usage dataset, delivered on a schedule to an S3 bucket with line-item granularity suited to further querying in tools like Athena or QuickSight."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 20,
+    "options": [
+      "Provision two Site-to-Site VPN connections in an active-active configuration to double available bandwidth to match a dedicated line's throughput.",
+      "Route all sensor data over the public internet directly to a VPC endpoint, since internet paths offer the same throughput consistency as a dedicated line.",
+      "Provision an AWS Direct Connect connection, which offers lower data transfer rates and more consistent throughput for sustained high-volume traffic than a VPN.",
+      "Provision a Site-to-Site VPN connection, which can be established within hours and offers the lowest per-gigabyte data transfer rate of any connectivity option."
+    ],
+    "prompt": "A manufacturing company needs a steady, predictable connection between its data center and AWS to move several terabytes of sensor data every day at consistent throughput, and it can tolerate a multi-week lead time to provision the link. Cost per gigabyte transferred matters more than setup speed. Which connectivity option best fits this requirement?",
+    "rationales": [
+      "Running two VPN tunnels adds redundancy and some aggregate throughput, but each tunnel is still capped well below dedicated-line speeds and both remain subject to public internet variability.",
+      "Routing sensor data over the public internet is subject to variable latency and throughput because it competes with other internet traffic, which does not match a requirement for consistent, predictable performance.",
+      "Direct Connect provides a dedicated physical link with consistent throughput and lower data transfer rates than internet-based paths, which fits a steady, high-volume workload where setup lead time is acceptable.",
+      "A Site-to-Site VPN can be provisioned quickly, but it runs over the public internet, so its throughput is variable and its per-gigabyte data transfer pricing is not lower than a dedicated Direct Connect connection."
+    ],
+    "subdomain": "Subdomain 4.4: Design cost-optimized network architectures",
+    "total": 20
+  }
+]

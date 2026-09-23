@@ -1,0 +1,404 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "Cold HDD (sc1), which offers the lowest storage cost per gigabyte but delivers the lowest baseline throughput, making it unsuitable for active database storage.",
+      "General Purpose SSD (gp3), which provides a baseline IOPS level included with the volume and allows additional IOPS to be provisioned separately for a fee.",
+      "Throughput Optimized HDD (st1), which is designed for large, sequential I/O workloads such as big data processing rather than small, random transactional reads and writes.",
+      "Provisioned IOPS SSD (io2), which lets the customer specify a guaranteed IOPS value independent of volume size for latency-sensitive, I/O-intensive database workloads."
+    ],
+    "prompt": "A solutions architect is selecting Amazon EBS storage for a self-managed transactional database running on EC2 that requires consistently high, predictable IOPS for random small I/O operations. Which EBS volume type is purpose-built to deliver this?",
+    "rationales": [
+      "Cold HDD volumes prioritize the lowest cost per gigabyte over performance and provide the lowest throughput of the EBS volume types, making them appropriate only for infrequently accessed data, not an active transactional database. This option cannot meet the stated IOPS requirement.",
+      "General Purpose SSD volumes include a baseline IOPS level and support additional provisioned IOPS, but the guaranteed, sustained performance ceiling and consistency are lower than a Provisioned IOPS volume built specifically for demanding transactional databases. It is a reasonable default, not the purpose-built option here.",
+      "Throughput Optimized HDD volumes are tuned for large, sequential throughput such as log processing or big data workloads, and they are not designed for the small, random I/O pattern a transactional database generates. Using it here would not deliver the required IOPS.",
+      "Provisioned IOPS SSD volumes let a customer specify an IOPS value independently of the volume's size, and they are the AWS-recommended storage class for I/O-intensive, latency-sensitive database workloads with consistent, predictable performance needs. This matches the transactional workload described."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 2,
+    "options": [
+      "Add a global secondary index on the popularity ranking attribute so queries can retrieve ranked items more directly.",
+      "Switch the DynamoDB table from provisioned capacity mode to on-demand capacity mode to automatically raise read throughput.",
+      "Add Amazon DynamoDB Accelerator (DAX) in front of the table to cache frequently accessed items and serve microsecond reads.",
+      "Enable DynamoDB global tables across two additional AWS Regions so read requests are served from the nearest replica."
+    ],
+    "prompt": "An e-commerce application uses DynamoDB tables that receive relatively predictable read traffic on product catalog data, but some catalog pages are read far more often than others and even single-digit-millisecond DynamoDB latency is too slow for the checkout page's popularity ranking widget, which needs microsecond response times. Which addition to the architecture meets this latency requirement with the least development effort?",
+    "rationales": [
+      "A global secondary index changes which attribute can be efficiently queried and improves query flexibility, but queries against the base table or an index still return results at DynamoDB's standard millisecond latency, not the microsecond latency the checkout widget requires.",
+      "On-demand capacity mode changes how DynamoDB bills and scales throughput automatically, but it does not change the underlying single-digit-millisecond latency characteristics of the table itself, so it cannot bring response times down to the microsecond range the widget needs.",
+      "DAX is a fully managed, DynamoDB-compatible in-memory cache purpose-built to accelerate DynamoDB reads from milliseconds to microseconds for frequently accessed items, and it requires minimal code changes because the DAX client is largely API-compatible with the DynamoDB SDK, making it the least-effort fit for a microsecond latency requirement.",
+      "Global tables replicate data across Regions to reduce latency for geographically distributed users and improve availability, but each replica still serves reads at DynamoDB's native millisecond latency, so this does not achieve microsecond response times for the popularity widget."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 3,
+    "options": [
+      "Migrate the table's data to Amazon RDS with Provisioned IOPS storage, which allocates a fixed, guaranteed number of I/O operations per second for the workload.",
+      "Configure the table with provisioned capacity mode and enable auto scaling, which raises capacity units gradually as CloudWatch alarms detect sustained utilization increases.",
+      "Configure the table with on-demand capacity mode, which instantly accommodates request-rate increases and bills per request without requiring any capacity planning.",
+      "Configure the table with provisioned capacity mode set to the highest historical peak, so capacity always exceeds any traffic the application has previously observed."
+    ],
+    "prompt": "A mobile app backend uses Amazon DynamoDB, and traffic is highly unpredictable — daily active users can spike 20 times over during a viral event with no advance warning. The company wants the table to handle sudden bursts without throttling and without a team manually forecasting or adjusting capacity. Which DynamoDB configuration should be used?",
+    "rationales": [
+      "Migrating to a relational engine with fixed Provisioned IOPS storage replaces one capacity-planning problem with another, since the storage IOPS value must still be chosen and does not scale itself. It also requires re-architecting the application's data model away from DynamoDB.",
+      "Provisioned capacity with auto scaling reacts to CloudWatch alarms that require sustained utilization over several minutes before adding capacity, so a sudden 20-times spike can throttle requests before capacity catches up. It is built for gradually changing load, not instantaneous bursts.",
+      "On-demand capacity mode scales DynamoDB throughput instantly to match incoming request rates and charges per request, with no capacity planning needed. This directly matches an unpredictable workload with sudden, unforecastable spikes.",
+      "Sizing provisioned capacity to the highest historical peak still assumes the future spike will not exceed past observations, which contradicts a viral event with no advance warning, and it pays for unused capacity the rest of the time. It does not eliminate the need for forecasting."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 4,
+    "options": [
+      "Lazy loading (cache-aside), which only loads data into the cache in response to a read request, leaving items unloaded until an application first asks for them.",
+      "Write-through caching, which updates the cache synchronously every time the underlying database is written, keeping cached data current at the cost of extra write latency.",
+      "Client-side caching within the application layer, which stores recently used values only in local memory and never shares or synchronizes them with the ElastiCache cluster.",
+      "Time-to-live (TTL) expiration alone, which removes cached items automatically after a fixed duration but never updates or refreshes them when the source data changes."
+    ],
+    "prompt": "A solutions architect is choosing a caching strategy for an Amazon ElastiCache deployment and wants a strategy that keeps the cache updated at the moment data changes, so cached items are rarely stale, at the cost of writing every update to the cache even when that data may never be read again. Which caching strategy matches this description?",
+    "rationales": [
+      "Lazy loading only populates the cache in response to a read miss rather than at write time, so it minimizes unnecessary writes but allows cached data to go stale between writes and the next read. It does not match the always-fresh-at-write-time description.",
+      "Write-through caching writes to the cache synchronously alongside every database write, so cached data reflects the latest state and is rarely stale, at the cost of paying that write penalty even for items nobody reads again. This matches the described trade-off exactly.",
+      "Client-side, in-process caching keeps values local to a single application instance and is not synchronized with a shared ElastiCache cluster at all, so it cannot describe a cluster-wide caching strategy. It also does nothing to keep data current at write time.",
+      "TTL-based expiration removes items after a fixed period regardless of whether the source data actually changed, so an item can still serve stale data right up until it expires. It does not proactively refresh cached data the moment a write occurs."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 5,
+    "options": [
+      "AWS Database Migration Service (DMS) alone, used in homogeneous mode, to replicate both the schema objects and the underlying table data directly from Oracle to Aurora PostgreSQL.",
+      "Amazon RDS automated snapshots taken from the Oracle instance, restored directly onto an Aurora PostgreSQL instance to bring across both the schema and the data.",
+      "AWS Schema Conversion Tool (SCT) to convert the Oracle schema to a PostgreSQL-compatible schema, followed by AWS Database Migration Service (DMS) to replicate the data.",
+      "AWS Application Migration Service to lift and shift the Oracle database server as a virtual machine image, then reattach the existing storage volumes to Aurora."
+    ],
+    "prompt": "A company is migrating its on-premises Oracle database to Amazon Aurora PostgreSQL-Compatible Edition. Because the source and target engines differ, the company needs to convert schema objects such as stored procedures and data types before replicating the data with minimal downtime. Which combination of tools should be used?",
+    "rationales": [
+      "DMS replicates table data and does not convert incompatible schema objects like stored procedures and data types between different database engines, so calling this migration homogeneous is incorrect and it would fail to bring over Oracle-specific schema logic. Schema conversion still requires SCT.",
+      "A snapshot of an Oracle instance cannot be restored onto a different database engine such as Aurora PostgreSQL, since the on-disk formats and schema objects are engine-specific. Cross-engine migrations require conversion tools, not a direct snapshot restore.",
+      "This is a heterogeneous migration because Oracle and PostgreSQL differ in schema and code, so AWS SCT converts stored procedures and data types to their PostgreSQL-compatible equivalents, and DMS then replicates the underlying data with minimal downtime. This is the documented AWS pattern for cross-engine migrations.",
+      "AWS Application Migration Service is designed for lifting and shifting entire servers, not for converting a database schema between incompatible engines, and Aurora does not accept externally attached storage volumes from an Oracle server. This approach does not address the schema-conversion requirement at all."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "Amazon ElastiCache for Redis OSS with cluster mode disabled and a single node, which stores all session data in one location for simplicity.",
+      "Amazon DynamoDB Accelerator (DAX) configured with multiple read replicas, which caches session data and promotes a replica during a primary node failure.",
+      "Amazon ElastiCache for Redis OSS with cluster mode enabled, which partitions data into shards and supports automatic failover to a replica.",
+      "Amazon ElastiCache for Memcached with multiple nodes, which distributes session data across nodes and automatically replicates each node for failover."
+    ],
+    "prompt": "A media company needs an in-memory data store to hold user session data for a web application. The team requires automatic failover with a replica promoted to primary within seconds, encryption in transit, and the ability to partition the dataset across multiple shards for horizontal write scaling as traffic grows. Which ElastiCache engine choice and configuration meets these requirements?",
+    "rationales": [
+      "A single-node Redis deployment with cluster mode disabled has no additional shards to distribute writes across and, without replicas configured, provides no automatic failover target, so it cannot meet either the sharding or the failover requirement.",
+      "DAX is a caching layer built specifically to accelerate DynamoDB table reads and is not a general-purpose in-memory session store; it does not sit in front of a web application's arbitrary session data the way ElastiCache does, so it does not fit this use case.",
+      "Redis OSS with cluster mode enabled shards data across multiple node groups for horizontal write scaling and supports automatic failover, promoting a replica within a shard to primary within seconds, which together satisfy the sharding, failover, and encryption-in-transit requirements this session-store use case needs.",
+      "Memcached distributes data across nodes for scaling, but it has no built-in replication or automatic failover between nodes; if a node fails, the data it held is simply lost, so it cannot meet the automatic-failover requirement."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 7,
+    "options": [
+      "Deploy an Amazon ElastiCache for Redis cluster in front of the primary database and configure the dashboard to query cached results instead of the source tables.",
+      "Create an Amazon RDS read replica and point the reporting dashboard's connection string at the replica endpoint, so read traffic is served independently of the primary.",
+      "Resize the primary RDS instance to a larger instance class and attach Provisioned IOPS storage so the single instance can absorb both workloads at once.",
+      "Enable Multi-AZ for the primary RDS instance, since the standby instance in a different Availability Zone automatically serves read queries from the reporting dashboard."
+    ],
+    "prompt": "A company runs a reporting dashboard that executes heavy analytical queries against the same Amazon RDS for MySQL instance that serves the production application. The reporting queries are degrading application performance during business hours. The company wants to isolate the reporting workload without rewriting the application or migrating to a new database engine. What should a solutions architect recommend?",
+    "rationales": [
+      "A cache in front of the database serves previously seen key lookups quickly, but ad hoc analytical reporting queries are not simple repeated key lookups and would mostly miss the cache. This does not solve the problem of heavy queries competing for the primary instance's resources.",
+      "An RDS read replica maintains an asynchronously updated copy of the primary instance that can serve read-only queries on its own endpoint. Pointing the reporting dashboard at the replica offloads its query load from the primary without any application rewrite or engine change.",
+      "Resizing the instance and adding Provisioned IOPS increases the capacity of the single instance handling both workloads, but the two workloads still compete for the same resources. This raises cost without architecturally isolating the reporting queries from production traffic.",
+      "A Multi-AZ standby instance exists purely for automatic failover and cannot be queried directly for read traffic under normal operation. Enabling Multi-AZ improves availability but does nothing to offload the reporting workload from the primary instance."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Place Amazon RDS Proxy in front of the database and have the Lambda functions connect through the proxy, which pools and shares connections across invocations.",
+      "Convert the Lambda functions to a scheduled batch job that runs once per hour, so far fewer connections are opened against the database over time.",
+      "Configure reserved concurrency on the Lambda functions at a value equal to the database's maximum connections, so invocation count can never exceed the connection ceiling.",
+      "Increase the RDS instance's class to a larger size, since a bigger instance type raises the hard connection ceiling enough to absorb any Lambda concurrency spike."
+    ],
+    "prompt": "A serverless application invokes AWS Lambda functions that connect directly to an Amazon RDS for MySQL database. During traffic spikes, concurrent Lambda invocations open so many simultaneous database connections that the RDS instance exhausts its maximum connection limit and begins rejecting connections. What should the solutions architect implement to fix this without changing the database engine?",
+    "rationales": [
+      "RDS Proxy sits between the application and the database, pooling and multiplexing a large number of Lambda-initiated connections onto a much smaller number of actual database connections. This is the purpose-built fix for connection exhaustion under high Lambda concurrency.",
+      "Converting to an hourly batch job would change the application's real-time behavior and is not a viable option for a serverless application that needs to respond to requests as they arrive. It also does not address why per-invocation connections exhaust the limit in the first place.",
+      "Capping reserved concurrency at the connection limit prevents exhaustion but does so by throttling the application's ability to handle traffic, causing invocations to be rejected or delayed during exactly the spikes the company needs to handle. It sacrifices availability instead of solving the underlying problem.",
+      "A larger instance class does raise the maximum connection limit somewhat, but the limit still scales with instance size and a large enough traffic spike can exhaust it again. It treats the symptom rather than pooling connections efficiently."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "Deploy an Amazon ElastiCache for Memcached cluster and rewrite the entire data access layer to check the cache first before falling back to a DynamoDB query on every single cache miss.",
+      "Add Amazon DynamoDB Accelerator (DAX) in front of the table, which provides a managed, DynamoDB API-compatible cache that handles invalidation and cluster management automatically.",
+      "Switch the DynamoDB table's capacity mode from on-demand to provisioned and raise the provisioned read capacity units to reduce the per-request latency the table returns.",
+      "Enable DynamoDB Streams on the table and have a downstream Lambda function precompute responses so future reads are served from the function instead of the table."
+    ],
+    "prompt": "An application reads the same set of frequently accessed items from an Amazon DynamoDB table millions of times per day. Read latency to DynamoDB is already in the single-digit millisecond range, but the company wants to reduce it further into the microsecond range without rewriting the data access layer or managing a separate caching cluster's invalidation logic. What should the solutions architect recommend?",
+    "rationales": [
+      "ElastiCache for Memcached can reduce latency, but it requires rewriting the application's data access code to check the cache and manually manage invalidation logic, which the company explicitly wants to avoid. This adds engineering effort DAX does not require.",
+      "DAX is a managed, in-memory cache built specifically for DynamoDB that speaks the same API, so the data access layer needs no rewrite, and it handles cache population and invalidation internally. This delivers microsecond read latency for frequently accessed items without operational overhead.",
+      "Raising provisioned read capacity units increases the throughput DynamoDB can sustain, but it does not change the underlying single-digit-millisecond latency characteristic of a direct DynamoDB read. It cannot get latency down into the microsecond range on its own.",
+      "DynamoDB Streams captures item-level changes for downstream processing such as triggers, not for serving low-latency reads back to the application. Building a separate precomputation pipeline is a significant custom engineering effort compared to enabling a managed cache."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 10,
+    "options": [
+      "Store session state in an Amazon S3 bucket instead of the relational database, and have the application read session objects directly from the bucket on every page load.",
+      "Configure an Amazon ElastiCache cluster with a write-through strategy, in which every write to the database also updates the cache so cached session data is never allowed to become stale.",
+      "Increase the read replica count for the relational database and route session lookups to the replicas, keeping all session reads within the existing database engine.",
+      "Configure an Amazon ElastiCache for Redis cluster with a lazy loading strategy, in which the application checks the cache first and populates it from the database only on a cache miss."
+    ],
+    "prompt": "A web application stores user session state in its relational database, and session lookups account for a large share of read traffic during peak hours, adding latency to page loads. The company wants a strategy that adds an item to the cache only when it is first requested, keeps the database as the source of truth, and can tolerate the first request after a cache miss being slower. Which approach should be implemented?",
+    "rationales": [
+      "Amazon S3 is an object store optimized for durable object storage, not for the low-latency key lookups a session store needs, and reading directly from it on every page load would add latency rather than reduce it. It also does not implement a caching strategy at all.",
+      "Write-through caching updates the cache at write time regardless of whether that item is ever read again, rather than adding items only when first requested. It reduces staleness but does not match the specific on-first-request population behavior described.",
+      "Read replicas add read capacity to the relational engine itself but do not introduce an in-memory cache layer or the on-first-request loading behavior the company wants. Session reads would still incur database-level latency rather than in-memory cache latency.",
+      "Lazy loading, also called cache-aside, only writes an item into the cache after an application first requests it and misses, which matches the requirement to populate the cache on first request and tolerate a slower initial lookup. The database remains the authoritative source for any item not yet cached."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0,
+      2
+    ],
+    "number": 11,
+    "options": [
+      "Use AWS Database Migration Service (DMS) to replicate the Oracle data into the converted Aurora PostgreSQL schema.",
+      "Use RDS Proxy to translate Oracle SQL statements into equivalent PostgreSQL syntax in real time during the cutover window.",
+      "Use AWS Schema Conversion Tool (SCT) to convert the Oracle schema and code objects into an equivalent Aurora PostgreSQL schema.",
+      "Use AWS Backup to take a snapshot of the Oracle database and restore that snapshot directly onto an Aurora PostgreSQL cluster.",
+      "Use an Aurora read replica of the source Oracle database to perform the schema conversion automatically during replication."
+    ],
+    "prompt": "A company is migrating an on-premises Oracle database to AWS as part of a cost-reduction initiative. The target engine will be Amazon Aurora PostgreSQL, which uses a different SQL dialect and schema structure than Oracle. Which combination of steps correctly describes how AWS services support this type of database migration? (Select TWO.)",
+    "rationales": [
+      "AWS DMS migrates the actual table data from the source Oracle database into the target schema that SCT produced, and it can run in continuous replication mode to keep the target in sync until cutover, making it the correct tool for the data-movement half of a heterogeneous migration.",
+      "RDS Proxy is a connection pooling and failover service for database connections and does not translate SQL dialects between different database engines, so it plays no role in converting Oracle SQL into PostgreSQL syntax.",
+      "AWS SCT is specifically designed for heterogeneous migrations, where the source and target engines differ, and it automatically converts schema objects, stored procedures, and functions from Oracle syntax into the equivalent Aurora PostgreSQL constructs, which is a required step before this migration's data can be loaded.",
+      "A native Oracle backup snapshot is stored in Oracle's proprietary format and cannot be restored directly onto an Aurora PostgreSQL cluster, since the two engines use incompatible storage and schema formats; a snapshot only works for restoring within the same engine family.",
+      "Aurora read replicas can only be created from a source Aurora or RDS cluster running the same or a closely compatible engine, and they replicate data as-is rather than converting schema across engines, so this mechanism cannot perform an Oracle-to-PostgreSQL conversion."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 12,
+    "options": [
+      "Amazon RDS for MySQL with Multi-AZ enabled, which adds a synchronously replicated standby instance that only becomes active if the primary instance experiences a failure.",
+      "Amazon DynamoDB with on-demand capacity mode, which bills per request but requires migrating the analytics application's relational schema and SQL queries to a key-value data model.",
+      "Amazon RDS for MySQL with a Reserved Instance, which lowers the hourly compute rate in exchange for a one- or three-year capacity commitment on a fixed instance size.",
+      "Amazon Aurora Serverless v2, which automatically adjusts database capacity in fine-grained increments based on load and scales down toward a configured minimum during idle periods."
+    ],
+    "prompt": "A company runs an internal analytics application used only during business hours on weekdays; the underlying database sits idle nights and weekends. The company wants a relational, MySQL-compatible database that automatically scales capacity up and down based on load and reduces compute charges toward a configurable minimum during idle periods, without managing EC2 instances. What should be recommended?",
+    "rationales": [
+      "Multi-AZ adds a standby purely for high availability, and that standby stays passive until a failover event rather than reducing the primary instance's compute charges when the workload is idle. It does not provide the automatic scale-down behavior the company wants.",
+      "DynamoDB on-demand does scale automatically, but it is a non-relational key-value and document database, so adopting it would require rewriting the analytics application's relational schema and SQL queries. That is a much larger change than the company is asking for.",
+      "A Reserved Instance lowers the rate for a fixed instance size but keeps that instance running and billed at full size continuously, so it does not reduce cost during idle nights and weekends. It also commits the company to a one- or three-year term.",
+      "Aurora Serverless v2 is a MySQL-compatible relational option that automatically scales compute capacity in fine-grained increments in response to load and can scale down toward a configured minimum, cutting cost during idle nights and weekends. It removes the need to manage EC2 instances."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 13,
+    "options": [
+      "Amazon Redshift, using its columnar storage engine to serve player session lookups with high query throughput.",
+      "Amazon RDS for PostgreSQL, using a Multi-AZ deployment to serve player data with automatic failover and standard SQL joins.",
+      "Amazon DynamoDB, using its NoSQL key-value model to serve player data at consistent low latency without server management.",
+      "Amazon Aurora Serverless v2 for PostgreSQL, using auto-scaling compute capacity to serve player session data through SQL."
+    ],
+    "prompt": "A gaming company stores player session state and leaderboard data that must be read and written with consistent single-digit-millisecond latency, even as traffic scales from thousands to millions of concurrent players. The access pattern is simple key-based lookups with no need for complex joins, and the team wants to avoid managing database servers or capacity. Which database type best fits these requirements?",
+    "rationales": [
+      "Redshift is a columnar data warehouse optimized for large-scale analytical aggregation queries over historical data, not for low-latency single-key lookups on live session state, so it is a poor fit for this operational workload.",
+      "RDS for PostgreSQL requires provisioning and managing instance capacity ahead of demand, and relational engines typically show more latency variability under sudden traffic spikes than a purpose-built key-value store, so it does not meet the server-management-free, consistent-latency requirement.",
+      "DynamoDB is a serverless, fully managed NoSQL database purpose-built to deliver consistent single-digit-millisecond performance at any scale for key-based access patterns, which matches the simple key lookups and massive scaling needs of player session and leaderboard data.",
+      "Aurora Serverless v2 still runs a relational engine with provisioned instance-based compute scaling and connection overhead, and even with auto-scaling it does not guarantee the same consistent single-digit-millisecond latency profile that a key-value NoSQL store provides at massive concurrent scale."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 14,
+    "options": [
+      "Place Amazon ElastiCache for Redis in front of the RDS instance and cache the results of every reporting query.",
+      "Migrate the database to Amazon DynamoDB and rewrite the reporting queries to use scan operations against the new table.",
+      "Enable Multi-AZ deployment for the RDS instance and route reporting queries to the standby instance during business hours.",
+      "Create an Amazon RDS read replica of the MySQL instance and point the reporting queries at the replica endpoint."
+    ],
+    "prompt": "A retail company runs a MySQL database on Amazon RDS that backs its order-processing application. Reporting analysts now run large, long-running SQL queries against the same instance, and these queries are slowing down order writes during business hours. A solutions architect must offload the reporting workload without adding application-level caching or changing the database engine. Which action meets this requirement with the least operational effort?",
+    "rationales": [
+      "A cache in front of RDS speeds up repeated identical reads of small result sets, but large, varied analytical reporting queries generally produce distinct results each time and would still need to hit the source database, so this does not solve the write contention problem.",
+      "Migrating a relational, transactional order-processing schema to DynamoDB and rewriting queries as scans is a major re-architecture effort, and DynamoDB scans are inefficient for ad hoc analytical reporting compared with SQL. This far exceeds the least-effort requirement.",
+      "The Multi-AZ standby instance exists purely for automatic failover and is not accessible for read traffic in standard RDS Multi-AZ deployments, so queries cannot be routed to it during normal operation. This does not offload reporting load at all.",
+      "An RDS read replica uses asynchronous replication to maintain a separate, independently readable copy of the database, so long-running analytical queries can run against the replica endpoint without competing with the primary instance for write resources. This directly separates read-heavy reporting traffic from the order-processing write path with minimal setup."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "Amazon ElastiCache in front of the database, which caches frequently read rows so queries continue to succeed while the primary instance recovers.",
+      "A cross-region read replica, which asynchronously copies data to a secondary Region and can be promoted manually if the primary Region fails.",
+      "Multi-AZ deployment, which synchronously replicates data to a standby instance in another Availability Zone and performs automatic failover during an outage.",
+      "A same-Region read replica, which serves read-only queries and requires the application to manually redirect writes to a newly promoted replica if the source instance fails."
+    ],
+    "prompt": "A company's Amazon RDS for PostgreSQL database backs a critical order-processing application. The company needs the database to automatically fail over to a standby in a different Availability Zone within the same Region if the primary instance becomes unavailable, with minimal manual intervention. Which feature should the solutions architect enable?",
+    "rationales": [
+      "A cache stores previously read data but does not accept writes on behalf of a failed database and has no mechanism to keep an order-processing application's transactional writes durable. It does not provide failover for the database itself.",
+      "A cross-region read replica is designed for disaster recovery across Regions or read scaling, and promotion to a standalone writable instance is a manual, multi-minute operation. It does not provide automatic same-Region failover.",
+      "Multi-AZ keeps a synchronously replicated standby ready in a separate Availability Zone and automatically redirects the database endpoint to it during a primary-instance failure. This matches the requirement for automatic, same-Region failover with minimal manual work.",
+      "A same-Region read replica improves read scaling but is not automatically promoted on primary failure; promoting it to accept writes is a manual action with its own downtime. It does not meet the automatic-failover requirement."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 16,
+    "options": [
+      "Aurora requires manual provisioning of fixed storage volumes up front, while standard RDS for MySQL storage scales automatically without limit.",
+      "Aurora storage automatically scales up in increments as data grows, up to a much larger maximum cluster volume size than a standard RDS for MySQL instance.",
+      "Aurora only supports NoSQL key-value access patterns, while standard RDS for MySQL supports full relational SQL querying and joins.",
+      "Aurora cannot be deployed across multiple Availability Zones, while standard RDS for MySQL Multi-AZ deployments span up to six Availability Zones."
+    ],
+    "prompt": "A company is choosing a database engine for a new internal application and wants to understand a key operational difference between Amazon Aurora and standard Amazon RDS for MySQL before deciding. Which statement correctly describes a distinguishing characteristic of Amazon Aurora compared with standard Amazon RDS for MySQL?",
+    "rationales": [
+      "This reverses the actual behavior: Aurora is the engine that scales storage automatically, while standard RDS for MySQL requires you to provision a storage amount up front and does not scale without limit, so the roles described here are backwards.",
+      "Aurora's storage layer is a distributed, auto-scaling volume that grows automatically in increments as data is written, up to a maximum cluster storage size far larger than what a single standard RDS for MySQL instance's provisioned storage supports, which is a well-documented distinguishing characteristic between the two.",
+      "Aurora is a relational database engine that is compatible with MySQL and PostgreSQL and supports the same full SQL querying and joins as those engines; it is not a NoSQL key-value store, so this statement misdescribes Aurora's data model entirely.",
+      "Aurora clusters replicate storage across multiple Availability Zones by design, and it is standard RDS for MySQL Multi-AZ that provides one standby in a second AZ, not six, so both halves of this statement are incorrect."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 17,
+    "options": [
+      "Amazon Aurora, a relational database compatible with MySQL and PostgreSQL that requires a single defined table schema and scales vertically before read replicas add further read capacity.",
+      "Amazon ElastiCache for Redis, an in-memory data store intended to cache frequently accessed data rather than serve as the durable system of record for a catalog.",
+      "Amazon DynamoDB, a non-relational key-value and document database that scales horizontally to massive throughput and supports flexible, per-item schemas without any servers to manage.",
+      "Amazon RDS for PostgreSQL, a managed relational database that enforces a fixed table schema and scales primarily by adding read replicas or a larger instance class."
+    ],
+    "prompt": "A company is designing a new e-commerce product catalog that must support flexible, evolving item attributes across different product categories, sustain millions of reads and writes per second at global scale, and avoid managing database servers. Which database type best fits these requirements?",
+    "rationales": [
+      "Aurora is a relational engine that still requires a defined schema per table and scales reads through replicas while writes remain bound to a single primary instance. It does not offer the per-item flexible-attribute model the catalog needs.",
+      "ElastiCache for Redis is an in-memory store meant to accelerate access to data that lives elsewhere and is not intended as the durable, primary system of record for a product catalog. Losing the cache's contents would not be an acceptable data-loss risk for catalog data.",
+      "DynamoDB's key-value and document model lets each item carry its own set of attributes without a fixed table-wide schema, and it scales horizontally to sustain massive read and write throughput as a fully managed, serverless service. This matches every requirement in the scenario.",
+      "PostgreSQL on RDS enforces a consistent table schema across rows, which conflicts with product categories that need different, evolving attribute sets, and its write scaling is limited to a single primary instance. It also still requires managing an instance class rather than being fully serverless."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 18,
+    "options": [
+      "Enable Aurora Serverless v2 scaling on the existing single-AZ instance so capacity increases automatically if the instance becomes degraded.",
+      "Take manual database snapshots every hour and store them in Amazon S3 so the team can restore the cluster after a failure.",
+      "Create a cross-Region Aurora Global Database secondary cluster and configure the application to poll it for primary-cluster health.",
+      "Add an Aurora Replica in a second Availability Zone and enable it as a failover target so Aurora can perform automatic failover."
+    ],
+    "prompt": "A financial services company runs its core transaction ledger on Amazon Aurora PostgreSQL. The database currently sits in a single Availability Zone, and the company's disaster recovery policy requires that a database failure must not cause data loss and that failover to a healthy copy must happen automatically within seconds, without any manual intervention. Which change should the solutions architect make to the Aurora cluster?",
+    "rationales": [
+      "Aurora Serverless v2 auto-scaling adjusts compute capacity up or down based on load within a single instance, but it does not create an additional copy of the data in another Availability Zone, so a failure of that single instance still leaves no automatic failover target.",
+      "Hourly manual snapshots restored from S3 involve a restore process that takes minutes and loses any transactions since the last snapshot, which fails both the no-data-loss requirement and the seconds-scale automatic failover requirement.",
+      "A Global Database secondary cluster is designed for cross-Region disaster recovery with typical recovery times measured in about a minute, and promoting it requires an explicit management action rather than the automatic, second-scale in-Region failover this requirement calls for, and polling for health does not itself trigger failover.",
+      "An Aurora Replica in a different Availability Zone shares the same underlying Aurora storage volume, which already replicates data across multiple AZs, and Aurora can automatically promote that replica to the writer role within seconds of a failure, meeting both the zero-data-loss and automatic-failover requirements."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 19,
+    "options": [
+      "Configure Amazon ElastiCache for Redis as a write-behind cache so Lambda writes to the cache instead of opening a database connection.",
+      "Place Amazon RDS Proxy between the Lambda functions and the database to pool and share connections across invocations.",
+      "Increase the RDS instance size to a larger instance class so that the maximum connection limit rises to match peak Lambda concurrency.",
+      "Rewrite the Lambda functions to batch multiple orders into a single invocation so fewer total database connections are opened."
+    ],
+    "prompt": "A serverless order-processing application uses AWS Lambda functions that open a new connection to an Amazon RDS for PostgreSQL database on every invocation. During traffic spikes, the number of concurrent Lambda executions grows quickly and the database begins rejecting new connections because it has exceeded its maximum connection limit. Which solution addresses this problem with the least change to the application code?",
+    "rationales": [
+      "Redirecting writes to a Redis cache changes the application's data consistency model and durability guarantees for order data, and it still requires a mechanism to eventually persist to the database, making it a much larger architectural change than pooling connections.",
+      "RDS Proxy sits between the application and the database, establishing and pooling a smaller number of actual database connections while sharing them across many concurrent Lambda invocations, which is exactly the pattern AWS recommends for serverless functions that would otherwise open one connection per invocation.",
+      "A larger instance class raises the connection ceiling somewhat, but Lambda concurrency can scale far beyond what any single instance class can support, so this only delays the same connection-exhaustion problem rather than solving the underlying one-connection-per-invocation pattern.",
+      "Batching invocations would reduce connection counts, but it requires significant redesign of the application's event handling and ordering logic, which does not satisfy the requirement for the least change to the existing code."
+    ],
+    "subdomain": "Subdomain 3.3: Determine high-performing database solutions",
+    "total": 19
+  }
+]

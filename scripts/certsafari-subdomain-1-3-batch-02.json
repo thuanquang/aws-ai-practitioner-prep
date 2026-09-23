@@ -1,0 +1,422 @@
+[
+  {
+    "correct": [
+      3
+    ],
+    "number": 1,
+    "options": [
+      "Rely on the default database engine configuration, since Amazon RDS enables continuous backups and point-in-time restore automatically with no setup required.",
+      "Configure a maintenance window during which an administrator manually creates a database snapshot every night and deletes any snapshot older than 7 days.",
+      "Enable RDS read replicas in two additional Availability Zones, since replica databases automatically retain 7 days of restorable transaction history for point-in-time recovery.",
+      "Enable automated backups on the RDS instance with a 7-day backup retention period, which captures transaction logs continuously to support point-in-time restore."
+    ],
+    "prompt": "A company runs a production Amazon RDS for MySQL database and must be able to restore the database to any point in time within the past 7 days after an accidental data deletion, without relying on operators remembering to take manual snapshots. Which configuration meets this requirement?",
+    "rationales": [
+      "Automated backups and point-in-time restore are available on RDS, but they are not enabled by default and require an administrator to configure a non-zero backup retention period on the instance. Assuming default behavior would leave the database without the needed recovery window.",
+      "Manually triggered nightly snapshots only allow restoring to the moment each snapshot was taken, not to an arbitrary point in time between snapshots, and they depend on an operator remembering to run and prune them. This does not provide true point-in-time restore.",
+      "Read replicas exist to offload read traffic and improve availability, but they are not a backup retention mechanism and do not provide a 7-day restorable transaction history for point-in-time recovery. Data deleted on the primary also propagates to replicas.",
+      "Automated backups take a daily snapshot and continuously capture transaction logs, letting the instance be restored to any second within the configured retention window, up to 7 days here, without any manual intervention. This is the built-in feature designed for exactly this recovery requirement."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 2,
+    "options": [
+      "A KMS key built from imported external material, since imported material is rotated automatically on the customer's behalf.",
+      "An asymmetric customer managed key, since asymmetric keys need no key policy work and rotate automatically once created.",
+      "A customer managed key with automatic rotation enabled, keeping its default rotation period instead of ever choosing any custom value at all.",
+      "An AWS managed key such as aws/s3, which AWS creates and rotates automatically every year with no account configuration required at all."
+    ],
+    "prompt": "A company is setting up a new AWS account and wants a fully managed KMS key for encrypting S3 objects with the least operational effort, accepting that they will not control its key policy or be able to customize its rotation schedule. Which key type should they choose?",
+    "rationales": [
+      "Keys with imported external key material do not support automatic rotation; the customer must manage rotation manually by importing new material, which is the opposite of a hands-off approach.",
+      "Asymmetric KMS keys are not eligible for automatic rotation at all and still require the account to manage their key policy like any customer managed key.",
+      "A customer managed key still requires the account to define and maintain its own key policy, so it does not match a requirement for zero policy control and configuration effort.",
+      "AWS managed keys like aws/s3 are created and administered entirely by AWS, rotate automatically every year with no configuration options, and require no key policy management from the account, matching the minimal-effort requirement exactly."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 3,
+    "options": [
+      "Key aliases, a friendly name that can be repointed to a different underlying key ID, but only within the same Region.",
+      "Custom key stores, which let KMS keys be backed by CloudHSM-based storage instead of the default AWS-managed HSM fleet.",
+      "Grants, which delegate temporary permission to use one specific KMS key to another principal, without ever editing that key's own policy document.",
+      "Multi-Region keys, where a primary key replicates to other Regions as related keys sharing key material for interoperable encrypt/decrypt use."
+    ],
+    "prompt": "A company operates in multiple AWS Regions for disaster recovery and needs the same KMS key to be usable for both encryption and decryption in each Region, without having to re-encrypt data or manage separate keys per Region. Which KMS capability addresses this need?",
+    "rationales": [
+      "Aliases are a Regional naming convenience for referring to a key and do not replicate key material or provide any cross-Region encryption and decryption capability.",
+      "Custom key stores change where the underlying HSM infrastructure that protects key material lives, but they do not address making a key usable across multiple AWS Regions.",
+      "Grants manage temporary, fine-grained delegated access to a single key within a Region and have no capability to make that same key usable in another Region.",
+      "Multi-Region keys create a primary key and one or more replica keys in other Regions that share key material and can be used interchangeably to encrypt in one Region and decrypt in another, exactly matching the cross-Region use case."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 4,
+    "options": [
+      "Rely on the default AWS managed key for the service, since its automatically generated key policy already restricts usage to whichever roles the account administrator selects.",
+      "Disable AWS CloudTrail logging for KMS API calls to cut audit noise, and instead review IAM role assumption events to infer which roles most likely decrypted the patient records.",
+      "Store the patient records in an S3 bucket with default bucket encryption enabled, and control access through bucket policies rather than through any KMS key policy.",
+      "Create a customer managed KMS key with a key policy that grants encrypt and decrypt permissions only to the specific IAM roles that legitimately need access to patient records."
+    ],
+    "prompt": "A healthcare analytics platform encrypts patient records with a KMS key. The security team must restrict which specific IAM roles can use the key for encrypt and decrypt operations, and needs a full audit trail of every attempt to use it, while keeping the ability to revoke access instantly. Which approach should they implement?",
+    "rationales": [
+      "AWS managed keys use a fixed policy that AWS controls, and customers cannot edit it to name specific IAM roles for fine-grained access. This does not give the team the granular restriction the scenario requires.",
+      "Disabling CloudTrail logging for KMS removes the exact audit trail the scenario requires, and inferring usage from role assumption events does not reliably show which role actually invoked the key. This works against the stated goal rather than meeting it.",
+      "Bucket policies control access to the S3 objects themselves, not to the cryptographic key used to encrypt them, so they cannot restrict which roles can perform KMS encrypt and decrypt operations. The requirement is specifically about controlling key usage.",
+      "A customer managed key's key policy is the primary access control document for that key, and it can be scoped to name the exact IAM roles allowed to call Encrypt and Decrypt. Every use of the key is logged in AWS CloudTrail, giving the required audit trail plus instant revocation by editing the policy."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 5,
+    "options": [
+      "The same Region as the origin server, such as the EC2 instances or ALB, since CloudFront always inherits its certificate Region from the origin.",
+      "US East (N. Virginia), because CloudFront only accepts an ACM certificate issued or imported there, regardless of the edge locations in use.",
+      "Whichever Region is closest to most end users, to reduce latency while CloudFront validates the certificate during the TLS handshake.",
+      "Any Region the administrator prefers, since ACM certificates are treated as global resources CloudFront can reference from anywhere."
+    ],
+    "prompt": "A company serves its web application through Amazon CloudFront and needs the distribution to present a valid TLS certificate for its custom domain, with AWS handling certificate renewal automatically. In which AWS Region must the ACM certificate be requested for use with this CloudFront distribution?",
+    "rationales": [
+      "CloudFront distributions are global and do not tie their certificate requirement to wherever the origin infrastructure happens to be deployed; the Region requirement is fixed regardless of origin placement.",
+      "ACM certificates are Regional resources, and CloudFront specifically requires the certificate to be requested or imported in US East (N. Virginia) before it can be associated with a distribution, after which it is distributed to all edge locations.",
+      "Certificate validation for a TLS handshake happens at the edge location serving the request, not in the Region where the certificate was originally requested, so proximity to users has no bearing on the required Region.",
+      "ACM certificates are not global; they are scoped to the Region in which they were issued, and using one with a Regional service like an ALB in another Region requires a separate certificate request there."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 6,
+    "options": [
+      "S3 Transfer Acceleration enabled on the source bucket to speed up manual cross-Region copies performed by the operations team.",
+      "A scheduled Lambda function that lists new objects nightly and copies each one across Regions using the S3 CopyObject API call.",
+      "Same-Region Replication configured with a destination bucket that the team creates inside the ap-southeast-2 Region for redundancy.",
+      "Cross-Region Replication configured between the source and destination buckets, with versioning enabled on both sides of the pair."
+    ],
+    "prompt": "A logistics company must replicate objects uploaded to its primary S3 bucket in eu-west-1 to a bucket in ap-southeast-2 for disaster recovery, while preserving each object's original storage class and encryption settings. Which S3 feature should the architecture use?",
+    "rationales": [
+      "Transfer Acceleration speeds up uploads to a single bucket over long distances using CloudFront edge locations; it does not replicate objects between buckets in different Regions on its own.",
+      "A custom Lambda-based nightly copy job introduces operational overhead, replication lag of up to a day, and requires the team to reimplement metadata preservation logic that CRR already provides natively.",
+      "Same-Region Replication only replicates within a single AWS Region, so it cannot satisfy a requirement to copy objects from eu-west-1 to a bucket located in ap-southeast-2.",
+      "Cross-Region Replication is designed exactly for this scenario: it asynchronously copies new objects to a bucket in a different Region and requires versioning on both buckets, preserving storage class and encryption metadata by default."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 7,
+    "options": [
+      "Automated backups with a retention period of at least one day, which capture transaction logs and enable restore to any second in that window.",
+      "Manual DB snapshots taken once daily during a maintenance window, then restored to whichever snapshot is closest in time to the corruption event.",
+      "Cross-Region snapshot copies scheduled every six hours to a disaster recovery Region, restoring from whichever copy is most recent.",
+      "A cross-AZ read replica that continuously streams committed transactions for a fast failover target during a regional outage event."
+    ],
+    "prompt": "A company runs a production Amazon RDS for PostgreSQL database and needs to recover to any point in time within the last 24 hours after an accidental data corruption event, with minimal data loss. Which native RDS capability should the team enable to support this recovery pattern?",
+    "rationales": [
+      "RDS automated backups capture daily snapshots plus continuous transaction logs, letting the team restore to any specific second within the retention window and minimizing data loss after corruption.",
+      "Daily manual snapshots only allow restoration to the exact moments the snapshots were taken, so up to a full day of transactions between snapshots would be lost, which does not meet a fine-grained recovery need.",
+      "Cross-Region snapshot copies protect against a Regional disaster and support restoring from the last copied snapshot, but the six-hour interval cannot achieve second-level point-in-time recovery.",
+      "A read replica improves availability and read scaling but replicates corrupted writes just like the primary, so it cannot roll back to a clean point in time before the corruption occurred."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 8,
+    "options": [
+      "Rotate the ALB's security group rules weekly, since frequent rule changes give equivalent protection to real transport-layer encryption.",
+      "Rely on the VPC's default network isolation alone, since same-VPC traffic between EC2 and RDS is automatically encrypted for you.",
+      "Configure RDS to require SSL/TLS connections and connect the application using the RDS-provided certificate bundle to encrypt this traffic.",
+      "Enable S3 bucket encryption at rest on an unrelated bucket, since enabling encryption anywhere extends TLS to all VPC traffic automatically."
+    ],
+    "prompt": "A media streaming company terminates TLS on its Application Load Balancer and separately needs to encrypt traffic between its EC2 application tier and its RDS database within the same VPC. Which action correctly secures the EC2-to-RDS connection leg?",
+    "rationales": [
+      "Rotating security group rules changes which sources and ports can reach a resource, which is an access control measure, not a form of encryption, and provides no protection against interception of data in transit.",
+      "Being in the same VPC provides network-level isolation from outside traffic, but it does not encrypt the packets themselves; without TLS configured, traffic between EC2 and RDS travels unencrypted on the wire.",
+      "Requiring SSL for RDS connections and using the provided certificate bundle encrypts traffic between the application tier and the database using TLS, which is the standard mechanism for securing that connection leg.",
+      "S3 encryption at rest protects stored objects in a completely separate service and has no effect whatsoever on network traffic flowing between EC2 instances and an RDS database."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "DynamoDB encryption at rest cannot ever use a customer managed key at all; only the default AWS owned key is ever supported for any given table in the account.",
+      "Customer managed keys can only encrypt a DynamoDB Accelerator caching layer, never the underlying DynamoDB table storage itself.",
+      "The team can specify a customer managed key when creating or updating the table's encryption, gaining key policy control and CloudTrail visibility.",
+      "Switching keys requires exporting the table to S3, deleting the original table, and reimporting the data into a newly created table."
+    ],
+    "prompt": "An application team wants to encrypt data in an Amazon DynamoDB table using a customer managed KMS key instead of the AWS owned key that DynamoDB uses by default, so they can control the key policy and monitor key usage in CloudTrail. Which statement about this configuration is correct?",
+    "rationales": [
+      "This is incorrect: DynamoDB explicitly supports server-side encryption using a customer managed KMS key as an alternative to the AWS owned key, contrary to what this option states.",
+      "Customer managed keys apply to the DynamoDB table's own server-side encryption at rest, not just to an optional DAX caching layer sitting in front of the table.",
+      "DynamoDB lets a table's encryption be configured to use a customer managed KMS key, which puts the key policy and rotation settings under the team's control and generates CloudTrail records for every cryptographic operation performed on the key.",
+      "DynamoDB supports updating the encryption key setting on an existing table directly through the console or API without requiring a destructive export, delete, and reimport process."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 10,
+    "options": [
+      "Enable automatic key rotation on the customer managed key, which generates new backing key material on the configured schedule while the key ID and alias stay the same.",
+      "Enable versioning on the S3 buckets storing the encrypted objects, since bucket versioning automatically refreshes the KMS key material behind new object versions.",
+      "Export the existing key material from AWS KMS and re-import a freshly generated version of the material into the same key on a manual recurring schedule.",
+      "Create a brand-new customer managed KMS key every year and update every application and alias reference to point at the newly created key ID as part of an ongoing manual process."
+    ],
+    "prompt": "An internal compliance policy requires that the cryptographic material behind a customer managed KMS key be refreshed on a recurring schedule going forward, without any changes to the applications that reference the key by its key ID or alias. What should a solutions architect configure?",
+    "rationales": [
+      "Automatic key rotation generates new cryptographic material for a customer managed key on the configured rotation period while the key's logical identity, ID, and alias remain unchanged, so no application code needs to change. AWS KMS automatically uses the correct historical material to decrypt older ciphertext.",
+      "S3 object versioning tracks changes to object contents and has no relationship to the rotation schedule of the KMS key used for encryption. Enabling it does not refresh or rotate any cryptographic key material.",
+      "AWS KMS key material cannot be exported for symmetric keys with AWS_KMS origin, and manually re-importing material is a workflow reserved for keys with imported external key material, not a routine rotation mechanism. This does not match how standard customer managed keys rotate.",
+      "Creating a new key each year and repointing every reference to a new key ID is exactly the manual rotation the scenario wants to avoid, and it breaks the requirement that applications continue using the same key identifier. It also adds far more operational work than enabling automatic rotation."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 11,
+    "options": [
+      "Snapshot the unencrypted volume, copy that snapshot with encryption enabled using a KMS key, then create a new encrypted volume to swap in.",
+      "Enable the account-level default encryption setting, since it retroactively re-encrypts every existing volume already attached to instances.",
+      "Attach a customer managed KMS key to the running unencrypted volume in the console, encrypting its existing data in place directly.",
+      "Detach the volume and run an encrypt-volume command that encrypts the existing blocks in place while keeping the original volume ID."
+    ],
+    "prompt": "A company's security team discovers that an EBS volume attached to a production EC2 instance was never encrypted, and now must ensure the volume's data is encrypted going forward without extended downtime. What is the correct approach to encrypt an existing unencrypted EBS volume?",
+    "rationales": [
+      "Encryption cannot be enabled in place on an existing volume, so the supported path is to snapshot it, copy the snapshot with encryption enabled, and create a new encrypted volume from that copy to attach in place of the original.",
+      "The account-level default encryption setting only applies to new volumes and snapshots created after it is enabled; it does not retroactively encrypt volumes that already exist and are already attached.",
+      "There is no EC2 console action that attaches a KMS key directly to an already-running unencrypted volume and encrypts its existing data in place; encryption state is fixed at volume creation.",
+      "No such encrypt-volume API operation exists for converting an existing volume to encrypted in place; the snapshot-copy-and-recreate workflow is the only supported method."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 12,
+    "options": [
+      "Amazon GuardDuty, which continuously analyzes S3 data events to detect malicious access patterns and unauthorized API calls against buckets.",
+      "AWS Trusted Advisor, which inspects account-wide resource configurations and flags buckets that lack encryption or versioning best practices.",
+      "AWS Config, which evaluates a bucket's configuration against managed rules to detect public access and encryption setting drift over time.",
+      "Amazon Macie, which applies machine learning and managed data identifiers to discover and classify sensitive data like PII across S3 buckets."
+    ],
+    "prompt": "A retail company needs every object uploaded to a public-facing S3 bucket to be automatically classified for personally identifiable information (PII) such as credit card numbers and government ID numbers, without writing custom detection logic. Which AWS service should the team enable on the bucket?",
+    "rationales": [
+      "GuardDuty focuses on threat detection from behavioral and API activity signals, such as unusual access patterns, but it does not inspect object content to classify PII inside the data itself.",
+      "Trusted Advisor surfaces cost, performance, and security configuration checks at the account level, but it does not perform content inspection of stored objects for sensitive data patterns.",
+      "AWS Config tracks configuration compliance, such as whether a bucket is public or encrypted, but it has no capability to read object contents and identify sensitive data within them.",
+      "Amazon Macie is purpose-built to scan S3 objects and identify sensitive data types including PII, financial data, and credentials using managed data identifiers, exactly matching the classification requirement."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 13,
+    "options": [
+      "Enable server-side encryption with Amazon S3 managed keys (SSE-S3), so AWS handles the encryption process and key rotation with no customer-managed resources.",
+      "Enable server-side encryption with customer-provided keys (SSE-C), so every application supplies its own encryption key on each PUT and GET request to the bucket.",
+      "Encrypt each receipt on the client with a key generated and stored outside AWS, then upload only the resulting ciphertext, leaving the company responsible for storing and rotating that key.",
+      "Enable server-side encryption with AWS KMS customer managed keys (SSE-KMS) and have the security team author a key policy that controls who can use the new key."
+    ],
+    "prompt": "A retail company stores digital order receipts in an S3 bucket. Compliance requires the objects to be encrypted at rest, but the security team wants AWS to fully own both the encryption process and all key rotation, with no customer-managed KMS resources or key policies to maintain. Which encryption option meets this requirement?",
+    "rationales": [
+      "SSE-S3 encrypts objects with keys that Amazon S3 generates, manages, and rotates entirely on AWS's side, so there is no key policy or customer-managed key for the security team to administer. This matches a requirement for zero key-management overhead.",
+      "SSE-C requires the calling application to supply and manage the encryption key on every request, shifting key custody and rotation entirely onto the customer rather than AWS. This adds operational burden instead of removing it.",
+      "Client-side encryption means the company generates, stores, and rotates the key outside of AWS entirely, which is more operational overhead than any server-side option. It does not satisfy a request for AWS to own key management.",
+      "SSE-KMS uses a customer managed key, which requires the team to write and maintain a key policy and grants, and gives them control over rotation settings. That operational ownership is the opposite of what the scenario asks for."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 14,
+    "options": [
+      "Requests to decrypt objects tied to the disabled key fail during that period, but access returns automatically once re-enabled.",
+      "Every object encrypted under that key becomes permanently inaccessible and must be re-uploaded once the key is re-enabled later.",
+      "S3 quietly falls back to SSE-S3 for any read request while the KMS key is disabled, so objects stay readable via that owned key.",
+      "Disabling a KMS key has no effect on S3 reads or writes, since S3 caches the key material locally regardless of key state."
+    ],
+    "prompt": "A company enables default encryption on an S3 bucket using a customer managed KMS key, then later disables the key entirely for a compliance review before re-enabling it two days afterward. What is the effect on objects already stored in the bucket while the key remains disabled?",
+    "rationales": [
+      "While a KMS key is disabled, any cryptographic operation depending on it, including decrypting affected S3 objects, fails with an error, but re-enabling the key immediately restores the ability to decrypt those same objects with no data loss.",
+      "Disabling a KMS key does not delete or destroy its key material; the key material still exists and becomes usable again as soon as the key is re-enabled, so the data is not permanently lost.",
+      "S3 does not silently substitute a different encryption method for objects that were encrypted with a specific KMS key; the object remains tied to that key and requests requiring it will fail while the key is disabled.",
+      "S3 does not cache or independently retain KMS key material outside of AWS KMS; every decrypt operation must call KMS, so disabling the key directly blocks those operations rather than being unaffected by it."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "Generate a self-signed certificate through ACM and attach it directly to the ALB's HTTPS listener, relying on ACM's managed renewal process for that cert.",
+      "Import a third-party certificate into ACM and set a recurring reminder to manually renew and re-import it before each expiration date.",
+      "Request the certificate with DNS validation and keep its CNAME validation record in place in the domain's DNS zone so ACM can renew it automatically.",
+      "Request the certificate with email validation, since email-validated certificates renew fully unattended with no DNS record required."
+    ],
+    "prompt": "A SaaS provider terminates TLS on an Application Load Balancer using a certificate issued through AWS Certificate Manager. The security team wants to avoid any manual work related to certificate expiration for this listener going forward. What should they configure to achieve this?",
+    "rationales": [
+      "ACM does not issue self-signed certificates for this use case, and only certificates ACM itself issued and validated qualify for automatic managed renewal.",
+      "Certificates imported into ACM from a third-party issuer are not eligible for ACM's managed renewal, so the team would still need to manually obtain and re-import a new certificate before each expiration.",
+      "ACM certificates issued with DNS validation renew automatically as long as the validation CNAME record remains in the DNS zone, removing manual intervention entirely for the life of the domain.",
+      "Email-validated certificates still require someone to click a renewal confirmation link sent to the domain contact before each expiration, so it is not a fully hands-off renewal path like DNS validation."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 16,
+    "options": [
+      "Store the database password in Secrets Manager with native rotation configured, and store the manually updated API key as a Parameter Store SecureString.",
+      "Store the password in Parameter Store behind a custom scheduled Lambda for rotation, and store the API key in Secrets Manager with rotation left off.",
+      "Store both secrets as encrypted Lambda environment variables, protected by a customer managed KMS key, redeploying the function whenever a value changes.",
+      "Store both secrets in Parameter Store as SecureString parameters, treating rotation the same way regardless of how often each value changes."
+    ],
+    "prompt": "A media company hosts application secrets, including a rotating database password used by an RDS-backed application and a static third-party API key that the team updates manually a few times a year. Which approach best matches each secret to the right AWS service?",
+    "rationales": [
+      "Secrets Manager has built-in rotation support for RDS credentials that manages the rotation Lambda and lifecycle automatically, while Parameter Store's free-tier SecureString parameters are well suited to secrets that change infrequently and do not need orchestrated rotation.",
+      "This reverses the natural fit: building custom rotation automation for Parameter Store duplicates functionality Secrets Manager already provides, while paying for Secrets Manager on a secret that never rotates adds unnecessary cost and complexity.",
+      "Encrypted environment variables are static per deployment and require a function redeploy to change, which does not support the automatic rotation workflow needed for the database credential and mixes application config with secret storage.",
+      "Parameter Store does not provide native rotation orchestration for database credentials the way Secrets Manager does, so a rotating password managed this way needs custom automation the team would have to build and maintain."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Enable Object Lock in governance mode for seven years and grant the compliance team s3:BypassGovernanceRetention for emergency deletion access when needed.",
+      "Enable Object Lock in compliance mode with a seven-year retention period, since it blocks deletion or modification by every principal, including root.",
+      "Enable S3 Versioning with a seven-year lifecycle rule transitioning noncurrent versions to Glacier Deep Archive for cheaper long-term storage.",
+      "Apply a bucket policy denying s3:DeleteObject to every principal except one designated audit role, kept in place for the seven-year window."
+    ],
+    "prompt": "A financial services firm must store transaction logs so that, once written, they cannot be deleted or altered by any principal, including the AWS account root user, for a mandatory seven-year regulatory retention period. Which S3 Object Lock configuration meets this requirement?",
+    "rationales": [
+      "Governance mode intentionally allows privileged principals to bypass the lock, which contradicts a requirement that no principal, including the root user, be able to delete or alter the data.",
+      "Compliance mode is the only Object Lock mode where an object version cannot be overwritten or deleted by any user, including the root account, until the retention period expires, matching the firm's regulatory requirement exactly.",
+      "Versioning and lifecycle transitions preserve older copies and move them to cheaper storage, but a bucket policy or IAM permission change could still allow deletion, so this does not provide true WORM enforcement.",
+      "A deny-based bucket policy can be modified or overridden by an account administrator or the root user, so it does not provide the tamper-proof guarantee that compliance mode enforces at the storage layer."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 18,
+    "options": [
+      "Store all data in one bucket with uniform encryption and access settings, since S3 cannot apply differentiated policy within a bucket.",
+      "Rely solely on separate AWS accounts per classification level, treating account boundaries as fully sufficient without any object-level tagging.",
+      "Tag objects by classification, enforce tag-based conditions in IAM and bucket policies, and match lifecycle and Object Lock rules to each tag.",
+      "Use CloudWatch Logs Insights queries against S3 access logs to manually identify and label sensitive objects each audit cycle."
+    ],
+    "prompt": "A pharmaceutical company must classify data stored across its S3 buckets into public, internal, confidential, and regulated categories, and apply different retention and access policies based on that classification, as part of a compliance-driven data governance program. Which combination of practices best supports this requirement?",
+    "rationales": [
+      "This is factually incorrect: S3 supports per-object tagging, and policies, lifecycle rules, and Object Lock settings can all be scoped using object tags within a single bucket rather than requiring uniform settings.",
+      "Separate accounts provide isolation but do not by themselves express or enforce classification-based rules within a bucket, and without tagging there is no mechanism to differentiate handling of individual objects that share a bucket.",
+      "Tagging objects and buckets by classification lets IAM and bucket policies use tag-based conditions to enforce differentiated access, while lifecycle rules and Object Lock retention settings can be scoped per tag to satisfy category-specific retention requirements, directly supporting a governance program.",
+      "A manual quarterly log review is reactive, does not classify data at the time it is written, and does not enforce any access or retention policy, so it cannot substitute for a proactive governance control."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 19,
+    "options": [
+      "S3 Requester Pays, since it bills the requesting account for every single delete call, which discourages accidental deletions by developers.",
+      "S3 Transfer Acceleration, since accelerated transfers keep a redundant copy of every object across additional edge locations.",
+      "S3 Versioning, since an unversioned delete request inserts a delete marker instead of erasing the data, letting an admin remove that marker.",
+      "S3 Event Notifications, since an s3:ObjectRemoved notification automatically re-uploads a copy of the object from a Lambda handler."
+    ],
+    "prompt": "A retail company's data protection officer wants to guarantee that if an S3 object is deleted through the console by a developer who mistakenly has s3:DeleteObject permission, the object's content is not permanently lost and can be restored by an administrator. Which single S3 setting most directly provides this recovery capability?",
+    "rationales": [
+      "Requester Pays changes who is billed for data transfer and request costs; it has no effect on whether a deleted object's data is retained or recoverable.",
+      "Transfer Acceleration optimizes upload speed over long distances using CloudFront's edge network and does not create additional retained copies of objects for recovery purposes.",
+      "With versioning enabled, an unversioned delete request creates a delete marker as the new current version while the prior object version remains stored, so an administrator can simply remove the delete marker to make the original content accessible again.",
+      "Event notifications only inform subscribers that a delete occurred; they do not by themselves store a backup copy, and no Lambda function can restore data that was never captured beforehand."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 20,
+    "options": [
+      "The application requests a data key from KMS, encrypts the file locally with the plaintext copy, discards it, then stores the encrypted data key.",
+      "The application asks KMS for a key pair, encrypts the file with the public key directly, then stores only the private key with the file.",
+      "The application calls KMS to encrypt the entire file directly, then stores the returned ciphertext blob in S3 next to the key ID used.",
+      "The application generates its own AES key entirely without ever contacting KMS at all, encrypts the file locally, then later imports that key into KMS."
+    ],
+    "prompt": "An engineering team is designing envelope encryption for a custom application that must encrypt large files before uploading them to S3, without sending the full file through AWS KMS for every encryption operation. Which sequence correctly describes how AWS KMS envelope encryption works for this use case?",
+    "rationales": [
+      "This is the correct envelope encryption pattern: GenerateDataKey returns both a plaintext and an encrypted copy of a data key, the plaintext key encrypts the file locally and is then discarded, and only the encrypted data key needs to be stored alongside the ciphertext.",
+      "Envelope encryption for bulk data typically uses a symmetric data key for performance, and storing the private key alongside the encrypted file would expose the very key needed to decrypt it, defeating the purpose of encryption.",
+      "AWS KMS enforces a request size limit that makes direct encryption of large files through the Encrypt API impractical; envelope encryption exists specifically to avoid sending full file contents to KMS.",
+      "Generating a key entirely outside KMS defeats the purpose of centralized key management and auditing, and importing a key that has already been used for encryption is not how KMS's data key workflow is intended to operate."
+    ],
+    "subdomain": "Subdomain 1.3: Determine appropriate data security controls",
+    "total": 20
+  }
+]

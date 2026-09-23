@@ -1,0 +1,405 @@
+[
+  {
+    "correct": [
+      1
+    ],
+    "number": 1,
+    "options": [
+      "Turn on S3 Cross-Region Replication to a bucket in each downloader's home Region so that transfer costs are absorbed by the replica bucket's account instead of the source account.",
+      "Configure the bucket for Requester Pays, so the requester's AWS account is billed for data transfer and request costs instead of the bucket owner.",
+      "Enable S3 Transfer Acceleration on the bucket so downloads route through CloudFront edge locations and the resulting transfer fees are billed to each requester's account.",
+      "Attach an S3 Lifecycle policy that transitions frequently downloaded objects to S3 Intelligent-Tiering to shift transfer charges onto the storage tier instead of the bucket owner."
+    ],
+    "prompt": "A startup hosts a public dataset in an S3 bucket that researchers around the world download for free analysis. Download volume has grown so large that data transfer charges now account for most of the bucket's monthly AWS bill, and the startup wants each downloader to cover the transfer cost of their own downloads instead of the bucket owner paying for all of it. Which S3 feature should the startup enable on the bucket?",
+    "rationales": [
+      "Cross-Region Replication creates and maintains copies of objects in another bucket that the source account owns and pays to replicate; it does not redirect billing for a downloader's request to that downloader's own account.",
+      "Requester Pays shifts the cost of data transfer and request charges to the AWS account making the request instead of the bucket owner, which is exactly the billing model needed when many external users download a shared dataset.",
+      "Transfer Acceleration speeds up uploads and downloads by routing through edge locations, and any resulting transfer fees are still billed to the bucket owner's account, not to the individual requester.",
+      "Intelligent-Tiering changes which storage tier an object sits in based on access frequency and affects storage pricing, but it has no effect on who is billed for the data transfer cost of a download."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "AWS Transfer Family configured with an SMB endpoint, because Transfer Family lets on-premises Windows clients continue using SMB paths while files are actually stored in S3.",
+      "AWS Storage Gateway configured as a File Gateway, because it presents an SMB share backed by S3 and caches frequently accessed files locally while the rest lives in the cloud.",
+      "AWS DataSync deployed as a scheduled agent task, because DataSync exposes an SMB endpoint on-premises and transparently redirects file reads and writes to an S3 bucket.",
+      "Amazon FSx for Lustre deployed on-premises, because Lustre file systems natively speak SMB and were designed as a drop-in replacement for aging Windows file servers."
+    ],
+    "prompt": "An enterprise runs a legacy on-premises file server that departments access over SMB every day, and it is running out of local disk space. The company wants to keep the existing SMB file share experience for end users unchanged while moving the bulk of the data to lower-cost cloud storage, caching only the most recently used files locally. Which service should the company deploy?",
+    "rationales": [
+      "AWS Transfer Family provides managed SFTP, FTPS, and FTP endpoints for partner file exchange; it does not expose an SMB protocol endpoint and is not designed to extend an internal Windows file share.",
+      "A Storage Gateway File Gateway presents a local SMB or NFS share while storing the actual data as objects in S3, caching the most recently used data on local storage, which matches the exact use case of extending an on-premises file share into S3 without changing the end-user experience.",
+      "AWS DataSync is a data transfer service for moving files between on-premises storage and AWS storage on a schedule; it does not present a live SMB share endpoint that end users can browse day to day.",
+      "Amazon FSx for Lustre is a high-performance file system built for compute-intensive workloads such as machine learning and HPC, is not deployed on-premises, and does not support the SMB protocol."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 3,
+    "options": [
+      "Amazon FSx File Gateway, because it caches an on-premises Windows file share locally while the authoritative copy is durably stored in Amazon S3",
+      "AWS Transfer Family, because it exposes an SFTP endpoint that on-premises scripts can call to upload files into S3 without code changes",
+      "AWS Storage Gateway in Amazon S3 File Gateway mode, because it presents an NFS mount backed by S3 while caching frequently used files locally",
+      "AWS DataSync, because it schedules recurring one-way transfers of files from an on-premises NFS share into an S3 bucket on a fixed interval"
+    ],
+    "prompt": "An on-premises application writes files over NFS and needs those files to be durably stored in Amazon S3 while still being available to the application with low-latency local access through the same NFS interface it already uses. The company does not want to rewrite the application to call S3 APIs directly. Which service should the company deploy?",
+    "rationales": [
+      "Amazon FSx File Gateway caches an on-premises Windows SMB file share with the authoritative copy held in Amazon FSx for Windows File Server, not Amazon S3, so it does not fit an NFS-based application that must land its durable copy in S3.",
+      "AWS Transfer Family provides SFTP, FTPS, and FTP endpoints for file upload workflows, not an NFS mount, so the application would still need to be rewritten to use a different file transfer protocol than the NFS interface it already uses.",
+      "Amazon S3 File Gateway exposes a standard NFS mount point to on-premises applications, caches actively used files locally for low-latency access, and asynchronously stores the durable copy in S3, which matches the requirement without any application changes.",
+      "AWS DataSync copies files from an NFS share into S3 on a schedule, but it does not present an ongoing NFS mount back to the application, so the application would lose the low-latency local NFS access it currently relies on."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 4,
+    "options": [
+      "S3 One Zone-IA, since single-AZ storage is acceptable for compliance archives and its per-GB price undercuts every Glacier storage class.",
+      "S3 Glacier Deep Archive, since it is priced for data accessed less than once a year and its bulk retrieval tier completes well within a 12-hour tolerance.",
+      "S3 Standard-IA, since it provides millisecond retrieval and per-GB storage pricing close to Glacier without requiring a restore request before access.",
+      "S3 Glacier Instant Retrieval, since it keeps data available for millisecond access at all times in case the audit request arrives sooner than expected."
+    ],
+    "prompt": "A compliance team must retain 200 TB of audit logs for seven years. The logs must never be deleted early, retrieval is expected only during a rare legal audit, and the team can tolerate waiting up to 12 hours for the data to become available when that audit happens. Which storage class minimizes ongoing storage cost while meeting these requirements?",
+    "rationales": [
+      "One Zone-IA is not resilient to the loss of its single Availability Zone, which is a poor fit for seven-year compliance retention, and its storage price is still well above the deep-archive tier designed for rare, long-term access.",
+      "This class is designed for archive data accessed less than once a year and has the lowest per-GB storage price of the S3 storage classes; its retrieval tiers complete in under 12 hours, which fits a rare, tolerant-of-delay audit workflow at the lowest ongoing cost.",
+      "Standard-IA is priced for data accessed roughly once a month with millisecond access, which is far more expensive per GB than an archive-tier class for logs that are expected to sit untouched for years at a time.",
+      "Millisecond real-time access is unnecessary here because the stated access pattern tolerates a 12-hour wait, and paying for instant retrieval every month for seven years costs far more than an archive class that only bills a retrieval fee on the rare occasion data is needed."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "AWS Cost Explorer, because its graphical reports already contain the most granular per-resource billing detail available anywhere in AWS Billing and Cost Management.",
+      "AWS Trusted Advisor, because its cost optimization checks produce a granular per-resource billing export suitable for reconciling against third-party invoices.",
+      "AWS Budgets, because budget reports can be scheduled to deliver detailed line-item usage and rate data automatically into an S3 bucket for external analytics tools.",
+      "AWS Cost and Usage Report, because it delivers the most detailed line-item billing data, including per-resource usage and rate details, on a recurring schedule to an S3 bucket."
+    ],
+    "prompt": "A FinOps analyst needs to reconcile monthly AWS invoices against a third-party cost analytics platform and requires the most granular, line-item-level billing data available, including per-resource usage, blended and unblended rates, and applied discounts, delivered on a recurring schedule to an S3 bucket for the analytics platform to ingest. Which AWS cost management tool should the analyst configure?",
+    "rationales": [
+      "Cost Explorer is built for interactive visual exploration and trend analysis at a summarized level; it does not export the fully granular, per-line-item billing dataset that a reconciliation against raw invoice data requires.",
+      "Trusted Advisor evaluates the account against best-practice checks, including some cost optimization recommendations, but it does not generate a granular billing export of usage and rate data for reconciliation purposes.",
+      "AWS Budgets tracks spend against a defined target and sends threshold alerts or scheduled summary reports; it does not produce the detailed line-item usage and rate export that granular invoice reconciliation needs.",
+      "The Cost and Usage Report is the most comprehensive and granular AWS billing dataset, covering line-item usage, blended and unblended rates, and discounts, and it can be delivered on a schedule directly into an S3 bucket for external tools to consume."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "Write a scheduled Lambda function that inspects CloudWatch access metrics nightly and moves each thumbnail to a cheaper class based on the results",
+      "Store thumbnails in S3 Standard-IA, which lowers the per-GB rate for any thumbnail that is not requested within the first thirty days of upload",
+      "Store thumbnails in S3 Intelligent-Tiering, which monitors access at the object level and moves each one between tiers without retrieval fees",
+      "Store thumbnails in S3 One Zone-IA, which reduces storage cost by keeping a single copy in one Availability Zone for infrequently viewed files"
+    ],
+    "prompt": "A media platform ingests thousands of new video thumbnail images every day. Some thumbnails go viral and are requested constantly for weeks, while others are never viewed again after the first few days, and the platform cannot predict in advance which pattern any given thumbnail will follow. The platform wants storage costs to adjust automatically to actual access patterns without engineers writing or maintaining lifecycle rules. Which storage approach best fits this requirement?",
+    "rationales": [
+      "A custom scheduled function that inspects metrics and moves objects would require engineers to build and maintain the exact lifecycle logic the platform explicitly wants to avoid, and it reintroduces the operational overhead the built-in tiering service is meant to remove.",
+      "S3 Standard-IA applies one fixed class to every thumbnail regardless of whether it later goes viral, so a thumbnail that becomes popular after the 30-day mark still incurs per-GB retrieval fees on every frequent request, which does not adapt automatically.",
+      "S3 Intelligent-Tiering automatically monitors each object's access pattern and moves it between frequent- and infrequent-access tiers with no retrieval fees, which directly matches an unpredictable, per-object access pattern with no engineering upkeep.",
+      "S3 One Zone-IA is a single fixed class with single-AZ resilience trade-offs, and like Standard-IA it does not adjust itself when a thumbnail's popularity changes over time, so it fails the automatic-adaptation requirement."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 7,
+    "options": [
+      "Subscribe every account to individual AWS Budgets alerts and manually total the threshold notifications received for each team on a spreadsheet",
+      "Apply cost allocation tags to resources and view the tagged, consolidated spend by team and project in AWS Cost Explorer's grouping and filter options",
+      "Enable AWS Trusted Advisor checks and read the cost optimization category, which lists per-team spend recommendations across the organization",
+      "Enable detailed CloudWatch billing alarms per account and manually aggregate the alarm history into a per-team total using a hand-built custom dashboard query"
+    ],
+    "prompt": "A company runs workloads across multiple AWS accounts under an AWS Organizations structure and wants to break down monthly spend by internal team and by project, using data that is already available in the AWS Billing console without exporting anything to an external system. Which combination of AWS cost management capabilities should the company use?",
+    "rationales": [
+      "AWS Budgets sends threshold alerts when spend approaches a limit, but per-account manual tallying of those alerts is not a spend breakdown by team and project, and it does not scale cleanly across an AWS Organizations structure.",
+      "Cost allocation tags attach team and project metadata to billable resources, and AWS Cost Explorer can then group and filter consolidated organization-wide spend by those tags directly in the console, matching the requirement without any external export.",
+      "AWS Trusted Advisor's cost optimization checks flag things like idle or underused resources; it does not break down historical spend by team or project, so it cannot produce the team-level cost breakdown being asked for.",
+      "CloudWatch billing alarms only trigger on estimated charges crossing a numeric threshold; they carry no team or project dimension, so aggregating alarm history cannot reconstruct a per-team cost breakdown."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "Amazon EFS, because it provides a managed, elastic NFS file system that multiple EC2 instances can mount concurrently and that grows automatically with the data stored.",
+      "Amazon S3 mounted through the operating system's NFS client, because S3 buckets natively expose an NFS endpoint that behaves like a shared POSIX file system for EC2 instances.",
+      "Amazon FSx for Windows File Server, because it is the AWS-managed file service purpose-built for concurrent access from Linux instances mounting over the NFS protocol.",
+      "Amazon EBS with Multi-Attach enabled, because Multi-Attach lets several EC2 instances in different Availability Zones mount the same volume as a shared NFS file system."
+    ],
+    "prompt": "A company runs a fleet of Linux EC2 web servers behind a load balancer, and the servers need a shared directory that every instance can mount concurrently over NFS so uploaded content is visible to all servers immediately. The team wants a fully managed storage service and does not want to provision or manage storage capacity manually. Which storage service should the team select?",
+    "rationales": [
+      "Amazon EFS is a managed elastic NFS file system built for concurrent access from many EC2 instances at once, and its capacity scales automatically as files are added or removed, matching both the shared-mount and no-manual-provisioning requirements.",
+      "Amazon S3 is object storage accessed through an HTTP API, not a POSIX file system, and it has no native NFS server endpoint that EC2 instances can mount directly for concurrent file-level access.",
+      "FSx for Windows File Server exposes the SMB protocol for Windows-oriented workloads and is not the managed service built for Linux instances mounting concurrently over NFS.",
+      "EBS Multi-Attach lets multiple instances attach the same block volume, but the instances must be in the same Availability Zone and the volume still needs a cluster-aware file system; it does not present an NFS interface and cannot serve general shared web content across AZs."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 9,
+    "options": [
+      "gp3, because it is the general-purpose SSD default and includes a baseline of 3,000 IOPS with throughput that scales automatically as the workload grows.",
+      "io2, because it delivers Provisioned IOPS with sub-millisecond latency and IOPS that are provisioned and sustained independently of volume size.",
+      "sc1, because cold HDD volumes offer the lowest per-GB price and free up budget that can be redirected toward compute for the database instance.",
+      "st1, because throughput-optimized HDD volumes are tuned for the large sequential reads that a relational database's query engine issues most often."
+    ],
+    "prompt": "A solutions architect is choosing an EBS volume type for a self-managed relational database that requires consistent sub-millisecond latency and needs to sustain 60,000 IOPS regardless of what else is running on the instance. Which EBS volume type should the architect provision?",
+    "rationales": [
+      "General Purpose SSD volumes provide a fixed IOPS baseline and require provisioning additional IOPS as an add-on beyond that baseline; they are not the volume type built specifically to sustain a high, guaranteed IOPS floor for latency-critical databases.",
+      "Provisioned IOPS SSD volumes let the architect specify a sustained IOPS level independent of volume size, and they are built to deliver sub-millisecond, consistent latency, which matches a workload that must guarantee 60,000 IOPS at all times.",
+      "Cold HDD volumes trade performance for the lowest cost and are intended for infrequently accessed, sequential data; they cannot deliver the sustained high-IOPS, low-latency profile the database requires.",
+      "Throughput-optimized HDD volumes are designed for large, sequential workloads like log processing and cannot serve the random, low-latency IOPS pattern that a transactional relational database generates, and they do not support the IOPS levels described."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "Apply server-side encryption with S3-managed keys to every object, since encrypting small objects consolidates them into larger storage blocks that reduce the effective request count.",
+      "Enable S3 Transfer Acceleration on the bucket so that each small individual upload completes faster and therefore is billed at a lower per-request rate than a standard upload.",
+      "Buffer incoming records and batch them into larger, fewer objects on a fixed interval before writing to S3, reducing both the number of PUT requests billed and the object count queried later.",
+      "Switch the upload destination from S3 to EBS volumes attached to the ingestion instances, since block storage bills per volume rather than per individual write request."
+    ],
+    "prompt": "An analytics team ingests clickstream data as millions of small JSON files uploaded individually to S3 throughout the day, and both the PUT request cost and downstream query performance have become a growing concern as volume increases. Which change would most directly reduce cost while addressing the underlying access pattern problem?",
+    "rationales": [
+      "Server-side encryption protects data at rest and has no effect on how many objects exist or how S3 bills for requests; it does not consolidate small files into larger ones or change the request count.",
+      "Transfer Acceleration speeds up data transfer over long distances using CloudFront edge locations, but it does not change the per-request billing model or reduce how many individual PUT requests are made.",
+      "Batching many small records into fewer, larger objects before writing to S3 cuts the number of billed PUT requests directly and gives downstream query engines fewer, larger objects to scan, which is the standard fix for a high-volume small-object ingestion pattern.",
+      "EBS volumes are block storage attached to a single EC2 instance and are not a substitute for S3's durability, scalability, and multi-consumer access; moving ingestion there does not solve a small-object access pattern and introduces a single point of failure."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 11,
+    "options": [
+      "AWS DataSync, because it moves data between on-premises NFS or SMB storage and AWS storage with built-in scheduling, retry, and integrity validation.",
+      "Amazon S3 Transfer Acceleration, because it is designed to speed up large one-time bulk uploads of on-premises file server content directly into an S3 bucket.",
+      "AWS Transfer Family, because its managed SFTP and FTPS endpoints are purpose-built for bulk one-time migrations of large file server volumes into S3.",
+      "AWS Snowcone, because shipping data on a small physical device is the standard AWS-recommended path for any one-time bulk transfer above 10 TB in size."
+    ],
+    "prompt": "A company must migrate 40 TB of files from an on-premises NFS file server to Amazon S3 as a one-time cutover. The team wants the transfer to run continuously in the background over the company's existing internet link, automatically retry on network interruption, preserve file metadata and permissions, and verify data integrity after copy, without writing custom transfer scripts. Which service should the team use?",
+    "rationales": [
+      "AWS DataSync is purpose-built to move data between on-premises NFS or SMB storage and AWS storage, and it handles scheduling, automatic retry on network interruption, metadata and permission preservation, and end-to-end data validation without custom scripting.",
+      "S3 Transfer Acceleration speeds up uploads made directly to S3 over the internet using CloudFront edge locations, but it does not run as an on-premises agent, retry automatically against a source file server, or preserve NFS file metadata and permissions.",
+      "AWS Transfer Family provides managed file-transfer protocol endpoints mainly for exchanging files with external partners; it is not designed to orchestrate a bulk one-time migration from an on-premises file server with built-in retry and validation.",
+      "A physical shipping device is a reasonable choice when network bandwidth is too limited to move the data online in a reasonable time, but the scenario states the team wants to use its existing internet link, which points to an online transfer service instead."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "Store the log files in S3 Standard-IA, since it keeps multi-AZ resilience for data accessed roughly once a month with millisecond retrieval",
+      "Store the log files in S3 Glacier Instant Retrieval, since it offers the lowest per-GB storage rate for data accessed at quarterly intervals",
+      "Store the log files in S3 One Zone-IA, since they are reproducible and only need single-AZ millisecond access at once-a-month frequency",
+      "Store the log files in S3 Intelligent-Tiering, since it removes the need to predict access frequency by monitoring and moving objects automatically"
+    ],
+    "prompt": "A research team runs a nightly ETL job that produces raw log files derived from a live production data stream. The team can regenerate any log file within minutes by rerunning the job against the source stream. The files are accessed on average once every four to six weeks by an analytics tool that needs millisecond retrieval when it does look at them, and the team wants to minimize monthly storage spend without changing the analytics tool. Which storage class should the team choose for these log files?",
+    "rationales": [
+      "S3 Standard-IA is priced for the same millisecond, once-a-month access pattern but pays a premium for multi-AZ resilience the team does not need, since the files can be regenerated from the source stream in minutes.",
+      "S3 Glacier Instant Retrieval is designed for data accessed roughly once a quarter, not once a month, and its per-GB rate is not the lowest option once the more frequent access pattern here is priced in.",
+      "S3 One Zone-IA stores data in a single Availability Zone at a lower cost than the multi-AZ infrequent-access class, which fits data that can be cheaply regenerated if that zone is lost. It still provides millisecond retrieval, matching the roughly monthly access pattern described.",
+      "S3 Intelligent-Tiering is built for data with unknown or changing access patterns, but this workload has a known, stable, roughly-monthly pattern, so its monitoring and automation fee adds cost without a corresponding benefit."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 13,
+    "options": [
+      "S3 Transfer Acceleration, which routes downloads through CloudFront edge locations and charges the download costs to the requesting account",
+      "S3 Object Ownership set to bucket owner enforced, which shifts all costs including storage to whichever account uploaded the requested object",
+      "Requester Pays, which shifts the data transfer and request costs to the requester while the institute continues to pay only for storage",
+      "A bucket policy that denies GetObject unless the requester's account is billed directly by AWS Marketplace for the dataset subscription"
+    ],
+    "prompt": "A research institute hosts a large public dataset in an S3 bucket that other organizations frequently download for their own analysis. The institute wants to keep the dataset publicly accessible but wants the downloading organizations to pay the data transfer and request costs instead of the institute absorbing them. Which S3 feature should the institute enable on the bucket?",
+    "rationales": [
+      "S3 Transfer Acceleration speeds up uploads and downloads by routing traffic through CloudFront edge locations for an additional per-GB fee paid by the bucket owner; it does not shift any existing transfer costs onto the requesting account.",
+      "S3 Object Ownership controls who owns uploaded objects and how ACLs are applied within the bucket; it has no effect on who is billed for downloads and does not shift storage costs to downloaders.",
+      "Requester Pays is the S3 bucket setting built for exactly this case: the bucket owner keeps paying for storage while the account making each GetObject or list request is billed for the data transfer and request costs, and the requester must include an authenticated request to be charged.",
+      "A bucket policy can restrict access, but tying access to an AWS Marketplace subscription is a paid-listing mechanism for commercial data products, not a way to make ordinary requesters pay standard S3 transfer costs on a public dataset."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 14,
+    "options": [
+      "S3 Glacier Deep Archive, because its per-GB storage rate is the lowest of the archival tiers and an hours-long restore matches the retrieval need",
+      "S3 Glacier Flexible Retrieval, because it supports expedited restores in minutes for records that must be produced on short notice during an audit",
+      "S3 Glacier Instant Retrieval, because it provides millisecond access at a lower rate than S3 Standard-IA for data accessed a few times a year",
+      "S3 Standard-IA, because it avoids Glacier restore fees entirely while still charging less than S3 Standard for infrequently accessed records"
+    ],
+    "prompt": "A financial services company must retain transaction audit records for seven years to satisfy a regulatory requirement. Auditors have confirmed that retrieval of these records happens less than once a year and that a retrieval wait of up to 12 hours is acceptable when it does occur. The company wants the lowest possible per-GB storage cost for the full retention period. Which storage class should the company select for these records?",
+    "rationales": [
+      "S3 Glacier Deep Archive is priced for data accessed less than once a year with a restore time measured in hours, which is exactly the retention profile and acceptable wait time described, making it the lowest-cost fit.",
+      "S3 Glacier Flexible Retrieval costs more per GB than Deep Archive and its faster, expedited restore tiers are unnecessary here since a 12-hour wait was already confirmed as acceptable, so the extra cost buys speed the auditors do not need.",
+      "S3 Glacier Instant Retrieval targets data accessed roughly quarterly with millisecond access, which is both more frequent access and faster retrieval than this once-a-year, hours-tolerant workload requires, at a higher storage rate than the archival tiers.",
+      "S3 Standard-IA charges a materially higher per-GB rate than the Glacier tiers and is intended for millisecond access to data used roughly monthly, not seven-year archival records accessed less than annually."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 15,
+    "options": [
+      "Consolidated billing through AWS Organizations for a single combined invoice, paired with cost allocation tags applied consistently across resources for cost-center attribution.",
+      "A separate AWS Budgets alert configured in each of the 15 accounts, since Budgets aggregates spend automatically across an organization once alerts exist in every account.",
+      "A single shared IAM role assumed by all 15 accounts for billing purposes, since IAM role usage is what AWS uses internally to merge accounts onto one consolidated invoice.",
+      "AWS Cost Explorer's default dashboard in the management account alone, since Cost Explorer natively breaks out spend by cost center without any tagging being applied first."
+    ],
+    "prompt": "A SaaS company runs production workloads across 15 separate AWS accounts under one AWS Organizations structure. Finance wants a single consolidated bill for the whole organization while still being able to attribute cost to each business unit by cost center and environment. Which combination of features should the company use to meet both goals?",
+    "rationales": [
+      "AWS Organizations consolidated billing rolls all member-account usage into a single bill for the management account, and cost allocation tags applied to resources let cost be grouped and reported by cost center or environment across every account in the organization.",
+      "AWS Budgets only tracks spend against thresholds and sends alerts; configuring an alert in each account does not create one consolidated invoice for the organization and does not, by itself, provide cost-center-level attribution.",
+      "IAM roles control who can assume permissions across accounts and have no role in how AWS aggregates billing; consolidated billing is a distinct AWS Organizations feature unrelated to IAM role assumption.",
+      "Cost Explorer can filter and group cost data, but it can only break spend out by cost center once cost allocation tags exist on the underlying resources; without tagging, it has no tag-based dimension to group by."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      3,
+      4
+    ],
+    "number": 16,
+    "options": [
+      "Move the archived order records into S3 Glacier Deep Archive, since its lowest-cost archive tier is appropriate for any data that is not actively served to end users.",
+      "Disable automated RDS backups entirely and rely only on manually triggered snapshots taken before risky changes, since automated backups are the primary driver of snapshot storage cost.",
+      "Copy every RDS snapshot into S3 Standard-IA on a nightly basis in addition to the existing RDS-native snapshots, doubling the recovery copies to reduce overall storage cost.",
+      "Set an automated snapshot retention policy that deletes RDS snapshots older than the recovery window the business actually needs, instead of retaining every nightly snapshot indefinitely.",
+      "Move the archived order records into S3 Glacier Instant Retrieval, which keeps millisecond-scale access for rarely opened archive data at a lower storage cost than S3 Standard."
+    ],
+    "prompt": "A retail company keeps nightly RDS database snapshots for disaster recovery and separately archives completed order records that must be retrievable within minutes if a dispute arises, but are otherwise never opened. The company wants to cut storage spend on both without weakening its recovery ability or violating the retrieval-time requirement for order disputes. Which two actions should the company take? (Select TWO)",
+    "rationales": [
+      "Deep Archive has retrieval times measured in hours, not minutes, so archiving dispute-relevant order records there would violate the stated requirement to retrieve a record within minutes when a dispute arises.",
+      "Disabling automated backups removes point-in-time recovery capability and weakens disaster recovery, which the company explicitly wants to avoid, so this trades away resilience rather than optimizing cost safely.",
+      "Adding a second, redundant nightly copy of every snapshot into another storage service increases total storage spend rather than reducing it, and does not address the stated goal of cutting cost.",
+      "Right-sizing the snapshot retention window to the recovery period the business actually requires directly reduces the number of snapshots retained and therefore the storage cost, without weakening recovery ability as long as the window still meets the recovery point objective.",
+      "Glacier Instant Retrieval is built for long-lived archive data that still needs millisecond access, which matches a dispute-resolution requirement to retrieve records within minutes while paying less than S3 Standard for storage."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 17,
+    "options": [
+      "Provisioned IOPS SSD (io2), because it delivers the highest sustained IOPS ceiling needed for latency-sensitive transactional database workloads",
+      "Cold HDD (sc1), because it offers the lowest cost per GB of any EBS volume type for data that is accessed only a few times per month",
+      "Throughput Optimized HDD (st1), because it is priced for sustained sequential throughput and costs roughly half as much per GB as SSD volumes",
+      "General Purpose SSD (gp3), because it lets the team provision IOPS and throughput independently of volume size at the lowest SSD price point"
+    ],
+    "prompt": "A data warehousing team runs a nightly batch job that performs large, sequential reads and writes across multi-terabyte datasets on Amazon EC2 instances. The job is throughput-sensitive rather than IOPS-sensitive, and the team wants to minimize the EBS cost per GB while still meeting the sustained throughput the job needs. Which EBS volume type should the team attach to these instances?",
+    "rationales": [
+      "Provisioned IOPS SSD (io2) is built for random-access, IOPS-sensitive transactional workloads such as databases, which is the opposite profile of this sequential, throughput-sensitive batch job, and it is priced well above the team's cost target.",
+      "Cold HDD (sc1) is the cheapest EBS type but is tuned for infrequently accessed, less throughput-demanding data, so it cannot sustain the throughput a nightly multi-terabyte sequential batch job needs on every run.",
+      "Throughput Optimized HDD (st1) is priced and tuned specifically for large, sequential, throughput-heavy workloads like nightly batch scans over multi-terabyte datasets, and it costs substantially less per GB than SSD-backed volumes while still meeting the sustained throughput target.",
+      "General Purpose SSD (gp3) is a strong general-purpose choice and does let IOPS and throughput scale independently of size, but it is priced as SSD storage and costs more per GB than an HDD volume purpose-built for sequential throughput at this scale."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 18,
+    "options": [
+      "Deploy AWS DataSync with a bandwidth throttle disabled, since DataSync compresses data in transit enough to fit the transfer within the deadline",
+      "Configure AWS Transfer Family with an SFTP endpoint, since it lets on-premises scripts push files directly into S3 over the existing connection",
+      "Provision AWS Storage Gateway in volume gateway mode to stage the data locally before an incremental background copy completes the migration",
+      "Order AWS Snowball Edge devices, load the data locally, and ship them back to AWS so the data is ingested directly into the target S3 bucket"
+    ],
+    "prompt": "A company must migrate 400 TB of archival data from an on-premises data center to Amazon S3 as part of a one-time cutover. The site has a 100 Mbps internet connection, and transferring the data online would take more than four months, which exceeds the migration deadline. The company wants the lowest-cost way to move this data into S3 within the deadline. Which service should the company use?",
+    "rationales": [
+      "AWS DataSync still moves data over the existing network link, and disabling its throttle does not remove the fundamental 100 Mbps ceiling, so a 400 TB transfer would still take well over four months regardless of compression.",
+      "AWS Transfer Family provides managed SFTP, FTPS, and FTP endpoints for ongoing file exchange, but it is still bound by the same 100 Mbps connection, so it does not solve the deadline problem for a single 400 TB bulk migration.",
+      "AWS Storage Gateway in volume gateway mode is designed for ongoing hybrid storage with an incremental, asynchronous cloud copy, not a one-time bulk cutover, and its background copy still depends on the same limited network link.",
+      "AWS Snowball Edge moves large volumes of data physically rather than over the network, which sidesteps the 100 Mbps bottleneck entirely and is the AWS-recommended, lowest-cost path for a one-time transfer at the hundreds-of-terabytes scale described."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 19,
+    "options": [
+      "st1, because throughput-optimized HDD volumes are priced per GB below SSD volumes and are built for the large, sequential throughput pattern the batch jobs generate.",
+      "gp3, because general-purpose SSD volumes give the highest baseline IOPS per GB of any EBS type, which benefits any workload regardless of its access pattern.",
+      "sc1, because cold HDD volumes are the least expensive per GB and any workload running only during scheduled batch windows should default to the cheapest tier.",
+      "io2, because Provisioned IOPS SSD guarantees a fixed IOPS ceiling that keeps nightly batch throughput predictable even as the log files grow larger."
+    ],
+    "prompt": "A big data team runs a Hadoop cluster on EC2 that performs large, sequential reads and writes across multi-terabyte log files during nightly batch jobs. The workload never does random small I/O, and the team wants to reduce EBS storage cost per GB without hurting the sequential throughput the batch jobs depend on. Which EBS volume type fits this workload best?",
+    "rationales": [
+      "Throughput-optimized HDD volumes are priced lower per GB than SSD volumes and are purpose-built for large, sequential workloads such as log processing and big data clusters, which matches both the cost goal and the access pattern described.",
+      "General-purpose SSD is tuned for a balanced mix of transactional workloads, not for maximizing sequential throughput per GB, and it costs more per GB than the HDD class purpose-built for large sequential jobs like this one.",
+      "Cold HDD volumes have the lowest throughput ceiling of the EBS types and are meant for rarely accessed, cold data; they would bottleneck a nightly batch job that depends on high sequential throughput across large files.",
+      "Provisioned IOPS SSD is optimized for random, low-latency IOPS at a premium price point, and paying for that IOPS guarantee brings no benefit to a purely sequential workload while missing the team's cost-reduction goal."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 20,
+    "options": [
+      "Write a scheduled AWS Lambda function that checks each object's last-accessed timestamp in S3 access logs and calls CopyObject to move cold files into S3 Standard-IA once a fixed threshold is crossed.",
+      "Create an S3 Lifecycle rule that transitions objects to S3 Intelligent-Tiering after 30 days so S3 automatically moves objects between frequent, infrequent, and archive tiers as access patterns change.",
+      "Transition all objects to S3 One Zone-IA after 30 days using a single Lifecycle rule, since One Zone-IA offers the lowest per-GB storage price of the infrequent-access classes.",
+      "Enable S3 Storage Class Analysis on the bucket and have an administrator review the generated reports weekly to manually set the storage class on objects that look infrequently accessed."
+    ],
+    "prompt": "A media company stores 4 TB of raw video project files in S3 Standard. Editors access files heavily for the first 30 days after upload, then access drops sharply and becomes unpredictable for the next year before files are rarely opened again. The company wants to minimize storage cost without building custom monitoring or manually classifying which files stay hot. Which approach meets this requirement with the least operational overhead?",
+    "rationales": [
+      "Building a custom Lambda function to parse access logs and issue CopyObject calls duplicates functionality S3 already provides natively and adds ongoing code to maintain, which fails the low-operational-overhead requirement.",
+      "S3 Intelligent-Tiering moves objects automatically between the Frequent Access, Infrequent Access, and Archive Instant Access tiers based on observed access, with no retrieval fees, which matches an unpredictable long-term access pattern without any custom monitoring code.",
+      "S3 One Zone-IA stores data in a single Availability Zone with no resilience to an AZ failure, and moving all objects there regardless of future access ignores the requirement to adapt automatically as access patterns keep changing.",
+      "Storage Class Analysis only produces recommendations for a human to act on; it does not move objects automatically, so a weekly manual review still requires an administrator to classify and reclassify files by hand."
+    ],
+    "subdomain": "Subdomain 4.1: Design cost-optimized storage solutions"
+  }
+]

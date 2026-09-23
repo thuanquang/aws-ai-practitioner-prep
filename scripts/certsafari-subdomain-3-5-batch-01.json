@@ -1,0 +1,404 @@
+[
+  {
+    "correct": [
+      1
+    ],
+    "number": 1,
+    "options": [
+      "Increase the number of DPUs allocated to the existing Glue crawler so that it scans and catalogs the CSV files more quickly during each scheduled run",
+      "Run an AWS Glue ETL job that converts the CSV files into partitioned, columnar Apache Parquet files in S3, then point Athena at the converted dataset",
+      "Move the CSV files from S3 Standard to S3 Glacier Instant Retrieval so that Athena reads directly from a lower-cost storage tier during query execution",
+      "Enable server-side encryption with AWS KMS on the S3 bucket so that Athena can decrypt and stream only the requested columns during query processing"
+    ],
+    "prompt": "An analytics team stores several terabytes of raw CSV log files in Amazon S3. Query costs are high because Athena scans the full row-based files for every query, even when only a few columns are needed. Which change would most directly reduce the amount of data scanned per query?",
+    "rationales": [
+      "A crawler's DPU allocation affects how fast it catalogs metadata, not how much data Athena scans when running a query against the underlying CSV files, so this does not address the scan-cost problem.",
+      "Parquet is a columnar, compressed format, and combining it with partitioning lets Athena skip irrelevant partitions and read only the columns a query references, which directly cuts the bytes scanned and the cost per query compared to row-based CSV.",
+      "Storage class only affects storage cost and retrieval latency; Athena still has to scan the same row-based CSV bytes regardless of which S3 storage tier holds the objects, so the amount scanned per query is unchanged.",
+      "Server-side encryption protects data at rest and is transparent to query execution, but it has no effect on the file format or the volume of data Athena must read to satisfy a query."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 2,
+    "options": [
+      "Amazon Athena, which runs interactive SQL queries against files in Amazon S3 using table definitions from the AWS Glue Data Catalog and charges based on the amount of data scanned per query.",
+      "Amazon Redshift with a provisioned cluster loaded nightly from Amazon S3, so analysts query the warehouse tables directly using standard SQL client tools during business hours.",
+      "Amazon EMR with a long-running Presto cluster that analysts connect to through a JDBC driver, requiring the team to size, patch, and scale the cluster nodes to match query demand.",
+      "Amazon RDS for PostgreSQL configured with a read replica that periodically imports flattened clickstream exports from Amazon S3 for analysts to query using standard SQL client tools and reporting dashboards."
+    ],
+    "prompt": "An analytics team stores clickstream logs as Parquet files in Amazon S3 and wants business analysts to run occasional ad hoc SQL queries against the data lake without provisioning or managing any database or cluster infrastructure, paying only for the data scanned per query. Which service satisfies this requirement?",
+    "rationales": [
+      "This is correct: the query service reads files in place using the shared catalog for schema, requires no cluster or instance to provision, and bills per query based on bytes scanned, matching every requirement.",
+      "A provisioned data warehouse cluster loaded on a nightly schedule requires ongoing cluster management and a separate load process, rather than querying the S3 files directly on an ad hoc basis.",
+      "A Presto cluster on a managed big-data platform still requires sizing, patching, and scaling the underlying nodes, which contradicts the requirement to avoid managing cluster infrastructure.",
+      "A relational database with a read replica still requires provisioning an instance and building an import pipeline from S3, which is exactly the infrastructure management the analysts want to avoid."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 3,
+    "options": [
+      "Amazon EMR provisions managed clusters running open-source frameworks such as Apache Spark and Hadoop, so teams reuse existing big-data code while EMR handles provisioning, scaling, and Spot Instance integration.",
+      "Amazon EMR is a fully managed NoSQL database service that automatically partitions large tables across nodes and exposes a key-value API for high-throughput reads and writes at single-digit millisecond latencies.",
+      "Amazon EMR is a hybrid storage gateway appliance that caches on-premises file shares locally and asynchronously replicates the cached content into Amazon S3 for durable long-term retention and backup.",
+      "Amazon EMR is a serverless SQL query engine that scans files stored directly in Amazon S3 and charges strictly per gigabyte of data scanned, with no cluster nodes for the team to configure or manage."
+    ],
+    "prompt": "Which statement accurately describes Amazon EMR's role in processing large-scale datasets as part of a data ingestion and transformation architecture?",
+    "rationales": [
+      "This is correct: this service provisions and manages clusters that run familiar open-source frameworks, so teams reuse existing code while the service handles scaling and can mix in Spot Instances to lower cost.",
+      "Automatic partitioning across nodes with a key-value API at single-digit millisecond latency describes a managed NoSQL database, not a big-data processing cluster service.",
+      "Caching on-premises file shares locally and replicating them into object storage describes a hybrid storage gateway appliance, not a big-data cluster processing service.",
+      "A serverless engine that scans S3 files with no cluster to manage and bills per gigabyte scanned describes an interactive query service, not a managed cluster platform."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 4,
+    "options": [
+      "Write a custom shell script using the AWS CLI s3 sync command, schedule it through cron to run during the maintenance window, and manually compare file checksums afterward to confirm the transfer completed correctly.",
+      "Order an AWS Snowball Edge device, copy the imaging files onto it locally over the WAN link during the maintenance window, then ship the device back to AWS so the data can be imported into Amazon S3.",
+      "Deploy an AWS DataSync agent, create a task that syncs the NFS share to an S3 bucket, schedule it within the nightly maintenance window, and use its built-in integrity checks and bandwidth throttling.",
+      "Install an AWS Storage Gateway File Gateway appliance on-premises to present the NFS share as a virtual disk, then have applications write new files directly to the gateway so they synchronize continuously to Amazon S3."
+    ],
+    "prompt": "A hospital needs to migrate 40 TB of medical imaging files from an on-premises NFS file share to Amazon S3 as a one-time bulk transfer ahead of a data center closure. The transfer must run over the existing WAN link during a defined nightly maintenance window, verify data integrity automatically, and require no custom scripting. Which approach should the architect use?",
+    "rationales": [
+      "A cron-scheduled CLI script with manual checksum comparison is exactly the custom scripting and manual verification effort the requirement explicitly rules out, even though it could technically move the files.",
+      "Copying data onto a physical device and shipping it makes sense when network bandwidth is insufficient, but the scenario already has a usable WAN link for a scheduled transfer, so adding physical shipping is unnecessary overhead.",
+      "This is correct: the agent-based sync task moves the NFS share into S3 on a schedule that fits the maintenance window, and the service performs its own integrity verification and lets bandwidth be throttled, matching every stated requirement without custom code.",
+      "Presenting the share as a continuously synchronized virtual disk is built for ongoing hybrid access to files, not for validating and completing a defined one-time bulk migration ahead of a facility closure."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "AWS Glue ETL jobs scheduled every minute to scan an S3 landing bucket, infer schema changes, and rewrite the matching objects into Parquet format for downstream consumers to read",
+      "AWS DataSync configured with a scheduled task that transfers newly created objects from an on-premises NFS share into the same S3 bucket used for clickstream storage",
+      "Amazon Kinesis Data Streams with on-demand capacity mode, paired with a custom consumer application built to poll shards and reformat each batch of records before upload to S3",
+      "Amazon Kinesis Data Firehose configured with a delivery stream that buffers incoming records and performs format conversion to Parquet before writing objects to the target bucket"
+    ],
+    "prompt": "A company wants to land clickstream events into Amazon S3 within about a minute of generation, convert the records from JSON to Apache Parquet during delivery, and avoid managing shard counts or consumer applications. Which service should the solutions architect choose?",
+    "rationales": [
+      "Running Glue jobs on a one-minute schedule against a growing S3 prefix is impractical for continuous ingestion, since each run re-scans objects and job startup latency makes true near-real-time delivery unreliable.",
+      "DataSync moves files between on-premises storage and AWS storage services on a transfer schedule; it is not designed to ingest a continuous event stream or perform inline record-level format conversion.",
+      "Kinesis Data Streams still requires building and operating a consumer application to read shards and perform the format conversion, which is exactly the operational overhead the team wants to avoid, even under on-demand capacity.",
+      "Kinesis Data Firehose is a fully managed delivery service that buffers records, applies built-in format conversion to columnar formats like Parquet, and writes directly to S3 without requiring shard management or a custom consumer, matching the near-real-time and low-operations requirement."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 6,
+    "options": [
+      "Route order events through an Application Load Balancer placed in front of the stream so that traffic spikes are distributed evenly across the existing fixed shard count",
+      "Keep provisioned mode but schedule an AWS Lambda function to double the shard count every evening before the sale begins and then halve it again the next morning",
+      "Switch the Kinesis Data Stream to on-demand capacity mode, which automatically scales shard capacity up and down based on observed throughput without manual changes",
+      "Increase the retention period of the stream from 24 hours to 7 days so that any throttled records are automatically retried once capacity becomes available"
+    ],
+    "prompt": "A retailer's order volume varies from a few hundred events per minute overnight to bursts exceeding fifty thousand events per minute during flash sales. The current Kinesis Data Stream uses a fixed number of provisioned shards sized for the overnight baseline, causing throttled writes during sales spikes. The team wants the stream to absorb these swings automatically without manually resharding. What change should they make?",
+    "rationales": [
+      "Kinesis Data Streams is not fronted by a load balancer in this way, and an ALB has no mechanism to increase the shard throughput ceiling of an existing stream.",
+      "A scheduled resharding job requires the team to correctly predict both the timing and the exact multiplier needed for each sale, and any unexpected spike beyond the scheduled capacity would still throttle writes.",
+      "On-demand capacity mode continuously monitors throughput and automatically adjusts the underlying shard capacity to absorb sudden increases or decreases in traffic, removing the need to predict sale timing or manually resize the stream.",
+      "Retention period only controls how long records remain available for consumers to read; it does not change the write throughput a stream can accept and does not automatically retry throttled put requests."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 7,
+    "options": [
+      "AWS Lake Formation",
+      "Amazon Managed Grafana",
+      "AWS Glue DataBrew",
+      "Amazon QuickSuite"
+    ],
+    "prompt": "Which AWS service is a serverless business intelligence and visualization tool that business analysts use to build interactive dashboards and reports directly from data stored in a data lake or a data warehouse?",
+    "rationales": [
+      "This service governs permissions and centralizes metadata for a data lake built on S3 and the Glue Data Catalog; it does not provide dashboarding or visualization capabilities for business analysts.",
+      "This is a managed service for operational monitoring dashboards built from metrics and logs sources, aimed at observability use cases rather than general business intelligence over a data lake.",
+      "This is a visual, no-code data preparation tool for cleaning and normalizing datasets before analysis; it does not produce interactive business dashboards.",
+      "This is AWS's serverless business intelligence service, giving analysts a way to build interactive dashboards and visual reports directly against sources like a data lake or a data warehouse without provisioning infrastructure."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 8,
+    "options": [
+      "Configure AWS DataSync to run a continuous background task that copies every local file change to Amazon S3 immediately, then have editors mount the destination S3 bucket directly as a network share.",
+      "Mount Amazon EFS directly on the on-premises editing workstations over AWS Direct Connect, and configure a lifecycle policy to move older files automatically into Amazon S3 for long-term archival storage.",
+      "Provision an Amazon FSx for Windows File Server instance in the AWS Region, and require editors to upload finished projects manually through the AWS Management Console web upload tool each evening.",
+      "Deploy an AWS Storage Gateway File Gateway appliance that presents an SMB share backed by Amazon S3, caching frequently accessed files locally for fast edits and archiving the library durably."
+    ],
+    "prompt": "A media production studio runs an on-premises video editing application that needs low-latency access to frequently used project files while archiving the full asset library durably in Amazon S3. Editors must see the files as a standard SMB share, and infrequently accessed assets should not need to be re-downloaded from AWS every time they are opened. Which approach meets these requirements?",
+    "rationales": [
+      "A continuous file-copy task does not provide a locally cached, low-latency SMB share for active editing, and Amazon S3 buckets cannot be mounted directly as a native network file share for desktop applications.",
+      "Amazon EFS does not natively expose an SMB interface, and it does not tier files into Amazon S3 through a lifecycle policy the way this scenario needs; its own storage classes remain within EFS rather than migrating to S3.",
+      "A managed Windows file server in the AWS Region does not run on-premises, and requiring nightly manual console uploads removes both the low-latency local access and the automatic caching the editors need.",
+      "This is correct: the gateway appliance presents a standard file share protocol on-premises while caching hot files locally for fast edits, and it durably stores the complete library in Amazon S3 without repeated re-downloads for cached content."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "Build the dashboard in Amazon QuickSight configured in Direct Query mode against the source database, so every filter or drill-down a user performs sends a fresh query straight to the underlying data source.",
+      "Build custom dashboards using Amazon Athena federated queries embedded in a static web page, refreshing the displayed results only when a developer manually redeploys the page with updated output.",
+      "Build the dashboard in Amazon QuickSight and import the reporting dataset into SPICE, so repeated user interactions run against the in-memory engine instead of re-querying the source.",
+      "Export the quarterly reporting data to a shared spreadsheet stored in Amazon S3, and have each business user download and filter the file locally using their own spreadsheet application."
+    ],
+    "prompt": "A finance team wants a self-service dashboard that lets dozens of business users interactively filter and drill into quarterly reporting data with fast response times, without the underlying data source being queried again on every single interaction. Which configuration best meets this need?",
+    "rationales": [
+      "Direct Query mode sends a fresh request to the source system for every interaction, which is the opposite of avoiding repeated queries against the underlying data source on each click.",
+      "A static page that only updates when a developer manually redeploys it is not self-service or interactive, since business users cannot filter or drill into current data on their own.",
+      "This is correct: importing the dataset into the in-memory engine lets many users interact with cached data at fast response times without each click re-querying the original source.",
+      "A shared spreadsheet downloaded and filtered locally is not an interactive, centrally managed self-service dashboard, and it gives users no shared, always-current view of the data."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 10,
+    "options": [
+      "AWS Glue provisions a persistent Hadoop cluster that administrators must patch and resize manually, and engineers then submit MapReduce jobs through the console to reformat files stored across Amazon S3 buckets and archives.",
+      "AWS Glue functions primarily as a business intelligence dashboard that visualizes query results produced by Amazon Athena and refreshes its cached datasets on a schedule set by the data engineering team.",
+      "AWS Glue crawlers scan data sources to infer schema and populate the AWS Glue Data Catalog, and serverless Spark-based ETL jobs then transform files such as CSV into columnar formats like Parquet for cheaper queries.",
+      "AWS Glue acts as a network appliance installed on-premises that caches frequently accessed files locally and asynchronously synchronizes changes back to an Amazon S3 bucket on a scheduled replication window."
+    ],
+    "prompt": "Which statement correctly describes how AWS Glue helps a data engineering team convert data formats and make datasets discoverable for querying?",
+    "rationales": [
+      "This describes a self-managed Hadoop cluster with manual patching and resizing, which is the opposite of how this service works: it is serverless, so there is no persistent cluster for the team to administer.",
+      "Rendering and refreshing visual dashboards from query results is the role of a business intelligence service, not a data cataloging and transformation service.",
+      "This is correct: crawlers discover schema and register it in the shared catalog, and the serverless Spark engine behind ETL jobs performs the transformation work, including converting row-based formats like CSV into columnar formats like Parquet.",
+      "Caching on-premises files locally and replicating them into object storage on a schedule describes a hybrid storage gateway appliance, not a data catalog and ETL service."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 11,
+    "options": [
+      "Run every node in the cluster, including core and master nodes, on Spot Instances so that the entire cluster benefits from the lowest possible hourly compute rate",
+      "Disable HDFS entirely and run all Spark executors as AWS Lambda functions, letting EMR orchestrate the Lambda invocations instead of provisioning EC2 instances",
+      "Run core nodes on On-Demand Instances to hold HDFS data reliably, and add task nodes running on Spot Instances to provide extra compute capacity at a lower cost",
+      "Run the entire cluster on Reserved Instances committed for a one-year term, since genomic transformation jobs run frequently enough to justify a long-term capacity commitment"
+    ],
+    "prompt": "A research team runs large, periodic Apache Spark jobs on Amazon EMR to transform raw genomic data stored in S3. The workload is fault-tolerant because Spark can recompute lost partitions, and the team wants to cut compute cost as much as possible without risking loss of intermediate HDFS data held by the cluster. What cluster design should the architect use?",
+    "rationales": [
+      "Running core and master nodes on Spot Instances risks losing HDFS data blocks and the cluster's coordination node to interruption, which could corrupt or halt the entire job rather than just losing recomputable task work.",
+      "EMR does not run Spark executors as Lambda functions, and Lambda's execution time and memory limits are not suited to large-scale, long-running Spark transformation jobs over genomic datasets.",
+      "Task nodes only run compute and hold no HDFS data, so placing them on Spot Instances lowers cost without risk of losing storage, while keeping core nodes on On-Demand protects the HDFS data blocks the cluster depends on.",
+      "A one-year Reserved Instance commitment does not match a periodic, bursty workload pattern and would leave the team paying for capacity during the many hours the cluster is not running a job."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 12,
+    "options": [
+      "An Amazon Kinesis Data Firehose delivery stream that reads the CSV objects from S3 and republishes them with a fixed schema attached to every delivered record",
+      "An Amazon Athena workgroup configured to automatically detect column changes each time a query runs and silently adjust the underlying table definition",
+      "An AWS Lake Formation blueprint that copies the CSV files into Amazon RDS on a fixed schedule so the schema is enforced by the relational database engine",
+      "An AWS Glue crawler scheduled to run after each export, which inspects the new S3 objects and updates the corresponding tables in the Glue Data Catalog"
+    ],
+    "prompt": "A data engineering team receives daily CSV exports from a partner into an S3 landing bucket, but the column layout occasionally changes without notice. The team wants the schema used by their SQL query engine to stay current automatically, without manually editing table definitions. What should they configure?",
+    "rationales": [
+      "Firehose delivers streaming records to destinations and is not designed to read existing batch files from S3 or to maintain catalog metadata for a SQL query engine.",
+      "Athena does not automatically detect or rewrite table definitions when the underlying data shape changes; it queries against whatever schema is registered in the Data Catalog, so drift would still need a crawler or manual DDL update.",
+      "Lake Formation blueprints are used to ingest data from sources like relational databases into a data lake; copying CSV files into RDS on a schedule does not address keeping a query engine's schema metadata current for files already landing in S3.",
+      "A Glue crawler inspects data sources on a schedule, infers schema and partitions, and writes or updates metadata tables in the Glue Data Catalog, which is exactly the automatic schema-refresh mechanism the team needs."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 13,
+    "options": [
+      "Amazon S3 File Gateway replaced by direct S3 API calls embedded into the editing application, removing the on-premises appliance and mount point entirely",
+      "Amazon Kinesis Data Streams configured to capture file write events and replicate the underlying bytes to an S3 bucket in near real time as changes occur",
+      "AWS DataSync configured with a recurring task that copies the entire project directory to S3 every fifteen minutes to keep the cloud copy reasonably up to date at all times",
+      "AWS Storage Gateway deployed as a File Gateway, presenting an NFS share to the application while storing objects durably in S3 and caching frequently used files locally"
+    ],
+    "prompt": "A media company's on-premises video editing application writes and reads project files continuously throughout the workday over an NFS mount, and the files must persist durably in the cloud without changing how the editing application accesses storage. Frequently used files should be served from a local cache to keep editing latency low. Which solution meets this ongoing access pattern?",
+    "rationales": [
+      "Rewriting the editing application to call the S3 API directly would require significant application changes and eliminates the transparent NFS mount and local caching behavior the workflow depends on.",
+      "Kinesis Data Streams is built for ingesting discrete event records, not for continuously replicating the byte-level contents of files being edited over an NFS mount.",
+      "A scheduled DataSync task copying the directory every fifteen minutes only approximates durability and introduces a window where in-progress edits are not yet protected, and it does not provide continuous mounted access with local caching.",
+      "File Gateway presents a standard NFS or SMB mount to on-premises applications while transparently storing objects in S3 and using local caching to keep frequently accessed data at low latency, which is exactly the continuous read/write pattern described."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 14,
+    "options": [
+      "AWS Glue job bookmarks, which track already-processed Amazon S3 objects so that repeated ETL job runs skip files that earlier runs already transformed and loaded into the data lake tables.",
+      "AWS Identity and Access Management alone, by writing a separate resource policy for each service and attaching matching S3 bucket policies so every query path independently checks the same underlying permissions.",
+      "AWS Lake Formation, which lets administrators define fine-grained column and row-level permissions once and enforces them consistently across Athena, Redshift Spectrum, and QuickSight queries.",
+      "Amazon S3 Object Lambda, which intercepts each GetObject request and applies a custom access-filtering function before returning column-restricted results to Athena, Redshift Spectrum, or QuickSight."
+    ],
+    "prompt": "A company's data lake on Amazon S3 is queried by multiple teams through Amazon Athena, Amazon Redshift Spectrum, and Amazon QuickSight. Data governance requires that column-level and row-level access controls be defined once and enforced consistently across all three services, rather than managing separate IAM and S3 bucket policies for each. Which service should the architect use to centralize this access control?",
+    "rationales": [
+      "Job bookmarks track ETL processing state to avoid reprocessing files, which has nothing to do with defining or enforcing query-time access permissions for downstream analytics services.",
+      "Writing and maintaining a separate policy per service is the duplicated, per-service management approach the requirement specifically wants to avoid, and it does not provide a single centralized definition.",
+      "This is correct: this service provides a single permissions model on top of the data lake that Athena, Redshift Spectrum, and QuickSight all honor, avoiding duplicated policy management across services.",
+      "Building a custom object-filtering function for every access path would need bespoke logic per request and per service, which is more fragile and effort-intensive than a purpose-built centralized permissions model."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "Publish events to Amazon Kinesis Data Firehose and configure two separate delivery streams pointed at Amazon S3, letting each downstream application read the buffered objects once the files land there",
+      "Publish events to a standard Amazon SQS queue and have both applications poll the same queue, relying on visibility timeout settings to prevent either consumer from missing a message",
+      "Publish events to Amazon Kinesis Data Streams using the driver ID as the partition key, then run two independent consumer applications with the Kinesis Client Library, each tracking its own checkpoint",
+      "Publish events to an Amazon SNS topic with a single subscription that fans out to an AWS Lambda function, which then writes a consolidated ledger of events to an Amazon DynamoDB table"
+    ],
+    "prompt": "A ride-sharing platform ingests millions of GPS location events per minute. Two independent applications must both process the same event stream in real time: one recalculates surge pricing, and the other updates a live map. Events must stay ordered by driver ID, and both applications need to reprocess the last hour of data after a bug fix. Which ingestion approach meets these requirements?",
+    "rationales": [
+      "Firehose is a managed delivery pipe to a destination like S3 with buffering delays and no built-in mechanism for multiple applications to independently replay the same in-flight stream; duplicating delivery streams does not give shared, replayable access to the same events.",
+      "A standard SQS queue delivers each message to only one consumer at a time by design, so a second application polling the same queue would compete for messages rather than receiving its own full copy of the stream.",
+      "Kinesis Data Streams retains records for a configurable window and lets multiple independent consumer applications read the same shard data at their own pace, while partitioning by driver ID preserves per-key ordering within a shard. This directly satisfies the replay and independent-consumer requirements.",
+      "A single SNS subscription feeding one Lambda function does not fan events out to two independently processing applications, and writing a consolidated ledger to DynamoDB does not provide the ordered, replayable stream both teams need."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 16,
+    "options": [
+      "Separate S3 buckets per team with bucket policies that restrict access based on IAM principal, requiring a nightly job to copy filtered data into each team's dedicated bucket",
+      "AWS Lake Formation column-level permissions, granting the marketing team access to specific tables while excluding the patient-identifier column, enforced across the connected engines",
+      "Amazon Macie configured to scan the data lake for sensitive columns and automatically delete any patient-identifier values it detects before analysts run their scheduled reporting queries",
+      "AWS Glue job bookmarks configured on the ETL pipeline so that only newly arrived records are reprocessed, reducing the number of records exposed to each team over time"
+    ],
+    "prompt": "A healthcare company is building a data lake on Amazon S3 that multiple teams will query through Athena, Amazon EMR, and Redshift Spectrum. Compliance requires that analysts in the marketing team can query aggregated tables but must never see the raw patient-identifier column, while the clinical team can see every column. Managing this with separate IAM policies per S3 prefix has become unmanageable. What should the architect implement?",
+    "rationales": [
+      "Maintaining separate buckets with nightly copy jobs duplicates storage, introduces staleness between the source and filtered copies, and still requires manually managing per-bucket policies rather than solving the underlying column-level governance problem.",
+      "Lake Formation adds fine-grained, column-level and row-level permissions on top of the Glue Data Catalog and enforces them consistently for Athena, EMR, and Redshift Spectrum, replacing the unmanageable per-prefix IAM policy sprawl with centralized grants.",
+      "Macie discovers and classifies sensitive data such as PII within S3 objects but does not enforce query-time column filtering or deletion of values as part of normal analyst access, so it does not solve the access-control requirement.",
+      "Job bookmarks track which source data an ETL job has already processed so reruns skip old records; they control incremental processing, not which columns different teams are permitted to see when querying the lake."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      0,
+      3
+    ],
+    "number": 17,
+    "options": [
+      "Attach an IAM role to the Firehose delivery stream and the Glue job that grants only the specific S3 and Glue Data Catalog permissions each service needs",
+      "Disable AWS KMS encryption on the S3 buckets involved so that Firehose and Glue can read and write objects without needing decrypt permissions in their IAM roles",
+      "Assign public IP addresses to the resources in the private subnets so that S3 and Glue Data Catalog API calls can resolve directly to public service endpoints",
+      "Create a gateway VPC endpoint for Amazon S3 so that Firehose and Glue traffic to S3 stays on the AWS network instead of routing through a NAT or internet gateway",
+      "Configure a NAT gateway in the private subnets and update the route table to send all outbound S3 and Glue Data Catalog traffic through the internet gateway"
+    ],
+    "prompt": "A financial services company runs Amazon Kinesis Data Firehose delivery streams and AWS Glue ETL jobs entirely within private subnets that have no route to the internet. Both services must read from and write to Amazon S3 and the AWS Glue Data Catalog without traffic ever leaving the AWS network, and access must be restricted to specific IAM roles. Select TWO actions that satisfy these requirements.",
+    "rationales": [
+      "Scoping the IAM role attached to each service to only the required S3 and Data Catalog actions enforces least privilege and restricts access to the specific roles the company wants to control, directly satisfying the access-restriction requirement.",
+      "Disabling encryption removes a security control rather than establishing private connectivity or access restriction, and it works against the company's data protection posture instead of satisfying the stated requirements.",
+      "Assigning public IP addresses to resources in private subnets contradicts the requirement to keep the subnets private and does not by itself provide a route to AWS service APIs without internet egress.",
+      "A gateway VPC endpoint for S3 routes traffic between resources in the VPC and S3 privately over the AWS network backbone, which keeps Firehose and Glue S3 traffic off the internet entirely and satisfies the private connectivity requirement.",
+      "Routing traffic through a NAT gateway and internet gateway sends it out to the public internet before reaching S3 and Glue endpoints, which is the opposite of keeping traffic on the AWS network."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 18,
+    "options": [
+      "Set up an AWS Database Migration Service replication task that reads change events from an on-premises database and streams them continuously into an Amazon S3 target in Parquet format through ongoing change data capture.",
+      "Create an Amazon Kinesis Data Firehose delivery stream, add a Lambda transformation step, and configure record conversion to Parquet using an AWS Glue Data Catalog table, reaching Kinesis through a VPC interface endpoint.",
+      "Configure AWS DataSync to run an hourly scheduled task that copies newly written log files from the application servers to an Amazon S3 bucket, then run a nightly AWS Glue job to convert the accumulated files to Parquet.",
+      "Deploy a Kinesis Data Streams data stream and write a custom consumer application on Amazon EC2 using the Kinesis Client Library to batch records, convert them to Parquet, and upload the resulting files to Amazon S3 every five minutes."
+    ],
+    "prompt": "A media company streams click events from a public-facing web application to power near real-time dashboards. The team needs the events delivered to Amazon S3 in Apache Parquet format within about 60 seconds, using a fully managed pipeline that requires no custom consumer application code, while application servers in a private subnet reach the ingestion endpoint through a VPC interface endpoint instead of the public internet. Which solution meets these requirements?",
+    "rationales": [
+      "Change data capture from a database reads row-level changes from a relational engine, not clickstream events emitted by a public web application. This tool solves database migration and replication, not event ingestion from client-facing traffic.",
+      "This combination is correct: the managed delivery stream handles buffering and delivery without a custom consumer, the Lambda step applies light processing, and format conversion against a Data Catalog table produces Parquet automatically, while the VPC interface endpoint keeps traffic off the public internet.",
+      "An hourly file-copy schedule followed by a nightly conversion job introduces hours of delay, which does not meet a near real-time delivery target measured in seconds. It also treats the workload as periodic file transfer rather than continuous event streaming.",
+      "Writing and operating a custom Kinesis Client Library consumer on EC2 to batch, convert, and upload records is exactly the operational burden the requirement rules out by asking for no custom consumer application code, and a five-minute batch window also exceeds the target latency."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 19,
+    "options": [
+      "Amazon Kinesis Data Firehose configured with a custom HTTP endpoint on the file server that streams each modified file as an individual record into an S3 bucket",
+      "AWS DataSync configured with a task that transfers the NFS share to S3 and is scheduled to run nightly, moving only files that have changed since the previous run",
+      "AWS Glue configured with a JDBC connection to the NFS file server, running a nightly crawler job that copies any newly detected files into the target S3 bucket",
+      "AWS Storage Gateway deployed as a File Gateway that presents an NFS mount to the on-premises server, continuously caching every accessed file locally for low-latency reads"
+    ],
+    "prompt": "A manufacturing company needs to perform a one-time migration of 80 TB of historical sensor log files from an on-premises NFS file server into Amazon S3, followed by an incremental sync of only newly modified files every night. Bandwidth is limited, so the transfer should minimize redundant data movement and verify data integrity automatically. Which service best fits this requirement?",
+    "rationales": [
+      "Firehose delivers streaming records to destinations like S3 and does not have a mechanism to connect to an on-premises NFS server or transfer whole files as part of a file-migration workflow.",
+      "DataSync is purpose-built for online, automated bulk transfer between on-premises NFS/SMB storage and AWS, with built-in incremental scanning that copies only changed files and automatic data integrity verification, matching both the one-time migration and nightly sync needs.",
+      "Glue connects to structured data sources such as JDBC databases for cataloging and ETL; it does not provide file-level transfer from an NFS server, and crawlers do not copy files into S3 on a schedule.",
+      "File Gateway is designed for ongoing, continuous local file access backed by S3 with local caching, not for a scheduled bulk migration followed by incremental nightly transfers of changed files, so it does not fit this transfer pattern."
+    ],
+    "subdomain": "Subdomain 3.5: Determine high-performing data ingestion and transformation solutions",
+    "total": 19
+  }
+]

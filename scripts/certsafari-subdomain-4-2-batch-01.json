@@ -1,0 +1,421 @@
+[
+  {
+    "correct": [
+      1
+    ],
+    "number": 1,
+    "options": [
+      "Purchase Standard Reserved Instances for a one-year term, locking the fleet into one fixed instance family and Availability Zone for the entire commitment period regardless of demand.",
+      "Launch the fleet on Spot Instances spanning several instance types and Availability Zones through an Auto Scaling group using a capacity-optimized allocation strategy for the queue.",
+      "Buy a Compute Savings Plan sized to the fleet's average usage, which discounts hourly spend but still bills continuously whether jobs sit queued or not.",
+      "Run the fleet On-Demand and configure AWS Budgets to alert the finance team whenever hourly compute spend crosses a forecasted threshold each week."
+    ],
+    "prompt": "A media company runs a batch video-transcoding pipeline that pulls jobs from an SQS queue. Each job checkpoints its progress and can resume cleanly if interrupted, and the whole fleet can sit idle for hours without breaking any SLA. The company wants to minimize compute cost for this fleet without committing to a fixed term or fixed capacity. Which purchasing approach should the fleet use?",
+    "rationales": [
+      "A one-year Reserved Instance commitment locks in fixed capacity and a fixed location for a workload that is described as intermittently idle for hours, which wastes the reserved capacity and does not match the stated goal of no fixed commitment.",
+      "Spot Instances are correct here because the checkpointed, interruption-tolerant jobs can absorb reclamation events, and spreading the fleet across instance types and zones with a capacity-optimized strategy minimizes interruption while avoiding any term commitment.",
+      "A Compute Savings Plan still obligates the account to pay its committed hourly rate even during the hours the fleet sits idle, which works against a workload that pauses for extended stretches without an SLA to honor.",
+      "Running On-Demand with budget alerts only adds visibility into spend after the fact; it does not lower the per-hour rate the fleet already pays, so it fails to minimize cost the way a purchasing option would."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 2,
+    "options": [
+      "Deploy a Classic Load Balancer in front of the appliance fleet and enable cross-zone load balancing to spread requests evenly across every Availability Zone.",
+      "Deploy a Gateway Load Balancer in front of the appliance fleet, using GENEVE encapsulation to distribute flows across appliances at the network layer.",
+      "Deploy an Application Load Balancer in front of the appliance fleet and use Layer 7 path-based rules to forward each HTTP request to a healthy appliance target.",
+      "Deploy a Network Load Balancer in front of the appliance fleet and rely on its Layer 4 TCP listener to forward each connection based on a flow hash."
+    ],
+    "prompt": "A security team wants to insert a fleet of third-party virtual firewall appliances transparently into the network path between several VPCs so the appliances can inspect every packet, while the appliance software itself has no awareness of any AWS load balancer sitting in front of it. The fleet of appliances must also scale automatically as traffic grows. Which load balancing approach fits this requirement?",
+    "rationales": [
+      "A Classic Load Balancer is a legacy Layer 4/7 balancer intended for simple application traffic distribution, and it has no mechanism for transparently inserting a fleet of inspection appliances into the network path.",
+      "A Gateway Load Balancer is correct because it combines a transparent network gateway with load balancing built specifically for third-party virtual appliances, using GENEVE encapsulation to hand off flows without the appliance needing any AWS-specific configuration.",
+      "An Application Load Balancer operates at Layer 7 and expects HTTP or HTTPS traffic it can parse, which is not how a transparent packet-inspection appliance chain works, and it offers no GENEVE-based bump-in-the-wire insertion model.",
+      "A Network Load Balancer distributes Layer 4 connections by hash but was not built for transparently chaining third-party appliances inline, and it lacks the GENEVE encapsulation that lets an appliance stay unaware of the load balancer."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 3,
+    "options": [
+      "Raise the Auto Scaling group's maximum capacity and confirm the launch template's instance type has enough headroom, so the group can continue adding more instances of the same size horizontally.",
+      "Switch every running instance to a larger instance type through vertical scaling, since increasing the size of each existing server removes the need to ever raise the group's maximum instance count.",
+      "Enable EC2 hibernation on the Auto Scaling group so instances persist their in-memory state to disk, which increases the effective compute capacity available during traffic spikes.",
+      "Replace the Auto Scaling group with a single large instance sized for peak load at all times, since consolidating onto one host removes the CPU contention the fleet is currently experiencing."
+    ],
+    "prompt": "A retail application's Auto Scaling group is hitting its maximum instance count during flash sales, and CloudWatch shows CPU utilization staying near 100 percent across the fleet even at that maximum. The team wants a scaling approach that adds capacity without redesigning the application's session handling. What should they do?",
+    "rationales": [
+      "The group is already scaling out correctly by adding same-sized instances, so the fix is to raise the ceiling that caps how many it can launch, which keeps horizontal scaling working through the traffic spike.",
+      "Resizing every running instance requires stopping and starting each one individually and does not remove the need for a capacity ceiling, so it does not solve a problem caused by the group hitting its maximum instance count.",
+      "Hibernation preserves an instance's RAM contents across a stop and start so it resumes faster later; it does not add compute capacity to a fleet that is already running and maxed out during a live traffic spike.",
+      "Consolidating onto a single instance removes the fault tolerance and elastic capacity that a multi-instance Auto Scaling group provides, and it reintroduces a single point of failure during the highest-traffic period."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 4,
+    "options": [
+      "AWS Budgets, which tracks spend and usage against thresholds the team defines and sends alerts, but does not produce a detailed per-resource billing data set.",
+      "AWS Cost and Usage Report, which delivers the most granular billing data set available, including hourly line items per resource ID, to an S3 bucket for external analysis.",
+      "AWS Cost Explorer, which provides interactive visualizations and forecasts of spend trends in the console but does not export a resource-level line-item data file for a BI tool.",
+      "AWS Trusted Advisor, which checks the account against cost-optimization best practices and flags idle resources, but does not report itemized billing charges."
+    ],
+    "prompt": "A finance team needs the most granular, line-item view of AWS charges, down to the hourly resource ID level, so they can load the data into their own BI tool for custom cost modeling. Which AWS cost management tool should they use to obtain this data?",
+    "rationales": [
+      "Budgets is a threshold-and-alert tool for tracking spend against a plan, and it has no function for producing or exporting a granular, per-resource billing data set.",
+      "The Cost and Usage Report is correct because it is the most detailed billing export AWS offers, breaking charges down to hourly, per-resource-ID line items delivered to S3, which is exactly the granularity the BI tool needs.",
+      "Cost Explorer is built for interactive trend visualization and forecasting inside the console, and while it offers some grouping, it does not hand the finance team a downloadable hourly per-resource line-item file.",
+      "Trusted Advisor evaluates the account against best-practice checks, such as flagging idle resources, but it reports findings and recommendations rather than itemized billing charges."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 5,
+    "options": [
+      "AWS Fargate running a single always-on task, since a container platform removes the need to patch operating systems while still billing at a fixed hourly rate regardless of traffic.",
+      "Amazon EC2 with an Auto Scaling group sized to a minimum of one instance, since keeping at least one warm server running avoids the added invocation overhead that serverless functions carry.",
+      "Amazon EC2 Reserved Instances covering the expected average load, since committing to a one-year term guarantees the lowest per-hour rate available for backend API compute.",
+      "AWS Lambda, since its per-millisecond billing charges only for actual invocation time and scales down to zero automatically during the idle periods between traffic bursts."
+    ],
+    "prompt": "A startup's API backend receives sporadic traffic with long idle periods between bursts, and the team does not want to manage servers or pay for idle compute capacity. Peak concurrency is well within standard service limits. Which compute service minimizes cost for this workload?",
+    "rationales": [
+      "Running a single always-on Fargate task bills for the full duration the task runs, so it still incurs charges during idle periods rather than scaling cost down to zero the way an event-driven service does.",
+      "Keeping a minimum of one running instance means paying for compute continuously through every idle period between bursts, which is more expensive than a service that scales all the way down to zero.",
+      "A Reserved Instance commits to and pays for a fixed capacity level for the whole term, so it does not reduce cost for a workload whose traffic is sporadic with long idle gaps rather than steady and predictable.",
+      "This service bills only for the compute time consumed while a function is actually running and requires no provisioned capacity during idle periods, which matches a sporadic, bursty traffic pattern with no idle-cost penalty."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 6,
+    "options": [
+      "Run the production group across at least two Availability Zones with enough capacity to absorb the loss of one, while running the development group as a single small instance in one zone.",
+      "Run both the production and development groups across three Availability Zones with identical instance counts, since matching configurations keeps the environments consistent for testing.",
+      "Run the production group in a single Availability Zone using the largest available instance type, since a bigger instance is more resilient to a zone failure than spreading across zones.",
+      "Run the development group across three Availability Zones for maximum resilience, while running the production group in a single zone to keep its monthly compute cost as low as possible."
+    ],
+    "prompt": "An engineering team is deciding on the Auto Scaling group configuration for two environments: a production API that must stay available during an Availability Zone failure, and a development copy of the same API used only for manual testing during business hours. Which design balances availability needs against cost?",
+    "rationales": [
+      "Production traffic needs to keep serving requests if a zone becomes unavailable, which requires multi-AZ capacity with headroom for the loss of one zone, while a manual-testing environment used only during business hours does not need that redundancy.",
+      "Giving the development environment the same multi-zone, multi-instance footprint as production pays for availability that a manual-testing environment used only during business hours does not need, wasting compute spend.",
+      "A single Availability Zone remains a single point of failure no matter how large the instance inside it is, since an AZ-level outage takes down every instance in that zone regardless of instance size.",
+      "This design inverts the actual requirement: the workload that must stay available through a zone failure is left in a single zone, while resilience is spent on the environment that only needs to work during business hours."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 7,
+    "options": [
+      "AWS Global Accelerator, since anycast IP addresses route inspection traffic over the AWS global network to whichever appliance in the fleet is currently closest and healthiest.",
+      "A Gateway Load Balancer, since it distributes traffic to the appliance fleet using GENEVE encapsulation and returns inspected packets to their original flow through a single VPC endpoint.",
+      "An Application Load Balancer, since content-based routing at the HTTP layer lets the appliance fleet inspect and forward encrypted traffic without decrypting it first.",
+      "A Network Load Balancer, since transport-layer balancing across static IP addresses is the standard way to front a fleet of inline packet-inspection appliances at high throughput levels today."
+    ],
+    "prompt": "A security team wants to insert a fleet of third-party intrusion-detection virtual appliances transparently in the path of VPC traffic, so that packets are inspected and then forwarded on to their original destination without the appliances terminating connections. Which service should sit in front of that appliance fleet?",
+    "rationales": [
+      "This service accelerates traffic to application endpoints over the AWS global network using anycast IPs, but it is not a mechanism for inserting inline packet-inspection appliances into a traffic path.",
+      "This balancer type is purpose-built for exactly this pattern: it distributes flows to a scalable fleet of virtual appliances using GENEVE encapsulation and returns traffic to its original destination after inspection.",
+      "Application-layer balancing routes based on decrypted HTTP content and is not designed to transparently pass arbitrary inspected traffic back to its original flow, which this use case requires.",
+      "Transport-layer balancing can front many kinds of TCP fleets, but it does not provide the GENEVE-based bump-in-the-wire forwarding that transparently returns inspected packets to their original destination."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 8,
+    "options": [
+      "A compute-optimized instance family, built around a high ratio of vCPUs to memory, is designed for CPU-bound workloads such as video encoding and batch processing.",
+      "A storage-optimized instance family, built around high sequential throughput to local NVMe storage, is designed for workloads such as distributed file systems.",
+      "A general-purpose instance family, built around a balanced ratio of vCPU, memory, and network resources, is designed for workloads with no single dominant bottleneck.",
+      "A memory-optimized instance family, built around a large amount of RAM per vCPU, is designed for workloads such as in-memory databases and real-time analytics."
+    ],
+    "prompt": "An engineering team is choosing an EC2 instance family for a fleet that performs real-time video encoding. Profiling shows the workload is almost entirely bound by vCPU throughput and needs comparatively little memory per vCPU. Which instance family best matches this profile?",
+    "rationales": [
+      "A compute-optimized family is correct because its high vCPU-to-memory ratio is built for CPU-bound work like video encoding, which is exactly the bottleneck the profiling data shows.",
+      "A storage-optimized family is built around fast local disk throughput for I/O-heavy workloads, which does not address a workload whose constraint is vCPU throughput rather than storage access.",
+      "A general-purpose family balances vCPU, memory, and network evenly for workloads without a dominant bottleneck, which does not match a workload that profiling shows is almost entirely CPU-bound.",
+      "A memory-optimized family devotes proportionally more RAM per vCPU, which suits workloads that hold large working sets in memory, not a workload whose bottleneck is CPU throughput with light memory needs."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 9,
+    "options": [
+      "Spot Instance interruption handling, since a two-minute interruption notice gives the simulation enough time to persist its full in-memory working set before the instance stops.",
+      "Amazon EBS snapshots taken before each shutdown, since restoring a snapshot to a new volume reconstructs the exact in-memory state the simulation had at the moment of the snapshot.",
+      "EC2 hibernation, since it saves the contents of RAM to the root EBS volume when the instance stops and restores that memory state automatically when the instance is started again.",
+      "EC2 Auto Scaling warm pools, since keeping pre-initialized instances in a stopped state ready to serve traffic removes the need to preserve any in-memory simulation data."
+    ],
+    "prompt": "A research team runs long, memory-heavy simulations on EC2 instances that take over 20 minutes to reinitialize their in-memory state after a cold start. They stop the instances overnight to save cost but want the simulation state preserved in memory so work resumes instantly the next morning instead of reloading from scratch. Which EC2 capability addresses this?",
+    "rationales": [
+      "A Spot interruption notice gives an application a short window to shut down gracefully, such as saving a checkpoint to disk, but it does not itself preserve or restore RAM contents the way hibernation does.",
+      "An EBS snapshot captures the contents of a disk volume, not the contents of RAM, so restoring one recreates the disk state at snapshot time but does not restore an in-memory simulation's working set.",
+      "Hibernation is designed for exactly this case: it writes the in-memory state to the root volume at stop time and reloads it at start time, so the operating system and applications resume from where they left off.",
+      "Warm pools reduce the launch latency of new instances joining an Auto Scaling group, but they do not preserve the specific in-memory state of a particular long-running simulation across a stop and start."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 10,
+    "options": [
+      "Provision Dedicated Hosts for the rendering fleet so each job runs on isolated physical servers, which lowers the bill because dedicated hardware avoids the per-vCPU pricing that On-Demand instances use.",
+      "Launch the fleet on Spot Instances via a Spot Fleet request diversified across several pools, since interruption tolerance matches Spot's discount of up to 90 percent off On-Demand pricing.",
+      "Purchase Standard Reserved Instances for a one-year term sized to the nightly peak, since committing to a fixed capacity level guarantees the discount regardless of how the workload behaves.",
+      "Run the fleet on On-Demand Instances sized for the nightly peak load at all times year-round, since guaranteed capacity availability removes any need to design around interruption handling."
+    ],
+    "prompt": "A media company runs a nightly video-rendering batch job that can restart from the last checkpoint if interrupted and has no fixed completion deadline. The team wants the lowest possible compute cost for this fleet. Which purchasing approach best fits this workload?",
+    "rationales": [
+      "Dedicated Hosts exist to satisfy licensing or compliance requirements that need visibility into the physical server, and they typically cost more than shared-tenancy options rather than less, so they do not reduce spend here.",
+      "Spot Instances draw on unused EC2 capacity at a steep discount, and a checkpoint-restartable batch job with no fixed deadline is exactly the profile that tolerates two-minute interruption notices without losing progress.",
+      "Reserved Instances discount a committed, steady-state capacity level, but this workload is interruptible and cost-driven rather than needing guaranteed capacity, so the commitment buys a benefit the job does not need.",
+      "On-Demand pricing carries no discount for sustained or interruptible use, so sizing a fleet for peak load around the clock is the most expensive option for a workload that can absorb interruptions."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      3
+    ],
+    "number": 11,
+    "options": [
+      "Cost allocation tags, which let the finance team label resources by business unit so spend can be filtered in reports, without combining invoices or sharing purchased discounts.",
+      "Service control policies, which restrict which AWS services and actions member accounts are permitted to use, without affecting how usage is billed or discounted.",
+      "Cross-account IAM roles, which let a user in one member account access resources in another account, without changing how any account's usage gets billed or discounted.",
+      "Consolidated billing, which combines usage from every linked account onto the management account's invoice and shares eligible Reserved Instance discounts across accounts."
+    ],
+    "prompt": "A company uses AWS Organizations with a management account and eight linked member accounts, one per business unit. The finance team wants every member account's usage billed onto a single invoice, with eligible usage pooled across accounts so the company reaches Reserved Instance and Savings Plans discount tiers faster than any one account could alone. Which AWS Organizations billing feature provides this?",
+    "rationales": [
+      "Cost allocation tags help attribute spend to a business unit in cost reports, but tagging alone does not merge invoices or let one account's usage share another account's purchased discounts.",
+      "Service control policies are a governance guardrail that limits permitted actions across accounts; they have no effect on how those accounts are invoiced or on discount sharing.",
+      "Cross-account IAM roles grant access to resources across accounts for operational purposes, but they play no role in how AWS bills usage or pools purchased-discount benefits.",
+      "Consolidated billing is correct because AWS Organizations rolls every linked member account's charges onto the management account's single invoice and pools eligible usage so Reserved Instance and Savings Plans discounts apply across the whole organization."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 12,
+    "options": [
+      "AWS Fargate running a containerized resize task that a scheduled Amazon EventBridge rule starts every few minutes to check the bucket for new uploads.",
+      "Amazon EC2 Spot Instances kept running continuously in a small fleet sized to the weekday peak, so resize requests never wait for new capacity to launch.",
+      "AWS Lambda, triggered directly by the S3 event notification, billed only for the milliseconds of compute consumed during each invocation with no charge while no uploads arrive.",
+      "Amazon EC2 in an Auto Scaling group that scales out based on an SQS queue depth metric, so instances launch shortly after uploads begin arriving each weekday morning around 8 a.m."
+    ],
+    "prompt": "A startup added a feature that resizes user-uploaded images whenever a file lands in an S3 bucket. Uploads spike for a few hours each weekday and drop to zero overnight and on weekends, and each resize operation finishes in under 30 seconds. The startup wants the lowest-cost compute option and does not want to manage any idle capacity. Which compute service should run the resize logic?",
+    "rationales": [
+      "Polling the bucket on a schedule means the Fargate task runs and is billed even during the many checks that find no new uploads, which wastes cost compared to a service invoked only when an upload actually occurs.",
+      "Keeping a small Spot fleet running continuously bills for compute through the overnight and weekend hours when uploads have dropped to zero, which directly contradicts the goal of avoiding idle capacity.",
+      "AWS Lambda is correct because it is invoked directly by the S3 event, bills only for the milliseconds each 30-second resize actually runs, and incurs zero cost during the overnight and weekend hours when no uploads arrive.",
+      "An Auto Scaling group still needs a minimum running capacity or a scale-out delay before instances are ready, so it either pays for idle capacity or adds latency, which conflicts with wanting no idle capacity managed at all."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 13,
+    "options": [
+      "Purchase Standard Reserved Instances, which lock in the instance family, size, and Region for the full term in exchange for the largest available EC2-only discount.",
+      "Commit to a Compute Savings Plan, which applies its discount automatically to EC2, Fargate, and Lambda usage regardless of instance family, size, OS, tenancy, or Region.",
+      "Commit to an EC2 Instance Savings Plan, which applies its discount only within one chosen instance family in one Region, and does not cover Fargate or Lambda usage.",
+      "Purchase Convertible Reserved Instances, which allow exchanging the instance family and OS during the term but apply their discount only to EC2 usage, not Fargate or Lambda."
+    ],
+    "prompt": "An engineering team runs a workload that mixes EC2 instances, Fargate tasks, and Lambda functions continuously, 24 hours a day, for an application expected to run for at least three years. The team does not yet know which instance families or AWS Regions the workload will use two years from now, but wants the largest possible discount on this steady, always-on usage. Which purchasing option should the team commit to?",
+    "rationales": [
+      "Standard Reserved Instances offer the deepest EC2-only discount but fix the instance family, size, and Region for the term, which conflicts directly with the team not knowing those details two years out.",
+      "A Compute Savings Plan is correct because its discount follows total committed spend across EC2, Fargate, and Lambda without tying the commitment to a specific family, size, or Region, which matches a mixed, multi-service workload with an uncertain future footprint.",
+      "An EC2 Instance Savings Plan trades flexibility for a deeper discount by locking the commitment to one instance family and Region, and it never covers Fargate or Lambda, so it cannot follow this workload's mixed, changing usage.",
+      "Convertible Reserved Instances only ever apply to EC2, so the Fargate and Lambda portions of this workload would keep paying On-Demand rates, and the family/OS exchange flexibility does not extend to those other services."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 14,
+    "options": [
+      "Reboot the instance at the end of each business day, which restarts the operating system but keeps the underlying EC2 host and hourly compute billing running overnight.",
+      "Hibernate the instance at the end of each business day, which persists the contents of RAM to the root EBS volume and restores that memory state when the instance resumes.",
+      "Terminate the instance at the end of each business day and launch a fresh instance each morning from an AMI that has the in-memory index baked into its root volume.",
+      "Stop the instance at the end of each business day, which halts billing for compute while the operating system automatically reloads the in-memory index from an EBS snapshot on the next boot."
+    ],
+    "prompt": "A data science team runs a single large EC2 instance that loads a multi-gigabyte dataset into memory and builds an in-memory index that takes about 40 minutes to rebuild from scratch. The team only needs the instance during business hours and wants to avoid paying for compute overnight, but rebuilding the in-memory index every morning is too slow for their workflow. Which action lets the team stop paying for compute overnight while preserving the in-memory state for a fast restart the next morning?",
+    "rationales": [
+      "Rebooting restarts the operating system but leaves the underlying EC2 host allocated and billed for compute the entire time, so it does not achieve the goal of avoiding overnight charges.",
+      "Hibernating the instance is correct because AWS copies the in-memory RAM contents to the root EBS volume at hibernation and restores that exact memory state on resume, so billing stops overnight while the rebuilt index survives.",
+      "An AMI captures a snapshot of the root volume at the moment it was created, not the live in-memory state at the end of each business day, so relaunching from it would not reflect that day's rebuilt index.",
+      "Stopping the instance does halt compute billing, but there is no mechanism that reloads RAM contents from an EBS snapshot on boot; the operating system starts fresh and the 40-minute index rebuild would still be required each morning."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 15,
+    "options": [
+      "AWS Cost Explorer, since its interactive graphs let an analyst drill down to the individual resource ID that generated any given charge within just the current billing period alone today.",
+      "AWS Compute Optimizer, since its rightsizing recommendations are generated from the same granular usage data that a third-party cost-analytics tool would need to import.",
+      "AWS Cost and Usage Report, since it delivers the most granular, line-item billing data available, including resource IDs, and can be exported to Amazon S3 for external tools to consume.",
+      "AWS Budgets, since configuring a custom budget threshold automatically produces a downloadable line-item file of every usage event that contributed to that threshold."
+    ],
+    "prompt": "A FinOps analyst needs a downloadable, line-item report of every billed usage event for the past quarter, broken down to the resource ID level, so it can be loaded into a third-party cost-analytics tool for custom modeling. Which AWS cost management capability provides that level of raw detail?",
+    "rationales": [
+      "Cost Explorer is a visualization and forecasting tool for exploring trends and filtering by dimensions like service or tag, but it is not designed to export a full line-item file at the individual resource level.",
+      "Compute Optimizer consumes utilization metrics to produce rightsizing recommendations for compute resources, but it does not expose or export the underlying granular billing data itself.",
+      "This report is built specifically to provide the most comprehensive, granular record of AWS costs and usage, down to resource-level detail, and it can be delivered to an S3 bucket for downstream tools to ingest.",
+      "Budgets tracks spend or usage against a threshold and sends alerts when it is exceeded or forecast to be exceeded; it does not generate a downloadable line-item report of every underlying usage event."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 16,
+    "options": [
+      "AWS Outposts, since it delivers AWS-managed infrastructure and services on premises, extending the same APIs and control plane while supporting local processing that continues during a network disconnection.",
+      "Amazon CloudFront, since caching content at edge locations close to the factory floor reduces the round-trip latency for requests that would otherwise travel to a distant Region.",
+      "AWS Direct Connect, since a dedicated private network link to an AWS Region reduces latency for on-premises equipment communicating with cloud-hosted compute resources.",
+      "AWS Global Accelerator, since routing traffic over the AWS global network through anycast IP addresses reduces the latency between the factory floor and whichever AWS endpoint is nearest and currently healthy."
+    ],
+    "prompt": "A manufacturer's factory floor needs to run compute workloads that require single-digit-millisecond latency to on-premises equipment and must keep running even when the facility's internet connection to AWS goes down, while still using the same APIs, tools, and hardware the team already uses in AWS Regions. Which option fits this requirement?",
+    "rationales": [
+      "This service brings AWS compute and services onto customer-managed premises, so workloads run locally with the same APIs and tooling as in a Region and keep operating even if the facility loses its connection back to AWS.",
+      "Edge caching accelerates delivery of cacheable content such as web assets, but it does not provide a place to run general compute workloads on premises that continue operating without any network path to AWS.",
+      "A dedicated network connection lowers latency and improves throughput to a Region, but it still routes to AWS infrastructure over that link, so it cannot keep a workload running locally during a connectivity outage.",
+      "This service optimizes the network path between end users and application endpoints hosted in AWS Regions, but it still depends on connectivity to those Regions and does not run workloads locally on the factory floor."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 17,
+    "options": [
+      "Turn on detailed CloudWatch monitoring for every resource, since per-minute metrics let Cost Explorer infer which team or project generated a given charge after the fact.",
+      "Apply consistent cost allocation tags, such as team and project keys, to resources and activate those tags in AWS Cost Explorer so costs can be filtered and grouped by tag value.",
+      "Enable AWS Trusted Advisor cost checks across every account, since its recommendations automatically group all historical spend by team and project without any tagging work required.",
+      "Move every team into its own AWS Region, since AWS bills usage separately per Region and that separation is the mechanism used to attribute cost to a specific team or project."
+    ],
+    "prompt": "A finance department wants to see AWS spend broken out by engineering team and by project, across all accounts in the organization, so they can charge each team's budget accurately. What should be configured to make this breakdown possible?",
+    "rationales": [
+      "Detailed monitoring increases the frequency of CloudWatch metric data points for troubleshooting performance, but metrics carry no team or project attribution and cannot substitute for cost allocation tags in Cost Explorer.",
+      "Cost allocation tags let teams attach key-value metadata such as team or project to resources, and once activated in the billing console those tags become dimensions that Cost Explorer can filter and group cost data by.",
+      "Trusted Advisor surfaces cost optimization checks like idle resources and underutilized instances; it does not attribute historical spend to an organizational team or project the way tag-based cost allocation does.",
+      "Splitting teams across Regions changes where resources run and adds unrelated latency and data-residency considerations, but Region alone is not a supported way to attribute cost to a team or project in the billing tools."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      1
+    ],
+    "number": 18,
+    "options": [
+      "An Application Load Balancer, since routing decisions based on HTTP headers and paths give it the lowest possible latency of any AWS load balancer type for high-volume traffic like this.",
+      "A Network Load Balancer, since it operates at the connection layer and is built to handle volatile, high-throughput TCP traffic with ultra-low latency and minimal per-request overhead.",
+      "A Gateway Load Balancer, since it is purpose-built to scale request-per-second throughput for latency-sensitive trading applications more cheaply than any other balancer type.",
+      "A Classic Load Balancer, since it remains the lowest-cost load balancer option in the current generation and is recommended for any workload that is primarily cost sensitive."
+    ],
+    "prompt": "A trading platform needs a load balancer that preserves the source IP of TCP connections, sustains millions of requests per second, and adds only microseconds of latency, while cost efficiency still matters at that scale. Which load balancer type should the architecture use?",
+    "rationales": [
+      "Application-layer routing adds header and path inspection overhead that increases latency compared to transport-layer balancing, so this type is not the lowest-latency choice even though it fits HTTP-based workloads well.",
+      "This balancer type operates at the transport layer, preserves the client's source IP by default, and is designed for extreme, volatile throughput with latency measured in microseconds, matching the stated requirements.",
+      "This balancer type is designed to deploy, scale, and manage third-party virtual appliances such as firewalls transparently in line with traffic, not to serve as the primary load balancer for a trading application's TCP connections.",
+      "This older balancer generation lacks the throughput and latency characteristics of current-generation options and AWS recommends against choosing it for new workloads regardless of cost."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  },
+  {
+    "correct": [
+      0
+    ],
+    "number": 19,
+    "options": [
+      "A memory-optimized family, since it delivers a higher ratio of RAM to vCPU than general-purpose or compute-optimized families for the same cost, matching a memory-bound workload.",
+      "A general-purpose family, since balancing vCPU and RAM in equal proportion is the most cost-efficient choice for any workload unless the bottleneck has been formally profiled.",
+      "A compute-optimized family, since it delivers the highest vCPU-to-RAM ratio of any EC2 family and is the standard recommendation whenever cost per workload is the deciding factor.",
+      "A storage-optimized family, since high-throughput local NVMe storage reduces the amount of data an in-memory engine needs to keep resident in RAM at any given time."
+    ],
+    "prompt": "An in-memory analytics engine holds a large working data set entirely in RAM and is bottlenecked on available memory rather than CPU or network throughput. The team wants to control cost by picking the instance family that best matches this profile before right-sizing the exact size. Which family should they choose?",
+    "rationales": [
+      "Memory-optimized instances are built to deliver a large amount of RAM per vCPU, so paying for that family avoids paying for vCPU capacity the workload does not need while still supplying the memory it is bottlenecked on.",
+      "General-purpose instances balance vCPU and RAM for workloads without a dominant bottleneck, so choosing this family for a workload already known to be memory-bound pays for balance the workload cannot use.",
+      "Compute-optimized instances favor a high vCPU-to-RAM ratio for CPU-bound work like batch processing or media transcoding, which is the opposite profile from a workload that is bottlenecked on available memory.",
+      "Storage-optimized instances provide high local disk throughput and IOPS for data-intensive workloads such as NoSQL databases, but local disk does not substitute for the RAM an in-memory engine needs to hold its working set."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions"
+  },
+  {
+    "correct": [
+      2
+    ],
+    "number": 20,
+    "options": [
+      "An EC2 Instance Savings Plan locked to the current family in the current Region, since committing to a specific configuration always yields a deeper discount than any more flexible plan.",
+      "A Standard Reserved Instance purchased for a three-year term, since the longest available commitment period guarantees the lowest possible rate regardless of future workload changes.",
+      "A Compute Savings Plan, since its discount applies automatically across instance family, size, Region, OS, and tenancy for any qualifying compute usage during the commitment term.",
+      "A Zonal Reserved Instance scoped to the current instance family, since reserving capacity in a specific Availability Zone provides the largest discount available for steady-state EC2 usage."
+    ],
+    "prompt": "A company runs a steady-state fleet of EC2 instances behind an Auto Scaling group and expects to migrate workloads between instance families and AWS Regions over the next year as usage patterns shift. They want a commitment-based discount that keeps that flexibility. What should they purchase?",
+    "rationales": [
+      "Locking the commitment to today's instance family and Region reintroduces the inflexibility the team is trying to avoid, even though this plan type can offer a marginally higher discount than the more flexible option.",
+      "A Standard Reserved Instance ties the discount to a specific instance configuration for the term, and while it can be sold on the Reserved Instance Marketplace, it does not automatically follow a workload across families or Regions.",
+      "This plan type trades a small amount of maximum discount for broad flexibility, automatically covering usage that shifts across instance family, size, Region, operating system, and tenancy without any exchange process.",
+      "A reservation scoped to one Availability Zone and instance configuration locks in exactly the rigidity the team wants to avoid, since moving to a different family or Region would leave the reservation unused."
+    ],
+    "subdomain": "Subdomain 4.2: Design cost-optimized compute solutions",
+    "total": 20
+  }
+]
