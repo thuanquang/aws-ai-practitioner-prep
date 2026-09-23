@@ -1,0 +1,122 @@
+{
+  "checked": "2026-09-23",
+  "exam": "SAA-C03",
+  "practiceNotice": "These are original and community educational practice questions, not official AWS questions, exam dumps, or recalled exam content. Practice percentage scores are not AWS scaled scores.",
+  "sources": [
+    {
+      "id": "saa-original",
+      "name": "Original · AWS-documented scenarios",
+      "count": 130,
+      "license": "Original practice",
+      "description": "Original scenarios authored for this app, with per-option explanations and direct AWS documentation references. AWS documentation is cited as factual support; AWS does not author or endorse these questions.",
+      "domainCounts": {
+        "1": 40,
+        "2": 34,
+        "3": 30,
+        "4": 26
+      },
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    },
+    {
+      "id": "saa-cloudcertprep",
+      "name": "CloudCertPrep · reviewed SAA starter",
+      "repo": "nastaso/cloudcertprep",
+      "revision": "9367b00d9f5b39676f4ec3413304d91a7dccbbfb",
+      "url": "https://github.com/nastaso/cloudcertprep",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Alex Santonastaso",
+      "licenseUrl": "/certification/cloudcertprep-LICENSE.txt",
+      "licenseText": "MIT License\n\nCopyright (c) 2026 Alex Santonastaso\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "count": 20,
+      "files": [
+        {
+          "file": "src/data/saa-c03/domain1.json",
+          "sha256": "e4c7ff3270fb6212f32e23c23b7d1d99a297979623d5ecf55f13ff9efb9dcdd1",
+          "count": 5
+        },
+        {
+          "file": "src/data/saa-c03/domain2.json",
+          "sha256": "a16ef94b86f5fdff77d81ec83c6a65f704c3b756583473f1d11b9cc931d2e308",
+          "count": 5
+        },
+        {
+          "file": "src/data/saa-c03/domain3.json",
+          "sha256": "3dab82210aa4e259c3e3123ec602c1ebfa72178a6b722e7ae81797ba7c8ee7f0",
+          "count": 5
+        },
+        {
+          "file": "src/data/saa-c03/domain4.json",
+          "sha256": "638db6a3037944f070f0ed964edffec9709cfd667b33d5174e271c84376c6b70",
+          "count": 5
+        }
+      ],
+      "amendments": [
+        {
+          "sourceId": "saa-d1-002",
+          "change": "Clarified dedicated HSM requirement; removed misleading claim that all KMS configurations use shared infrastructure."
+        },
+        {
+          "sourceId": "saa-d1-003",
+          "change": "Specified an explicit deny with principal condition; an allow-only bucket policy would not establish exclusive access."
+        },
+        {
+          "sourceId": "saa-d1-005",
+          "change": "Removed an absolute all-API-calls claim; clarified event coverage and explicit data-event configuration."
+        },
+        {
+          "sourceId": "saa-d2-001",
+          "change": "Made stateless-tier and surviving-capacity assumptions explicit; an ALB alone cannot guarantee whole-application availability."
+        },
+        {
+          "sourceId": "saa-d2-002",
+          "change": "Distinguished conventional Multi-AZ DB instance deployments from Aurora and readable Multi-AZ DB clusters."
+        },
+        {
+          "sourceId": "saa-d2-004",
+          "change": "Assigned to cost domain; clarified long-lived data and typical rather than guaranteed restore time."
+        },
+        {
+          "sourceId": "saa-d2-005",
+          "change": "Clarified configured PITR window up to 35 days rather than assuming every table always has 35 days of history."
+        },
+        {
+          "sourceId": "saa-d3-002",
+          "change": "Removed the claim that Fargate eliminates all logical cluster or orchestration management."
+        },
+        {
+          "sourceId": "saa-d3-003",
+          "change": "Specified repeated eventually consistent reads and cache-hit latency instead of promising all reads are accelerated."
+        },
+        {
+          "sourceId": "saa-d3-004",
+          "change": "Added retained replay and independent consumers to remove ambiguity from generic real-time processing."
+        },
+        {
+          "sourceId": "saa-d3-005",
+          "change": "Specified Regional EFS and NFS; removed the overly broad assertion that EBS can only ever attach to one instance."
+        },
+        {
+          "sourceId": "saa-d4-002",
+          "change": "Changed ambiguous underutilization wording because Cost Explorer also has rightsizing recommendations."
+        },
+        {
+          "sourceId": "saa-d4-003",
+          "change": "Added workload and commitment constraints; corrected the claim that only storage charges can remain after stopping instances."
+        },
+        {
+          "sourceId": "saa-d4-004",
+          "change": "Corrected access-pattern wording: Intelligent-Tiering responds automatically to observed access; lifecycle uses configured criteria."
+        },
+        {
+          "sourceId": "saa-d4-005",
+          "change": "Assigned to performance domain and corrected the misleading implication that DynamoDB does not support transactions."
+        }
+      ],
+      "description": "The upstream SAA bank is a 20-question starter, not the larger AIF bank. Imported from a pinned revision; locally reviewed wording, domain assignments and per-option rationale are documented here."
+    }
+  ],
+  "officialSamples": {
+    "url": "https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions_C03.pdf",
+    "handling": "Linked externally; official questions are not reproduced in this bank."
+  }
+}

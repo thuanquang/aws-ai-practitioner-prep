@@ -1,0 +1,926 @@
+[
+  {
+    "url": "https://aws.amazon.com/certification/certification-agreement/",
+    "status": 200,
+    "finalUrl": "https://aws.amazon.com/certification/certification-agreement/",
+    "title": "Certification Agreement",
+    "checkedAt": "2026-09-23T10:34:29.919Z"
+  },
+  {
+    "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    "status": 200,
+    "finalUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    "title": "AWS Certified Solutions Architect – Associate",
+    "checkedAt": "2026-09-23T10:34:27.580Z"
+  },
+  {
+    "url": "https://aws.amazon.com/certification/policies/after-testing/",
+    "status": 200,
+    "finalUrl": "https://aws.amazon.com/certification/policies/after-testing/",
+    "title": "After Testing | Information and Policies | AWS Certification",
+    "checkedAt": "2026-09-23T10:34:30.118Z"
+  },
+  {
+    "url": "https://aws.amazon.com/certification/policies/before-testing/",
+    "status": 200,
+    "finalUrl": "https://aws.amazon.com/certification/policies/before-testing/",
+    "title": "Before Testing",
+    "checkedAt": "2026-09-23T10:34:29.347Z"
+  },
+  {
+    "url": "https://aws.amazon.com/free/",
+    "status": 200,
+    "finalUrl": "https://aws.amazon.com/free/",
+    "title": "Free Cloud Computing Services - AWS Free Tier",
+    "checkedAt": "2026-09-23T10:34:29.667Z"
+  },
+  {
+    "url": "https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions_C03.pdf",
+    "status": 200,
+    "finalUrl": "https://d1.awsstatic.com/training-and-certification/docs-sa-assoc/AWS-Certified-Solutions-Architect-Associate_Sample-Questions_C03.pdf",
+    "title": "",
+    "checkedAt": "2026-09-23T10:34:27.620Z"
+  },
+  {
+    "url": "https://digitalcloud.training/aws-solutions-architect-free-practice-questions/",
+    "status": 200,
+    "finalUrl": "https://digitalcloud.training/aws-solutions-architect-free-practice-questions/",
+    "title": "FREE AWS Practice Exams – AWS Solutions Architect Associate",
+    "checkedAt": "2026-09-23T10:34:29.100Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/",
+    "title": "Amazon MQ",
+    "checkedAt": "2026-09-23T10:34:30.427Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "title": "What is Amazon CloudFront? - Amazon CloudFront",
+    "checkedAt": "2026-09-23T10:34:26.835Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+    "title": "Restrict access to an Amazon S3 origin - Amazon CloudFront",
+    "checkedAt": "2026-09-23T10:34:30.491Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html",
+    "title": "Use signed URLs - Amazon CloudFront",
+    "checkedAt": "2026-09-23T10:34:30.504Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+    "title": "What is Amazon CloudWatch? - Amazon CloudWatch",
+    "checkedAt": "2026-09-23T10:34:27.502Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    "title": "Best practices for designing and using partition keys effectively in DynamoDB - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:26.747Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+    "title": "DAX and DynamoDB consistency models - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:30.587Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "title": "In-memory acceleration with DynamoDB Accelerator (DAX) - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:30.886Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+    "title": "DynamoDB read consistency - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:26.777Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
+    "title": "DynamoDB on-demand capacity mode - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:30.914Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html",
+    "title": "Point-in-time backups for DynamoDB - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:30.859Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+    "title": "How DynamoDB global tables work - Amazon DynamoDB",
+    "checkedAt": "2026-09-23T10:34:29.955Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+    "title": "Amazon ECS task IAM role - Amazon Elastic Container Service",
+    "checkedAt": "2026-09-23T10:34:30.538Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+    "title": "What is Amazon Elastic Container Service? - Amazon Elastic Container Service",
+    "checkedAt": "2026-09-23T10:34:26.987Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "title": "What is Amazon ElastiCache? - Amazon ElastiCache",
+    "checkedAt": "2026-09-23T10:34:26.806Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "title": "Using Amazon Aurora Global Database - Amazon Aurora",
+    "checkedAt": "2026-09-23T10:34:30.765Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.html",
+    "title": "Amazon Aurora DB clusters - Amazon Aurora",
+    "checkedAt": "2026-09-23T10:34:26.947Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "title": "Configuring and managing a Multi-AZ deployment for Amazon RDS - Amazon Relational Database Service",
+    "checkedAt": "2026-09-23T10:34:26.611Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+    "title": "Multi-AZ DB instance deployments for Amazon RDS - Amazon Relational Database Service",
+    "checkedAt": "2026-09-23T10:34:30.603Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+    "title": "Amazon RDS Proxy - Amazon Relational Database Service",
+    "checkedAt": "2026-09-23T10:34:29.952Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "title": "Working with DB instance read replicas - Amazon Relational Database Service",
+    "checkedAt": "2026-09-23T10:34:26.624Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html",
+    "title": "Event notification types and destinations - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:30.734Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "title": "Locking objects with Object Lock - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:27.184Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+    "title": "Best practices design patterns: optimizing Amazon S3 performance - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:26.919Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "title": "Replicating objects within and across Regions - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:30.702Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+    "title": "Security best practices for Amazon S3 - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:26.593Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "title": "Understanding and managing Amazon S3 storage classes - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:26.642Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    "title": "Download and upload objects with presigned URLs - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:30.535Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+    "title": "Retaining multiple versions of objects with S3 Versioning - Amazon Simple Storage Service",
+    "checkedAt": "2026-09-23T10:34:30.674Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+    "title": "What is Amazon AppFlow? - Amazon AppFlow",
+    "checkedAt": "2026-09-23T10:34:30.038Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html",
+    "title": "What is AWS AppSync? - AWS AppSync GraphQL",
+    "checkedAt": "2026-09-23T10:34:30.010Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+    "title": "Optimize data - Amazon Athena",
+    "checkedAt": "2026-09-23T10:34:30.928Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+    "title": "What is Amazon Athena? - Amazon Athena",
+    "checkedAt": "2026-09-23T10:34:27.185Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+    "title": "Auto Scaling groups - Amazon EC2 Auto Scaling",
+    "checkedAt": "2026-09-23T10:34:30.595Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html",
+    "title": "About the health checks for your Auto Scaling group - Amazon EC2 Auto Scaling",
+    "checkedAt": "2026-09-23T10:34:30.703Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    "title": "Amazon EC2 Auto Scaling lifecycle hooks - Amazon EC2 Auto Scaling",
+    "checkedAt": "2026-09-23T10:34:30.795Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html",
+    "title": "What is Amazon EC2 Auto Scaling? - Amazon EC2 Auto Scaling",
+    "checkedAt": "2026-09-23T10:34:26.610Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "title": "What is AWS Backup? - AWS Backup",
+    "checkedAt": "2026-09-23T10:34:27.262Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html",
+    "title": "In-Scope AWS Services - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:29.702Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html",
+    "title": "Content Domain 1: Design Secure Architectures - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:27.332Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html",
+    "title": "Content Domain 2: Design Resilient Architectures - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:27.344Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html",
+    "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:27.363Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html",
+    "title": "Content Domain 4: Design Cost-Optimized Architectures - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:27.372Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
+    "title": "AWS Certified Solutions Architect - Associate (SAA-C03) - AWS Certified Solutions Architect - Associate",
+    "checkedAt": "2026-09-23T10:34:27.313Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "title": "Organizing and tracking costs using AWS cost allocation tags - AWS Billing",
+    "checkedAt": "2026-09-23T10:34:27.156Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "title": "What Is AWS CloudTrail? - AWS CloudTrail",
+    "checkedAt": "2026-09-23T10:34:27.485Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "title": "Spot Instances - Amazon Elastic Compute Cloud",
+    "checkedAt": "2026-09-23T10:34:27.100Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+    "title": "FIFO queue delivery logic in Amazon SQS - Amazon Simple Queue Service",
+    "checkedAt": "2026-09-23T10:34:30.897Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "title": "Using dead-letter queues in Amazon SQS - Amazon Simple Queue Service",
+    "checkedAt": "2026-09-23T10:34:30.635Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "title": "Amazon SQS visibility timeout - Amazon Simple Queue Service",
+    "checkedAt": "2026-09-23T10:34:26.375Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html",
+    "title": "Amazon SQS standard queues - Amazon Simple Queue Service",
+    "checkedAt": "2026-09-23T10:34:26.647Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "title": "What is Amazon Simple Queue Service? - Amazon Simple Queue Service",
+    "checkedAt": "2026-09-23T10:34:30.616Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+    "title": "What is AWS Batch? - AWS Batch",
+    "checkedAt": "2026-09-23T10:34:30.307Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "title": "What is Amazon Cognito? - Amazon Cognito",
+    "checkedAt": "2026-09-23T10:34:30.505Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+    "title": "What Is AWS Config? - AWS Config",
+    "checkedAt": "2026-09-23T10:34:27.424Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "title": "Managing your costs with AWS Budgets - AWS Cost Management",
+    "checkedAt": "2026-09-23T10:34:27.128Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "title": "What is AWS DataSync? - AWS DataSync",
+    "checkedAt": "2026-09-23T10:34:27.302Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "title": "What is Direct Connect? - AWS Direct Connect",
+    "checkedAt": "2026-09-23T10:34:27.231Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "title": "What is AWS Database Migration Service? - AWS Database Migration Service",
+    "checkedAt": "2026-09-23T10:34:27.015Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "title": "Amazon EBS volume types - Amazon EBS",
+    "checkedAt": "2026-09-23T10:34:27.005Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "title": "What is Amazon Elastic File System? - Amazon Elastic File System",
+    "checkedAt": "2026-09-23T10:34:26.671Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "title": "Edit target group attributes for your Application Load Balancer - Elastic Load Balancing",
+    "checkedAt": "2026-09-23T10:34:30.858Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "title": "What is an Application Load Balancer? - Elastic Load Balancing",
+    "checkedAt": "2026-09-23T10:34:30.918Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+    "title": "What is Elastic Load Balancing? - Elastic Load Balancing",
+    "checkedAt": "2026-09-23T10:34:26.578Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+    "title": "What is Amazon Data Firehose? - Amazon Data Firehose",
+    "checkedAt": "2026-09-23T10:34:26.955Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+    "title": "What is Amazon FSx for Lustre? - FSx for Lustre",
+    "checkedAt": "2026-09-23T10:34:26.704Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+    "title": "What is FSx for Windows File Server? - Amazon FSx for Windows File Server",
+    "checkedAt": "2026-09-23T10:34:26.687Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html",
+    "title": "Services in Full Shutdown - AWS General Reference",
+    "checkedAt": "2026-09-23T10:34:29.981Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "title": "What is AWS Global Accelerator? - AWS Global Accelerator",
+    "checkedAt": "2026-09-23T10:34:26.864Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "title": "What is AWS Glue? - AWS Glue",
+    "checkedAt": "2026-09-23T10:34:27.254Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+    "title": "What is Amazon GuardDuty? - Amazon GuardDuty",
+    "checkedAt": "2026-09-23T10:34:30.441Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+    "title": "Permissions boundaries for IAM entities - AWS Identity and Access Management",
+    "checkedAt": "2026-09-23T10:34:30.414Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "title": "Security best practices in IAM - AWS Identity and Access Management",
+    "checkedAt": "2026-09-23T10:34:26.282Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+    "title": "Access to AWS accounts owned by third parties - AWS Identity and Access Management",
+    "checkedAt": "2026-09-23T10:34:30.384Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+    "title": "Policy evaluation logic - AWS Identity and Access Management",
+    "checkedAt": "2026-09-23T10:34:26.281Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+    "title": "Using AWS Identity and Access Management Access Analyzer - AWS Identity and Access Management",
+    "checkedAt": "2026-09-23T10:34:30.566Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+    "title": "What is Amazon Inspector? - Amazon Inspector",
+    "checkedAt": "2026-09-23T10:34:30.286Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "title": "Key policies in AWS KMS - AWS Key Management Service",
+    "checkedAt": "2026-09-23T10:34:30.473Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+    "title": "AWS Key Management Service - AWS Key Management Service",
+    "checkedAt": "2026-09-23T10:34:26.346Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "title": "Rotate AWS KMS keys - AWS Key Management Service",
+    "checkedAt": "2026-09-23T10:34:30.571Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+    "title": "Configuring reserved concurrency for a function - AWS Lambda",
+    "checkedAt": "2026-09-23T10:34:26.718Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+    "title": "Configuring scaling behavior for SQS event source mappings - AWS Lambda",
+    "checkedAt": "2026-09-23T10:34:30.731Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "title": "What is AWS Lambda? - AWS Lambda",
+    "checkedAt": "2026-09-23T10:34:30.888Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "title": "What is Amazon Macie? - Amazon Macie",
+    "checkedAt": "2026-09-23T10:34:30.287Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html",
+    "title": "Welcome to the Amazon MSK Developer Guide - Amazon Managed Streaming for Apache Kafka",
+    "checkedAt": "2026-09-23T10:34:30.101Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+    "title": "What is Amazon OpenSearch Service? - Amazon OpenSearch Service",
+    "checkedAt": "2026-09-23T10:34:30.070Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "title": "Service control policies (SCPs) - AWS Organizations",
+    "checkedAt": "2026-09-23T10:34:26.283Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-choose-vpc.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-choose-vpc.html",
+    "title": "Considerations when creating inbound and outbound endpoints - Amazon Route 53",
+    "checkedAt": "2026-09-23T10:34:30.353Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+    "title": "Choosing a routing policy - Amazon Route 53",
+    "checkedAt": "2026-09-23T10:34:26.640Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "title": "What are Savings Plans? - Savings Plans",
+    "checkedAt": "2026-09-23T10:34:27.071Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+    "title": "Retry behavior - AWS SDKs and Tools",
+    "checkedAt": "2026-09-23T10:34:31.032Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+    "title": "What is AWS Secrets Manager? - AWS Secrets Manager",
+    "checkedAt": "2026-09-23T10:34:26.521Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+    "title": "Rotate AWS Secrets Manager secrets - AWS Secrets Manager",
+    "checkedAt": "2026-09-23T10:34:30.474Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/doc-history.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/snowball/latest/developer-guide/doc-history.html",
+    "title": "Document history - AWS Snowball Edge Developer Guide",
+    "checkedAt": "2026-09-23T10:34:30.259Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    "title": "Fanout Amazon SNS notifications to Amazon SQS queues for asynchronous processing - Amazon Simple Notification Service",
+    "checkedAt": "2026-09-23T10:34:30.647Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+    "title": "What is Amazon SNS? - Amazon Simple Notification Service",
+    "checkedAt": "2026-09-23T10:34:26.687Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
+    "title": "Handling errors in Step Functions workflows - AWS Step Functions",
+    "checkedAt": "2026-09-23T10:34:30.669Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+    "title": "What is Step Functions? - AWS Step Functions",
+    "checkedAt": "2026-09-23T10:34:26.549Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+    "title": "What is Volume Gateway? - AWS Storage Gateway",
+    "checkedAt": "2026-09-23T10:34:27.043Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "title": "What is Amazon Kinesis Data Streams? - Amazon Kinesis Data Streams",
+    "checkedAt": "2026-09-23T10:34:27.205Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+    "title": "AWS Systems Manager Session Manager - AWS Systems Manager",
+    "checkedAt": "2026-09-23T10:34:30.522Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+    "title": "What is AWS Transfer Family? - AWS Transfer Family",
+    "checkedAt": "2026-09-23T10:34:30.133Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    "title": "Gateway endpoints - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:26.311Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+    "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:30.459Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html",
+    "title": "How AWS Transit Gateway works - Amazon VPC",
+    "checkedAt": "2026-09-23T10:34:30.342Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html?refid=sl_card",
+    "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:26.880Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "title": "NAT gateways - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:26.278Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "title": "Control subnet traffic with network access control lists - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:26.280Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+    "checkedAt": "2026-09-23T10:34:30.445Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "title": "What is AWS Site-to-Site VPN? - AWS Site-to-Site VPN",
+    "checkedAt": "2026-09-23T10:34:26.908Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+    "title": "AWS Shield Advanced capabilities and options - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+    "checkedAt": "2026-09-23T10:34:30.826Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "title": "What are AWS WAF, AWS Shield Advanced, AWS Shield network security director and AWS Firewall Manager? - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+    "checkedAt": "2026-09-23T10:34:26.583Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "title": "AWS Well-Architected Framework - AWS Well-Architected Framework",
+    "checkedAt": "2026-09-23T10:34:27.283Z"
+  },
+  {
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "status": 200,
+    "finalUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "title": "Disaster recovery options in the cloud - Disaster Recovery of Workloads on AWS: Recovery in the Cloud",
+    "checkedAt": "2026-09-23T10:34:26.345Z"
+  },
+  {
+    "url": "https://github.com/acantril/aws-sa-associate-saac03",
+    "status": 200,
+    "finalUrl": "https://github.com/acantril/aws-sa-associate-saac03",
+    "title": "GitHub - acantril/aws-sa-associate-saac03: github repo for https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c03 · GitHub",
+    "checkedAt": "2026-09-23T10:34:28.594Z"
+  },
+  {
+    "url": "https://github.com/nastaso/cloudcertprep",
+    "status": 200,
+    "finalUrl": "https://github.com/nastaso/cloudcertprep",
+    "title": "GitHub - nastaso/cloudcertprep: Free, open-source AWS Cloud Practitioner (CLF-C02) &amp; AI Practitioner (AIF-C01) practice exams - 1,469 questions with explanations, timed mock exams, no signup, no ads. MIT licensed. · GitHub",
+    "checkedAt": "2026-09-23T10:34:31.099Z"
+  },
+  {
+    "url": "https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c031",
+    "status": 200,
+    "finalUrl": "https://learn.cantrill.io/p/aws-certified-solutions-architect-associate-saa-c031",
+    "title": "AWS Certified Solutions Architect - Associate (SAA-C03) | learn.cantri",
+    "checkedAt": "2026-09-23T10:34:30.005Z"
+  },
+  {
+    "url": "https://portal.tutorialsdojo.com/courses/free-aws-certified-solutions-architect-associate-practice-exams-sampler/",
+    "status": 200,
+    "checkedAt": "2026-09-23T10:35:48.584Z",
+    "finalUrl": "https://portal.tutorialsdojo.com/courses/free-aws-certified-solutions-architect-associate-practice-exams-sampler/",
+    "title": "FREE AWS Certified Solutions Architect Associate Practice Exams - Sampler - Tutorials Dojo"
+  },
+  {
+    "url": "https://portal.tutorialsdojo.com/product/aws-certified-solutions-architect-associate-practice-exams/",
+    "status": 200,
+    "finalUrl": "https://portal.tutorialsdojo.com/product/aws-certified-solutions-architect-associate-practice-exams/",
+    "title": "AWS Certified Solutions Architect Associate SAA-C03 Practice Exams 2026 - Tutorials Dojo",
+    "checkedAt": "2026-09-23T10:34:29.356Z"
+  },
+  {
+    "url": "https://skillbuilder.aws/category/exam-prep/solutions-architect-associate-SAA-C03",
+    "status": 200,
+    "finalUrl": "https://skillbuilder.aws/category/exam-prep/solutions-architect-associate-SAA-C03",
+    "title": "AWS Skill Builder",
+    "checkedAt": "2026-09-23T10:34:28.251Z"
+  },
+  {
+    "url": "https://www.cloudcertprep.io/",
+    "status": 200,
+    "finalUrl": "https://www.cloudcertprep.io/",
+    "title": "Free AWS Certification Practice Exams · CloudCertPrep",
+    "checkedAt": "2026-09-23T10:34:29.926Z"
+  },
+  {
+    "url": "https://www.exampro.co/aws-exam-solutions-architect-associate",
+    "status": 200,
+    "finalUrl": "https://www.exampro.co/aws-exam-solutions-architect-associate",
+    "title": "Cloud Computing Certification Training Courses - ExamPro",
+    "checkedAt": "2026-09-23T10:34:29.139Z"
+  },
+  {
+    "url": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/",
+    "status": 200,
+    "finalUrl": "https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/",
+    "title": "Ultimate AWS Certified Solutions Architect Associate 2026",
+    "checkedAt": "2026-09-23T10:34:27.830Z"
+  },
+  {
+    "url": "https://www.whizlabs.com/aws-solutions-architect-associate/",
+    "status": 200,
+    "finalUrl": "https://www.whizlabs.com/aws-solutions-architect-associate/",
+    "title": "SAA-C03: AWS Solutions Architect-Associate Course",
+    "checkedAt": "2026-09-23T10:34:30.258Z"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=c3Cn4xYfxJY",
+    "status": 200,
+    "finalUrl": "https://www.youtube.com/watch?v=c3Cn4xYfxJY",
+    "title": "AWS Solutions Architect Associate Certification (SAA-C03) – Full Course to PASS the Exam - YouTube",
+    "checkedAt": "2026-09-23T10:34:28.459Z"
+  }
+]

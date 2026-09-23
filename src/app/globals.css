@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --canvas: #f1efe9;
+  --surface: #fffdf8;
+  --surface-raised: #ffffff;
+  --surface-soft: #f7f4ed;
+  --ink: #1b1a17;
+  --ink-soft: #5e5a52;
+  --ink-faint: #847f75;
+  --line: #ddd7cb;
+  --line-strong: #c6beb0;
+  --accent: #ee981f;
+  --accent-strong: #ae5700;
+  --accent-soft: #fff0d8;
+  --good: #236b48;
+  --warn: #8a5200;
+  --bad: #a13f35;
+  --bad-soft: #f8e5e2;
+  --radius-panel: 16px;
+  --radius-control: 10px;
+  --radius-small: 7px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #121210;
+  --surface: #1a1916;
+  --surface-raised: #22211d;
+  --surface-soft: #25231f;
+  --ink: #f3efe5;
+  --ink-soft: #bbb5a9;
+  --ink-faint: #8f897e;
+  --line: #3b3831;
+  --line-strong: #554f45;
+  --accent: #f5a524;
+  --accent-strong: #ffc46d;
+  --accent-soft: #392a17;
+  --good: #8cd2aa;
+  --warn: #ffc76f;
+  --bad: #ff9d92;
+  --bad-soft: #422421;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+
+.brand { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.brand svg { color:var(--accent-strong); flex:none; }
+.save-indicator { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft); }
+.save-indicator button { border:0; background:none; padding:5px; color:var(--ink-soft); cursor:pointer; white-space:nowrap; }
+.save-indicator button:not(:disabled) { color:var(--accent-strong); text-decoration:underline; }
+.save-indicator button:disabled { cursor:default; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

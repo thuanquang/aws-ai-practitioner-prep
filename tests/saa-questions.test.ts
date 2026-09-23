@@ -1,0 +1,60 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import type { ExamQuestion } from '../src/lib/certification/questions';
+import { lessons } from '../src/lib/certification/saa/content';
+
+const path = 'src/lib/certification/saa/';
+const read = (file: string): ExamQuestion[] => existsSync(path + file) ? JSON.parse(readFileSync(path + file, 'utf8')) : [];
+test('SAA contains enough original scenarios for two distinct blueprint-weighted mocks', () => {
+  const original = read('original-questions.json');
+  for (const [domain, minimum] of [[1,40],[2,34],[3,30],[4,26]]) {
+    assert.ok(original.filter(q => q.domain === domain).length >= minimum, `Domain ${domain} needs ${minimum} original scenarios`);
+  }
+});
+test('SAA choices, answer keys, rationales and provenance remain coherent', () => {
+  const bank = [...read('original-questions.json'), ...read('imported.json')];
+  assert.ok(bank.length >= 150);
+  assert.equal(new Set(bank.map(q => q.id)).size, bank.length);
+  assert.equal(new Set(bank.map(q => q.prompt.trim().toLowerCase())).size, bank.length);
+  for (const q of bank) {
+    assert.ok(q.id.startsWith('saa-'), q.id);
+    assert.ok([1,2,3,4].includes(q.domain), q.id);
+    assert.ok(q.options.length >= 4 && q.options.length <= 7, q.id);
+    assert.equal(new Set(q.options).size, q.options.length, q.id);
+    assert.ok(q.correct.every(i => Number.isInteger(i) && i >= 0 && i < q.options.length), q.id);
+    assert.equal(new Set(q.correct).size, q.correct.length, q.id);
+    assert.ok(q.correct.length > 0 && q.correct.length < q.options.length, q.id);
+    assert.equal(q.kind, q.correct.length === 1 ? 'single' : 'multiple', q.id);
+    if (q.kind === 'multiple') assert.ok(q.options.length >= 5, q.id);
+    assert.ok(q.lesson && q.explanation && q.sourceUrl, q.id);
+    assert.ok(lessons.some(lesson => lesson.id === q.lesson), `${q.id}: missing lesson ${q.lesson}`);
+    assert.equal(q.rationales?.length, q.options.length, q.id);
+    assert.ok(q.rationales?.every(r => r.length >= 18), q.id);
+    if (q.source === 'saa-original') {
+      assert.ok(['docs.aws.amazon.com', 'aws.amazon.com'].includes(new URL(q.sourceUrl!).hostname), q.id);
+      assert.ok(q.task?.startsWith(`${q.domain}.`), q.id);
+    }
+  }
+});
+test('SAA practice includes multiple-response decisions and varied answer positions', () => {
+  const bank = read('original-questions.json');
+  assert.ok(bank.filter(q => q.kind === 'multiple').length >= 15);
+  for (const position of [0,1,2,3]) assert.ok(bank.filter(q => q.correct.length === 1 && q.correct[0] === position).length >= 15);
+});
+test('community import retains a pinned source revision, license and editorial provenance', () => {
+  const imported = read('imported.json');
+  assert.equal(imported.length, 20);
+  const notices = JSON.parse(readFileSync('public/certification/saa-source-notices.json', 'utf8'));
+  const source = notices.sources.find((item: {id: string}) => item.id === 'saa-cloudcertprep');
+  assert.equal(source.license, 'MIT');
+  assert.match(source.licenseText, /Copyright \(c\) 2026 Alex Santonastaso/);
+  assert.equal(source.files.length, 4);
+  assert.ok(source.files.every((file: {sha256: string; count: number}) => /^[a-f0-9]{64}$/.test(file.sha256) && file.count === 5));
+  assert.ok(source.amendments.length >= 10);
+  for (const q of imported) {
+    assert.equal(q.source, source.id);
+    assert.ok(q.sourceId?.startsWith('saa-d'));
+    assert.ok(q.sourceUrl?.includes(`/blob/${source.revision}/src/data/saa-c03/`));
+  }
+});

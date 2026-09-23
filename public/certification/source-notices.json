@@ -1,0 +1,126 @@
+{
+  "sources": [
+    {
+      "id": "cloudcertprep",
+      "name": "CloudCertPrep",
+      "repo": "nastaso/cloudcertprep",
+      "revision": "9367b00d9f5b39676f4ec3413304d91a7dccbbfb",
+      "files": [
+        {
+          "file": "src/data/aif-c01/domain1.json",
+          "sha256": "91bcb5f782e0f232c0d96e418cf82e3bcb67858440454173dd882473aac24784",
+          "count": 133
+        },
+        {
+          "file": "src/data/aif-c01/domain2.json",
+          "sha256": "b2eebf1add1ae12454cfb8aaa63f02e3bbce2c8410c6e2c82d146ce238d77b23",
+          "count": 80
+        },
+        {
+          "file": "src/data/aif-c01/domain3.json",
+          "sha256": "16e84f951dbcf58993131e4fedc8ec56a88b150ee64b04022c44b99506acb6ee",
+          "count": 104
+        },
+        {
+          "file": "src/data/aif-c01/domain4.json",
+          "sha256": "1bc70de559be6fcd58ded0b6ea9121b05f6fcea4c33c6fb96e8932d33f207678",
+          "count": 54
+        },
+        {
+          "file": "src/data/aif-c01/domain5.json",
+          "sha256": "cff91701f0061f01e719a7b36e641a6cc64718139730b94c0e4f5e4a0ef962b0",
+          "count": 48
+        }
+      ],
+      "url": "https://github.com/nastaso/cloudcertprep",
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2026 Alex Santonastaso\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "importedAt": "2026-09-13T08:36:47.029Z",
+      "count": 419
+    },
+    {
+      "id": "community-mock",
+      "name": "AWS AI Practitioner Exam Mock",
+      "repo": "iamirtasam/AWS-AI-Practitioner-Exam-Mock",
+      "revision": "ac64b85382987814f4d86c811af10b4c1e94047a",
+      "files": [
+        {
+          "file": "data/qb-1-1.js",
+          "sha256": "81e4716a63441c391e0099fef92382ab48a766c96c3829254e8ce5c96c1e8b2a",
+          "count": 40
+        },
+        {
+          "file": "data/qb-1-2.js",
+          "sha256": "b8c9ce3a4c898ba56cbcdd6cec483cf766866afba7b00294dcd147280cc82b59",
+          "count": 32
+        },
+        {
+          "file": "data/qb-1-3.js",
+          "sha256": "b93da1a12b3cc8a91d50d3ea93477da836f42af7769f104c1caf852a96b32e26",
+          "count": 36
+        },
+        {
+          "file": "data/qb-2-1.js",
+          "sha256": "140ac2cca64297dd69a0823a43bd357b1a8180f01255715ee5a5729fcf171ce1",
+          "count": 40
+        },
+        {
+          "file": "data/qb-2-2.js",
+          "sha256": "1e60bcbd48a983b00b3a6006a695cf00da07b901d865a21da945f1dc8b7d8a01",
+          "count": 40
+        },
+        {
+          "file": "data/qb-2-3.js",
+          "sha256": "3812530400266306d2844a88e06ae2d707ae43f0cb36ca8eac8a2e85de43f902",
+          "count": 44
+        },
+        {
+          "file": "data/qb-3-1.js",
+          "sha256": "4fafd7a0eaca7f3da4d9f32eac1a6c261cb2b75098943f1d165fd2f82bef9290",
+          "count": 40
+        },
+        {
+          "file": "data/qb-3-2.js",
+          "sha256": "cce0a67e403c82e78458376bf9827d4875aaa1628873654679f747bdc1e4413c",
+          "count": 40
+        },
+        {
+          "file": "data/qb-3-3.js",
+          "sha256": "a0086a34f56a0320ebb93f253661bfaa74b0205d6a1f11c9f6b526482ae6d134",
+          "count": 36
+        },
+        {
+          "file": "data/qb-3-4.js",
+          "sha256": "b7f538f002ab2837f0e314fc126e273a45560641eed61a0389c84a8af2c32fc2",
+          "count": 36
+        },
+        {
+          "file": "data/qb-4-1.js",
+          "sha256": "706dfe884c4ca7d9d15251da54e3b88f778559cd4ba7a350886cb6f2540238cc",
+          "count": 40
+        },
+        {
+          "file": "data/qb-4-2.js",
+          "sha256": "2abe54cce819aaa2e2e6d250972dded6b934a9d1fe563c1ac30446840dabe743",
+          "count": 32
+        },
+        {
+          "file": "data/qb-5-1.js",
+          "sha256": "b04dd35641388dea74eabf44a0b956f5ece92270ddc2f2dbb5f525ef37761492",
+          "count": 40
+        },
+        {
+          "file": "data/qb-5-2.js",
+          "sha256": "8cd1b40bf01403ebdc9948a0014b63aaab0c0bd1bb09c9e6823101268504741c",
+          "count": 32
+        }
+      ],
+      "url": "https://github.com/iamirtasam/AWS-AI-Practitioner-Exam-Mock",
+      "license": "MIT",
+      "licenseText": "MIT License\n\nCopyright (c) 2026 iamirtasam\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n---\n\n\"AWS\", \"Amazon Web Services\" and \"AWS Certified AI Practitioner\" are trademarks\nof Amazon.com, Inc. or its affiliates. This project is not affiliated with,\nendorsed by, or sponsored by Amazon Web Services. All practice questions are\noriginal work written against the publicly published AIF-C01 exam guide; no\nreal exam content is reproduced.\n",
+      "importedAt": "2026-09-13T08:36:48.113Z",
+      "count": 528
+    }
+  ],
+  "duplicates": []
+}

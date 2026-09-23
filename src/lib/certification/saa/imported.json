@@ -1,0 +1,582 @@
+[
+  {
+    "id": "saa-cloud-d1-001",
+    "domain": 1,
+    "prompt": "A company wants to ensure that data stored in Amazon S3 is encrypted at rest using keys fully managed by AWS, with no customer-managed key configuration, no per-key access policies, and no AWS KMS audit trail. Which encryption option should they use?",
+    "options": [
+      "SSE-S3",
+      "SSE-KMS",
+      "SSE-C",
+      "Client-side encryption"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SSE-S3 uses S3-managed keys without customer-managed KMS key policies or KMS request auditing.",
+    "rationales": [
+      "SSE-S3 uses S3-managed keys without customer-managed KMS key policies or KMS request auditing.",
+      "SSE-KMS introduces KMS key usage and associated permissions and auditing.",
+      "SSE-C requires the caller to supply customer-managed encryption keys for requests.",
+      "Client-side encryption requires the client to encrypt data before uploading it."
+    ],
+    "lesson": "encryption",
+    "task": "1.3",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d1-001",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain1.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d1-002",
+    "domain": 1,
+    "prompt": "A company needs a dedicated HSM cluster with control over HSM users and cryptographic operations. Which AWS service directly supplies this?",
+    "options": [
+      "AWS KMS",
+      "AWS CloudHSM",
+      "AWS Secrets Manager",
+      "AWS Certificate Manager"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "CloudHSM supplies dedicated hardware security modules with customer control over HSM users and cryptographic operations.",
+    "rationales": [
+      "KMS provides managed cryptographic key operations; it is not the direct dedicated-cluster administration model requested.",
+      "CloudHSM supplies dedicated hardware security modules with customer control over HSM users and cryptographic operations.",
+      "Secrets Manager stores and rotates application secrets rather than supplying a dedicated HSM cluster.",
+      "Certificate Manager manages certificates rather than a customer-administered dedicated HSM cluster."
+    ],
+    "lesson": "encryption",
+    "task": "1.3",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d1-002",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain1.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d1-003",
+    "domain": 1,
+    "prompt": "Access to an S3 bucket must be denied to workload principals other than one approved IAM role, even when those other principals have identity-based S3 allows. Which listed mechanism can enforce this with an appropriate explicit deny and aws:PrincipalArn condition?",
+    "options": [
+      "S3 ACL",
+      "S3 bucket policy with a Condition element",
+      "S3 Object Lock",
+      "S3 Versioning"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A bucket policy can explicitly deny access for principals whose ARN does not match the approved role, with required service exceptions considered.",
+    "rationales": [
+      "ACLs do not provide the conditional explicit-deny policy logic requested.",
+      "A bucket policy can explicitly deny access for principals whose ARN does not match the approved role, with required service exceptions considered.",
+      "Object Lock protects retained object versions from deletion and does not select the authorized IAM role.",
+      "Versioning preserves object history and does not impose the required principal restriction."
+    ],
+    "lesson": "iam",
+    "task": "1.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d1-003",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain1.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d1-004",
+    "domain": 1,
+    "prompt": "Which feature of Amazon VPC allows you to monitor network traffic flowing to and from network interfaces?",
+    "options": [
+      "VPC Peering",
+      "VPC Flow Logs",
+      "NAT Gateway",
+      "Internet Gateway"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "VPC Flow Logs record supported IP traffic metadata for network interfaces, not packet payloads.",
+    "rationales": [
+      "VPC peering connects compatible VPC address spaces; it does not produce flow records.",
+      "VPC Flow Logs record supported IP traffic metadata for network interfaces, not packet payloads.",
+      "A NAT gateway translates outbound traffic; it is not the flow-recording feature.",
+      "An internet gateway supplies an internet routing attachment rather than a flow-log record."
+    ],
+    "lesson": "observability",
+    "task": "1.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d1-004",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain1.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d1-005",
+    "domain": 1,
+    "prompt": "A company needs an audit record of supported AWS API activity. It will configure management events and relevant data events explicitly. Which service supplies these records?",
+    "options": [
+      "Amazon CloudWatch",
+      "AWS CloudTrail",
+      "AWS Config",
+      "Amazon GuardDuty"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "CloudTrail records supported API activity; coverage depends on supported events and configured event selectors.",
+    "rationales": [
+      "CloudWatch collects metrics and logs but is not the primary AWS API audit-event service.",
+      "CloudTrail records supported API activity; coverage depends on supported events and configured event selectors.",
+      "Config records resource configurations and evaluates compliance, rather than replacing API audit trails.",
+      "GuardDuty detects threats from supported data sources instead of providing the complete requested audit configuration."
+    ],
+    "lesson": "observability",
+    "task": "1.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d1-005",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain1.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d2-001",
+    "domain": 2,
+    "prompt": "A stateless web tier must continue serving after an Availability Zone fails. Its database already supports multi-AZ failover. Which web-tier pattern meets this requirement when enough surviving capacity is available?",
+    "options": [
+      "Deploy to a single AZ with Auto Scaling",
+      "Deploy across multiple AZs with an Application Load Balancer",
+      "Deploy to a single AZ with a larger instance type",
+      "Deploy to a single Region with CloudFront"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Distributing the web tier across AZs behind an ALB allows healthy surviving targets to serve requests.",
+    "rationales": [
+      "All instances remain exposed to the same AZ failure even when Auto Scaling replaces individual instances.",
+      "Distributing the web tier across AZs behind an ALB allows healthy surviving targets to serve requests.",
+      "A larger instance in one AZ still shares that AZ failure boundary.",
+      "CloudFront alone does not make a dynamic single-AZ origin available during an AZ outage."
+    ],
+    "lesson": "availability",
+    "task": "2.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d2-001",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain2.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d2-002",
+    "domain": 2,
+    "prompt": "For a conventional Amazon RDS DB instance deployment, which feature provides a synchronous standby in another AZ with automatic failover?",
+    "options": [
+      "Read Replicas",
+      "Multi-AZ deployment",
+      "Aurora Serverless",
+      "RDS Proxy"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A Multi-AZ DB instance deployment maintains a synchronous standby for automatic failover.",
+    "rationales": [
+      "Ordinary asynchronous DB instance read replicas support read scaling and can be promoted; they are not this synchronous standby configuration.",
+      "A Multi-AZ DB instance deployment maintains a synchronous standby for automatic failover.",
+      "Aurora Serverless describes compute scaling for Aurora and is not the requested conventional RDS DB instance feature.",
+      "RDS Proxy manages connections and does not create the database standby by itself."
+    ],
+    "lesson": "databases",
+    "task": "2.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d2-002",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain2.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d2-003",
+    "domain": 2,
+    "prompt": "A company needs to decouple their application components to handle variable processing loads. Which service should they use?",
+    "options": [
+      "Amazon SQS",
+      "Amazon RDS",
+      "Amazon EC2",
+      "Amazon S3"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "SQS buffers durable messages so producers and consumers can scale and operate independently.",
+    "rationales": [
+      "SQS buffers durable messages so producers and consumers can scale and operate independently.",
+      "RDS stores relational data but is not the managed queue for this decoupling requirement.",
+      "EC2 supplies compute; queueing would still need a separate service or implementation.",
+      "S3 stores objects but does not directly provide the requested work-queue semantics."
+    ],
+    "lesson": "messaging",
+    "task": "2.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d2-003",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain2.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d2-004",
+    "domain": 4,
+    "prompt": "Long-lived archival objects are accessed less than once per quarter. The application can wait for a standard restore, typically within 12 hours, and wants very low storage cost. Which class is the best fit among these options?",
+    "options": [
+      "S3 Standard",
+      "S3 Glacier Instant Retrieval",
+      "S3 Glacier Deep Archive",
+      "S3 One Zone-IA"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Glacier Deep Archive fits rarely accessed long-lived data; standard retrieval is typically within 12 hours, not a guaranteed deadline.",
+    "rationales": [
+      "Standard provides frequent immediate access at a higher storage cost than needed for this archive.",
+      "Glacier Instant Retrieval provides millisecond access that this workload does not require.",
+      "Glacier Deep Archive fits rarely accessed long-lived data; standard retrieval is typically within 12 hours, not a guaranteed deadline.",
+      "One Zone-IA provides immediate access in one AZ rather than the intended long-term archive economics and resilience."
+    ],
+    "lesson": "s3",
+    "task": "4.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d2-004",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain2.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d2-005",
+    "domain": 2,
+    "prompt": "An application uses Amazon DynamoDB and must be able to recover from accidental table deletion. Which feature should be enabled?",
+    "options": [
+      "DynamoDB Streams",
+      "Point-in-time recovery (PITR)",
+      "DynamoDB Accelerator (DAX)",
+      "Global tables"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "PITR supports restore to a new table within the configured recovery window of up to 35 days; deleted-table recovery has documented retention behavior.",
+    "rationales": [
+      "Streams records recent item changes but is not a replacement for a managed table recovery backup.",
+      "PITR supports restore to a new table within the configured recovery window of up to 35 days; deleted-table recovery has documented retention behavior.",
+      "DAX is a read cache, not a recoverable historical table backup.",
+      "Global tables replicate state and are not a substitute for recovery from accidental destructive changes."
+    ],
+    "lesson": "dynamodb",
+    "task": "2.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d2-005",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain2.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d3-001",
+    "domain": 3,
+    "prompt": "A company needs to serve static content to users worldwide with low latency. Which AWS service should they use?",
+    "options": [
+      "Amazon EC2",
+      "Amazon CloudFront",
+      "AWS Global Accelerator",
+      "Amazon Route 53"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "CloudFront caches eligible content at edge locations near users.",
+    "rationales": [
+      "EC2 can host an origin but does not provide a global managed content cache by itself.",
+      "CloudFront caches eligible content at edge locations near users.",
+      "Global Accelerator improves network routing to application endpoints but does not cache static objects.",
+      "Route 53 routes DNS answers and does not cache the application content itself."
+    ],
+    "lesson": "edge",
+    "task": "3.4",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d3-001",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain3.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d3-002",
+    "domain": 3,
+    "prompt": "A team uses ECS orchestration and wants to run containers without provisioning or patching underlying EC2 hosts. Which compute option fits?",
+    "options": [
+      "Amazon EC2",
+      "Amazon ECS on EC2",
+      "AWS Fargate",
+      "AWS Elastic Beanstalk"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Fargate runs containers on managed compute; ECS or EKS orchestration concepts still apply.",
+    "rationales": [
+      "EC2 instances require the customer to manage the selected host capacity and operating environment.",
+      "ECS on EC2 still leaves underlying instance fleet management responsibilities.",
+      "Fargate runs containers on managed compute; ECS or EKS orchestration concepts still apply.",
+      "Elastic Beanstalk manages application environments, but Fargate is the listed ECS serverless compute option."
+    ],
+    "lesson": "containers",
+    "task": "3.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d3-002",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain3.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d3-003",
+    "domain": 3,
+    "prompt": "An application repeatedly reads DynamoDB items and accepts eventually consistent results. Which feature can provide microsecond read latency on cache hits?",
+    "options": [
+      "DynamoDB Streams",
+      "DynamoDB global tables",
+      "DynamoDB Accelerator (DAX)",
+      "DynamoDB on-demand capacity"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "DAX provides in-memory acceleration for eligible DynamoDB reads; a hit can avoid the table read.",
+    "rationales": [
+      "Streams exposes item changes and is not an item-read cache.",
+      "Global tables provide multi-Region data access and replication rather than a microsecond in-memory cache.",
+      "DAX provides in-memory acceleration for eligible DynamoDB reads; a hit can avoid the table read.",
+      "On-demand capacity handles throughput provisioning but does not add the required in-memory cache."
+    ],
+    "lesson": "dynamodb",
+    "task": "3.3",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d3-003",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain3.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d3-004",
+    "domain": 3,
+    "prompt": "IoT sensor records must be retained for replay and processed by independent streaming consumers. Which service best fits?",
+    "options": [
+      "Amazon SQS",
+      "Amazon Kinesis Data Streams",
+      "Amazon SNS",
+      "Amazon MQ"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Kinesis Data Streams supports retained streaming records and independent consumers.",
+    "rationales": [
+      "SQS is a work queue with competing consumers, not the requested independently replayable retained stream.",
+      "Kinesis Data Streams supports retained streaming records and independent consumers.",
+      "SNS fans out notifications but does not itself provide the requested retained-stream replay model.",
+      "Amazon MQ serves broker-compatible messaging; no broker compatibility requirement justifies it here."
+    ],
+    "lesson": "analytics",
+    "task": "3.5",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d3-004",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain3.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d3-005",
+    "domain": 3,
+    "prompt": "Linux EC2 instances in multiple AZs need a managed shared NFS file system with regional resilience. Which option is the best fit?",
+    "options": [
+      "Amazon EBS",
+      "Amazon EFS",
+      "Amazon S3",
+      "AWS Storage Gateway"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A Regional EFS file system provides managed shared NFS access and multi-AZ storage.",
+    "rationales": [
+      "EBS is AZ-scoped block storage; supported Multi-Attach configurations do not turn it into regional shared NFS.",
+      "A Regional EFS file system provides managed shared NFS access and multi-AZ storage.",
+      "S3 is object storage and does not directly expose the required NFS file-system interface.",
+      "Storage Gateway targets hybrid access patterns rather than the simplest regional EC2 shared NFS design."
+    ],
+    "lesson": "storage",
+    "task": "3.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d3-005",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain3.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d4-001",
+    "domain": 4,
+    "prompt": "A company wants to reduce EC2 costs for workloads that can tolerate interruptions. Which purchasing option should they use?",
+    "options": [
+      "On-Demand Instances",
+      "Reserved Instances",
+      "Spot Instances",
+      "Dedicated Hosts"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Spot offers discounted spare capacity for workloads designed to tolerate interruption and changing availability.",
+    "rationales": [
+      "On-Demand avoids commitments but does not offer the spare-capacity discount sought here.",
+      "Reserved Instances require a commitment and are not the primary interruption-tolerant spare-capacity option.",
+      "Spot offers discounted spare capacity for workloads designed to tolerate interruption and changing availability.",
+      "Dedicated Hosts target dedicated tenancy and licensing requirements rather than low-cost interruptible capacity."
+    ],
+    "lesson": "cost",
+    "task": "4.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d4-001",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain4.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d4-002",
+    "domain": 4,
+    "prompt": "Which service presents advisory checks across categories including cost optimization, security, performance, fault tolerance, and service quotas?",
+    "options": [
+      "AWS Budgets",
+      "AWS Trusted Advisor",
+      "AWS Cost Explorer",
+      "AWS Pricing Calculator"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Trusted Advisor organizes AWS environment recommendations across multiple best-practice categories; available checks depend on support access.",
+    "rationales": [
+      "Budgets tracks costs and usage against thresholds rather than providing this cross-category advisory-check service.",
+      "Trusted Advisor organizes AWS environment recommendations across multiple best-practice categories; available checks depend on support access.",
+      "Cost Explorer analyzes cost and usage and offers cost recommendations, but is not this cross-category best-practice check service.",
+      "Pricing Calculator estimates a proposed configuration rather than inspecting the running environment across these categories."
+    ],
+    "lesson": "cost",
+    "task": "4.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d4-002",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain4.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d4-003",
+    "domain": 4,
+    "prompt": "A short-term development environment is used only during business hours, cannot tolerate Spot interruptions, and has no existing compute commitment. Which listed approach most directly avoids paying for idle compute?",
+    "options": [
+      "Use Reserved Instances",
+      "Use On-Demand Instances and stop them after hours",
+      "Use Spot Instances",
+      "Use Dedicated Hosts"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Stopping On-Demand instances outside working hours avoids running-instance compute charges; storage and other retained resources can still cost money.",
+    "rationales": [
+      "A new commitment may remain payable during unused hours and after a short project ends.",
+      "Stopping On-Demand instances outside working hours avoids running-instance compute charges; storage and other retained resources can still cost money.",
+      "Spot interruptions conflict with the explicit workload constraint.",
+      "Dedicated Hosts introduce unnecessary dedicated tenancy for the stated requirements."
+    ],
+    "lesson": "cost",
+    "task": "4.2",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d4-003",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain4.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d4-004",
+    "domain": 4,
+    "prompt": "Which S3 feature transitions eligible objects to specified storage classes when configured object-age criteria are met?",
+    "options": [
+      "S3 Versioning",
+      "S3 Lifecycle policies",
+      "S3 Replication",
+      "S3 Object Lock"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Lifecycle rules transition or expire eligible objects using configured criteria such as age.",
+    "rationales": [
+      "Versioning preserves object history and does not by itself schedule storage-class transitions.",
+      "Lifecycle rules transition or expire eligible objects using configured criteria such as age.",
+      "Replication copies objects into other buckets rather than performing age-based transitions in place.",
+      "Object Lock enforces version retention and does not perform the requested transitions."
+    ],
+    "lesson": "s3",
+    "task": "4.1",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d4-004",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain4.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  },
+  {
+    "id": "saa-cloud-d4-005",
+    "domain": 3,
+    "prompt": "A high-volume application uses predictable key-value access patterns and needs low-latency performance without maintaining relational joins. Which listed requirement most strongly favors DynamoDB?",
+    "options": [
+      "Complex SQL queries with joins",
+      "Consistent single-digit millisecond latency at any scale",
+      "ACID transactions across multiple tables",
+      "Schema enforcement and referential integrity"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "DynamoDB is designed for single-digit millisecond key-value performance with suitable keys, capacity, and access patterns.",
+    "rationales": [
+      "Complex SQL joins favor a relational query engine rather than DynamoDB key-based access.",
+      "DynamoDB is designed for single-digit millisecond key-value performance with suitable keys, capacity, and access patterns.",
+      "DynamoDB supports transactions, so the existence of multi-item or multi-table ACID needs alone is not the distinguishing reason here.",
+      "Relational referential integrity and schema constraints favor a relational database design."
+    ],
+    "lesson": "dynamodb",
+    "task": "3.3",
+    "kind": "single",
+    "source": "saa-cloudcertprep",
+    "sourceId": "saa-d4-005",
+    "sourceUrl": "https://github.com/nastaso/cloudcertprep/blob/9367b00d9f5b39676f4ec3413304d91a7dccbbfb/src/data/saa-c03/domain4.json",
+    "difficulty": "foundation",
+    "shuffleOptions": true
+  }
+]

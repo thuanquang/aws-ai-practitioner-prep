@@ -1,0 +1,3557 @@
+[
+  {
+    "id": "saa-original-1-001",
+    "domain": 1,
+    "prompt": "A fleet of EC2 instances reads one S3 prefix. Instances are replaced daily, and security prohibits distributing long-lived access keys. Which access design meets these requirements?",
+    "options": [
+      "Attach an instance profile role granting GetObject only on the required prefix.",
+      "Place IAM user keys in Secrets Manager and retrieve them at startup.",
+      "Allow the fleet's subnet CIDR in the bucket policy without an IAM role.",
+      "Attach the same S3 role as an IAM permissions boundary only."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An instance profile supplies temporary role credentials with permissions scoped to the required prefix.",
+    "rationales": [
+      "An instance profile supplies temporary role credentials with permissions scoped to the required prefix.",
+      "Storage protection does not eliminate the long-lived credentials prohibited by the requirement.",
+      "A subnet address restriction does not by itself provide the intended authenticated workload identity.",
+      "A permissions boundary caps grants; it does not supply credentials or grant S3 access."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-002",
+    "domain": 1,
+    "prompt": "A monitoring vendor serves many customers from one AWS account. It must assume a read-only role in your account without being tricked into accessing your account for another customer. Which trust-policy condition addresses this risk?",
+    "options": [
+      "Trust the vendor account with no customer-specific condition.",
+      "Require an aws:SourceIp condition using the vendor's shared egress address.",
+      "Add your account ID to the role's S3 permissions policy only.",
+      "Require sts:ExternalId with a customer-specific identifier supplied by the vendor."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A vendor-assigned customer-specific external ID binds role assumption to the intended customer context.",
+    "rationales": [
+      "The vendor account alone does not distinguish which customer caused the vendor's request.",
+      "A shared source IP does not distinguish the vendor's customers in a confused-deputy scenario.",
+      "Permissions after assumption do not bind the trust decision to the correct vendor customer.",
+      "A vendor-assigned customer-specific external ID binds role assumption to the intended customer context."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-003",
+    "domain": 1,
+    "prompt": "A company wants member-account administrators to remain unable to disable CloudTrail. Administrators otherwise need broad account permissions. Which centralized control is appropriate?",
+    "options": [
+      "Attach a deny policy only to the current administrator IAM role.",
+      "Configure an AWS Config rule detecting stopped trails.",
+      "Apply an SCP explicitly denying the relevant CloudTrail actions to the member-account OU.",
+      "Create an EventBridge alert for StopLogging API calls."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "An applicable SCP deny limits member-account principals even when identity policies allow the action.",
+    "rationales": [
+      "Other administrative principals or newly created roles can remain outside that role-specific restriction.",
+      "A detective rule can report noncompliance but does not prevent the stop action.",
+      "An applicable SCP deny limits member-account principals even when identity policies allow the action.",
+      "An alert detects activity after the call and is not the required preventive guardrail."
+    ],
+    "lesson": "organizations",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-004",
+    "domain": 1,
+    "prompt": "A developer's identity policy allows deleting an S3 object, but its bucket policy explicitly denies deletion for that developer. No other special policy conditions apply. What happens?",
+    "options": [
+      "Deletion succeeds because the identity policy explicitly allows the action.",
+      "Deletion is denied because the bucket policy contains an applicable explicit deny.",
+      "Deletion succeeds if the developer also has AdministratorAccess.",
+      "Deletion succeeds after the same allow is added to the bucket policy."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Explicit denies override identity-policy allows when both apply to the request.",
+    "rationales": [
+      "An identity allow cannot override an applicable bucket-policy explicit deny.",
+      "Explicit denies override identity-policy allows when both apply to the request.",
+      "AdministratorAccess is still an allow and does not override explicit denies.",
+      "Another allow does not cancel an applicable explicit deny."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-005",
+    "domain": 1,
+    "prompt": "A platform team delegates IAM role creation to developers. Each role's identity-based permissions must remain inside an approved maximum, while developers attach task-specific policies. Which design is appropriate?",
+    "options": [
+      "Require an approved permissions boundary on each delegated role and constrain role-management permissions.",
+      "Attach an approved managed policy but allow developers to attach arbitrary additional policies.",
+      "Use a role trust policy listing approved AWS API actions.",
+      "Use resource tags without policy conditions enforcing their meaning."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A boundary caps identity-based grants; delegation controls must prevent its removal or replacement.",
+    "rationales": [
+      "A boundary caps identity-based grants; delegation controls must prevent its removal or replacement.",
+      "Additional grants can exceed the approved policy because a policy alone is not a permission ceiling.",
+      "A trust policy governs who can assume a role, not its maximum identity-based service permissions.",
+      "Tags alone do not cap a role's effective identity-based grants."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-006",
+    "domain": 1,
+    "prompt": "Employees already authenticate through a corporate identity provider and need access to multiple AWS accounts. The company wants centrally managed workforce access without separate IAM users in each account. What should it use?",
+    "options": [
+      "Create an IAM user for each employee in every account and synchronize passwords nightly.",
+      "Use Cognito user pools as the complete multi-account workforce permission-set system.",
+      "Use AWS Organizations consolidated billing without configuring identity federation.",
+      "Integrate IAM Identity Center with the corporate identity provider and assign permission sets."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Centralized federated workforce assignments avoid separate IAM users across the accounts.",
+    "rationales": [
+      "This creates the per-account IAM users and credential lifecycle the company wants to avoid.",
+      "Cognito targets application identities rather than IAM Identity Center's workforce account assignments.",
+      "Organization membership and billing do not establish employee authentication or account access.",
+      "Centralized federated workforce assignments avoid separate IAM users across the accounts."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-007",
+    "domain": 1,
+    "prompt": "An application load balancer accepts HTTPS from customers. EC2 application servers should accept requests only from that load balancer, including when load balancer IP addresses change. Which rule is best?",
+    "options": [
+      "Allow the application port from the ALB's public DNS name in a security-group rule.",
+      "Allow the application port from every address in the VPC CIDR.",
+      "Allow the application port from the load balancer's security group.",
+      "Allow the application port from the ALB subnets' CIDRs."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The referenced security group identifies load balancer interfaces without hardcoding changing addresses.",
+    "rationales": [
+      "Security-group source rules cannot use an ALB DNS hostname as a source identity.",
+      "That also trusts other VPC resources and is broader than the ALB-only requirement.",
+      "The referenced security group identifies load balancer interfaces without hardcoding changing addresses.",
+      "Subnet CIDRs can include unrelated resources and do not identify only the load balancer."
+    ],
+    "lesson": "vpc",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-008",
+    "domain": 1,
+    "prompt": "A subnet network ACL allows inbound HTTPS, but clients time out because return packets use ephemeral destination ports. Security groups already permit the connection. What fixes the stateless filtering issue?",
+    "options": [
+      "Permit outbound port 443 only in the network ACL.",
+      "Permit the required outbound ephemeral destination ports in the network ACL.",
+      "Add an outbound security-group rule and leave the denying network ACL unchanged.",
+      "Attach a second network ACL with permissive outbound rules to the same subnet."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Network ACLs are stateless, so response traffic must match an outbound allow rule.",
+    "rationales": [
+      "The response destination is the client's ephemeral port, not the server's listening port.",
+      "Network ACLs are stateless, so response traffic must match an outbound allow rule.",
+      "A security-group allow cannot override a network ACL that blocks the return packets.",
+      "A subnet has one associated network ACL; two ACLs cannot be combined this way."
+    ],
+    "lesson": "vpc",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-009",
+    "domain": 1,
+    "prompt": "Private EC2 instances access S3 in the same Region. The architecture must avoid internet gateways, NAT processing, and public IP addresses for this traffic. Which solution fits?",
+    "options": [
+      "Create an S3 gateway endpoint and associate the private-subnet route tables.",
+      "Add a NAT gateway and restrict egress to S3 public prefixes.",
+      "Create a DynamoDB gateway endpoint in the route tables.",
+      "Allow S3 access in an endpoint policy without creating or routing to an endpoint."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The endpoint supplies a same-Region S3 path without NAT or public IP addresses.",
+    "rationales": [
+      "The endpoint supplies a same-Region S3 path without NAT or public IP addresses.",
+      "The traffic still uses NAT processing, contrary to the explicit requirement.",
+      "A DynamoDB endpoint does not provide access to S3.",
+      "A policy alone does not establish the required private network path."
+    ],
+    "lesson": "connectivity",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-010",
+    "domain": 1,
+    "prompt": "A SaaS provider exposes an application to many customer VPCs. Customers must access only the service, without broad VPC routing or CIDR coordination. Which design is most appropriate?",
+    "options": [
+      "Create VPC peering connections with routes to the provider's entire VPC.",
+      "Attach all customer VPCs to one transit gateway without address planning.",
+      "Create an S3 gateway endpoint for the custom SaaS application.",
+      "Expose an NLB-backed endpoint service and let customers create PrivateLink interface endpoints."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "PrivateLink grants service-specific access without broad network peering or customer CIDR coordination.",
+    "rationales": [
+      "Peering needs compatible CIDRs and provides broader routed connectivity than requested.",
+      "Routed networks still need address planning and expose more than a single endpoint service.",
+      "S3 gateway endpoints do not expose arbitrary private SaaS services.",
+      "PrivateLink grants service-specific access without broad network peering or customer CIDR coordination."
+    ],
+    "lesson": "connectivity",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-011",
+    "domain": 1,
+    "prompt": "An application has IAM permission to decrypt with a customer managed KMS key, but the key policy neither authorizes it nor enables the relevant IAM permissions. What must the architect review?",
+    "options": [
+      "Add kms:Decrypt to the application's IAM policy a second time.",
+      "Add s3:GetObject to the bucket policy and leave KMS authorization unchanged.",
+      "Authorize the application's principal through the key policy or an appropriate KMS grant.",
+      "Enable automatic rotation on the KMS key."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "KMS use requires valid key-side authorization; an identity allow alone may be insufficient.",
+    "rationales": [
+      "Repeating an identity allow does not repair missing key-policy authorization.",
+      "S3 object authorization does not independently authorize the underlying KMS decrypt operation.",
+      "KMS use requires valid key-side authorization; an identity allow alone may be insufficient.",
+      "Rotation changes key material; it does not grant the principal permission to use the key."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-012",
+    "domain": 1,
+    "prompt": "A service connects to an RDS database using a password. Security requires automated rotation with coordinated updates to the database and retrievable current credentials. Which managed service fits best?",
+    "options": [
+      "Store the password in a Parameter Store SecureString and assume KMS key rotation changes it.",
+      "Use Secrets Manager with supported automatic rotation and application retrieval.",
+      "Store an encrypted password in S3 and rely on S3 lifecycle transitions for rotation.",
+      "Use ACM certificate renewal to rotate the database login password."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The rotation process updates the target credentials and stored secret with the configured integration.",
+    "rationales": [
+      "KMS rotation does not change the database password; coordinated credential rotation still needs implementation.",
+      "The rotation process updates the target credentials and stored secret with the configured integration.",
+      "Storage-class transitions do not update database credentials.",
+      "Certificate lifecycle management does not rotate password authentication credentials."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-013",
+    "domain": 1,
+    "prompt": "A financial archive must prevent deletion or shortening of object retention for seven years, including by the root user. Which S3 control satisfies the requirement?",
+    "options": [
+      "Use Object Lock compliance mode with seven-year retention on the object versions.",
+      "Use governance mode and give administrators bypass-governance permission.",
+      "Enable versioning and allow administrators to delete object versions.",
+      "Add a seven-year lifecycle expiration rule without Object Lock."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Compliance mode prevents deletion or shortening of retention during the protected period, including by root.",
+    "rationales": [
+      "Compliance mode prevents deletion or shortening of retention during the protected period, including by root.",
+      "Authorized bypass users could delete the versions during the required retention period.",
+      "Versioning preserves history but does not prevent authorized permanent version deletion.",
+      "Expiration scheduling does not prohibit earlier deletion."
+    ],
+    "lesson": "s3",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-014",
+    "domain": 1,
+    "prompt": "An internal bucket must never become public through a mistaken ACL or bucket policy. Existing application role access must continue. Which preventive control should be applied?",
+    "options": [
+      "Enable versioning and MFA Delete only.",
+      "Enable default SSE-KMS encryption and permit broad decrypt access.",
+      "Use bucket-owner-enforced Object Ownership but allow arbitrary public bucket policies.",
+      "Enable all S3 Block Public Access settings at appropriate account and bucket scope."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Block Public Access blocks or restricts public configurations while preserving authorized private access.",
+    "rationales": [
+      "Deletion protection does not prevent new public grants.",
+      "Encryption at rest does not substitute for preventing public authorization.",
+      "Disabling ACLs alone does not block public access granted by a bucket policy.",
+      "Block Public Access blocks or restricts public configurations while preserving authorized private access."
+    ],
+    "lesson": "s3",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-015",
+    "domain": 1,
+    "prompt": "A website serves private S3 objects through CloudFront. Users must not bypass CloudFront by requesting objects directly from S3. Which combination is appropriate? Choose TWO.",
+    "options": [
+      "Use a public bucket policy and require signed viewer URLs only at CloudFront.",
+      "Configure CloudFront origin access control for a regular S3 bucket origin.",
+      "Restrict the bucket policy to access from the intended CloudFront distribution.",
+      "Configure OAC against an S3 website endpoint.",
+      "Allow all requests carrying a user-supplied Referer header as the only protection."
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "OAC authenticates CloudFront requests to a supported S3 origin. An appropriately restricted policy admits the distribution without permitting arbitrary direct reads.",
+    "rationales": [
+      "Viewer signing does not stop direct requests to an independently public bucket.",
+      "OAC authenticates CloudFront requests to a supported S3 origin.",
+      "An appropriately restricted policy admits the distribution without permitting arbitrary direct reads.",
+      "Website endpoints do not support OAC-authenticated S3 origin access.",
+      "A client can supply that header, so it is weaker than authenticated origin access."
+    ],
+    "lesson": "edge",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-016",
+    "domain": 1,
+    "prompt": "A training site requires delivery through CloudFront and blocks direct S3 access. A customer needs 15-minute access to one purchased video. Which viewer authorization mechanism is the best fit?",
+    "options": [
+      "Use an S3 presigned URL even though the client must receive content through CloudFront.",
+      "Issue a CloudFront signed URL limited to the object and expiration time.",
+      "Use origin access control alone without any viewer authorization.",
+      "Set the CloudFront cache TTL to the purchase duration without signing requests."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The signed URL delegates time-limited access to the selected private distribution content.",
+    "rationales": [
+      "An S3 presigned URL addresses the S3 endpoint rather than authorizing a CloudFront viewer request.",
+      "The signed URL delegates time-limited access to the selected private distribution content.",
+      "OAC protects origin access; it does not distinguish purchasing viewers from other distribution users.",
+      "Cache expiration controls freshness, not each viewer's entitlement."
+    ],
+    "lesson": "edge",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-017",
+    "domain": 1,
+    "prompt": "An internet-facing application receives SQL injection and cross-site scripting attempts over HTTPS. The team needs request-level filtering in front of its ALB. Which control should it use?",
+    "options": [
+      "Associate a WAF web ACL with appropriate managed rules to the ALB.",
+      "Use security-group rules to allow only TCP 443.",
+      "Enable Shield Standard as the only application exploit filter.",
+      "Enable GuardDuty and assume it blocks each malicious request inline."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "WAF inspects HTTP requests for application-layer patterns such as SQL injection and XSS.",
+    "rationales": [
+      "WAF inspects HTTP requests for application-layer patterns such as SQL injection and XSS.",
+      "Port filtering admits encrypted web traffic but does not inspect application payload patterns.",
+      "DDoS protection is not a replacement for HTTP exploit inspection rules.",
+      "GuardDuty detects threats; it is not an inline ALB request-filtering firewall."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-018",
+    "domain": 1,
+    "prompt": "An API receives excessive requests from individual public IP addresses. The application should reject abusive rates at the edge with minimal custom code. Which option fits?",
+    "options": [
+      "Use an NACL rule that counts HTTP requests per IP.",
+      "Use an ALB target-group health check to reject high-rate clients.",
+      "Increase the origin Auto Scaling maximum without a request-control rule.",
+      "Configure an IP-aggregated WAF rate-based rule on the supported endpoint."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "WAF can rate-limit request groups at the application edge using configured aggregation criteria.",
+    "rationales": [
+      "NACLs do not count HTTP requests to enforce application request rates.",
+      "Health checks evaluate backend targets rather than per-client request volume.",
+      "Extra capacity may absorb traffic but does not reject abusive rates as required.",
+      "WAF can rate-limit request groups at the application edge using configured aggregation criteria."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-019",
+    "domain": 1,
+    "prompt": "A mobile app needs social sign-in and temporary AWS credentials so authenticated users can upload to permitted S3 prefixes. Which TWO capabilities meet the authentication and credential requirements?",
+    "options": [
+      "Treat a user-pool JWT itself as an AWS access key for S3 API signing.",
+      "Assign all users the same unrestricted role and enforce prefixes only in the mobile UI.",
+      "Authenticate through a Cognito user pool or supported social identity provider.",
+      "Exchange the authenticated identity through a Cognito identity pool using scoped IAM roles.",
+      "Store a dedicated IAM user's access key on each mobile device."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "Authentication establishes the user's identity through the managed directory or federation. Identity pools can provide temporary AWS credentials with appropriately constrained role permissions.",
+    "rationales": [
+      "A JWT is not a SigV4 access-key credential; a supported exchange is needed.",
+      "Client-side filtering is not an authorization boundary against modified clients.",
+      "Authentication establishes the user's identity through the managed directory or federation.",
+      "Identity pools can provide temporary AWS credentials with appropriately constrained role permissions.",
+      "This introduces long-lived client credentials instead of the required temporary credential design."
+    ],
+    "lesson": "iam",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-020",
+    "domain": 1,
+    "prompt": "An investigator must identify which IAM principal called DeleteBucket yesterday. The team needs an API activity record rather than resource utilization metrics. Which source should it inspect?",
+    "options": [
+      "Use CloudWatch S3 request count metrics alone.",
+      "Look up relevant CloudTrail management events in the account and Region.",
+      "Use AWS Config resource history as the sole caller-identity record.",
+      "Use VPC Flow Logs as the sole API action record."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A supported management API event records who requested the action and related request details.",
+    "rationales": [
+      "Aggregate request metrics do not identify the principal behind a specific bucket deletion.",
+      "A supported management API event records who requested the action and related request details.",
+      "Configuration history describes resource state; CloudTrail is the direct API caller audit source.",
+      "Network-flow metadata does not expose the AWS API action and caller identity."
+    ],
+    "lesson": "observability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-021",
+    "domain": 1,
+    "prompt": "Auditors need a history of security-group configuration changes and a rule that reports whether SSH is open to the world. Which service best matches both requirements?",
+    "options": [
+      "Use AWS Config recording and a rule evaluating unrestricted SSH.",
+      "Use CloudTrail event history without any configuration evaluation.",
+      "Use a CloudWatch CPU alarm for the instances.",
+      "Use VPC Reachability Analyzer as a continuous configuration-history recorder."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Config provides configuration history and ongoing compliance evaluation for supported resources.",
+    "rationales": [
+      "Config provides configuration history and ongoing compliance evaluation for supported resources.",
+      "API audit events are useful but do not alone supply the requested configuration-compliance rule.",
+      "CPU utilization does not determine whether a security-group rule permits global SSH.",
+      "Reachability analysis checks paths; it does not replace Config's historical recording and rules."
+    ],
+    "lesson": "observability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-022",
+    "domain": 1,
+    "prompt": "A company stores millions of documents in S3 and needs managed discovery of sensitive personal data. Which service is designed for this task?",
+    "options": [
+      "Use GuardDuty S3 Protection alone.",
+      "Use Amazon Inspector to scan only EC2 vulnerabilities.",
+      "Use S3 server access logs as the sensitive-data classification source.",
+      "Use Amazon Macie sensitive-data discovery for the S3 data."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Macie classifies supported S3 content to find sensitive information.",
+    "rationales": [
+      "S3 threat detection analyzes suspicious access behavior rather than classifying all object contents for personal data.",
+      "Host vulnerability findings do not identify personal information inside S3 objects.",
+      "Access logs describe requests and do not classify object contents.",
+      "Macie classifies supported S3 content to find sensitive information."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-023",
+    "domain": 1,
+    "prompt": "Security analysts want managed threat detection for suspicious account activity and potentially malicious network behavior using supported AWS data sources. Which service is the best fit?",
+    "options": [
+      "Use AWS Config rules as the complete behavioral threat detector.",
+      "Use Macie as the only account threat-detection service.",
+      "Enable Amazon GuardDuty and appropriate protection plans.",
+      "Use WAF only on the public web application."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "GuardDuty analyzes supported activity sources and identifies potentially malicious behavior.",
+    "rationales": [
+      "Configuration compliance does not replace managed detection of suspicious account and network activity.",
+      "Macie focuses on S3 data security and sensitive-data discovery, not broad account behavior.",
+      "GuardDuty analyzes supported activity sources and identifies potentially malicious behavior.",
+      "WAF filters supported web requests but does not analyze broad account activity sources."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-024",
+    "domain": 1,
+    "prompt": "Administrators must manage private EC2 instances without public IPs, inbound SSH ports, or maintaining a bastion. Instances can reach Systems Manager endpoints and have the required agent and role. What should they use?",
+    "options": [
+      "Use EC2 Instance Connect Endpoint and open inbound SSH to the endpoint's group.",
+      "Use Systems Manager Session Manager with the required IAM, agent, and endpoint access.",
+      "Use a private bastion reachable through Client VPN.",
+      "Use a Network Load Balancer to distribute SSH sessions."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Session Manager enables managed sessions without opening inbound SSH ports.",
+    "rationales": [
+      "This can avoid public IPs, but still requires the inbound SSH path prohibited here.",
+      "Session Manager enables managed sessions without opening inbound SSH ports.",
+      "This reintroduces a bastion that must be operated and maintained.",
+      "Load balancing SSH does not remove inbound SSH access or provide Session Manager's management model."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-025",
+    "domain": 1,
+    "prompt": "IPv4 instances in private subnets must download public software updates but must not accept unsolicited inbound internet connections. Which design is appropriate?",
+    "options": [
+      "Route private-subnet outbound IPv4 traffic through a public NAT gateway with an internet path.",
+      "Add only a route to an internet gateway while keeping all instance addresses private.",
+      "Use an egress-only internet gateway for the IPv4 repositories.",
+      "Use an S3 gateway endpoint as the route for all public package repositories."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "NAT supports outbound-initiated internet access without exposing private instance addresses to unsolicited connections.",
+    "rationales": [
+      "NAT supports outbound-initiated internet access without exposing private instance addresses to unsolicited connections.",
+      "An internet gateway alone does not provide public IPv4 translation for private-only instances.",
+      "Egress-only internet gateways serve IPv6, not the required IPv4 egress.",
+      "An S3 endpoint does not provide general outbound internet access."
+    ],
+    "lesson": "vpc",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-026",
+    "domain": 1,
+    "prompt": "A database should accept PostgreSQL connections only from application instances. Both tiers share the same VPC, and application instances scale frequently. Which database security-group source is best?",
+    "options": [
+      "Allow TCP 5432 from every address in the application VPC.",
+      "Allow TCP 5432 from the public ALB security group only.",
+      "Allow TCP 5432 from a fixed list of today's application private IPs.",
+      "Allow TCP 5432 from the application tier security group."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The referenced group follows application membership as instances scale.",
+    "rationales": [
+      "The entire VPC is broader than the authorized application tier.",
+      "The database connection originates from the application tier, not the load balancer.",
+      "Autoscaling changes instance addresses, making a manually maintained fixed list unreliable.",
+      "The referenced group follows application membership as instances scale."
+    ],
+    "lesson": "vpc",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-027",
+    "domain": 1,
+    "prompt": "An emergency control must deny a known malicious IPv4 CIDR at the subnet boundary while allowing other approved HTTPS traffic. Which mechanism supports an explicit network deny?",
+    "options": [
+      "Add a security-group rule marked Deny for the CIDR.",
+      "Add the deny after an earlier network ACL allow-all rule.",
+      "Add a lower-numbered network ACL deny rule for the malicious CIDR ahead of broader permits.",
+      "Remove only one matching security-group allow while another broader allow remains."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Network ACLs support explicit denies evaluated in ascending rule-number order.",
+    "rationales": [
+      "Security groups support allow rules only and cannot implement an explicit deny.",
+      "Network ACL evaluation stops at the first matching rule, so the earlier allow wins.",
+      "Network ACLs support explicit denies evaluated in ascending rule-number order.",
+      "Security-group allows are combined; another broader allow can still admit the traffic."
+    ],
+    "lesson": "vpc",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-028",
+    "domain": 1,
+    "prompt": "A partner must retrieve one private S3 object for the next 15 minutes without receiving AWS credentials. Which solution has the least administrative overhead?",
+    "options": [
+      "Create a time-limited IAM role but provide no authentication or credential-exchange method.",
+      "Generate a presigned GET URL with a 15-minute expiration and an appropriately scoped signer.",
+      "Use an Object Lock retention period of 15 minutes.",
+      "Add an unconditional bucket-policy allow for the partner's IP address."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A presigned URL delegates the signer's permitted object access without handing the recipient AWS credentials.",
+    "rationales": [
+      "A role alone does not give an unauthenticated partner a usable object download link.",
+      "A presigned URL delegates the signer's permitted object access without handing the recipient AWS credentials.",
+      "Retention controls deletion and does not authorize temporary retrieval.",
+      "The policy lacks the requested temporary URL delegation and expiration control."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-029",
+    "domain": 1,
+    "prompt": "Two AWS accounts need a role in one account to decrypt data with a customer managed KMS key in the other. Which TWO authorizations are normally required?",
+    "options": [
+      "Grant only s3:GetObject to the external role.",
+      "Grant kms:DescribeKey and assume it includes kms:Decrypt.",
+      "Authorize the external account or role in the customer managed key policy.",
+      "Grant the required KMS actions to the external role in its own account.",
+      "Grant permission to an alias ARN alone and assume it authorizes decrypt operations on the key."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "The key-owning account must permit the cross-account use. Cross-account key use also needs caller-side identity permission.",
+    "rationales": [
+      "S3 authorization alone does not supply KMS decrypt permission.",
+      "Inspecting key metadata does not authorize decryption.",
+      "The key-owning account must permit the cross-account use.",
+      "Cross-account key use also needs caller-side identity permission.",
+      "An alias is a pointer to a key; permissions to manage the alias do not independently authorize decrypt operations on that key."
+    ],
+    "lesson": "encryption",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-030",
+    "domain": 1,
+    "prompt": "A workload requires TLS for all S3 object requests, including requests made by otherwise authorized users. Which bucket policy approach enforces this condition?",
+    "options": [
+      "Add an Allow statement conditioned on secure transport but preserve unconditional allows elsewhere.",
+      "Require SSE-S3 object encryption in the bucket policy only.",
+      "Enable a VPC endpoint but retain unrestricted public access paths.",
+      "Explicitly deny the relevant requests when aws:SecureTransport is false."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A deny on insecure transport overrides otherwise applicable allows for those requests.",
+    "rationales": [
+      "A secure-only allow does not negate another allow authorizing an insecure request.",
+      "Encryption at rest does not enforce TLS for data in transit.",
+      "An endpoint path alone does not prevent clients from using another allowed path without TLS.",
+      "A deny on insecure transport overrides otherwise applicable allows for those requests."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-031",
+    "domain": 1,
+    "prompt": "A company needs control over key policies, the ability to disable a key, and auditability of key use for S3 encryption. Which choice best meets these governance requirements?",
+    "options": [
+      "Use SSE-S3 and request permission to edit the S3-managed key policy.",
+      "Use an AWS managed KMS key and edit its policy for application-specific administration.",
+      "Use SSE-KMS with a customer managed key and appropriate key policy.",
+      "Use SSE-C while expecting KMS to own and audit all key operations."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Customer managed KMS keys offer the required control over policy, disabling, and audit-visible key use.",
+    "rationales": [
+      "S3-managed encryption keys do not expose customer-editable KMS key policies.",
+      "Customers cannot edit the policy of an AWS managed KMS key.",
+      "Customer managed KMS keys offer the required control over policy, disabling, and audit-visible key use.",
+      "SSE-C uses customer-provided key material rather than the requested KMS-managed governance."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-032",
+    "domain": 1,
+    "prompt": "A new member account has an SCP that permits S3 operations, but a user with no identity or resource grants still cannot list a bucket. Why?",
+    "options": [
+      "The user receives every action listed in the SCP after signing in again.",
+      "SCPs define allowed boundaries but do not grant the user's permissions.",
+      "The SCP must be copied into a tag policy to become effective.",
+      "Moving the user to an IAM group automatically copies the SCP's actions."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "An applicable identity or resource grant is still required within organizational restrictions.",
+    "rationales": [
+      "A new session does not turn an SCP into a permissions grant.",
+      "An applicable identity or resource grant is still required within organizational restrictions.",
+      "Tag policies do not supply the missing S3 authorization.",
+      "IAM group membership grants only attached identity-policy permissions, not SCP permissions."
+    ],
+    "lesson": "organizations",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-033",
+    "domain": 1,
+    "prompt": "A partner role cannot assume your cross-account role. The partner has sts:AssumeRole permission, but your trust policy names a different partner principal. What is the best correction?",
+    "options": [
+      "Correct the target role trust policy to authorize the intended partner with appropriate conditions.",
+      "Add broader S3 permissions to the target role without changing trust.",
+      "Increase the target role's maximum session duration.",
+      "Attach a permissions boundary granting sts:AssumeRole to the target role."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "AssumeRole requires the target trust relationship to permit the actual caller.",
+    "rationales": [
+      "AssumeRole requires the target trust relationship to permit the actual caller.",
+      "Service permissions apply after role assumption and do not repair its trust decision.",
+      "Session length does not authorize a principal omitted from the trust policy.",
+      "A boundary does not grant permissions or change who may assume the target."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-034",
+    "domain": 1,
+    "prompt": "Different ECS applications run on shared EC2 hosts. Each application must access only its own DynamoDB table using temporary credentials. Which IAM configuration best isolates application permissions?",
+    "options": [
+      "Put the application table permissions only on the ECS task execution role.",
+      "Put the union of every task's permissions on the container-instance role.",
+      "Use an ECS service-linked role as every container's application identity.",
+      "Assign each application an ECS task role scoped to its required table."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Task roles provide task-specific application credentials rather than shared host permissions.",
+    "rationales": [
+      "The execution role is used for ECS agent operations such as image pulls and log delivery, not ordinary application SDK access.",
+      "A shared broad host role does not provide the requested per-application isolation.",
+      "Service-linked roles allow ECS service operations, not per-application table access.",
+      "Task roles provide task-specific application credentials rather than shared host permissions."
+    ],
+    "lesson": "iam",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-035",
+    "domain": 1,
+    "prompt": "A company needs enhanced DDoS protection, specialist response-team access, and eligible DDoS cost protection. Which plan should the architect choose and account for?",
+    "options": [
+      "Rely on Shield Standard for all enhanced response and cost-protection benefits.",
+      "Add WAF managed rules and assume they include the Shield Advanced support entitlement.",
+      "Subscribe to Shield Advanced and use an eligible support plan for Shield Response Team access.",
+      "Enable GuardDuty and treat threat findings as automatic DDoS cost reimbursement."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Shield Advanced supplies enhanced DDoS capabilities; specialized response access has support-plan requirements.",
+    "rationales": [
+      "Standard protection does not include the complete Advanced subscription benefits.",
+      "Web ACL rules do not substitute for the required Shield Advanced subscription and support eligibility.",
+      "Shield Advanced supplies enhanced DDoS capabilities; specialized response access has support-plan requirements.",
+      "Threat detection findings do not provide Shield Advanced's conditional cost protection."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-036",
+    "domain": 1,
+    "prompt": "An archive is under an investigation with no known end date. Object versions must remain protected until authorized personnel explicitly remove the hold. Which S3 control fits?",
+    "options": [
+      "Use only a one-year retention period because the investigation will probably end sooner.",
+      "Apply an Object Lock legal hold to the relevant object versions.",
+      "Enable versioning while allowing permanent deletion of all versions.",
+      "Use a lifecycle rule to move the objects into an archive class."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A legal hold has no preset expiration and remains until an authorized user removes it.",
+    "rationales": [
+      "A guessed retention date does not satisfy an unknown-duration hold.",
+      "A legal hold has no preset expiration and remains until an authorized user removes it.",
+      "Version history alone does not prevent deletion during the investigation.",
+      "Storage-class transitions do not enforce a legal hold."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-037",
+    "domain": 1,
+    "prompt": "A web server security group allows inbound HTTPS from a client. Which additional security-group rule is required specifically to permit the response traffic for that established connection?",
+    "options": [
+      "No additional security-group response rule is needed for the tracked connection.",
+      "Add an outbound ephemeral-port allow rule because security groups are stateless.",
+      "Add a second inbound rule for the client's ephemeral destination port.",
+      "Attach another security group solely to represent the response path."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Security groups are stateful and permit response traffic for allowed tracked connections.",
+    "rationales": [
+      "Security groups are stateful and permit response traffic for allowed tracked connections.",
+      "That stateless requirement applies to network ACLs, not tracked security-group connections.",
+      "The response direction is automatically allowed for the tracked connection.",
+      "A separate group is unnecessary for responses to an already permitted tracked flow."
+    ],
+    "lesson": "security",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+    "difficulty": "scenario",
+    "task": "1.2"
+  },
+  {
+    "id": "saa-original-1-038",
+    "domain": 1,
+    "prompt": "A bucket receives objects from several AWS accounts. The owner wants centralized policy control and ownership without maintaining per-object ACLs. What should it enable?",
+    "options": [
+      "Keep Object writer ownership and rely on every uploader to set its preferred ACL.",
+      "Use Bucket owner preferred but permit uploads without the bucket-owner-full-control ACL.",
+      "Enable versioning without changing Object Ownership.",
+      "Enable S3 Object Ownership with Bucket owner enforced."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "This disables ACLs and gives the bucket owner ownership of uploaded objects.",
+    "rationales": [
+      "That retains object-owner and ACL management across accounts.",
+      "This does not provide the same universal ownership and disabled-ACL behavior as enforced mode.",
+      "Versioning preserves object history but does not centralize ownership or disable ACLs.",
+      "This disables ACLs and gives the bucket owner ownership of uploaded objects."
+    ],
+    "lesson": "s3",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-1-039",
+    "domain": 1,
+    "prompt": "An application currently uses administrator permissions. The architect must reduce access based on observed API use and continually identify unintended external resource access. Which TWO actions are appropriate?",
+    "options": [
+      "Replace AdministratorAccess with an unchanged broad wildcard policy under another name.",
+      "Treat a period of no observed access as proof that all those permissions are unnecessary.",
+      "Generate a candidate least-privilege policy from observed activity, then review it against workload needs.",
+      "Review IAM Access Analyzer external-access findings for supported resources.",
+      "Use only security-group restrictions to reduce IAM API permissions."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "Activity-based generation helps refine grants but needs review for infrequent legitimate operations. External-access analysis identifies access outside the configured zone of trust.",
+    "rationales": [
+      "Renaming an overbroad policy does not reduce granted actions or resources.",
+      "Infrequent jobs and recovery operations may not appear in a short observation window.",
+      "Activity-based generation helps refine grants but needs review for infrequent legitimate operations.",
+      "External-access analysis identifies access outside the configured zone of trust.",
+      "Network filtering does not replace least-privilege authorization."
+    ],
+    "lesson": "iam",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+    "difficulty": "scenario",
+    "task": "1.1"
+  },
+  {
+    "id": "saa-original-1-040",
+    "domain": 1,
+    "prompt": "A team plans to rotate a customer managed symmetric KMS key. Existing encrypted backups must remain decryptable. What is the correct understanding of automatic key rotation?",
+    "options": [
+      "KMS automatically rewrites all encrypted backups with the newly generated material.",
+      "KMS retains prior key material for decryption while using new material for new encryption.",
+      "Every application must replace the key ARN after each automatic rotation.",
+      "The previous material is deleted immediately when new material becomes active."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Automatic rotation preserves authorized decryption of existing ciphertext under the same logical key.",
+    "rationales": [
+      "Key rotation does not re-encrypt every application ciphertext object.",
+      "Automatic rotation preserves authorized decryption of existing ciphertext under the same logical key.",
+      "The logical key ARN remains the same during automatic rotation.",
+      "Deleting needed old material would prevent decryption; automatic rotation retains it."
+    ],
+    "lesson": "encryption",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "difficulty": "scenario",
+    "task": "1.3"
+  },
+  {
+    "id": "saa-original-2-001",
+    "domain": 2,
+    "prompt": "An application has three EC2 instances, all in one Availability Zone. It must survive an AZ outage with enough capacity to serve traffic. Which change addresses the failure boundary?",
+    "options": [
+      "Spread capacity across multiple AZs behind a load balancer and size remaining capacity for failover.",
+      "Place the instances in separate subnets in the current AZ and enable load balancer health checks.",
+      "Use a spread placement group in the current AZ and increase the Auto Scaling maximum.",
+      "Keep active instances in the current AZ and take hourly AMIs for recovery."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Multiple AZs remove the single-AZ dependency; spare or scalable capacity must handle lost capacity.",
+    "rationales": [
+      "Multiple AZs remove the single-AZ dependency; spare or scalable capacity must handle lost capacity.",
+      "Subnets in one AZ share that AZ failure boundary, even when health checks detect the outage.",
+      "Hardware isolation and a larger scaling limit do not provide running capacity outside the failed AZ.",
+      "Images help reconstruction but do not provide surviving application capacity during an AZ outage."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-002",
+    "domain": 2,
+    "prompt": "A transactional RDS PostgreSQL database needs automatic failover after an AZ failure. Read scaling is not required. Which deployment directly provides a synchronous standby?",
+    "options": [
+      "Create an asynchronous read replica in another AZ and use its read endpoint.",
+      "Increase automated backup frequency and restore the latest backup when the writer fails.",
+      "Deploy RDS Proxy across AZs while retaining a single-AZ DB instance.",
+      "An RDS Multi-AZ DB instance deployment."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "This deployment maintains a synchronous standby in another AZ for automatic failover.",
+    "rationales": [
+      "A read replica is asynchronous and requires a promotion workflow; its read endpoint does not implement automatic writer failover.",
+      "Backup restoration is recovery work, not a continuously maintained synchronous standby with automatic failover.",
+      "Proxy availability cannot supply the missing standby database when the writer is unavailable.",
+      "This deployment maintains a synchronous standby in another AZ for automatic failover."
+    ],
+    "lesson": "databases",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-003",
+    "domain": 2,
+    "prompt": "An order API must acknowledge requests quickly during bursts while a slower fulfillment service processes each order later. Fulfillment may be offline for several hours. Accepted work must remain in a durable backlog for later consumption. Which architecture best fits?",
+    "options": [
+      "Buffer accepted orders on each API instance and increase the ALB idle timeout.",
+      "Publish orders to SNS with one HTTP fulfillment subscriber and no queue.",
+      "Persist work in SQS before acknowledging acceptance and scale independent fulfillment consumers.",
+      "Use synchronous fulfillment calls with retries and scale API instances on CPU."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Acknowledge acceptance after SQS confirms enqueueing. Configure retention to cover the expected outage, monitor backlog age, and process redeliveries idempotently.",
+    "rationales": [
+      "Local buffering can lose acknowledged work when an instance fails and is not an independent durable backlog.",
+      "HTTP push with bounded delivery retries does not provide the independently retained backlog required for a prolonged consumer interruption.",
+      "Confirming durable enqueue before acceptance separates API response time from fulfillment and preserves pending work.",
+      "Synchronous calls still couple API response time to the slower fulfillment service."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-004",
+    "domain": 2,
+    "prompt": "Workers normally finish SQS jobs in four minutes, but messages become visible again after 30 seconds and other workers start the same jobs. What should the architect change?",
+    "options": [
+      "Increase message retention while retaining the current visibility timeout.",
+      "Set an appropriate visibility timeout and extend it for unusually long jobs.",
+      "Increase the ReceiveMessage long-poll wait time only.",
+      "Switch to FIFO and rely on its deduplication interval instead of adjusting visibility."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Visibility must cover processing time; extension supports jobs that take longer than expected.",
+    "rationales": [
+      "Retention controls how long work can remain in the queue, not when an in-flight message becomes visible again.",
+      "Visibility must cover processing time; extension supports jobs that take longer than expected.",
+      "Long polling waits for available messages; it does not extend visibility of a received message.",
+      "Producer deduplication does not replace the visibility timeout or prevent redelivery of undeleted work."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-005",
+    "domain": 2,
+    "prompt": "A payment worker consumes an SQS standard queue. The same message can be delivered more than once. Which application design prevents duplicate business effects?",
+    "options": [
+      "Use a durable payment idempotency key and coordinate duplicate detection with the payment operation.",
+      "Switch to FIFO and remove duplicate checks because every message has a deduplication ID.",
+      "Increase visibility to one hour and assume completed payments cannot be redelivered.",
+      "Keep processed payment IDs in a worker-local cache and periodically flush it."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Queue delivery guarantees cannot alone ensure one external charge. Use a stable payment key with payment-side idempotency, or an atomic transaction coupling duplicate detection to the business effect.",
+    "rationales": [
+      "A durable idempotent payment contract reuses a completed result instead of charging again, including after a crash.",
+      "FIFO deduplicates sends within its window but does not make an external payment side effect exactly once.",
+      "A message not deleted before a crash can be delivered again after visibility expires.",
+      "Local state can be lost or differ across workers; it is not a consistent durable duplicate record."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-006",
+    "domain": 2,
+    "prompt": "A trading workflow must preserve order within each customer's commands while allowing different customers to process concurrently. Which SQS FIFO design fits?",
+    "options": [
+      "Put every customer into one shared message group.",
+      "Use a unique message group ID for every command.",
+      "Use the worker instance ID as the message group ID.",
+      "Use each customer identifier as the message group ID."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "FIFO ordering applies within a message group while separate groups allow parallel processing.",
+    "rationales": [
+      "A single group serializes all customers and unnecessarily limits concurrency.",
+      "Separate groups allow commands belonging to one customer to run concurrently without their required ordering boundary.",
+      "Workers are not a stable customer boundary; commands for a customer can be split across worker groups.",
+      "FIFO ordering applies within a message group while separate groups allow parallel processing."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-007",
+    "domain": 2,
+    "prompt": "Independent fulfillment jobs use an SQS standard queue. A malformed message fails on every attempt. Operators need to preserve it for investigation while normal jobs continue. Which design best meets these requirements?",
+    "options": [
+      "Increase visibility to the maximum so the bad message is retried less often.",
+      "Decrease retention for all orders so failed messages expire quickly.",
+      "Configure a dead-letter queue with an appropriate maxReceiveCount and alarms.",
+      "Add consumers while retaining the existing retry and failure policy."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A DLQ isolates repeatedly failing messages for investigation while normal processing continues.",
+    "rationales": [
+      "This postpones repeated failures but does not isolate them for investigation.",
+      "Short retention can discard valid backlog and does not preserve failed messages for diagnosis.",
+      "A DLQ isolates repeatedly failing messages for investigation while normal processing continues.",
+      "More consumers do not isolate the poison message and may increase wasted processing."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-008",
+    "domain": 2,
+    "prompt": "Every new order must independently reach billing, shipping, and analytics. Each consumer needs its own durable backlog and should continue if another is offline. Which design fits?",
+    "options": [
+      "Use SNS direct HTTP subscriptions for all three services.",
+      "Publish to SNS with a separate SQS subscription for each consumer.",
+      "Use one SQS queue shared by all three consumers.",
+      "Use one SQS FIFO queue with a message group ID for each service."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Fan-out creates independently buffered deliveries so consumers do not compete for one queue.",
+    "rationales": [
+      "Direct push subscribers do not each receive an independently retained SQS backlog for extended offline processing.",
+      "Fan-out creates independently buffered deliveries so consumers do not compete for one queue.",
+      "Competing consumers divide messages rather than each receiving every order.",
+      "Groups control ordering but do not deliver an independent copy of every message to all three services."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-009",
+    "domain": 2,
+    "prompt": "A workflow charges a card, reserves inventory, and ships an order. Temporary failures need retries, and permanent failures need compensation steps. Which managed orchestration approach fits?",
+    "options": [
+      "Use Step Functions with Retry, Catch, and explicit compensation states.",
+      "Put actions in SQS FIFO and rely on ordering to roll back completed earlier actions.",
+      "Connect Lambda functions through SNS and rely on delivery retries to undo completed charges.",
+      "Use one EventBridge target retry policy and treat successful event delivery as transaction completion."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Stateful orchestration coordinates retries and recovery paths across service steps.",
+    "rationales": [
+      "Stateful orchestration coordinates retries and recovery paths across service steps.",
+      "FIFO ordering does not reverse a completed payment if a later business action fails.",
+      "Delivery retries do not track the full transaction or compensate successful earlier actions.",
+      "Delivery success is not business completion, and target retries do not define compensation logic."
+    ],
+    "lesson": "events",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-010",
+    "domain": 2,
+    "prompt": "A company has active and standby web deployments in different Regions. All traffic must use the primary while healthy, and DNS must select the standby when the primary fails. Which Route 53 policy fits?",
+    "options": [
+      "Use equally weighted regional records with health evaluation.",
+      "Use latency routing with health evaluation for both regional endpoints.",
+      "Use multivalue answer routing that returns both regional endpoints.",
+      "Failover routing with correctly configured health evaluation."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Failover routing selects the healthy secondary when the primary is considered unhealthy.",
+    "rationales": [
+      "Equal weighting can send normal traffic to both Regions rather than keeping the secondary on standby.",
+      "Latency routing can choose the secondary while the primary is healthy, contrary to the primary preference.",
+      "Returning both endpoints allows clients to use the standby during normal operation.",
+      "Failover routing selects the healthy secondary when the primary is considered unhealthy."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-011",
+    "domain": 2,
+    "prompt": "A low-priority reporting system can tolerate hours of downtime and losing changes since its last nightly backup. The team wants the lowest steady-state recovery infrastructure cost. Which DR strategy fits?",
+    "options": [
+      "A full-capacity hot standby permanently running.",
+      "Maintain a complete reduced-capacity application continuously in the recovery Region.",
+      "Backup and restore with tested restoration procedures.",
+      "Continuously replicate a running database into the recovery Region and launch application compute during recovery."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "This minimizes continuously running recovery infrastructure when recovery-time and data-loss targets permit.",
+    "rationales": [
+      "A full standby has unnecessary standing compute cost for this requirement.",
+      "Warm standby keeps application infrastructure running, adding steady-state cost beyond the stated recovery needs.",
+      "This minimizes continuously running recovery infrastructure when recovery-time and data-loss targets permit.",
+      "Pilot light maintains essential recovery services continuously and generally costs more than a backup-only recovery footprint."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-012",
+    "domain": 2,
+    "prompt": "A company replicates critical database state into a recovery Region but keeps most application compute stopped or unprovisioned until a disaster. Which strategy does this describe?",
+    "options": [
+      "Backup and restore with scheduled snapshots and no continuously replicated recovery data service.",
+      "Pilot light.",
+      "Multi-Region active-active.",
+      "Warm standby at reduced application capacity."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Pilot light keeps essential data services ready while additional application infrastructure is activated for recovery.",
+    "rationales": [
+      "The described architecture maintains essential data services ready instead of restoring them only after a disaster.",
+      "Pilot light keeps essential data services ready while additional application infrastructure is activated for recovery.",
+      "Active-active serves traffic from multiple complete deployments during normal operation.",
+      "Warm standby maintains a functioning scaled-down application rather than only core recovery components."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-013",
+    "domain": 2,
+    "prompt": "A complete application runs continuously at reduced capacity in a recovery Region. During a disaster, operators scale it up and redirect traffic. Which strategy is this?",
+    "options": [
+      "Warm standby.",
+      "Backup and restore only.",
+      "Pilot light with no application servers running.",
+      "Multi-Region active-active."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Warm standby maintains a functional but smaller recovery deployment ready to scale.",
+    "rationales": [
+      "Warm standby maintains a functional but smaller recovery deployment ready to scale.",
+      "Backup and restore does not maintain a continuously running complete application.",
+      "That has less running application infrastructure than the described deployment.",
+      "Active-active normally serves production traffic from multiple Regions instead of retaining a reduced standby."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-014",
+    "domain": 2,
+    "prompt": "A business says no more than five minutes of transactions may be lost, and service must resume within one hour. Which interpretation is correct?",
+    "options": [
+      "RPO is one hour; RTO is five minutes.",
+      "Both RPO and RTO must be five minutes.",
+      "Both RPO and RTO may be one hour.",
+      "RPO is five minutes; RTO is one hour."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "RPO measures tolerable data loss in time; RTO measures tolerable restoration duration.",
+    "rationales": [
+      "This reverses the data-loss and recovery-time objectives.",
+      "Five minutes is the data-loss tolerance; the business permits one hour for service restoration.",
+      "One hour of lost transactions exceeds the stated five-minute data-loss tolerance.",
+      "RPO measures tolerable data loss in time; RTO measures tolerable restoration duration."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-015",
+    "domain": 2,
+    "prompt": "A user overwrites an important S3 object with a corrupt file. Future overwrites must remain allowed, but the team needs to retrieve earlier contents directly from the same bucket. Which feature most directly meets this requirement?",
+    "options": [
+      "Enable cross-Region replication without a procedure for retrieving earlier object versions.",
+      "Enable SSE-KMS encryption and rotate the key regularly.",
+      "Enable bucket versioning before the overwrite occurs.",
+      "Transition current objects to an archive storage class after one day."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Versioning preserves prior object versions that can be recovered after overwrite or deletion.",
+    "rationales": [
+      "Replication alone does not retrieve the earlier contents directly from the original bucket; retained versions address that requirement.",
+      "Encryption protects confidentiality but does not preserve prior object contents after an overwrite.",
+      "Versioning preserves prior object versions that can be recovered after overwrite or deletion.",
+      "Changing storage class is not a substitute for retaining previous versions."
+    ],
+    "lesson": "s3",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-016",
+    "domain": 2,
+    "prompt": "New documents using S3-managed server-side encryption must be copied automatically to a bucket in another Region for recovery. Which TWO steps are part of an S3 cross-Region replication setup?",
+    "options": [
+      "Enable versioning on both source and destination buckets.",
+      "Configure a replication rule and suitable replication-role permissions.",
+      "Configure only a lifecycle transition on the source bucket.",
+      "Enable versioning only on the source because the destination is a recovery copy.",
+      "Enable Transfer Acceleration on both buckets to establish continuous replication."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Replication depends on versioning for the participating buckets. The rule selects replicated objects and the role authorizes reading and writing them.",
+    "rationales": [
+      "Replication depends on versioning for the participating buckets.",
+      "The rule selects replicated objects and the role authorizes reading and writing them.",
+      "Lifecycle transitions change storage class instead of copying data to another bucket.",
+      "Both participating buckets must be versioned; recovery purpose does not remove the destination requirement.",
+      "Transfer Acceleration optimizes client transfer paths but does not establish replication."
+    ],
+    "lesson": "s3",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-017",
+    "domain": 2,
+    "prompt": "A team runs RDS, EFS, and EBS across many accounts. It needs centrally managed scheduled backups, retention policies, and recovery monitoring. Which service is designed for this?",
+    "options": [
+      "AWS Backup with supported resources and organization-aware policies.",
+      "Use Amazon Data Lifecycle Manager as the single backup service for RDS, EFS, and EBS.",
+      "Configure RDS automated backups and apply that database retention setting to all application storage.",
+      "Use a CloudTrail organization trail as the recovery copy of all resource data."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "AWS Backup centralizes policy-based protection and monitoring across supported AWS resources.",
+    "rationales": [
+      "AWS Backup centralizes policy-based protection and monitoring across supported AWS resources.",
+      "Data Lifecycle Manager manages EBS snapshots and EBS-backed AMIs, not this entire resource set.",
+      "RDS backup settings do not automatically protect independent EFS file systems or EC2 EBS volumes.",
+      "API activity logs support auditing but do not contain restorable copies of the application data."
+    ],
+    "lesson": "databases",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-018",
+    "domain": 2,
+    "prompt": "Linux application servers in several AZs need a shared file system that remains available after one AZ fails. They cannot rely on a single file server. Which option fits?",
+    "options": [
+      "Use an EBS io2 Multi-Attach volume shared by instances in one AZ.",
+      "Run NFS on one EC2 instance and take frequent EBS snapshots.",
+      "Use an EFS One Zone file system accessed by clients in several AZs.",
+      "A Regional Amazon EFS file system with mount targets in the application AZs."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Regional EFS stores data across AZs and supports shared access through mount targets.",
+    "rationales": [
+      "Multi-Attach does not make a single-AZ EBS volume available through an AZ failure or provide a multi-AZ managed file system.",
+      "Snapshots assist restoration, but one NFS server remains an AZ-dependent serving endpoint.",
+      "Client distribution does not change the One Zone storage failure boundary.",
+      "Regional EFS stores data across AZs and supports shared access through mount targets."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-019",
+    "domain": 2,
+    "prompt": "An ALB reports that an application process is unhealthy, but the EC2 instance still passes its infrastructure status checks. An Auto Scaling group must replace instances with failed applications. What should be configured?",
+    "options": [
+      "Shorten only the ALB health-check interval while keeping EC2-only Auto Scaling health checks.",
+      "Increase the Auto Scaling health-check grace period to cover future application outages.",
+      "Enable load balancer health checks for the Auto Scaling group with a suitable grace period.",
+      "Scale group capacity only on average EC2 CPU utilization."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "This lets Auto Scaling use application-facing load balancer health to replace unhealthy instances.",
+    "rationales": [
+      "The ALB may stop routing traffic, but the group will not use its application-health result to replace instances.",
+      "The grace period suppresses premature startup replacement; it does not enable load-balancer health integration.",
+      "This lets Auto Scaling use application-facing load balancer health to replace unhealthy instances.",
+      "An application failure need not raise CPU, and capacity scaling does not itself replace a failed process."
+    ],
+    "lesson": "scaling",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-020",
+    "domain": 2,
+    "prompt": "A versioned S3 bucket invokes a Lambda image processor. The same object notification may arrive more than once. Each object version must produce one logical output and one billable result. Which design best addresses duplicate delivery?",
+    "options": [
+      "Set reserved concurrency to one and assume serialization prevents duplicate processing.",
+      "Use the bucket, object key, and version as an idempotency key with durable, concurrency-safe result tracking.",
+      "Configure an object suffix filter so matching events are delivered exactly once.",
+      "Increase the function timeout and record completion before generating the output."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "S3 notifications can be duplicated. Use a stable object-version identity and a durable idempotency contract that coordinates output and billing; retries should safely return or reuse a completed result.",
+    "rationales": [
+      "A repeated event can still execute the same side effect sequentially.",
+      "A stable version identity lets repeated events reuse or safely reproduce the intended output and billing result.",
+      "Filters select relevant names; they do not change at-least-once event delivery behavior.",
+      "Timeout changes do not deduplicate work, and premature completion records can cause later retries to skip unfinished processing."
+    ],
+    "lesson": "serverless",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-021",
+    "domain": 2,
+    "prompt": "A Lambda function consumes SQS through a standard-mode event source mapping with provisioned mode disabled. The database can handle only a limited number of simultaneous writes. Which TWO measures absorb bursts without overwhelming the database?",
+    "options": [
+      "Set maximum concurrency on the standard-mode SQS event source mapping to match safe downstream capacity.",
+      "Retain queued work for the expected catch-up period and monitor oldest-message age.",
+      "Increase provisioned concurrency and use that setting as the maximum invocation limit.",
+      "Raise reserved concurrency to the account quota to drain every burst immediately.",
+      "Reduce visibility below normal processing time to distribute each job to more workers."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Bound event-source concurrency and keep excess work in a monitored backlog with suitable retention. Event-source maximum concurrency differs from provisioned concurrency and must fit within available function reserved concurrency.",
+    "rationales": [
+      "This bounds queue-driven concurrent invocations; coordinate it with reserved concurrency and other consumers of the database.",
+      "A durable backlog absorbs excess work while age monitoring reveals unacceptable processing delay.",
+      "Provisioned concurrency prepares environments but does not cap total invocation concurrency.",
+      "A high cap can overload the limited database instead of applying backpressure.",
+      "Early visibility expiry can cause duplicate processing and increase database pressure."
+    ],
+    "lesson": "serverless",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-022",
+    "domain": 2,
+    "prompt": "A horizontally scaled web app stores sessions only in each instance's memory. Users lose sessions when instances are replaced. Which architecture improvement addresses this?",
+    "options": [
+      "Increase ALB stickiness duration while keeping sessions only in instance memory.",
+      "Put web instances in an Auto Scaling warm pool while retaining local-only session state.",
+      "Write sessions to instance root volumes and allow ordinary instance replacement.",
+      "Move session state to a shared resilient store and keep web instances stateless."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "External shared state survives web-instance replacement and supports horizontal scaling.",
+    "rationales": [
+      "Stickiness cannot recover session data from a replaced or failed instance.",
+      "A warm pool accelerates capacity availability but does not make session state shared or recoverable.",
+      "Local volumes are not a shared session store, and replacements do not automatically inherit that session data.",
+      "External shared state survives web-instance replacement and supports horizontal scaling."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-023",
+    "domain": 2,
+    "prompt": "Two AZs host private IPv4 application servers, but both route internet traffic through one zonal NAT gateway in AZ A. Updates stop in AZ B when AZ A fails. Which change removes this dependency while retaining zonal NAT gateways?",
+    "options": [
+      "Add a second zonal NAT gateway in AZ A and route AZ B through it.",
+      "Enable cross-zone balancing on the application ALB while retaining the egress routes.",
+      "Create a NAT gateway in each AZ and route each private subnet to its same-AZ gateway.",
+      "Associate an additional Elastic IP with the existing zonal NAT gateway."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Per-AZ NAT routing avoids making AZ B's egress depend on AZ A.",
+    "rationales": [
+      "Both gateways still share the failed AZ dependency.",
+      "Load-balancer routing does not change private subnet internet egress paths.",
+      "Per-AZ NAT routing avoids making AZ B's egress depend on AZ A.",
+      "Extra addresses can add connection capacity but do not change the gateway AZ failure boundary."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-024",
+    "domain": 2,
+    "prompt": "An Aurora application needs cross-Region recovery and low-latency reads in a secondary Region. The team prefers managed storage-level replication over custom replication scripts. Which option fits?",
+    "options": [
+      "Use RDS Proxy for connection management while retaining one primary-Region cluster only.",
+      "Aurora Global Database with an appropriate recovery runbook.",
+      "Add Aurora readers in other AZs of the primary Region and direct secondary-Region users to them.",
+      "Copy daily Aurora snapshots to the secondary Region and restore them only after a disaster."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Global Database supports cross-Region replicas and managed regional recovery capabilities.",
+    "rationales": [
+      "Connection management does not create a continuously replicated secondary regional database.",
+      "Global Database supports cross-Region replicas and managed regional recovery capabilities.",
+      "Primary-Region readers do not provide local reads or an independent regional recovery database in the secondary Region.",
+      "Snapshot copies provide recovery points but not continuously available low-latency reads in the secondary Region."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-025",
+    "domain": 2,
+    "prompt": "After a regional failover, some clients continue contacting the old endpoint until cached DNS answers expire. What should the architect account for?",
+    "options": [
+      "DNS caching and TTLs, plus tested application reconnect behavior.",
+      "Lower only the health-check interval and assume cached DNS answers are immediately invalidated.",
+      "Keep existing client connections because new DNS answers move their destinations automatically.",
+      "Increase the DNS TTL so clients discover the new endpoint sooner."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DNS-based failover is affected by cached responses and clients must reconnect appropriately.",
+    "rationales": [
+      "DNS-based failover is affected by cached responses and clients must reconnect appropriately.",
+      "Faster detection does not actively purge every resolver cached answer.",
+      "A DNS change does not migrate an existing transport connection to another server.",
+      "Longer caching can keep the previous destination in use for longer."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-026",
+    "domain": 2,
+    "prompt": "An SQS worker completes a payment but crashes before deleting the message. Another worker receives it later. Which processing contract prevents both duplicate charges and loss of an uncompleted payment?",
+    "options": [
+      "Extend visibility after every payment and omit payment-side duplicate detection.",
+      "Switch to FIFO and rely exclusively on producer deduplication after consumer crashes.",
+      "Delete the message immediately before calling the payment service.",
+      "Use a stable payment key to detect or reuse the completed result on redelivery."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A payment and queue acknowledgment are separate failure points. Idempotent payment processing or an atomic business transaction recognizes completed work on retry; deleting first trades duplicate risk for lost work.",
+    "rationales": [
+      "Visibility only postpones delivery; a crash before deletion still leaves a later redelivery possible.",
+      "Producer deduplication does not atomically couple external payment effects with consumer message deletion.",
+      "Deletion before payment risks losing work if the worker crashes before completing the payment.",
+      "Durable payment-side idempotency closes the retry gap between charging and deleting the queue message."
+    ],
+    "lesson": "messaging",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-027",
+    "domain": 2,
+    "prompt": "A team says every RDS Multi-AZ deployment has a standby that cannot serve reads. Which correction is accurate?",
+    "options": [
+      "Both use asynchronous read replicas that require manual promotion.",
+      "Both place the writer and every standby in the same AZ.",
+      "A Multi-AZ DB instance standby does not serve reads; Multi-AZ DB cluster readers can.",
+      "Both automatically load-balance reads through the DB instance writer endpoint."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "RDS distinguishes a single-standby DB instance deployment from a DB cluster with readable standbys.",
+    "rationales": [
+      "Multi-AZ high availability differs from ordinary read replicas and supports managed failover.",
+      "Multi-AZ placement separates database instances across AZ failure boundaries.",
+      "RDS distinguishes a single-standby DB instance deployment from a DB cluster with readable standbys.",
+      "A single-standby DB instance does not provide read scaling; readable cluster standbys have separate reader connectivity."
+    ],
+    "lesson": "databases",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-028",
+    "domain": 2,
+    "prompt": "A production database is backed up every night, but no restore has ever been tested. Leadership asks whether the one-hour recovery objective is met. What should the architect do?",
+    "options": [
+      "Use the successful backup duration as the measured application recovery time.",
+      "Perform timed restore exercises and validate recovered application data and dependencies.",
+      "Increase backup retention and declare the recovery objective satisfied.",
+      "Enable cross-Region backup copies and assume restoration completes within an hour."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Only tested restoration demonstrates that backups and procedures can meet the recovery objective.",
+    "rationales": [
+      "Backup creation and full application restoration are different operations with different durations.",
+      "Only tested restoration demonstrates that backups and procedures can meet the recovery objective.",
+      "Retention determines available recovery points, not the time required to restore service.",
+      "Recovery-location options cannot prove an application restoration deadline without validation."
+    ],
+    "lesson": "dr",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-029",
+    "domain": 2,
+    "prompt": "A service call occasionally returns throttling errors. Immediate synchronized retries from every client make the incident worse. Which retry pattern improves resilience?",
+    "options": [
+      "Use bounded exponential backoff with jitter and retry only appropriate failures.",
+      "Use the same one-second retry delay for every client without an attempt limit.",
+      "Increase every client timeout while retaining immediate retries.",
+      "Retry every request error, including validation failures, at a fixed high frequency."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Backoff and jitter reduce coordinated retry pressure while bounded attempts avoid endless work.",
+    "rationales": [
+      "Backoff and jitter reduce coordinated retry pressure while bounded attempts avoid endless work.",
+      "Synchronized fixed delays recreate retry waves, and unlimited attempts prolong overload.",
+      "Longer waits can occupy more resources without reducing or desynchronizing retries.",
+      "Permanent request errors require correction; repeated attempts add load without making them valid."
+    ],
+    "lesson": "events",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-030",
+    "domain": 2,
+    "prompt": "On-Demand EC2 workers poll SQS for long-running jobs. During planned Auto Scaling scale-in, each selected worker must stop polling and finish or checkpoint its current job before termination. Which feature provides a bounded coordination window?",
+    "options": [
+      "Increase the Auto Scaling default instance warmup duration.",
+      "Increase ALB deregistration delay for a queue-polling worker that serves no ALB requests.",
+      "Enable permanent scale-in protection for all workers without a drain workflow.",
+      "Use a termination lifecycle hook with bounded drain or checkpoint logic and a completion signal."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A termination lifecycle hook can invoke drain or checkpoint logic before continuing scale-in. Respect heartbeat and overall time limits and recover safely from unexpected failure; hooks do not guarantee unlimited protection from termination.",
+    "rationales": [
+      "Warmup concerns newly launched capacity and scaling behavior, not a custom termination coordination window.",
+      "ALB draining does not coordinate unrelated background queue jobs.",
+      "Permanent protection prevents ordinary scale-in instead of coordinating work completion and then permitting it.",
+      "The hook gives custom code a finite window to stop polling and finish or checkpoint work before continuing termination."
+    ],
+    "lesson": "scaling",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html",
+    "difficulty": "scenario",
+    "task": "2.1"
+  },
+  {
+    "id": "saa-original-2-031",
+    "domain": 2,
+    "prompt": "A dependency outage exhausts every application thread because calls wait without a timeout. Which TWO design changes help contain the failure?",
+    "options": [
+      "Set appropriate downstream call timeouts.",
+      "Use circuit breaking and isolate dependency resource pools.",
+      "Increase a shared thread pool without bounding downstream call duration.",
+      "Retry the dependency synchronously at every service layer.",
+      "Accept an unlimited in-memory backlog until the dependency recovers."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Timeouts bound resource occupation when a dependency becomes unresponsive. Containment prevents one failing dependency from consuming all application capacity.",
+    "rationales": [
+      "Timeouts bound resource occupation when a dependency becomes unresponsive.",
+      "Containment prevents one failing dependency from consuming all application capacity.",
+      "Additional threads delay exhaustion but unbounded waits can consume the larger pool too.",
+      "Layered retries can multiply calls and worsen the outage without a coordinated retry budget.",
+      "Unbounded pending work can exhaust local memory and spread the dependency failure."
+    ],
+    "lesson": "availability",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-032",
+    "domain": 2,
+    "prompt": "A production DynamoDB table must recover to a time shortly before an accidental mass update. Daily backups alone could lose many hours of valid changes. Which feature should be enabled in advance?",
+    "options": [
+      "Enable a global table and use its replica as independent history of previous values.",
+      "DynamoDB point-in-time recovery.",
+      "Create a global secondary index containing every attribute.",
+      "Enable DynamoDB Streams without configuring a consumer or recovery process."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "PITR supports recovery to a selected time within the configured recovery window by restoring a new table.",
+    "rationales": [
+      "Global replication propagates application changes, including mistakes; it is not point-in-time history.",
+      "PITR supports recovery to a selected time within the configured recovery window by restoring a new table.",
+      "An index reflects source updates rather than retaining the previous record values.",
+      "A stream alone has limited retention and is not managed point-in-time restoration; recovery requires a designed capture and replay system."
+    ],
+    "lesson": "databases",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Point-in-time-recovery.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-033",
+    "domain": 2,
+    "prompt": "A critical hybrid application has a single Direct Connect connection at one location. It must withstand a connection or location failure. Which design change improves connectivity resilience?",
+    "options": [
+      "Use redundant connections at separate Direct Connect locations with tested failover routing.",
+      "Add a second virtual interface to the existing physical connection.",
+      "Order a second physical connection at the same Direct Connect location only.",
+      "Increase link bandwidth and advertise a second BGP route over the same link."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Independent paths reduce shared connection and location failure dependencies.",
+    "rationales": [
+      "Independent paths reduce shared connection and location failure dependencies.",
+      "Virtual interfaces on one physical link share its failure boundary.",
+      "This can mitigate link failure but both connections remain vulnerable to a location outage.",
+      "More bandwidth or routes on one link do not create a physically independent path."
+    ],
+    "lesson": "connectivity",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-2-034",
+    "domain": 2,
+    "prompt": "During rolling deployment, an ALB target serves requests lasting up to two minutes. New requests must stop reaching the old target while in-flight requests have time to finish before its process stops. Which configuration and procedure should the team use?",
+    "options": [
+      "Increase the ALB health-check interval and stop the process immediately during deployment.",
+      "Enable target group slow start and rely on it to protect requests during target removal.",
+      "Increase stickiness duration and terminate the target immediately.",
+      "Deregistration delay with graceful application shutdown."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Deregister the target, allow a suitable finite drain interval, and coordinate graceful process shutdown. Deregistration delay cannot protect a request if the application terminates or closes the connection too early.",
+    "rationales": [
+      "Health-check timing does not preserve connections to a process that has already stopped.",
+      "Slow start ramps traffic toward newly healthy targets; it does not drain old targets.",
+      "Stickiness cannot keep a terminated application alive to complete in-flight work.",
+      "Draining allows in-flight requests time to complete while new requests move to healthy targets."
+    ],
+    "lesson": "availability",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "difficulty": "scenario",
+    "task": "2.2"
+  },
+  {
+    "id": "saa-original-3-001",
+    "domain": 3,
+    "prompt": "An EC2 database requires 100,000 sustained random IOPS and sub-millisecond storage latency. The selected instance supports the required EBS performance. Which storage family is the best fit?",
+    "options": [
+      "EBS General Purpose SSD gp3 at its default performance settings.",
+      "An EFS file system using its default NFS mount settings.",
+      "EBS Provisioned IOPS SSD, such as io2 Block Express.",
+      "EBS Cold HDD, sc1."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Provisioned IOPS SSD targets demanding transactional workloads with sustained IOPS and low latency.",
+    "rationales": [
+      "Default gp3 settings do not meet the stated sustained high-IOPS requirement; size the actual performance instead of assuming all SSD tiers are equivalent.",
+      "EFS provides shared file storage, rather than the low-latency block-storage design required by this database.",
+      "Provisioned IOPS SSD targets demanding transactional workloads with sustained IOPS and low latency.",
+      "Cold HDD targets infrequent throughput-oriented access rather than high random IOPS."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-002",
+    "domain": 3,
+    "prompt": "An autoscaled Linux rendering application needs shared POSIX file access from many instances across AZs. It should not operate its own NFS servers. Which storage service fits?",
+    "options": [
+      "A shared NFS server on EC2 with an EBS volume.",
+      "Amazon EFS.",
+      "An EBS io2 Multi-Attach volume for workers in different AZs.",
+      "Separate gp3 volumes on each worker, populated from one snapshot."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "EFS provides managed shared NFS file access for Linux workloads.",
+    "rationales": [
+      "This can expose POSIX files but requires the team to operate and make the NFS servers highly available.",
+      "EFS provides managed shared NFS file access for Linux workloads.",
+      "EBS Multi-Attach is limited to compatible instances in the same Availability Zone and is not a managed cross-AZ file service.",
+      "Snapshot copies provide separate filesystems; later writes are not a shared live namespace."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-003",
+    "domain": 3,
+    "prompt": "A Windows application requires SMB shares, integration with Active Directory, and native Windows file permissions. Which managed service is the closest fit?",
+    "options": [
+      "Amazon FSx for Windows File Server.",
+      "Amazon EFS.",
+      "FSx for Lustre linked to an S3 bucket.",
+      "An S3 bucket accessed directly through the S3 API."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "FSx for Windows provides managed SMB file storage and Active Directory integration.",
+    "rationales": [
+      "FSx for Windows provides managed SMB file storage and Active Directory integration.",
+      "EFS provides NFS access rather than a native Windows SMB file server.",
+      "Lustre is intended for Linux parallel file workloads rather than native Windows SMB and Active Directory file permissions.",
+      "Direct object API access would require changing the SMB application interface and Windows file-permission model."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-004",
+    "domain": 3,
+    "prompt": "A high-performance computing job processes a large S3 dataset using a parallel file system and needs very high throughput. Which option is purpose-built for this workflow?",
+    "options": [
+      "EFS as a general-purpose shared NFS file system.",
+      "One io2 volume mounted by a single EC2 file server.",
+      "S3 File Gateway with a local cache on one appliance.",
+      "Amazon FSx for Lustre linked to the S3 dataset."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "FSx for Lustre provides a high-performance parallel file system with S3 integration.",
+    "rationales": [
+      "EFS supplies shared NFS, but Lustre is purpose-built for parallel HPC file access and direct integration with S3 datasets.",
+      "A single file server introduces an operator-managed bottleneck instead of the managed parallel filesystem required.",
+      "File Gateway supports hybrid file access; it is not the purpose-built parallel HPC filesystem described.",
+      "FSx for Lustre provides a high-performance parallel file system with S3 integration."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-005",
+    "domain": 3,
+    "prompt": "A client uploads very large files over an unreliable connection. Repeatedly restarting an entire upload wastes time. Which S3 approach improves transfer efficiency?",
+    "options": [
+      "Enable Transfer Acceleration while keeping each file as a single PUT.",
+      "Increase the SDK retry count for the existing single PUT request.",
+      "Use multipart uploads and retry only failed parts.",
+      "Enable S3 Versioning and retry the same single PUT."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Multipart upload permits parallel parts and targeted retries without restarting the whole object.",
+    "rationales": [
+      "Acceleration can improve long-distance transfer paths, but a failed single PUT still needs the whole object retried.",
+      "More retries retain the expensive full-upload retry unit.",
+      "Multipart upload permits parallel parts and targeted retries without restarting the whole object.",
+      "Versioning preserves completed object versions; it does not make a failed upload resumable by part."
+    ],
+    "lesson": "s3",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-006",
+    "domain": 3,
+    "prompt": "A data pipeline downloads large S3 objects to many compute workers. The network path has spare capacity but one serial connection is a bottleneck. Which TWO tactics can improve throughput?",
+    "options": [
+      "Increase retry attempts while keeping a single serial GET connection.",
+      "Use concurrent byte-range GET requests where appropriate.",
+      "Measure request rates, network capacity, and throttling while scaling concurrency.",
+      "Enable S3 Transfer Acceleration and keep all reads serial from workers in the same Region.",
+      "Transition the objects to S3 Standard-IA without changing the download client."
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "Parallel range requests can increase aggregate transfer throughput for large objects. Measurement identifies the actual bottleneck and prevents uncontrolled concurrency from worsening it.",
+    "rationales": [
+      "Additional retries do not remove the stated serial-connection throughput bottleneck.",
+      "Parallel range requests can increase aggregate transfer throughput for large objects.",
+      "Measurement identifies the actual bottleneck and prevents uncontrolled concurrency from worsening it.",
+      "Acceleration targets long-distance network paths; it does not address this workload's identified lack of parallel reads.",
+      "A storage-class change does not add download concurrency and may introduce retrieval charges."
+    ],
+    "lesson": "s3",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-007",
+    "domain": 3,
+    "prompt": "A team has a containerized web service but does not want to patch or scale the underlying EC2 hosts. It still wants ECS service orchestration. Which compute choice fits?",
+    "options": [
+      "Run ECS tasks on AWS Fargate.",
+      "Use an ECS capacity provider backed by an EC2 Auto Scaling group.",
+      "Use EKS with EC2 managed node groups.",
+      "Deploy the container on an EC2-based Elastic Beanstalk environment."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Fargate supplies managed container compute while ECS manages service orchestration.",
+    "rationales": [
+      "Fargate supplies managed container compute while ECS manages service orchestration.",
+      "This scales EC2 capacity, but the team still owns the EC2 host lifecycle and patching responsibilities.",
+      "This changes orchestration to Kubernetes and still uses worker nodes instead of satisfying the requested ECS serverless model.",
+      "Beanstalk manages deployment infrastructure but is not the requested ECS task compute model."
+    ],
+    "lesson": "containers",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+    "difficulty": "scenario",
+    "task": "3.2"
+  },
+  {
+    "id": "saa-original-3-008",
+    "domain": 3,
+    "prompt": "A handler must begin promptly after an S3 object arrives, runs for a few seconds, and has long unpredictable idle periods. The team wants event-driven scaling with minimal infrastructure management. Which compute model fits?",
+    "options": [
+      "An EC2 Auto Scaling group with a permanently running baseline of workers.",
+      "An ECS service on EC2 polling for new files.",
+      "A scheduled AWS Batch job that scans the bucket once per day.",
+      "AWS Lambda with the appropriate event integration."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Lambda executes event-driven short-lived code without managing persistent server fleets.",
+    "rationales": [
+      "It can process events, but maintains server capacity through idle periods and leaves host management to the team.",
+      "Polling workers introduce managed fleet and idle-capacity decisions that the short event-triggered requirement avoids.",
+      "A daily scan does not satisfy processing promptly after each arrival.",
+      "Lambda executes event-driven short-lived code without managing persistent server fleets."
+    ],
+    "lesson": "serverless",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "difficulty": "scenario",
+    "task": "3.2"
+  },
+  {
+    "id": "saa-original-3-009",
+    "domain": 3,
+    "prompt": "A latency-sensitive Lambda API has infrequent traffic, and initial execution-environment setup causes unacceptable latency. The team can pay to keep environments ready. What should it use?",
+    "options": [
+      "Increase reserved concurrency without configuring provisioned concurrency.",
+      "Increase the function timeout to cover initialization.",
+      "Provisioned concurrency sized to the required ready capacity.",
+      "Add SQS between synchronous clients and the function without changing the API contract."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Provisioned concurrency prepares execution environments ahead of requests to reduce initialization latency.",
+    "rationales": [
+      "Reserved concurrency allocates a concurrency boundary but does not preinitialize environments.",
+      "A timeout sets the maximum allowed duration; it does not keep environments ready or remove initial latency.",
+      "Provisioned concurrency prepares execution environments ahead of requests to reduce initialization latency.",
+      "Buffering changes the request-response behavior and does not keep Lambda environments initialized."
+    ],
+    "lesson": "serverless",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+    "difficulty": "scenario",
+    "task": "3.2"
+  },
+  {
+    "id": "saa-original-3-010",
+    "domain": 3,
+    "prompt": "An EC2 web fleet should add and remove instances as demand changes to maintain a target utilization metric. What is the most direct managed scaling policy?",
+    "options": [
+      "Scheduled scaling with a fixed increase each weekday morning.",
+      "Target tracking with an appropriate workload metric.",
+      "An Auto Scaling group with fixed minimum, desired and maximum capacities.",
+      "Predictive scaling alone without a reactive dynamic scaling policy."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Target tracking adjusts desired capacity to keep the chosen metric near its target.",
+    "rationales": [
+      "Scheduled scaling suits predictable times but does not directly follow an unpredictable target utilization metric.",
+      "Target tracking adjusts desired capacity to keep the chosen metric near its target.",
+      "Fixed capacities prevent the group from tracking changing demand.",
+      "Forecasts are useful for recurring patterns; target tracking is the direct reactive policy for maintaining the chosen metric."
+    ],
+    "lesson": "scaling",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+    "difficulty": "scenario",
+    "task": "3.2"
+  },
+  {
+    "id": "saa-original-3-011",
+    "domain": 3,
+    "prompt": "Reporting queries overload an RDS PostgreSQL writer. Reports can tolerate slightly stale data. Which change can offload reads without changing the transactional writer?",
+    "options": [
+      "Create read replicas and route reporting queries to them.",
+      "Send reports to the standby of a Multi-AZ DB instance deployment.",
+      "Create a larger writer and keep all reporting queries on it.",
+      "Route reports to an RDS Proxy endpoint connected only to the writer."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Asynchronous read replicas offload eligible read traffic from the primary.",
+    "rationales": [
+      "Asynchronous read replicas offload eligible read traffic from the primary.",
+      "That standby is not available for read queries.",
+      "Vertical scaling can add headroom, but it does not offload reads or preserve the writer unchanged.",
+      "Connection pooling reduces connection overhead; the queries still execute on the writer."
+    ],
+    "lesson": "databases",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-012",
+    "domain": 3,
+    "prompt": "A product catalog repeatedly runs expensive database queries for values that change infrequently. Some staleness is acceptable. Which improvement most directly reduces database read load?",
+    "options": [
+      "Use RDS Proxy to pool database connections, leaving every query uncached.",
+      "Add a Multi-AZ DB instance standby and send cached reads to the writer.",
+      "Add more application servers with no change to query behavior.",
+      "Add an ElastiCache cache with deliberate expiration and invalidation behavior."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Caching reusable query results reduces repeated database work while managing freshness.",
+    "rationales": [
+      "Connection pooling does not eliminate repeated query execution or provide a result cache.",
+      "The standby improves availability; it does not act as a read-result cache.",
+      "More callers can increase database load rather than remove repeated expensive reads.",
+      "Caching reusable query results reduces repeated database work while managing freshness."
+    ],
+    "lesson": "caching",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-013",
+    "domain": 3,
+    "prompt": "A DynamoDB application repeatedly reads the same items and accepts eventually consistent results. It needs microsecond response times for cache hits. What should be considered?",
+    "options": [
+      "Increase the table's provisioned read capacity without a cache.",
+      "Create a GSI containing the same attributes as the base table.",
+      "DynamoDB Accelerator (DAX).",
+      "Consume DynamoDB Streams into S3 and query it for each request."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "DAX caches eligible DynamoDB reads and targets microsecond cache-hit latency.",
+    "rationales": [
+      "More capacity addresses throughput, not microsecond in-memory cache-hit latency.",
+      "An index provides another access pattern but is not an in-memory item cache.",
+      "DAX caches eligible DynamoDB reads and targets microsecond cache-hit latency.",
+      "The asynchronous analytics path does not provide the required low-latency repeated-item cache."
+    ],
+    "lesson": "dynamodb",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-014",
+    "domain": 3,
+    "prompt": "Immediately after a successful write, an application must read the latest value from its DynamoDB table in the same Region. Which request setting meets the consistency need?",
+    "options": [
+      "Read from a global secondary index with ConsistentRead enabled.",
+      "Set ConsistentRead to true on a supported table read.",
+      "Read an eventually consistent GSI and assume it is current.",
+      "Use an eventually consistent DAX cache hit."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A strongly consistent table read reflects prior successful writes.",
+    "rationales": [
+      "Global secondary indexes do not support strongly consistent reads; use a supported base-table read instead.",
+      "A strongly consistent table read reflects prior successful writes.",
+      "GSI reads are eventually consistent and can lag the table.",
+      "A cached eventually consistent result cannot guarantee the latest successful write."
+    ],
+    "lesson": "dynamodb",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-015",
+    "domain": 3,
+    "prompt": "A high-volume DynamoDB table uses the same partition-key value for nearly every request. Throttling occurs despite ample aggregate table capacity. What change is most effective?",
+    "options": [
+      "Redesign keys to spread traffic across many partition-key values.",
+      "Double provisioned capacity while keeping all requests on the same partition-key value.",
+      "Enable an item TTL attribute on unrelated records.",
+      "Create a GSI that uses the same hot value as its partition key and move the traffic there."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Well-distributed partition keys avoid concentrating traffic on a hot key or partition.",
+    "rationales": [
+      "Well-distributed partition keys avoid concentrating traffic on a hot key or partition.",
+      "Aggregate capacity alone does not reliably remove a concentrated hot-key bottleneck.",
+      "Expiring unrelated items does not distribute traffic to the hot partition key.",
+      "The new index reproduces the concentrated access pattern instead of distributing it."
+    ],
+    "lesson": "dynamodb",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-016",
+    "domain": 3,
+    "prompt": "A new service has highly unpredictable request volume and cannot forecast provisioned read/write capacity. It prefers pay-per-request capacity management. Which mode fits?",
+    "options": [
+      "Provisioned capacity with auto scaling around a forecasted baseline.",
+      "Fixed provisioned capacity purchased for the highest possible peak.",
+      "Reserved provisioned capacity commitments sized for one year.",
+      "DynamoDB on-demand capacity."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "On-demand capacity manages throughput for variable workloads without preselecting provisioned units.",
+    "rationales": [
+      "Auto scaling remains provisioned capacity management; the requirement explicitly prefers pay-per-request operation.",
+      "Peak provisioning requires forecasting and pays for capacity even when unused.",
+      "A fixed commitment is not the requested unpredictable pay-per-request capacity mode.",
+      "On-demand capacity manages throughput for variable workloads without preselecting provisioned units."
+    ],
+    "lesson": "dynamodb",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-3-017",
+    "domain": 3,
+    "prompt": "Users worldwide repeatedly download identical images from one regional S3 bucket. The company wants lower latency and less origin traffic. Which design fits?",
+    "options": [
+      "Use S3 Transfer Acceleration for every download without a CDN cache.",
+      "Use Global Accelerator with regional application endpoints that fetch every image from S3.",
+      "Put CloudFront in front of the S3 origin with suitable cache policies.",
+      "Create presigned S3 URLs so every client downloads directly from the origin."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Edge caching serves reusable content near users and reduces origin requests.",
+    "rationales": [
+      "Transfer Acceleration can improve long-distance paths, but does not cache reusable content to reduce origin requests.",
+      "Global Accelerator routes traffic; it does not add edge object caching.",
+      "Edge caching serves reusable content near users and reduces origin requests.",
+      "Presigned URLs control access duration but do not move cached copies closer to users."
+    ],
+    "lesson": "edge",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "difficulty": "scenario",
+    "task": "3.4"
+  },
+  {
+    "id": "saa-original-3-018",
+    "domain": 3,
+    "prompt": "A global UDP application requires static anycast IP addresses and routing toward healthy regional endpoints over the AWS network. It does not need object caching. Which service fits?",
+    "options": [
+      "Route 53 latency-based DNS records pointing to regional NLBs.",
+      "AWS Global Accelerator.",
+      "CloudFront distributions in front of regional HTTP origins.",
+      "S3 Transfer Acceleration."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Global Accelerator supports TCP/UDP traffic with static anycast IPs and health-aware endpoint routing.",
+    "rationales": [
+      "Latency-based DNS can select endpoints, but it does not supply the required static anycast entry IPs and AWS global routing service.",
+      "Global Accelerator supports TCP/UDP traffic with static anycast IPs and health-aware endpoint routing.",
+      "CloudFront is an HTTP content-delivery service; it does not accept the arbitrary UDP workload.",
+      "This accelerates supported S3 transfers, not arbitrary UDP application endpoints."
+    ],
+    "lesson": "edge",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+    "difficulty": "scenario",
+    "task": "3.4"
+  },
+  {
+    "id": "saa-original-3-019",
+    "domain": 3,
+    "prompt": "An enterprise transfers sustained high volumes between its data center and AWS and needs a dedicated network connection with more consistent network performance than its internet VPN. Which service fits?",
+    "options": [
+      "AWS Direct Connect.",
+      "Increase the number of VPN tunnels over the same public internet connection.",
+      "VPC peering between the data center router and the VPC.",
+      "A Transit Gateway with only an internet Site-to-Site VPN attachment."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Direct Connect provides dedicated connectivity between customer premises and AWS.",
+    "rationales": [
+      "Direct Connect provides dedicated connectivity between customer premises and AWS.",
+      "Multiple tunnels can improve availability or throughput in suitable designs but do not provide a dedicated circuit.",
+      "Peering connects VPCs; a data center is not a VPC peering endpoint.",
+      "Transit Gateway simplifies routing, but the attachment still uses an internet VPN rather than a dedicated connection."
+    ],
+    "lesson": "connectivity",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "difficulty": "scenario",
+    "task": "3.4"
+  },
+  {
+    "id": "saa-original-3-020",
+    "domain": 3,
+    "prompt": "A small office needs encrypted IP connectivity to a VPC quickly over its existing internet connection. A dedicated circuit is not required. Which option is appropriate?",
+    "options": [
+      "Direct Connect alone with no encryption design.",
+      "AWS Client VPN with one client session from each employee laptop.",
+      "A Transit Gateway without a VPN or Direct Connect attachment.",
+      "AWS Site-to-Site VPN."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Site-to-Site VPN provides IPsec connectivity between a customer gateway and AWS over available networks.",
+    "rationales": [
+      "A dedicated connection is not required here, and Direct Connect alone is not an encryption guarantee.",
+      "Client VPN serves individual client connections, rather than connecting the office network as the requested site.",
+      "A transit hub needs a connection attachment; the hub alone does not build the encrypted office-to-VPC link.",
+      "Site-to-Site VPN provides IPsec connectivity between a customer gateway and AWS over available networks."
+    ],
+    "lesson": "connectivity",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+    "difficulty": "scenario",
+    "task": "3.4"
+  },
+  {
+    "id": "saa-original-3-021",
+    "domain": 3,
+    "prompt": "One HTTP application serves /images through one target group and /api through another. The team needs managed request routing based on URL paths. Which load balancer fits?",
+    "options": [
+      "Route 53 weighted records for the same hostname.",
+      "A Network Load Balancer with one TLS listener and one target group.",
+      "Application Load Balancer with path-based listener rules.",
+      "Network Load Balancer with only TCP listeners."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "ALB operates at the HTTP layer and supports routing by request path.",
+    "rationales": [
+      "DNS routing selects endpoints before HTTP paths are available and cannot select a target group by URL path.",
+      "TLS termination at an NLB does not provide ALB-style URL path routing.",
+      "ALB operates at the HTTP layer and supports routing by request path.",
+      "TCP listeners do not inspect HTTP URL paths for application routing."
+    ],
+    "lesson": "edge",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+    "difficulty": "scenario",
+    "task": "3.4"
+  },
+  {
+    "id": "saa-original-3-022",
+    "domain": 3,
+    "prompt": "Several independent consumers need to process a stream of sensor events and replay recent records after a bug fix. Ordering within a partition key matters. Which service fits?",
+    "options": [
+      "An SQS FIFO queue shared by all independent consumers.",
+      "Amazon Kinesis Data Streams with suitable retention and partitioning.",
+      "An SQS standard queue shared by all consumers.",
+      "An EventBridge rule with a separate target for each consumer."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Data Streams supports retained records, independent consumers, and ordered records within shards.",
+    "rationales": [
+      "A queue distributes messages among consumers; it does not give every independent consumer its own replayable stream position.",
+      "Data Streams supports retained records, independent consumers, and ordered records within shards.",
+      "Competing consumers divide messages and do not provide independent retained-stream replay.",
+      "EventBridge can route events, but it does not offer the per-partition ordered stream and consumer offsets described."
+    ],
+    "lesson": "analytics",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+    "difficulty": "scenario",
+    "task": "3.5"
+  },
+  {
+    "id": "saa-original-3-023",
+    "domain": 3,
+    "prompt": "A company wants managed delivery of log records into S3 with buffering and optional transformation. It does not need custom per-record consumer coordination. Which service fits?",
+    "options": [
+      "Amazon Data Firehose.",
+      "Kinesis Data Streams with an application maintaining a custom S3 delivery consumer.",
+      "An SQS standard queue with EC2 workers writing batches to S3.",
+      "An SNS topic with an email subscription for each logging producer."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Firehose manages streaming delivery to supported destinations with buffering and optional transformation.",
+    "rationales": [
+      "Firehose manages streaming delivery to supported destinations with buffering and optional transformation.",
+      "This can be built, but adds consumer code and checkpointing when managed buffered delivery is the actual requirement.",
+      "This requires managing worker logic and delivery behavior instead of using the purpose-built delivery service.",
+      "SNS email fan-out does not provide buffered log delivery into S3 with transformation."
+    ],
+    "lesson": "analytics",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+    "difficulty": "scenario",
+    "task": "3.5"
+  },
+  {
+    "id": "saa-original-3-024",
+    "domain": 3,
+    "prompt": "Analysts use Athena on many terabytes of CSV data in S3. Queries usually filter by date and read only a few columns. Which TWO changes can improve performance and reduce scanned data?",
+    "options": [
+      "Buy Athena provisioned capacity without changing the CSV layout.",
+      "Run a Glue crawler over the unchanged unpartitioned CSV layout.",
+      "Increase the S3 bucket's replication destinations.",
+      "Convert data to a columnar format such as Parquet.",
+      "Partition data appropriately by date and include partition filters."
+    ],
+    "correct": [
+      3,
+      4
+    ],
+    "explanation": "Columnar formats allow queries to read relevant columns more efficiently. Partition pruning limits the data scanned for the requested date range.",
+    "rationales": [
+      "Additional query capacity does not reduce the bytes each query must scan.",
+      "A crawler discovers metadata; it does not convert the files to columnar data or physically partition them.",
+      "Additional replicas do not reduce the columns or dates scanned by the original Athena query.",
+      "Columnar formats allow queries to read relevant columns more efficiently.",
+      "Partition pruning limits the data scanned for the requested date range."
+    ],
+    "lesson": "analytics",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+    "difficulty": "scenario",
+    "task": "3.5"
+  },
+  {
+    "id": "saa-original-3-025",
+    "domain": 3,
+    "prompt": "Several teams store datasets in S3 with inconsistent metadata. They need a managed catalog and discovery of schemas for analytics tools. Which service capability fits?",
+    "options": [
+      "Keep schemas only as object tags on each S3 object.",
+      "Create manually maintained schema files in every analyst's local workspace.",
+      "AWS Glue Data Catalog with crawlers where appropriate.",
+      "Use Lake Formation permissions without creating or populating catalog tables."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The catalog stores metadata and crawlers can discover data structure for supported sources.",
+    "rationales": [
+      "Object tags do not provide a shared analytics table catalog with discovered schemas.",
+      "Separate local files do not supply the requested managed shared catalog and discovery.",
+      "The catalog stores metadata and crawlers can discover data structure for supported sources.",
+      "Lake Formation can govern catalog resources, but permissions alone do not discover or populate schemas."
+    ],
+    "lesson": "analytics",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+    "difficulty": "scenario",
+    "task": "3.5"
+  },
+  {
+    "id": "saa-original-3-026",
+    "domain": 3,
+    "prompt": "A company is moving a supported relational database to AWS with minimal downtime. It needs an initial copy followed by ongoing change capture until cutover. Which tool fits?",
+    "options": [
+      "Run a one-time native database export and load the resulting files.",
+      "AWS Database Migration Service with full load and CDC.",
+      "AWS DataSync alone for database transactions.",
+      "Use AWS Application Migration Service to rehost the source server unchanged."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "DMS can migrate initial data and replicate ongoing changes from supported sources.",
+    "rationales": [
+      "An initial copy alone does not capture ongoing changes before a low-downtime cutover.",
+      "DMS can migrate initial data and replicate ongoing changes from supported sources.",
+      "File and object transfer does not replace database-aware change data capture.",
+      "Server rehosting differs from migrating supported database data through full load and transaction change capture."
+    ],
+    "lesson": "migration",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+    "difficulty": "scenario",
+    "task": "3.5"
+  },
+  {
+    "id": "saa-original-3-027",
+    "domain": 3,
+    "prompt": "A company has tens of terabytes of files on an on-premises NFS server. It wants automated online transfer to EFS with validation and scheduling. Which service is designed for this?",
+    "options": [
+      "AWS DataSync.",
+      "AWS Transfer Family with an SFTP endpoint and a custom copy-and-validation client.",
+      "S3 File Gateway with its local cache as the EFS destination.",
+      "A one-time manual NFS mount and copy from an EC2 instance."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "DataSync automates supported file transfers, including validation and scheduled tasks.",
+    "rationales": [
+      "DataSync automates supported file transfers, including validation and scheduled tasks.",
+      "Transfer Family exposes file-transfer protocols but leaves the existing NFS transfer, scheduling and validation workflow to custom tooling.",
+      "File Gateway presents files backed by S3 objects; it is not the specified managed NFS-to-EFS transfer service.",
+      "A manual copy leaves scheduling, verification and recovery logic to the team."
+    ],
+    "lesson": "migration",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-028",
+    "domain": 3,
+    "prompt": "An on-premises application must continue using file protocols while storing file data as objects in S3 and keeping frequently used data cached locally. Which architecture fits?",
+    "options": [
+      "AWS DataSync scheduled once each night to copy changed files into S3.",
+      "Volume Gateway exposing an iSCSI block volume.",
+      "AWS Transfer Family SFTP endpoints with no local cache.",
+      "Amazon S3 File Gateway."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "S3 File Gateway exposes file access backed by S3 with local caching.",
+    "rationales": [
+      "Scheduled transfer does not provide an ongoing cached file interface backed by S3 objects.",
+      "Volume Gateway offers a block interface rather than the required NFS/SMB file-to-object interface.",
+      "Managed SFTP endpoints do not retain the local cached file-protocol behavior described.",
+      "S3 File Gateway exposes file access backed by S3 with local caching."
+    ],
+    "lesson": "migration",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html",
+    "difficulty": "scenario",
+    "task": "3.1"
+  },
+  {
+    "id": "saa-original-3-029",
+    "domain": 3,
+    "prompt": "An EC2 database has more provisioned EBS IOPS than it achieves. Before buying still more IOPS, which TWO constraints should the architect examine?",
+    "options": [
+      "The Route 53 DNS TTL for the database's established client connections.",
+      "The retention period for completed EBS snapshots.",
+      "The S3 gateway endpoint route for the database subnet.",
+      "The instance's EBS bandwidth and IOPS limits.",
+      "The workload's I/O size, queue depth, and access pattern."
+    ],
+    "correct": [
+      3,
+      4
+    ],
+    "explanation": "Instance limits can cap realized performance below the volume's provisioned capability. Application I/O characteristics determine how effectively provisioned storage performance is used.",
+    "rationales": [
+      "DNS TTL does not set the sustained EBS IOPS available to an already running workload.",
+      "Snapshot retention is a backup and cost decision, not the active instance-to-volume performance ceiling.",
+      "EBS I/O does not traverse an S3 gateway endpoint route.",
+      "Instance limits can cap realized performance below the volume's provisioned capability.",
+      "Application I/O characteristics determine how effectively provisioned storage performance is used."
+    ],
+    "lesson": "ec2",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "difficulty": "scenario",
+    "task": "3.2"
+  },
+  {
+    "id": "saa-original-3-030",
+    "domain": 3,
+    "prompt": "A cache-aside application sees many simultaneous misses when a popular item's cache entry expires. All requests then query the database. Which TWO changes reduce this stampede risk?",
+    "options": [
+      "Increase the database connection pool on every application server without coordinating cache fills.",
+      "Use one longer, identical TTL for all popular keys without request coalescing.",
+      "Coalesce concurrent cache-fill requests for the same key.",
+      "Use coordinated proactive refresh to update the hot item before expiry while maintaining the required freshness.",
+      "Use write-through caching for future updates but leave expiry-driven misses uncoordinated."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "One in-flight fill can serve waiting callers instead of duplicating database work. A coordinated refresh can keep the hot entry available instead of letting all callers miss at expiration.",
+    "rationales": [
+      "More simultaneous database work can amplify the stampede and overload the source.",
+      "This delays expiration but still permits synchronized misses and concurrent cache refills.",
+      "One in-flight fill can serve waiting callers instead of duplicating database work.",
+      "A coordinated refresh can keep the hot entry available instead of letting all callers miss at expiration.",
+      "Write-through helps updated values, but by itself does not coordinate simultaneous read misses for an expired unchanged item."
+    ],
+    "lesson": "caching",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+    "difficulty": "scenario",
+    "task": "3.3"
+  },
+  {
+    "id": "saa-original-4-001",
+    "domain": 4,
+    "prompt": "A daily simulation uses independent checkpointed jobs. It can restart interrupted work and must finish within a flexible overnight window. Which purchasing design best lowers compute cost?",
+    "options": [
+      "Use a diversified Spot fleet with checkpoint recovery and capacity fallbacks.",
+      "Use a fixed On-Demand fleet sized for the busiest simulation night.",
+      "Purchase a Savings Plan commitment covering the entire overnight peak for every hour of the day.",
+      "Use a single Spot capacity pool with no checkpoint recovery."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Interruption-tolerant jobs can use discounted spare capacity while diversification reduces availability risk.",
+    "rationales": [
+      "Interruption-tolerant jobs can use discounted spare capacity while diversification reduces availability risk.",
+      "On-Demand avoids interruption but retaining peak capacity through idle hours wastes spend for a flexible checkpointed workload.",
+      "Hourly commitments are paid even when the workload is idle; peak-only demand is a poor baseline for that commitment.",
+      "A single pool and no recovery handling make interruptions and unavailable capacity harder to absorb."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-002",
+    "domain": 4,
+    "prompt": "A company has a stable baseline compute spend but expects to move some EC2 workloads between Regions and into Fargate and Lambda. Which commitment best preserves these options?",
+    "options": [
+      "EC2 Instance Savings Plans fixed to one instance family and Region.",
+      "Standard Reserved Instances covering the current EC2 instance configuration.",
+      "Convertible EC2 Reserved Instances exchanged as the workload moves.",
+      "Compute Savings Plans sized to the stable baseline."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Compute Savings Plans provide eligible compute discounts with flexibility across EC2, Fargate, and Lambda.",
+    "rationales": [
+      "That commitment is more constrained and does not cover the planned Fargate and Lambda usage.",
+      "EC2-specific reservations do not cover the planned Fargate and Lambda usage.",
+      "Convertible RIs offer EC2 flexibility but do not extend that discount to Fargate or Lambda.",
+      "Compute Savings Plans provide eligible compute discounts with flexibility across EC2, Fargate, and Lambda."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-003",
+    "domain": 4,
+    "prompt": "A finance team is choosing a one-year compute commitment. Demand has a reliable baseline and occasional large spikes. Which TWO practices best reduce overcommitment risk?",
+    "options": [
+      "Review utilization and coverage as workloads change.",
+      "Commit to the largest historical spike and rely on future growth to use it.",
+      "Treat the commitment as a monthly pool that can be spent entirely during peak hours.",
+      "Size the commitment from current usage before accounting for already scheduled application retirements.",
+      "Base the initial commitment on sustained eligible baseline usage."
+    ],
+    "correct": [
+      0,
+      4
+    ],
+    "explanation": "Stable usage is more likely to consume the hourly commitment throughout its term. Ongoing review detects unused commitments or opportunities to cover stable additional demand.",
+    "rationales": [
+      "Ongoing review detects unused commitments or opportunities to cover stable additional demand.",
+      "Uncertain future growth may leave hourly commitment unused; sustained eligible usage is a firmer starting point.",
+      "Savings Plans commitments are measured hourly; unused commitment is not a transferable monthly capacity pool.",
+      "Known reductions in eligible demand should be reflected before making an ongoing commitment.",
+      "Stable usage is more likely to consume the hourly commitment throughout its term."
+    ],
+    "lesson": "cost",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-004",
+    "domain": 4,
+    "prompt": "Compliance documents are retained for seven years, retrieved only during rare audits, and can wait up to 48 hours for restoration. The only copy must use multi-AZ storage. Which class is the best starting choice when minimizing storage cost?",
+    "options": [
+      "S3 One Zone-IA for the only copy of irreplaceable documents.",
+      "S3 Glacier Deep Archive, accounting for retention and retrieval charges.",
+      "S3 Standard for the entire seven years.",
+      "S3 Glacier Instant Retrieval."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Deep Archive targets long-lived, rarely retrieved data that can tolerate lengthy restoration.",
+    "rationales": [
+      "One-AZ storage does not provide the desired multi-AZ resilience for irreplaceable archives.",
+      "Deep Archive targets long-lived, rarely retrieved data that can tolerate lengthy restoration.",
+      "Immediate frequent-access storage is more expensive than this access pattern requires.",
+      "Instant Retrieval pays for millisecond access that this workload does not need."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-005",
+    "domain": 4,
+    "prompt": "Medical images are accessed about once a quarter but must open immediately when requested. They need multi-AZ storage. Which archival class is most aligned?",
+    "options": [
+      "S3 Glacier Instant Retrieval.",
+      "S3 Glacier Deep Archive.",
+      "S3 Glacier Flexible Retrieval with standard retrieval.",
+      "S3 One Zone-IA."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Instant Retrieval provides millisecond access for infrequently accessed long-lived objects.",
+    "rationales": [
+      "Instant Retrieval provides millisecond access for infrequently accessed long-lived objects.",
+      "Deep Archive requires restoration and does not meet immediate access.",
+      "Standard restoration is not immediate millisecond access.",
+      "It does not meet the stated multi-AZ storage requirement."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-006",
+    "domain": 4,
+    "prompt": "A large object collection has unpredictable access patterns. The company wants automatic cost optimization while retaining immediate access in the default access tiers. Which choice fits?",
+    "options": [
+      "S3 Standard with a fixed age-based transition for every object after 30 days.",
+      "S3 Glacier Deep Archive with automated restore jobs for requested objects.",
+      "S3 Standard-IA for all objects regardless of their future access patterns.",
+      "S3 Intelligent-Tiering without optional archive tiers that require restoration."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Intelligent-Tiering automatically adjusts access tiers; default tiers retain immediate retrieval.",
+    "rationales": [
+      "Age-based rules cannot adapt to different unpredictable access patterns the way access monitoring can.",
+      "A restore workflow would not retain immediate access.",
+      "Static placement does not adapt between frequent and infrequent use and can add retrieval cost.",
+      "Intelligent-Tiering automatically adjusts access tiers; default tiers retain immediate retrieval."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-007",
+    "domain": 4,
+    "prompt": "A thumbnail collection can be recreated from source images stored durably elsewhere. Each thumbnail is retained for months, needs immediate access, and is infrequently used. Loss of one AZ is acceptable for the thumbnails. Which listed class provides the lowest storage cost for these thumbnails while meeting the requirements?",
+    "options": [
+      "S3 Glacier Deep Archive without a restore workflow.",
+      "S3 Glacier Flexible Retrieval with bulk retrieval.",
+      "S3 One Zone-IA.",
+      "S3 Standard-IA for the thumbnails, retaining the existing durable source images."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "One Zone-IA fits recreatable infrequently accessed data when single-AZ resilience is acceptable.",
+    "rationales": [
+      "Deep Archive cannot provide immediate access to archived thumbnails.",
+      "Bulk restoration does not provide the required immediate access.",
+      "One Zone-IA fits recreatable infrequently accessed data when single-AZ resilience is acceptable.",
+      "Standard-IA retains multi-AZ resilience; the regenerable thumbnails explicitly allow a single-AZ cost trade-off."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-008",
+    "domain": 4,
+    "prompt": "An S3 bucket retains obsolete noncurrent versions indefinitely, and storage cost keeps growing despite overwriting objects. Which change targets that source of cost?",
+    "options": [
+      "Add lifecycle rules only to abort incomplete multipart uploads.",
+      "Add reviewed lifecycle rules for noncurrent-version transitions or expiration.",
+      "Expire only current versions while ignoring noncurrent versions.",
+      "Suspend versioning and leave all existing noncurrent versions in place."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Version-aware lifecycle actions manage retained historical versions that ordinary overwrites preserve.",
+    "rationales": [
+      "This addresses unfinished upload parts, not the retained completed object versions causing the stated growth.",
+      "Version-aware lifecycle actions manage retained historical versions that ordinary overwrites preserve.",
+      "Current-version actions alone do not clean up all retained historical storage.",
+      "Suspending versioning does not remove the already retained noncurrent versions."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-009",
+    "domain": 4,
+    "prompt": "A gp2 volume was oversized mainly to obtain higher baseline IOPS. Its data uses much less space, and requirements fit gp3 capabilities. What cost optimization should the architect evaluate?",
+    "options": [
+      "Use gp3 and provision capacity, IOPS, and throughput to measured requirements.",
+      "Retain the oversized gp2 volume and purchase an EC2 Savings Plan for its storage.",
+      "Migrate directly to sc1 because its per-GB rate is lower.",
+      "Move to io2 at the same size and provision the maximum possible IOPS."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "gp3 separates performance provisioning from storage size, reducing unnecessary capacity purchases.",
+    "rationales": [
+      "gp3 separates performance provisioning from storage size, reducing unnecessary capacity purchases.",
+      "Compute Savings Plans do not discount EBS storage; the oversized volume remains a storage cost.",
+      "HDD storage may not meet a random-I/O workload's latency and IOPS needs; compare measured requirements.",
+      "Provisioned IOPS SSD serves demanding requirements, but provisioning maximum performance without need can raise cost."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-010",
+    "domain": 4,
+    "prompt": "An audit finds unattached EBS volumes left behind by terminated test instances. Some may contain useful data. Which approach reduces cost while respecting retention needs?",
+    "options": [
+      "Keep the volumes attached to stopped EC2 instances.",
+      "Convert all unattached volumes to io2 and keep them indefinitely.",
+      "Purchase a Compute Savings Plan equal to the EBS monthly spend.",
+      "Identify owners, preserve needed snapshots, and delete volumes approved for removal."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Unattached volumes still incur storage cost; retention-aware cleanup removes waste safely.",
+    "rationales": [
+      "EBS volumes continue to incur storage charges even when their attached instances are stopped.",
+      "Changing to a premium performance tier does not address unnecessary retained capacity.",
+      "Compute Savings Plans apply to eligible compute usage, not EBS storage.",
+      "Unattached volumes still incur storage cost; retention-aware cleanup removes waste safely."
+    ],
+    "lesson": "storage",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-011",
+    "domain": 4,
+    "prompt": "A temporary production project lasts six weeks. It needs reliable capacity and cannot tolerate interruptions. There is no reusable long-term baseline after it ends. Which purchasing option avoids an unnecessary long commitment?",
+    "options": [
+      "A one-year Savings Plan sized to this six-week project's peak usage.",
+      "A one-year Standard Reserved Instance purchase for the entire project fleet.",
+      "On-Demand instances, with capacity planning or reservations as needed.",
+      "Spot capacity with automatic restart but no capacity fallback."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "On-Demand avoids a one- or three-year usage commitment for a short-lived workload.",
+    "rationales": [
+      "The commitment outlives the project and there is no reusable baseline to consume it.",
+      "The reserved pricing commitment also extends beyond this temporary project.",
+      "On-Demand avoids a one- or three-year usage commitment for a short-lived workload.",
+      "Restart handling does not make an interruption-tolerant purchasing model meet a no-interruption requirement."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-012",
+    "domain": 4,
+    "prompt": "An interruption-tolerant worker fleet currently uses only one Spot instance type in one AZ and often cannot obtain capacity. Which TWO changes improve the cost/availability balance?",
+    "options": [
+      "Allow multiple suitable instance types across multiple AZs.",
+      "Use an appropriate capacity-aware allocation strategy and checkpoint work.",
+      "Constrain the fleet to the cheapest historical Spot pool to keep instance prices consistent.",
+      "Move all workers into one AZ to reduce the number of Spot capacity pools.",
+      "Purchase a large commitment first, assuming it reserves Spot capacity."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Diversification makes the fleet less dependent on one constrained Spot capacity pool. Capacity-aware placement and recoverable jobs help handle Spot availability and interruption behavior.",
+    "rationales": [
+      "Diversification makes the fleet less dependent on one constrained Spot capacity pool.",
+      "Capacity-aware placement and recoverable jobs help handle Spot availability and interruption behavior.",
+      "Historical price does not guarantee available capacity, and narrowing pools increases shortage exposure.",
+      "Fewer pools reduce diversification rather than address the observed capacity shortages.",
+      "Savings commitments do not reserve Spot pool capacity or prevent interruptions."
+    ],
+    "lesson": "cost",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-013",
+    "domain": 4,
+    "prompt": "A DynamoDB service receives a few unpredictable bursts per month and is otherwise idle. Its team wants to avoid paying for idle provisioned throughput. Which capacity model should it evaluate first?",
+    "options": [
+      "On-demand capacity.",
+      "Provisioned capacity permanently sized to the largest burst.",
+      "Provisioned capacity with a large always-on DAX cluster for mostly new writes.",
+      "Reserved provisioned capacity sized to the maximum monthly burst."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Pay-per-request capacity avoids maintaining fixed provisioned units during long idle periods.",
+    "rationales": [
+      "Pay-per-request capacity avoids maintaining fixed provisioned units during long idle periods.",
+      "This retains paid throughput while the workload is idle.",
+      "DAX targets cacheable reads; it adds standing capacity cost and does not remove write throughput requirements.",
+      "A peak-sized commitment is paid beyond the brief bursts and is a poor fit for the stated idle pattern."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html",
+    "difficulty": "scenario",
+    "task": "4.3"
+  },
+  {
+    "id": "saa-original-4-014",
+    "domain": 4,
+    "prompt": "A DynamoDB reporting feature can tolerate eventually consistent results and does not require transactional reads. What change can reduce read request consumption for the same item sizes?",
+    "options": [
+      "Use strongly consistent reads for every report.",
+      "Use transactional reads for all reports.",
+      "Scan the entire table for every item lookup.",
+      "Use eventually consistent reads where the application permits."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Eventually consistent reads consume less read capacity than strongly consistent reads for the same data size.",
+    "rationales": [
+      "Stronger consistency costs more read capacity when its guarantee is unnecessary.",
+      "Transactional reads provide additional guarantees at higher request consumption.",
+      "Broad scans read more data than targeted access patterns require.",
+      "Eventually consistent reads consume less read capacity than strongly consistent reads for the same data size."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+    "difficulty": "scenario",
+    "task": "4.3"
+  },
+  {
+    "id": "saa-original-4-015",
+    "domain": 4,
+    "prompt": "A DynamoDB endpoint runs a full table Scan with a FilterExpression to return one customer's orders. Cost and latency grow with the whole table. What redesign targets the waste?",
+    "options": [
+      "Raise provisioned read capacity while leaving the full table scan unchanged.",
+      "Project only the customer identifier in each Scan request.",
+      "Model a customer-based key or suitable index and use Query.",
+      "Keep Scan and add a more restrictive FilterExpression only."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A targeted key access pattern reads the relevant partition instead of scanning the whole table.",
+    "rationales": [
+      "This may mask throttling but pays to continue scanning unrelated customers' data.",
+      "A projection narrows the returned attributes; it does not turn a full scan into a selective key lookup.",
+      "A targeted key access pattern reads the relevant partition instead of scanning the whole table.",
+      "Filtering happens after data is read and does not remove scan read costs."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+    "difficulty": "scenario",
+    "task": "4.3"
+  },
+  {
+    "id": "saa-original-4-016",
+    "domain": 4,
+    "prompt": "A team created five RDS read replicas for an anticipated launch. Metrics show two are sufficient for read demand with the required headroom. Which action most directly reduces recurring database cost?",
+    "options": [
+      "Buy a long-term commitment for all five replicas before removing any.",
+      "Validate failover and performance needs, then remove unnecessary replicas.",
+      "Route fewer queries to three replicas while keeping all five running.",
+      "Increase the writer instance size and keep all existing replicas unchanged."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Each replica incurs database charges; right-sizing the topology removes unused capacity.",
+    "rationales": [
+      "A commitment does not eliminate the unnecessary resources and can lock in excess usage.",
+      "Each replica incurs database charges; right-sizing the topology removes unused capacity.",
+      "Running replicas are still billed even when idle.",
+      "A larger writer adds cost without removing the established unnecessary replica capacity."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+    "difficulty": "scenario",
+    "task": "4.3"
+  },
+  {
+    "id": "saa-original-4-017",
+    "domain": 4,
+    "prompt": "Private EC2 analytics workers transfer large volumes to S3 in the same Region through a NAT gateway. Which change removes NAT processing for this path with the lowest additional recurring networking cost while keeping the workers private?",
+    "options": [
+      "Use an S3 gateway endpoint with appropriate route-table and policy configuration.",
+      "Use an S3 interface endpoint for the workers while retaining their same-Region access pattern.",
+      "Add a second NAT gateway and evenly split the same byte volume.",
+      "Send S3 traffic through a VPN connection to an on-premises proxy."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A gateway endpoint routes S3 traffic without NAT gateway processing.",
+    "rationales": [
+      "A gateway endpoint routes S3 traffic without NAT gateway processing.",
+      "An interface endpoint can provide private access but introduces endpoint charges; an eligible gateway endpoint avoids NAT processing without that endpoint hourly model.",
+      "More gateways may improve resilience, but splitting unchanged traffic does not eliminate NAT processing charges.",
+      "This adds an unnecessary hybrid path and processing overhead instead of the native gateway endpoint route."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+    "difficulty": "scenario",
+    "task": "4.4"
+  },
+  {
+    "id": "saa-original-4-018",
+    "domain": 4,
+    "prompt": "A global audience repeatedly downloads the same large files from a regional origin. Origin data transfer and compute load dominate cost. Which design should be evaluated?",
+    "options": [
+      "Use S3 Transfer Acceleration while sending every download to the origin.",
+      "Configure CloudFront to forward a unique per-request value as part of every cache key.",
+      "Add regional EC2 reverse proxies without enabling a content cache.",
+      "CloudFront caching with a suitable TTL and cache key."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Serving cache hits at the edge reduces repeated origin requests and can improve transfer economics.",
+    "rationales": [
+      "Acceleration improves some long-distance transfer paths but does not remove origin requests through caching.",
+      "Unique cache keys prevent repeated requests from reusing the same cached object.",
+      "Uncached proxies add another processing tier while still fetching each object from the origin.",
+      "Serving cache hits at the edge reduces repeated origin requests and can improve transfer economics."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+    "difficulty": "scenario",
+    "task": "4.4"
+  },
+  {
+    "id": "saa-original-4-019",
+    "domain": 4,
+    "prompt": "A private worker in AZ B sends high-volume internet traffic through a zonal NAT gateway in AZ A. What TWO costs or risks should guide a redesign?",
+    "options": [
+      "Cross-AZ transfer fees replace NAT processing fees for the same bytes.",
+      "An S3 gateway endpoint can replace NAT for all of the workers' internet destinations.",
+      "Moving the NAT gateway to another subnet in AZ A removes the shared AZ failure dependency.",
+      "Cross-AZ transfer charges can accompany the NAT processing charges.",
+      "Adding a NAT gateway in AZ B while retaining the gateway in AZ A reduces cross-AZ dependency but adds gateway hourly cost."
+    ],
+    "correct": [
+      3,
+      4
+    ],
+    "explanation": "Crossing AZ boundaries can add transfer cost beyond the NAT gateway's own processing. An additional gateway has its own hourly charge; AZ-local routing can reduce cross-AZ paths and isolate failures.",
+    "rationales": [
+      "These are separate charge categories; crossing an AZ does not waive NAT processing.",
+      "Gateway endpoints serve their supported services, not arbitrary external internet destinations.",
+      "Changing subnets within the same AZ retains that AZ failure boundary.",
+      "Crossing AZ boundaries can add transfer cost beyond the NAT gateway's own processing.",
+      "An additional gateway has its own hourly charge; AZ-local routing can reduce cross-AZ paths and isolate failures."
+    ],
+    "lesson": "cost",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+    "difficulty": "scenario",
+    "task": "4.4"
+  },
+  {
+    "id": "saa-original-4-020",
+    "domain": 4,
+    "prompt": "A company plans a dedicated hybrid circuit mainly to lower costs for occasional small transfers. Its existing VPN meets performance requirements. What should the architect do before recommending Direct Connect?",
+    "options": [
+      "Compare only the AWS data-transfer price, because redundancy does not affect total cost.",
+      "Compare total port, provider, transfer, and redundancy costs against the existing VPN.",
+      "Approve Direct Connect based only on its lower per-GB transfer rate.",
+      "Estimate only the AWS port charge and exclude the network provider."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A dedicated circuit's fixed and connectivity costs may outweigh transfer benefits at low volume.",
+    "rationales": [
+      "A required redundant design changes total cost and cannot be omitted from the comparison.",
+      "A dedicated circuit's fixed and connectivity costs may outweigh transfer benefits at low volume.",
+      "Lower variable rates may not offset fixed circuit and provider costs at small volumes.",
+      "The provider and connection path can materially affect total hybrid connectivity cost."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+    "difficulty": "scenario",
+    "task": "4.4"
+  },
+  {
+    "id": "saa-original-4-021",
+    "domain": 4,
+    "prompt": "A project needs notifications before forecast monthly spending exceeds an agreed threshold. The team does not want to mistake an alert for an automatic hard spending cap. Which solution fits?",
+    "options": [
+      "Configure AWS Budgets forecast alerts and explicit actions only where desired.",
+      "Configure a CloudWatch estimated-charges alarm using only current accrued spending.",
+      "Enable Cost Anomaly Detection and treat any forecast threshold as an anomaly.",
+      "Review a Cost Explorer report manually at the end of each month."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Budgets can notify and support configured actions; an alert alone does not impose a universal hard cap.",
+    "rationales": [
+      "Budgets can notify and support configured actions; an alert alone does not impose a universal hard cap.",
+      "A current-spend threshold does not provide the requested forecast of month-end spending.",
+      "Anomaly detection targets unusual spending patterns; a known forecast budget threshold is a different alert requirement.",
+      "A manual end-of-month report does not provide an advance automated forecast notification."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-022",
+    "domain": 4,
+    "prompt": "Shared-account workloads belong to several departments. Finance needs cost reports grouped by department. What must accompany consistent resource tagging?",
+    "options": [
+      "Create the tags but leave the cost allocation tags inactive in billing.",
+      "Rely only on resource names that contain the department name.",
+      "Add department tags only to IAM user accounts rather than the billed workload resources.",
+      "Activate the relevant user-defined cost allocation tags for billing reports."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Tagging and billing activation allow supported cost data to be grouped by the selected tags.",
+    "rationales": [
+      "User-defined cost allocation tags must be activated to serve as the intended billing report dimensions.",
+      "Naming conventions are not a substitute for an activated user-defined cost allocation tag dimension.",
+      "Identity tagging does not automatically attribute every resource charge to its owning department.",
+      "Tagging and billing activation allow supported cost data to be grouped by the selected tags."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-023",
+    "domain": 4,
+    "prompt": "A fleet's monthly cost is high, but average CPU is low. Some nodes serve memory-heavy workloads and brief latency-sensitive spikes. What is the best rightsizing process?",
+    "options": [
+      "Move all nodes to the cheapest burstable instance family based on monthly average CPU.",
+      "Buy a long commitment for the current fleet before conducting the workload review.",
+      "Examine CPU, memory, I/O, network, and peak demand, then benchmark smaller suitable instances.",
+      "Halve every instance size based only on mean CPU."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A multidimensional review avoids cutting resources needed by memory, I/O, or peak performance.",
+    "rationales": [
+      "Averages can hide memory requirements, sustained resource needs and latency-sensitive peaks.",
+      "Committing before right-sizing can preserve avoidable excess capacity.",
+      "A multidimensional review avoids cutting resources needed by memory, I/O, or peak performance.",
+      "Average CPU alone hides other constraints and short demand peaks."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  },
+  {
+    "id": "saa-original-4-024",
+    "domain": 4,
+    "prompt": "Athena users run frequent queries over compressed Parquet data, but partition filters are absent and scans remain large. Which action most directly targets avoidable scan cost?",
+    "options": [
+      "Buy dedicated Athena query capacity without changing the partition predicates.",
+      "Align partitions with access patterns and require effective partition predicates.",
+      "Update only Glue table descriptions while keeping the same unfiltered query SQL.",
+      "Enable cross-Region S3 replication for the same query dataset."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Partition pruning avoids reading irrelevant data even when files are already columnar and compressed.",
+    "rationales": [
+      "More compute capacity does not by itself reduce the amount of data each query scans.",
+      "Partition pruning avoids reading irrelevant data even when files are already columnar and compressed.",
+      "Metadata descriptions do not prune partitions from scans.",
+      "Replication adds copies and cost; it does not improve partition elimination in the queries."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+    "difficulty": "scenario",
+    "task": "4.3"
+  },
+  {
+    "id": "saa-original-4-025",
+    "domain": 4,
+    "prompt": "Millions of very small short-lived objects are candidates for an infrequent-access storage class. Which TWO factors should be evaluated before assuming a lower advertised storage rate saves money?",
+    "options": [
+      "Assume early deletion immediately stops all charges for a transitioned object.",
+      "Compare only total physical bytes and ignore per-object billing minimums.",
+      "Minimum billable object size and minimum storage duration.",
+      "Transition request charges and expected retrieval charges.",
+      "Apply the advertised per-GB storage rate as the complete total cost."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "Small or short-lived objects may incur charges that offset the lower per-GB rate. Per-request and retrieval costs can dominate savings for many tiny objects.",
+    "rationales": [
+      "Some classes apply a minimum billable storage duration even if the object is deleted early.",
+      "Very small objects may be billed for more bytes than their actual size in certain classes.",
+      "Small or short-lived objects may incur charges that offset the lower per-GB rate.",
+      "Per-request and retrieval costs can dominate savings for many tiny objects.",
+      "Transition, retrieval and billing minimums can outweigh the nominal storage-rate reduction."
+    ],
+    "lesson": "cost",
+    "kind": "multiple",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+    "difficulty": "scenario",
+    "task": "4.1"
+  },
+  {
+    "id": "saa-original-4-026",
+    "domain": 4,
+    "prompt": "A scheduled function runs for ten seconds every hour and has no strict initialization-latency requirement. It currently keeps provisioned concurrency running all day. Which change should be evaluated first?",
+    "options": [
+      "Add scheduled warm-up invocations every minute while retaining the same provisioned concurrency.",
+      "Raise memory allocation and retain the existing all-day provisioned concurrency.",
+      "Set reserved concurrency to one and retain all-day provisioned concurrency.",
+      "Remove unnecessary provisioned concurrency and use on-demand execution."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Ready environments incur cost even when idle; this workload does not require that latency optimization.",
+    "rationales": [
+      "This adds execution work without removing the unnecessary standing provisioned-concurrency cost.",
+      "Memory tuning can affect runtime, but it does not directly remove the identified unneeded always-ready capacity.",
+      "Reserved concurrency limits concurrent execution; it does not cancel provisioned-concurrency charges.",
+      "Ready environments incur cost even when idle; this workload does not require that latency optimization."
+    ],
+    "lesson": "cost",
+    "kind": "single",
+    "source": "saa-original",
+    "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+    "difficulty": "scenario",
+    "task": "4.2"
+  }
+]
