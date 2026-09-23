@@ -411,6 +411,17 @@ function Studio() {
                   ))}
                 </select>
               </label>
+              {track.id === "saa" && (
+                <aside className={s.morePractice}>
+                  <div>
+                    <strong>Need more fresh questions?</strong>
+                    <p>After these {questions.length}, continue in CertSafari’s separate SAA-C03 quiz.</p>
+                  </div>
+                  <a href={sources.certsafari.url} target="_blank" rel="noreferrer">
+                    Practice 349 questions <ArrowRight size={16} />
+                  </a>
+                </aside>
+              )}
               {mode === "practice" ? (
                 <div className={s.formRow}>
                   <label>

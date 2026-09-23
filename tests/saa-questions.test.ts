@@ -13,8 +13,8 @@ test('SAA contains enough original scenarios for two distinct blueprint-weighted
   }
 });
 test('SAA choices, answer keys, rationales and provenance remain coherent', () => {
-  const bank = [...read('original-questions.json'), ...read('imported.json')];
-  assert.ok(bank.length >= 150);
+  const bank = [...read('original-questions.json'), ...read('imported.json'), ...read('community-questions.json')];
+  assert.equal(bank.length, 430);
   assert.equal(new Set(bank.map(q => q.id)).size, bank.length);
   assert.equal(new Set(bank.map(q => q.prompt.trim().toLowerCase())).size, bank.length);
   for (const q of bank) {
@@ -29,12 +29,30 @@ test('SAA choices, answer keys, rationales and provenance remain coherent', () =
     if (q.kind === 'multiple') assert.ok(q.options.length >= 5, q.id);
     assert.ok(q.lesson && q.explanation && q.sourceUrl, q.id);
     assert.ok(lessons.some(lesson => lesson.id === q.lesson), `${q.id}: missing lesson ${q.lesson}`);
-    assert.equal(q.rationales?.length, q.options.length, q.id);
-    assert.ok(q.rationales?.every(r => r.length >= 18), q.id);
+    if (q.source !== 'saa-community-guide') {
+      assert.equal(q.rationales?.length, q.options.length, q.id);
+      assert.ok(q.rationales?.every(r => r.length >= 18), q.id);
+    }
     if (q.source === 'saa-original') {
       assert.ok(['docs.aws.amazon.com', 'aws.amazon.com'].includes(new URL(q.sourceUrl!).hostname), q.id);
       assert.ok(q.task?.startsWith(`${q.domain}.`), q.id);
     }
+  }
+});
+test('community study-guide questions retain pinned MIT provenance and valid source links', () => {
+  const imported = read('community-questions.json');
+  const notices = JSON.parse(readFileSync('public/certification/saa-source-notices.json', 'utf8'));
+  const source = notices.sources.find((item: {id: string}) => item.id === 'saa-community-guide');
+  assert.equal(imported.length, 280);
+  assert.equal(source.count, imported.length);
+  assert.equal(source.license, 'MIT');
+  assert.match(readFileSync('public/certification/saa-community-guide-LICENSE.txt', 'utf8'), /MIT License/);
+  assert.equal(source.files.length, 13);
+  assert.equal(source.files.reduce((n: number, file: {count: number}) => n + file.count, 0), imported.length);
+  for (const q of imported) {
+    assert.equal(q.source, source.id);
+    assert.ok(q.sourceUrl?.includes(`/blob/${source.revision}/`), q.id);
+    assert.ok(q.sourceId?.endsWith('.md#question-' + Number(q.id.split('-').at(-1))), q.id);
   }
 });
 test('SAA practice includes multiple-response decisions and varied answer positions', () => {

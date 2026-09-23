@@ -615,6 +615,29 @@
   margin: 0;
   font-size: 13px;
 }
+.morePractice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-raised);
+  font-size: 13px;
+}
+.morePractice p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+.morePractice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
 .libraryControls {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) 160px 245px;

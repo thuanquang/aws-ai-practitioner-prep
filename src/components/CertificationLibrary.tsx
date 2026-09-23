@@ -25,7 +25,7 @@ export default function CertificationLibrary({
   onPractice: (q: ExamQuestion) => void;
   onBookmark: (id: string) => void;
 }) {
-  const { domains, questionSources, state: { bankQuestions } } = useCertification();
+  const { id, domains, questionSources, sources, state: { bankQuestions } } = useCertification();
   const [search, setSearch] = useState(""),
     [status, setStatus] = useState("all"),
     [domain, setDomain] = useState("all"),
@@ -63,6 +63,17 @@ export default function CertificationLibrary({
           ))}
         </select>
       </div>
+      {id === "saa" && (
+        <aside className={s.morePractice}>
+          <div>
+            <strong>Finished the local bank?</strong>
+            <p>Keep practicing with fresh SAA-C03 questions. External quizzes save progress separately.</p>
+          </div>
+          <a href={sources.certsafari.url} target="_blank" rel="noreferrer">
+            Practice 349 questions on CertSafari <ArrowRight size={16} />
+          </a>
+        </aside>
+      )}
       <div className={s.libraryControls}>
         <label>
           <span className={s.sr}>Search questions</span>

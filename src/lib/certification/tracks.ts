@@ -21,7 +21,7 @@ export const tracks: Record<CertificationId, CertificationTrack> = {
     ...saaContent, ...saaQuestions, ...saaCourse,
     id: 'saa', code: 'SAA-C03', title: 'AWS Certified Solutions Architect – Associate', shortTitle: 'Solutions Architect',
     path: '/certification/saa', minutes: 130, checked: saaContent.CHECKED,
-    notice: 'Original architecture scenarios with AWS documentation and answer explanations, plus attributed MIT-licensed CloudCertPrep practice. These are study questions, not official AWS exam items. See the source record for counts and review notes.',
+    notice: 'Original architecture scenarios plus attributed MIT-licensed CloudCertPrep and community study-guide practice. Community answers may contain errors or outdated details; check doubtful items against AWS documentation. These are not official AWS exam items. See the source record for counts and review notes.',
     noticesUrl: '/certification/saa-source-notices.json',
     courseVideo: saaCourse.COURSE_VIDEO, courseVideoMinutes: saaCourse.COURSE_VIDEO_MINUTES,
     state: createCertificationState(saaQuestions.questions, saaContent.domains, saaContent.roadmap.length),

@@ -113,6 +113,96 @@
         }
       ],
       "description": "The upstream SAA bank is a 20-question starter, not the larger AIF bank. Imported from a pinned revision; locally reviewed wording, domain assignments and per-option rationale are documented here."
+    },
+    {
+      "id": "saa-community-guide",
+      "name": "Community SAA study guide · practice",
+      "repo": "ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03",
+      "revision": "d122a769a45d789e5daed54de959132b78184adb",
+      "url": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03",
+      "license": "MIT",
+      "licenseUrl": "/certification/saa-community-guide-LICENSE.txt",
+      "licenseText": "MIT License\n\nCopyright (c) 2025 AWS Solution Architect Study Guide Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n",
+      "count": 280,
+      "domainCounts": {
+        "1": 83,
+        "2": 63,
+        "3": 114,
+        "4": 20
+      },
+      "files": [
+        {
+          "file": "01-AWS-Fundamentals/PRACTICE-QUESTIONS.md",
+          "sha256": "7a8c5f609a75b2f812e4a5a998ce9b023b264c6f66dc1083fa89d0976b58ab76",
+          "count": 27
+        },
+        {
+          "file": "02-IAM/PRACTICE-QUESTIONS.md",
+          "sha256": "aa993456a3e9b4676f19287c1ae37004d66cd9cba59719422f828354b9968f41",
+          "count": 18
+        },
+        {
+          "file": "03-Compute/PRACTICE-QUESTIONS.md",
+          "sha256": "97c4859c4350c2e3a51650697666716c43debca02f2b7786943152e13a7594aa",
+          "count": 28
+        },
+        {
+          "file": "04-Storage/PRACTICE-QUESTIONS.md",
+          "sha256": "c0e4abc503c39e5d0b394b972e194fd5d8783196cf4c280efad2fe0d03122449",
+          "count": 20
+        },
+        {
+          "file": "05-Database/PRACTICE-QUESTIONS.md",
+          "sha256": "44aa0c0bc70c8dfb06c083b22225db9469628fd39da89a8cdc93c8b6de503877",
+          "count": 22
+        },
+        {
+          "file": "06-Networking/PRACTICE-QUESTIONS.md",
+          "sha256": "957415ad0bc49a13396a50c92364c08452739d98666dd5886175d07e65be648a",
+          "count": 20
+        },
+        {
+          "file": "07-Security/PRACTICE-QUESTIONS.md",
+          "sha256": "b1969dac97d494d2bfab3c0584f283dde73e039da8a049ec71b7557b98c76619",
+          "count": 25
+        },
+        {
+          "file": "08-Application-Integration/PRACTICE-QUESTIONS.md",
+          "sha256": "195499163917e9bab498a4c50ae500438337c8c91bbc226afcde0d569f385f5b",
+          "count": 16
+        },
+        {
+          "file": "09-Monitoring/PRACTICE-QUESTIONS.md",
+          "sha256": "019c23a57dc417d58d7c6ff18725eb24c59791130614c92d7e639bd7cf92ea37",
+          "count": 20
+        },
+        {
+          "file": "10-Migration/PRACTICE-QUESTIONS.md",
+          "sha256": "40aebfcdde7ffb9b1b40f59457d02838d50b14f1dec569293b3fbd173e8cbc74",
+          "count": 20
+        },
+        {
+          "file": "11-Analytics/PRACTICE-QUESTIONS.md",
+          "sha256": "bc51b0a7fe45238faa304f35108acaa76f5f5f7a6721de293f33037a21adfc7f",
+          "count": 24
+        },
+        {
+          "file": "12-Architecture-Patterns/PRACTICE-QUESTIONS.md",
+          "sha256": "7cab99594b874d63ef7e3c4c3cd8e7cdfadab8020ea3fdf2404b064e64d5a825",
+          "count": 20
+        },
+        {
+          "file": "13-Cost-Optimization/PRACTICE-QUESTIONS.md",
+          "sha256": "62461b829efc152c72557ca50eba9979832ba0c2c336995c11aa15fad7cc3fa0",
+          "count": 20
+        }
+      ],
+      "excluded": [
+        "02-IAM Question 3: policy example and answer are inconsistent",
+        "02-IAM Question 11: the condition has no Effect, making its answer ambiguous",
+        "06-Networking Question 12: upstream answer explicitly says B or C depending on context"
+      ],
+      "description": "Original educational practice questions as described by the source content policy, converted from a pinned MIT-licensed revision. Format and answer-key integrity were checked; individual AWS facts and best-answer judgments have not been exhaustively reviewed. Treat as extra drills, not readiness-calibrated mocks."
     }
   ],
   "officialSamples": {

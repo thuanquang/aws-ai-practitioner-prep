@@ -307,6 +307,14 @@ export const sources = {
     "title": "CloudCertPrep: community practice",
     "url": "https://www.cloudcertprep.io/"
   },
+  "certsafari": {
+    "title": "CertSafari: SAA-C03 question bank",
+    "url": "https://www.certsafari.com/aws/solutions-architect-associate"
+  },
+  "communityguide": {
+    "title": "Community SAA-C03 study guide: practice questions",
+    "url": "https://github.com/ChathurangaVKD/AWS-Certified-Solutions-Architect-Associate-SAA-C03"
+  },
   "proxy": {"title":"AWS: RDS Proxy connection pooling","url":"https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"},
   "globaltables": {"title":"AWS: DynamoDB global table consistency modes","url":"https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"},
   "shutdown": {"title":"AWS: services in full shutdown","url":"https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html"},
