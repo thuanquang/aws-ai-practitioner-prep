@@ -26,8 +26,12 @@ import CertificationCoach from "./CertificationCoach";
 import CertificationProgress from "./CertificationProgress";
 import CertificationLibrary from "./CertificationLibrary";
 import CertificationCourse, { nextCourseLesson } from "./CertificationCourse";
+import CertificationDay from "./CertificationDay";
+import type { DailySession } from "@/lib/certification/daily";
+import { dailyPracticeQuestions, saveDailyRun, saveDailyStep } from "@/lib/certification/daily-progress";
+import { buildDailyCurriculum } from "@/lib/certification/daily";
 
-type View = "practice" | "course" | "plan" | "learn" | "resources" | "results" | "library";
+type View = "day" | "practice" | "course" | "plan" | "learn" | "resources" | "results" | "library";
 const duration = (seconds: number) =>
   `${Math.floor(Math.max(0, seconds) / 60)
     .toString()
@@ -43,7 +47,7 @@ function Studio() {
   const { domains, examNotes, lessons, resources, roadmap, sources, questions, questionById,
     questionSources, chapters, courseLessons, courseLessonById } = track;
   const CHECKED = track.checked;
-  const { attemptedIds, emptyProgress, makeRun, progressSchema, score, emptyRecord,
+  const { attemptedIds, emptyProgress, makeRun, makePracticeRunForIds, progressSchema, score, emptyRecord,
     recordResponses, selectQuestions, bankQuestions } = track.state;
   const saved = useSavedProgress<Progress>(trackEndpoint(track, "progress"), emptyProgress, value => progressSchema.parse(value));
   const { progress, update, loaded } = saved;
@@ -56,7 +60,8 @@ function Studio() {
       if (child instanceof HTMLElement && child.tagName !== "HEADER") child.inert = saved.conflict;
     }
   }, [saved.conflict]);
-  const [view, setView] = useState<View>("practice");
+  const [view, setView] = useState<View>("day");
+  const [dayRun, setDayRun] = useState<string | null>(null);
   const [mode, setMode] = useState<"practice" | "mock">("practice");
   const [filter, setFilter] = useState("all");
   const [count, setCount] = useState(20);
@@ -78,6 +83,7 @@ function Studio() {
     "explain",
   );
   const run = progress.active;
+  const activeDayRun = dayRun ?? Object.entries(progress.daily).find(([, record]) => record.runId === run?.id)?.[0] ?? null;
   const review = progress.history.find((r) => r.id === reviewId) ?? null;
   const reviewIds =
     review?.ids.filter(
@@ -118,18 +124,21 @@ function Studio() {
   function finish() {
     if (!run) return;
     const completed = { ...run, finishedAt: Date.now() };
-    update((p) => ({
-      ...recordResponses(p, completed, completed.ids),
-      active: null,
-      history: [
-        completed,
-        ...p.history.filter((r) => r.id !== completed.id),
-      ].slice(0, 60),
-    }));
+    update((p) => {
+      const base = {
+        ...recordResponses(p, completed, completed.ids),
+        active: null,
+        history: [completed, ...p.history.filter((r) => r.id !== completed.id)].slice(0, 60),
+      };
+      if (!activeDayRun || activeDayRun === "ongoing-practice") return base;
+      const withDay = saveDailyStep(base, activeDayRun, 1);
+      return { ...withDay, daily: { ...withDay.daily, [activeDayRun]: { ...withDay.daily[activeDayRun], completedAt: Date.now(), runId: null } } };
+    });
     setReviewId(completed.id);
     setReviewIndex(0);
     setReviewFilter("all");
-    setView("results");
+    setView(activeDayRun ? "day" : "results");
+    setDayRun(null);
     setFinishConfirm(false);
   }
   useEffect(() => {
@@ -205,6 +214,21 @@ function Studio() {
     const next = makeRun(progress, "practice", "all", 5, track.minutes, bank, "equal");
     update((p) => ({ ...p, active: next }));
     setView("practice");
+    setReviewId(null);
+  }
+  function startDayMock() {
+    const next = makeRun(progress, "mock", "all", 65, track.minutes, "all", "weighted");
+    update((p) => ({ ...saveDailyRun(p, 'full-mock', next.id), active: next }));
+    setDayRun("full-mock");
+    setView("day");
+    setReviewId(null);
+  }
+  function startDayPractice(day: DailySession) {
+    const ids = dailyPracticeQuestions(buildDailyCurriculum(track), progress, questions, questionById, day.kind === 'review' ? 'review' : 'ongoing');
+    const next = makePracticeRunForIds(progress, ids);
+    update((p) => ({ ...saveDailyRun(p, day.id, next.id), active: next }));
+    setDayRun(day.id);
+    setView("day");
     setReviewId(null);
   }
   function practiceQuestion(q: ExamQuestion) {
@@ -323,26 +347,26 @@ function Studio() {
           </div>
         </header>
         <nav className={s.nav} aria-label="Certification preparation">
-          {(["practice", "course", "library", "plan", "learn", "resources"] as const).map(
+          {(["day", "practice", "course", "library", "learn", "resources"] as const).map(
             (v) => (
               <button
                 key={v}
                 disabled={
                   (Boolean(run) && v === "library") ||
-                  (navDisabled && v !== "practice")
+                  (navDisabled && v !== "practice" && v !== "day")
                 }
                 aria-current={view === v ? "page" : undefined}
                 onClick={() => setView(v)}
               >
-                {v === "practice"
+                {v === "day"
+                  ? "Today"
+                  : v === "practice"
                   ? "Practice"
                   : v === "course"
                     ? "Video course"
                   : v === "library"
                     ? "Question bank"
-                    : v === "plan"
-                      ? `${roadmap.length}-day plan`
-                      : v === "learn"
+                  : v === "learn"
                         ? "Reference"
                         : "Resources"}
               </button>
@@ -369,6 +393,9 @@ function Studio() {
               </>
             )}
           </div>
+        ) : view === "day" && !run ? (
+          <CertificationDay track={track} progress={progress} clientId={clientId} update={update}
+            onMock={startDayMock} onPractice={startDayPractice} />
         ) : view === "practice" && !run ? (
           <section className={s.home}>
             <div className={s.startColumn}>
@@ -563,7 +590,7 @@ function Studio() {
               )}
             </aside>
           </section>
-        ) : (view === "practice" && run) || (view === "results" && review) ? (
+        ) : ((view === "practice" || view === "day") && run) || (view === "results" && review) ? (
           <section className={s.session}>
             <div className={s.sessionTop}>
               {view === "results" ? (
@@ -1173,6 +1200,8 @@ function Studio() {
               ))}
             </aside>
             <article className={s.article}>
+              <p className={s.fine}>Previous study schedule · Today is the current guided learning path.</p>
+              <button className={s.secondary} onClick={() => setView("day")}>Back to Today</button>
               <span className={s.meta}>
                 Day {day} · {roadmap[day - 1].minutes} minutes
               </span>
@@ -1299,6 +1328,7 @@ function Studio() {
                 Full guide
               </a>
             </div>
+            <button className={s.secondary} onClick={() => setView("plan")}>Previous study plan</button>
             <div className={s.filters}>
               {["All", "Official", "Courses", "Practice", "Community"].map(
                 (g) => (

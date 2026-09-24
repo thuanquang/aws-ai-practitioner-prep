@@ -76,6 +76,15 @@ export function createCertificationState(
     bookmarked: false,
     note: "",
   });
+  const dailyRecordSchema = z.object({
+    step: z.number().int().min(0).max(100),
+    runId: z.string().uuid().nullable().default(null),
+    warmupAnswers: z.record(questionId, numbers),
+    decisions: z.record(z.string().max(80), z.boolean()),
+    quizAttempts: z.record(questionId, z.number().int().min(0).max(1000)),
+    quizPassed: z.array(questionId).max(100),
+    completedAt: z.number().nonnegative().nullable(),
+  });
   const progressSchema = z.object({
     active: runSchema.nullable(),
     history: z.array(runSchema).max(60),
@@ -83,6 +92,7 @@ export function createCertificationState(
     records: z.record(questionId, recordSchema),
     days: z.array(z.number().int().min(1).max(planDays)).max(planDays),
     course: z.record(z.string().max(40), z.number().int().min(0).max(6)).default({}),
+    daily: z.record(z.string().max(80), dailyRecordSchema).default({}),
     startedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   });
   type Run = z.infer<typeof runSchema>;
@@ -94,6 +104,7 @@ export function createCertificationState(
     records: {},
     days: [],
     course: {},
+    daily: {},
     startedOn: new Date().toLocaleDateString("en-CA"),
   });
   function shuffle<T>(values: readonly T[]): T[] {
@@ -292,7 +303,21 @@ export function createCertificationState(
     };
   }
 
-  return { runSchema, chatMessageSchema, emptyRecord, progressSchema, emptyProgress, shuffle, attemptedIds, weakIds, recordResponses, bankQuestions, selectQuestions, progressFor, makeRun, score };
+  function makePracticeRunForIds(p: Progress, ids: string[]): Run {
+    if (!ids.length || ids.length > 100 || new Set(ids).size !== ids.length || ids.some(id => !questionById[id]))
+      throw new Error('Invalid daily practice questions');
+    const seen = attemptedIds(p);
+    return {
+      id: crypto.randomUUID(), mode: 'practice', ids, answers: {}, checked: [], flags: [], index: 0,
+      startedAt: Date.now(), endsAt: null, finishedAt: null,
+      optionOrder: Object.fromEntries(ids.map(id => [id, questionById[id].shuffleOptions === false
+        ? questionById[id].options.map((_, index) => index)
+        : shuffle(questionById[id].options.map((_, index) => index))])),
+      seenBefore: ids.filter(id => seen.has(id)).length,
+    };
+  }
+
+  return { runSchema, chatMessageSchema, emptyRecord, progressSchema, emptyProgress, shuffle, attemptedIds, weakIds, recordResponses, bankQuestions, selectQuestions, progressFor, makeRun, makePracticeRunForIds, score };
 }
 
 export const { runSchema, chatMessageSchema, emptyRecord, progressSchema, emptyProgress, shuffle, attemptedIds, weakIds, recordResponses, bankQuestions, selectQuestions, progressFor, makeRun, score } = createCertificationState(defaultQuestions, defaultDomains);

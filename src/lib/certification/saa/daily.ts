@@ -1,0 +1,67 @@
+/** Explicit topic assignments keep required daily questions tied to what is taught. */
+export const dailyTopics: Record<string, string[]> = {
+  'intro-1': ['cloud', 'architecture'], 's3-1': ['s3'], 's3-2': ['s3'],
+  'api-1': ['iam', 'messaging'], 'vpc-1': ['vpc'], 'vpc-2': ['connectivity', 'vpc'],
+  'iam-1': ['iam', 'organizations'], 'ec2-1': ['ec2'], 'scaling-1': ['scaling', 'availability'],
+  'edge-1': ['edge'], 'storage-1': ['storage', 'availability'], 'migration-1': ['migration'],
+  'app-services-1': ['serverless', 'analytics'], 'specialized-1': ['analytics'],
+  'messaging-1': ['messaging'], 'events-1': ['events', 'observability'],
+  'serverless-1': ['serverless', 'events'], 'operations-1': ['ec2', 'cost'], 'streams-1': ['events', 'analytics'],
+  'cache-1': ['caching', 'databases'], 'audit-1': ['observability'], 'analytics-1': ['analytics'],
+  'databases-1': ['databases'], 'databases-2': ['databases', 'dynamodb'],
+  'databases-3': ['databases', 'dynamodb'], 'containers-1': ['containers', 'scaling', 'iam'],
+  'security-1': ['encryption'], 'security-2': ['security', 'encryption'],
+  'closing-services-1': ['security', 'analytics'], 'hybrid-storage-1': ['migration'],
+  'cost-1': ['cost'], 'cost-2': ['cost', 'dr', 'architecture'],
+};
+
+/** Each three-question set is reviewed against the lessons for that day. */
+export const dailyQuestions: Record<string, string[]> = {
+  'intro-1': ['saa-guide-01-001', 'saa-original-2-001', 'saa-guide-01-003'],
+  's3-1': ['saa-original-1-013', 'saa-original-1-014', 'saa-original-1-038'],
+  's3-2': ['saa-original-4-004', 'saa-original-4-005', 'saa-original-3-005'],
+  'api-1': ['saa-original-1-001', 'saa-original-1-004', 'saa-guide-02-002'],
+  'vpc-1': ['saa-original-1-007', 'saa-original-1-008', 'saa-original-1-025'],
+  'vpc-2': ['saa-original-3-019', 'saa-guide-06-017', 'saa-original-2-033'],
+  'iam-1': ['saa-original-1-003', 'saa-original-1-005', 'saa-original-1-006'],
+  'ec2-1': ['saa-original-3-029', 'saa-original-4-023', 'saa-certsafari-66970a501b84'],
+  'scaling-1': ['saa-original-2-019', 'saa-original-2-030', 'saa-original-3-021'],
+  'edge-1': ['saa-original-1-015', 'saa-original-3-017', 'saa-original-3-018'],
+  'storage-1': ['saa-original-3-001', 'saa-original-2-018', 'saa-original-2-017'],
+  'migration-1': ['saa-original-3-026', 'saa-original-3-027', 'saa-original-3-028'],
+  'app-services-1': ['saa-guide-03-022', 'saa-guide-08-011', 'saa-guide-08-012'],
+  'specialized-1': ['saa-guide-11-023', 'saa-guide-08-014', 'saa-certsafari-405fd592cba8'],
+  'messaging-1': ['saa-original-2-003', 'saa-original-2-004', 'saa-original-2-005'],
+  'events-1': ['saa-guide-09-001', 'saa-guide-09-006', 'saa-guide-08-009'],
+  'serverless-1': ['saa-original-2-029', 'saa-original-3-009', 'saa-original-2-009'],
+  'operations-1': ['saa-original-4-023', 'saa-original-4-001', 'saa-original-4-003'],
+  'streams-1': ['saa-original-3-022', 'saa-original-3-023', 'saa-cloud-d3-004'],
+  'cache-1': ['saa-original-3-030', 'saa-original-3-013', 'saa-cloud-d3-003'],
+  'audit-1': ['saa-original-1-020', 'saa-original-1-021', 'saa-cloud-d1-005'],
+  'analytics-1': ['saa-original-3-024', 'saa-original-3-025', 'saa-original-4-024'],
+  'databases-1': ['saa-guide-08-010', 'saa-original-2-002', 'saa-original-2-024'],
+  'databases-2': ['saa-certsafari-0a0de5452c7c', 'saa-original-3-015', 'saa-original-3-014'],
+  'databases-3': ['saa-original-3-013', 'saa-guide-05-006', 'saa-day-database-1'],
+  'containers-1': ['saa-original-1-034', 'saa-original-3-007', 'saa-certsafari-e8129785f5c2'],
+  'security-1': ['saa-original-1-011', 'saa-guide-07-015', 'saa-certsafari-3ce21f0c3d8f'],
+  'security-2': ['saa-original-1-012', 'saa-certsafari-43584dd50a75', 'saa-certsafari-a57339f36676'],
+  'closing-services-1': ['saa-day-streaming-1', 'saa-original-1-017', 'saa-original-1-035'],
+  'hybrid-storage-1': ['saa-original-3-028', 'saa-certsafari-d61ff3b6f667', 'saa-certsafari-dc4392b4d9cc'],
+  'cost-1': ['saa-original-4-002', 'saa-original-4-004', 'saa-original-4-017'],
+  'cost-2': ['saa-original-2-011', 'saa-original-2-012', 'saa-original-2-013'],
+};
+
+export const dailyOriginalQuestions = [
+  {
+    id: 'saa-day-database-1', domain: 3, kind: 'single' as const, source: 'saa-original', lesson: 'databases',
+    prompt: 'An application stores customer profiles as flexible JSON documents with fields that change often. It needs managed document queries. Which database fits best?',
+    options: ['Amazon DocumentDB', 'Amazon Neptune', 'Amazon Keyspaces', 'Amazon Timestream'], correct: [0],
+    explanation: 'DocumentDB is a managed document database. Neptune is for graphs, Keyspaces is Cassandra compatible, and Timestream handles time series.',
+  },
+  {
+    id: 'saa-day-streaming-1', domain: 3, kind: 'single' as const, source: 'saa-original', lesson: 'events',
+    prompt: 'A company already runs Apache Kafka applications and wants a managed Kafka-compatible cluster on AWS without rewriting producers and consumers. Which service fits?',
+    options: ['Amazon MSK', 'Amazon SQS', 'Amazon EventBridge', 'Amazon Kinesis Data Firehose'], correct: [0],
+    explanation: 'Amazon MSK manages Apache Kafka clusters while retaining Kafka protocols and tooling.',
+  },
+];

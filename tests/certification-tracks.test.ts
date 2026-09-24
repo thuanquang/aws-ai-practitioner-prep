@@ -75,6 +75,7 @@ test('guide endpoint selects the requested exam and rejects unknown tracks', asy
   assert.match(await response.text(), /SAA-C03/);
   const legacy = await getHandbook(new Request('http://localhost/api/certification/handbook'));
   assert.match(legacy.headers.get('content-disposition')!, /ai-practitioner/);
+  assert.match(await legacy.text(), /Guided learning days/);
   assert.equal((await getHandbook(new Request('http://localhost/api/certification/handbook?track=invalid'))).status, 400);
 });
 

@@ -23,6 +23,8 @@ export type CertificationTrack = {
   lessons: ReferenceLesson[];
   resources: { key: string; group: string; access: string; note: string }[];
   roadmap: { day: number; title: string; minutes: number; course: string[]; topics: string[]; refs: string[]; tasks: string[]; check: string }[];
+  dailyTopics: Record<string, string[]>;
+  dailyQuestions: Record<string, string[]>;
   examNotes: string[];
   learnerContext: string;
   questions: ExamQuestion[];

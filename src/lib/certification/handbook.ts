@@ -1,4 +1,5 @@
 import { CHECKED, domains, examNotes, lessons, resources, roadmap, sources, type SourceKey } from "./content";
+/** Archived two-week research handbook. The download route serves the guided track handbook. */
 export function handbookMarkdown(){
   const keys=Object.keys(sources) as SourceKey[];
   const cite=(key:SourceKey)=>`[^${keys.indexOf(key)+1}]`;

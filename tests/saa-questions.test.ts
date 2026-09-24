@@ -53,7 +53,8 @@ test('CertSafari import covers its full bank with distinct, attributed questions
   assert.equal(source.captureFiles.length, 20);
   for (const capture of source.captureFiles) {
     const raw = readFileSync(`scripts/${capture.file}`);
-    assert.equal(createHash('sha256').update(raw).digest('hex'), capture.sha256);
+    // Git checks out text files with CRLF on Windows; the manifest hashes LF source text.
+    assert.equal(createHash('sha256').update(raw.toString('utf8').replace(/\r\n/g, '\n')).digest('hex'), capture.sha256);
     assert.equal(JSON.parse(raw.toString('utf8')).length, capture.count);
   }
   const normalize = (value: string) => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
