@@ -11,7 +11,7 @@ export function trackHandbookMarkdown(track: CertificationTrack): string {
   const lines = [
     `# ${track.title} (${track.code}) — Guided study companion`,
     `Sources checked: ${track.checked}. Independent preparation material; not affiliated with AWS.`,
-    `Based on [the selected video course](${track.courseVideo}). The lessons below are original text summaries, with current AWS documentation as the authority when the video differs. Video and outside reading are optional depth.`,
+    `Based on [the selected video course](${track.courseVideo}). The lessons below are original explanations with worked examples, with AWS documentation as the authority when the video differs. Video and outside reading are optional depth.`,
     '## Get better every day',
     'Open Today in the app to continue from the next unfinished day, with no calendar deadline. Start with ungraded questions, learn each idea with an example and a decision, complete a design exercise, then pass the short end check. Earlier weak concepts return in later warm-ups. Every required activity lives on the day page; the app saves each step. Most sessions are planned for about 75 minutes, and you may finish sooner when you can explain the decisions.',
     `The full skill check is a ${track.minutes}-minute exception. Review it in a later session, then continue with daily practice that mixes weak, older and new scenarios. Raw scores and repeated questions do not predict an AWS scaled result.`,
@@ -28,21 +28,35 @@ export function trackHandbookMarkdown(track: CertificationTrack): string {
       continue;
     }
     lines.push(`Suggested session: ${day.minutes} minutes. Start with two ungraded questions; a prior weak topic may add one more. Complete the in-app decisions and end check to finish.`);
-    for (const [lessonIndex, id] of day.lessonIds.entries()) {
+    for (const id of day.lessonIds) {
       const lesson = track.courseLessonById[id];
-      lines.push(`#### ${lesson.title}`, lesson.gist);
+      lines.push(`#### ${lesson.title}`);
       if (lesson.guide.length) lines.push(`Exam task mapping: ${lesson.guide.join(', ')}.`);
-      if (lesson.flow) lines.push(lesson.flow.join(' → '));
-      if (lesson.points) lines.push(lesson.points.map(p => `- ${p}`).join('\n'));
-      if (lesson.table) lines.push(lesson.table.map(([term, meaning]) => `- **${term}:** ${meaning}`).join('\n'));
-      if (lesson.update) lines.push(`**Since the video:** ${lesson.update}`);
-      const example = track.lessons.find(item => item.id === day.topicIds[Math.min(lessonIndex, day.topicIds.length - 1)])?.example ?? day.example;
-      lines.push(`**Worked example:** ${example}`, `**Decision rule:** ${lesson.exam}`, `**Quick check:** ${lesson.check.q}`,
+      const tutorial = lesson.tutorial;
+      if (tutorial) {
+        lines.push('**The problem to solve**', tutorial.scenario);
+        for (const section of tutorial.sections) lines.push(`##### ${section.title}`, ...section.paragraphs);
+        lines.push(`##### Worked example: ${tutorial.example.title}`,
+          tutorial.example.steps.map((step, index) => `${index + 1}. ${step}`).join('\n'),
+          `**What happens and why:** ${tutorial.example.result}`,
+          `**Check your intuition:** ${tutorial.misconception.claim}`, tutorial.misconception.correction,
+          '**Take it with you**', tutorial.recap.map(point => `- ${point}`).join('\n'),
+          '**Optional sources:** ' + tutorial.sources.map(source => `[${source.title}](${source.url})`).join(' · '));
+      }
+      lines.push(`**Quick check:** ${lesson.check.q}`,
         lesson.check.options.map((o, i) => `${i + 1}. ${o}`).join('\n'),
+        `**Hint:** ${lesson.check.hint ?? 'Trace what happens under each option.'}`,
         `**Answer: ${lesson.check.answer + 1}.** ${lesson.check.why}`);
       if (lesson.refs) lines.push(lesson.refs.map(ref).join(' · '));
     }
     lines.push('**Design exercise and end check:** Open this day in the app for feedback, hints, and optional AI coaching. All core checks must be correct; retries are unlimited.');
+    for (const [index, id] of day.questions.entries()) {
+      const question = track.questionById[id];
+      lines.push(`##### ${index === 0 ? 'Design exercise' : `End check ${index}`}`, question.prompt,
+        question.options.map((option, i) => `${i + 1}. ${option}`).join('\n'),
+        `**Hint:** ${question.hint ?? 'Trace the requirements.'}`,
+        `**Answer: ${question.correct.map(answer => answer + 1).join(', ')}.** ${question.explanation}`);
+    }
     if (day.resources.length) lines.push(`**Optional references:** ${day.resources.map(ref).join(' · ')}`);
   }
   lines.push(`## Previous ${track.roadmap.length}-day schedule · optional archive`,

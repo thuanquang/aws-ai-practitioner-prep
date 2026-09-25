@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { tracks } from '../src/lib/certification/tracks';
-import { buildDailyCurriculum } from '../src/lib/certification/daily';
+import { buildDailyCurriculum, dayDecisionKey } from '../src/lib/certification/daily';
 import { completeDailySession, dailyPracticeQuestions, nextDailySession, recallQuestion, recordDecision, recordQuizAnswer, recordWarmupAnswer, saveDailyStep } from '../src/lib/certification/daily-progress';
 
 test('old study data survives parsing and gains empty guided-day progress', () => {
@@ -25,7 +25,7 @@ test('later warm-ups recall weak material and ongoing practice mixes weak, old, 
   const first = days[0];
   let progress = track.state.emptyProgress();
   progress = recordWarmupAnswer(progress, first.id, first.questions[1], []);
-  for (const id of first.lessonIds) progress = recordDecision(progress, first.id, id, true);
+  for (const id of first.lessonIds) progress = recordDecision(progress, first.id, dayDecisionKey(first, id), true);
   for (const id of first.questions) progress = recordQuizAnswer(progress, first.id, id, true);
   progress = completeDailySession(progress, first);
   progress = recordQuizAnswer(progress, first.id, first.questions[2], false);
@@ -49,7 +49,7 @@ test('a day resumes, explains misses, and completes only after all checks pass',
   assert.equal(nextDailySession(buildDailyCurriculum(track), progress).id, day.id);
   for (const id of day.questions.slice(0, 2)) progress = recordWarmupAnswer(progress, day.id, id, [0]);
   assert.equal(Object.keys(progress.daily[day.id].warmupAnswers).length, 2);
-  for (const lessonId of day.lessonIds) progress = recordDecision(progress, day.id, lessonId, true);
+  for (const lessonId of day.lessonIds) progress = recordDecision(progress, day.id, dayDecisionKey(day, lessonId), true);
   progress = recordQuizAnswer(progress, day.id, day.questions[0], false);
   assert.equal(progress.daily[day.id].quizAttempts[day.questions[0]], 1);
   assert.equal(completeDailySession(progress, day).daily[day.id].completedAt, null);
@@ -58,4 +58,14 @@ test('a day resumes, explains misses, and completes only after all checks pass',
   assert.ok(progress.daily[day.id].completedAt);
   assert.equal(nextDailySession(buildDailyCurriculum(track), progress).id, buildDailyCurriculum(track)[1].id);
   assert.deepEqual(progress.days, [1]);
+});
+
+test('retrying remains possible after the saved attempt counter reaches its limit', () => {
+  const track = tracks.saa;
+  const question = track.questions[0];
+  let progress = recordQuizAnswer(track.state.emptyProgress(), 'intro-1', question.id, false);
+  progress.daily['intro-1'].quizAttempts[question.id] = 1000;
+  progress = recordQuizAnswer(progress, 'intro-1', question.id, true);
+  assert.ok(progress.daily['intro-1'].quizPassed.includes(question.id));
+  assert.ok(track.state.progressSchema.safeParse(progress).success);
 });

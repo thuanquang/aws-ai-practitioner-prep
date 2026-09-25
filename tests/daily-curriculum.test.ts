@@ -21,7 +21,9 @@ for (const track of Object.values(tracks)) {
       assert.ok(day.objective.length >= 20, day.id);
       assert.ok(day.example.length >= 30, day.id);
       assert.ok(day.topicIds.length > 0 && day.topicIds.every(id => track.lessons.some(lesson => lesson.id === id)), day.id);
-      assert.ok(day.questions.length >= 3, day.id);
+      assert.ok(day.questions.length >= 2, day.id);
+      assert.equal(day.questions.length, day.lessonIds.length + 1, `${day.id}: one end check per taught lesson plus design`);
+      assert.equal(day.warmupQuestions?.length, 2, `${day.id}: two starting questions`);
       assert.ok(day.questions.every(id => Boolean(track.questionById[id])), day.id);
       assert.equal(new Set(day.questions).size, day.questions.length, day.id);
       assert.ok(day.questions.every(id => ['single', 'multiple'].includes(track.questionById[id].kind)), day.id);
@@ -30,9 +32,17 @@ for (const track of Object.values(tracks)) {
         assert.ok(question.prompt.length >= 25 && question.explanation.length >= 20, `${day.id}: ${id}`);
         assert.ok(question.correct.length > 0 && question.correct.every(index => index >= 0 && index < question.options.length), `${day.id}: ${id}`);
         assert.ok(track.questionSources[question.source], `${day.id}: ${id} source`);
+        assert.ok(day.lessonIds.includes(question.conceptId!), `${day.id}: ${id} assesses an untaught lesson`);
+        if (question.retryId) {
+          const retry = track.questionById[question.retryId];
+          assert.ok(retry && retry.id !== question.id && retry.retryFor === question.id && retry.conceptId === question.conceptId, `${day.id}: retry changes concept`);
+        }
       }
       assert.ok(day.lessonIds.every(id => track.courseLessonById[id].check.q && track.courseLessonById[id].check.why), day.id);
       assert.ok(day.resources.every(id => Boolean(track.sources[id])), day.id);
+      const progress = track.state.emptyProgress();
+      const run = track.state.makePracticeRunForIds(progress, day.questions);
+      assert.ok(track.state.progressSchema.safeParse({ ...progress, active: run }).success, `${day.id}: new checks cannot be saved`);
     }
     assert.equal(days.filter(day => day.kind === 'mock').length, 1);
     assert.equal(days.find(day => day.kind === 'mock')?.minutes, track.minutes);

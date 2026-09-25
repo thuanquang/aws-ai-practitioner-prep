@@ -1,5 +1,5 @@
 import type { Progress } from './state';
-import type { DailySession } from './daily';
+import { dayDecisionKey, type DailySession } from './daily';
 import { isCorrect, type ExamQuestion } from './questions';
 
 type DailyRecord = Progress['daily'][string];
@@ -37,7 +37,8 @@ export function recordDecision(progress: Progress, dayId: string, lessonId: stri
 export function recordQuizAnswer(progress: Progress, dayId: string, questionId: string, correct: boolean): Progress {
   return change(progress, dayId, record => ({
     ...record,
-    quizAttempts: { ...record.quizAttempts, [questionId]: (record.quizAttempts[questionId] ?? 0) + 1 },
+    // Saturate the stored counter, not the learner's ability to retry.
+    quizAttempts: { ...record.quizAttempts, [questionId]: Math.min(1000, (record.quizAttempts[questionId] ?? 0) + 1) },
     quizPassed: correct && !record.quizPassed.includes(questionId)
       ? [...record.quizPassed, questionId] : record.quizPassed,
   }));
@@ -45,10 +46,10 @@ export function recordQuizAnswer(progress: Progress, dayId: string, questionId: 
 
 export function completeDailySession(progress: Progress, day: DailySession): Progress {
   return change(progress, day.id, record => {
-    const decisionsDone = day.lessonIds.every(id => record.decisions[id]);
+    const decisionsDone = day.lessonIds.every(id => record.decisions[dayDecisionKey(day, id)]);
     const quizDone = day.questions.every(id => record.quizPassed.includes(id));
     if (!decisionsDone || !quizDone) return record;
-    return { ...record, completedAt: record.completedAt ?? Date.now(), step: day.lessonIds.length + 2 };
+    return { ...record, completedAt: record.completedAt ?? Date.now() };
   });
 }
 
@@ -64,7 +65,7 @@ export function nextDailySession(days: DailySession[], progress: Progress): Dail
 export function recallQuestion(days: DailySession[], day: DailySession, progress: Progress, questionById: Record<string, ExamQuestion>): string | null {
   const earlier = days.slice(0, days.findIndex(item => item.id === day.id))
     .filter(item => item.kind === 'learn' && progress.daily[item.id]?.completedAt);
-  const candidates = earlier.flatMap(item => item.questions.map(id => ({ id, record: progress.daily[item.id] })));
+  const candidates = earlier.flatMap(item => [...new Set([...item.questions, ...(item.warmupQuestions ?? [])])].map(id => ({ id, record: progress.daily[item.id] })));
   return candidates.find(({ id, record }) =>
     (record?.quizAttempts[id] ?? 0) > 1 ||
     (record?.warmupAnswers[id] && !isCorrect(questionById[id], record.warmupAnswers[id])))?.id
@@ -81,7 +82,7 @@ export function dailyPracticeQuestions(days: DailySession[], progress: Progress,
   const older = completed.flatMap(day => day.questions);
   const weak = [
     ...Object.entries(progress.records).filter(([, record]) => record.attempts && !record.lastCorrect).map(([id]) => id),
-    ...completed.flatMap(day => day.questions.filter(id =>
+    ...completed.flatMap(day => [...new Set([...day.questions, ...(day.warmupQuestions ?? [])])].filter(id =>
       (progress.daily[day.id]?.quizAttempts[id] ?? 0) > 1 ||
       (progress.daily[day.id]?.warmupAnswers[id] && !isCorrect(questionById[id], progress.daily[day.id].warmupAnswers[id])))),
   ];

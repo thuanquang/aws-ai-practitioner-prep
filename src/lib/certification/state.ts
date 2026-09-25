@@ -7,8 +7,12 @@ export function createCertificationState(
   questions: ExamQuestion[],
   domains: readonly { id: number; weight: number; mock: number }[],
   planDays = 14,
+  learningQuestions: ExamQuestion[] = [],
 ) {
-  const questionById: Record<string, ExamQuestion> = Object.fromEntries(questions.map(q => [q.id, q]));
+  // Guided checks can be bookmarked and revisited without changing timed mocks.
+  const allQuestions = [...questions, ...learningQuestions];
+  const learningIds = new Set(learningQuestions.map(question => question.id));
+  const questionById: Record<string, ExamQuestion> = Object.fromEntries(allQuestions.map(q => [q.id, q]));
   const questionId = z.string().refine((id) => Boolean(questionById[id]));
   const numbers = z.array(z.number().int().min(-1).max(6)).max(7);
   const runSchema = z
@@ -153,7 +157,7 @@ export function createCertificationState(
     return { ...p, records };
   }
   function bankQuestions(source: string) {
-    return questions.filter(
+    return allQuestions.filter(
       (q) =>
         source === "all" ||
         q.source === source,
@@ -198,7 +202,7 @@ export function createCertificationState(
     source = "all",
     balance: "weighted" | "equal" = "weighted",
   ): Run {
-    const pool = bankQuestions(source);
+    const pool = bankQuestions(source).filter(question => mode !== 'mock' || !learningIds.has(question.id));
     const seen = attemptedIds(p);
     const priority = (ids: string[]) => [
       ...shuffle(ids.filter((id) => !seen.has(id))),

@@ -33,7 +33,7 @@ test('guided day is the home screen and resumes the same lesson step', async ({ 
   await expect(page.getByRole('heading', { name: 'Introduction + setup' })).toBeVisible();
   await page.getByRole('button', { name: 'Start today' }).click();
   await expect(page.getByRole('heading', { name: 'Warm-up' })).toBeVisible();
-  for (const question of buildDailyCurriculum(tracks.saa)[0].questions.slice(1, 3)) {
+  for (const question of buildDailyCurriculum(tracks.saa)[0].warmupQuestions!) {
     const card = page.getByRole('heading', { name: tracks.saa.questionById[question].prompt }).locator('..');
     await card.getByRole('button', { name: tracks.saa.questionById[question].options[0] }).click();
     await card.getByRole('button', { name: 'Save starting answer' }).click();
@@ -50,7 +50,7 @@ test('guided day teaches, checks decisions, and advances only after passing', as
   const day = buildDailyCurriculum(tracks.saa)[0];
   await page.goto('/certification/saa');
   await page.getByRole('button', { name: 'Start today' }).click();
-  for (const id of day.questions.slice(1, 3)) {
+  for (const id of day.warmupQuestions!) {
     const question = tracks.saa.questionById[id];
     const card = page.getByRole('heading', { name: question.prompt }).locator('..');
     await card.getByRole('button', { name: question.options[0] }).click();
@@ -70,10 +70,10 @@ test('guided day teaches, checks decisions, and advances only after passing', as
   await exerciseCard.getByRole('button', { name: exercise.options[wrongIndex] }).click();
   await exerciseCard.getByRole('button', { name: 'Check answer' }).click();
   await expect(exerciseCard.getByText('Not yet. Try another route.')).toBeVisible();
-  await exerciseCard.getByRole('button', { name: 'Try a different question' }).click();
-  const retry = tracks.saa.courseLessonById[day.lessonIds[0]].check;
-  const retryCard = page.getByRole('heading', { name: retry.q }).locator('..');
-  await retryCard.getByRole('button', { name: retry.options[retry.answer] }).click();
+  await exerciseCard.getByRole('button', { name: 'Try again', exact: true }).click();
+  const retry = exercise;
+  const retryCard = page.getByRole('heading', { name: retry.prompt }).locator('..');
+  await retryCard.getByRole('button', { name: retry.options[retry.correct[0]] }).click();
   await retryCard.getByRole('button', { name: 'Check answer' }).click();
   await page.getByRole('button', { name: 'Continue to end check' }).click();
   await expect(page.getByRole('heading', { name: 'End check' })).toBeVisible();
@@ -83,10 +83,17 @@ test('guided day teaches, checks decisions, and advances only after passing', as
     for (const index of question.correct) await card.getByRole('button', { name: question.options[index] }).click();
     await card.getByRole('button', { name: 'Check answer' }).click();
   }
+  await expect(page.getByRole('heading', { name: 'End check' })).toBeVisible();
+  const lastQuestion = tracks.saa.questionById[day.questions.at(-1)!];
+  await expect(page.getByText(lastQuestion.explanation, { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'See summary', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What you can now explain' })).toBeVisible();
   await expect.poll(() => saved.saa.progress?.daily[day.id]?.completedAt).toBeGreaterThan(0);
+  await page.getByRole('button', { name: /^\d+\. End check$/ }).click();
+  await expect(page.getByText(lastQuestion.explanation, { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'See summary', exact: true }).click();
   await page.getByRole('button', { name: 'Continue learning' }).click();
-  await expect(page.getByRole('heading', { name: 'Amazon S3 · 1 of 2' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Store files and control access' })).toBeVisible();
 });
 
 test('a full daily skill check resumes after reload and opens its review day', async ({ page }) => {
@@ -116,7 +123,7 @@ test('SAA course, quick checks, study plan, download and track switching preserv
   await expect(page.getByLabel('Question source', { exact: true })).toContainText(`All questions (${tracks.saa.questions.length})`);
   await page.getByLabel('Question source', { exact: true }).selectOption('saa-certsafari');
   await expect(page.getByLabel('Question source', { exact: true })).toContainText('CertSafari · SAA-C03 practice (349)');
-  await page.getByRole('button', { name: 'Video course', exact: true }).click();
+  await page.getByRole('button', { name: 'Lessons', exact: true }).click();
   const lesson = tracks.saa.courseLessons[0];
   await expect(page.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible();
   await page.getByRole('button', { name: lesson.check.options[lesson.check.answer], exact: false }).click();
@@ -127,7 +134,7 @@ test('SAA course, quick checks, study plan, download and track switching preserv
   await expect(page.getByRole('button', { name: 'Saved', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Practice', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What will you practice?' })).toBeVisible();
-  expect(saved.saa.progress?.course[lesson.id]).toBe(lesson.check.answer);
+  expect(saved.saa.progress?.course[`${lesson.id}:explained-v1`]).toBe(lesson.check.answer);
   expect(saved.aif.progress).toBeNull();
   await page.getByLabel('Certification', { exact: true }).selectOption('saa');
   await expect(page).toHaveURL(/\/certification\/saa$/);
@@ -142,7 +149,7 @@ test('SAA course, quick checks, study plan, download and track switching preserv
   await expect.poll(() => saved.saa.progress?.days).toContain(28);
   await page.reload();
   await expect(page.getByText('Today’s learning')).toBeVisible();
-  expect(saved.saa.progress?.course[lesson.id]).toBe(lesson.check.answer);
+  expect(saved.saa.progress?.course[`${lesson.id}:explained-v1`]).toBe(lesson.check.answer);
   await page.getByRole('button', { name: 'Resources', exact: true }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Full guide', exact: true }).click();
@@ -177,7 +184,7 @@ test('SAA practice saves explanations, notes and bookmarks; mock hides help and 
   await expect.poll(() => saved.saa.progress?.active?.ids.length).toBe(65);
   const endsAt = saved.saa.progress!.active!.endsAt;
   await expect(page.getByRole('button', { name: 'AI coach', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Video course', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Lessons', exact: true })).toBeDisabled();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Finish', exact: true })).toBeVisible();
   expect(saved.saa.progress!.active!.endsAt).toBe(endsAt);
@@ -197,6 +204,128 @@ test('small starter source cannot start a short mock; mobile navigation fits', a
   await expect(page.getByRole('button', { name: 'Start mock', exact: false })).toBeDisabled();
   await expect(page.getByText('This source has too few questions', { exact: false })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.getByRole('button', { name: 'Video course', exact: true }).click();
+  await page.getByRole('button', { name: 'Lessons', exact: true }).click();
   await expect(page.getByRole('heading', { name: tracks.saa.courseLessons[0].title, exact: true })).toBeVisible();
+});
+
+test('Day 2 explains private uploads, offers a relevant hint and fits a phone', async ({ page }) => {
+  await savedWorkspace(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/certification/saa');
+  const day = buildDailyCurriculum(tracks.saa).find(item => item.id === 's3-1')!;
+  await page.getByRole('button', { name: new RegExp(day.title) }).first().click();
+  await page.getByRole('button', { name: 'Start today' }).click();
+  for (const id of day.warmupQuestions!) {
+    const card = page.getByRole('heading', { name: tracks.saa.questionById[id].prompt }).locator('..');
+    await card.getByRole('button', { name: 'I don’t know yet' }).click();
+  }
+  await page.getByRole('button', { name: 'Continue to lesson' }).click();
+  const first = tracks.saa.courseLessonById['s3-model'];
+  await page.getByRole('button', { name: first.check.options[first.check.answer], exact: true }).click();
+  await page.getByRole('button', { name: 'Next idea', exact: true }).click();
+  const lesson = tracks.saa.courseLessonById['s3-access'];
+  await expect(page.getByText(lesson.tutorial!.scenario, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: lesson.tutorial!.example.title, exact: true })).toBeVisible();
+  await expect(page.getByText(lesson.tutorial!.example.result, { exact: false })).toBeVisible();
+  await page.getByText('Help me reason it through', { exact: true }).click();
+  await expect(page.getByText(lesson.check.hint!, { exact: true })).toBeVisible();
+  await page.getByText(`Check your intuition: “${lesson.tutorial!.misconception.claim}”`, { exact: true }).click();
+  await expect(page.getByText(lesson.tutorial!.misconception.correction, { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator('article').evaluate(element => element.scrollTo(0, 0));
+  await page.screenshot({ path: 'test-results/saa-explained-mobile.png', fullPage: true });
+  await page.getByRole('button', { name: lesson.check.options[lesson.check.answer], exact: true }).click();
+  await page.getByRole('button', { name: 'Continue to design exercise' }).click();
+  const exercise = tracks.saa.questionById[day.questions[0]];
+  const card = page.getByRole('heading', { name: exercise.prompt }).locator('..');
+  await card.getByRole('button', { name: exercise.options.find((_, index) => !exercise.correct.includes(index))!, exact: true }).click();
+  await card.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await card.getByRole('button', { name: 'Try a different question', exact: true }).click();
+  const alternate = tracks.saa.questionById[exercise.retryId!];
+  const alternateCard = page.getByRole('heading', { name: alternate.prompt }).locator('..');
+  await expect(alternateCard).toBeVisible();
+  await alternateCard.getByRole('button', { name: alternate.options[alternate.correct[0]], exact: true }).click();
+  await alternateCard.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await expect(alternateCard.getByText(alternate.explanation, { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue to end check', exact: true })).toBeEnabled();
+});
+
+test('AIF numerical examples are taught in Today and the same content is downloadable', async ({ page }) => {
+  await savedWorkspace(page);
+  await page.goto('/certification');
+  const day = buildDailyCurriculum(tracks.aif).find(item => item.lessonIds.includes('met-confusion'))!;
+  await page.getByRole('button', { name: new RegExp(day.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).first().click();
+  await page.getByRole('button', { name: 'Start today' }).click();
+  for (const id of day.warmupQuestions!) {
+    await page.getByRole('heading', { name: tracks.aif.questionById[id].prompt }).locator('..').getByRole('button', { name: 'I don’t know yet' }).click();
+  }
+  await page.getByRole('button', { name: 'Continue to lesson' }).click();
+  const lesson = tracks.aif.courseLessonById['met-confusion'];
+  await expect(page.getByText(lesson.tutorial!.scenario, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: lesson.tutorial!.example.title, exact: true })).toBeVisible();
+  const response = await page.request.get('/api/certification/handbook');
+  expect(await response.text()).toContain(lesson.tutorial!.example.result);
+});
+
+test('previous completion survives and does not mark new teaching checks as answered', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const day = buildDailyCurriculum(tracks.saa)[0];
+  const old = tracks.saa.state.emptyProgress();
+  const completedAt = 1000;
+  old.daily[day.id] = { step: 0, runId: null, warmupAnswers: {}, decisions: Object.fromEntries(day.lessonIds.map(id => [id, true])), quizAttempts: {}, quizPassed: [], completedAt };
+  old.course[day.lessonIds[0]] = 0;
+  saved.saa.progress = old;
+  await page.goto('/certification/saa');
+  await page.getByRole('button', { name: new RegExp(day.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).first().click();
+  await expect(page.getByText('Your previous completion is saved.', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Explore the updated lesson' }).click();
+  for (const id of day.warmupQuestions!) {
+    await page.getByRole('heading', { name: tracks.saa.questionById[id].prompt }).locator('..').getByRole('button', { name: 'I don’t know yet' }).click();
+  }
+  await page.getByRole('button', { name: 'Continue to lesson' }).click();
+  const lesson = tracks.saa.courseLessonById[day.lessonIds[0]];
+  await expect(page.getByRole('button', { name: lesson.check.options[lesson.check.answer], exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Next idea', exact: true })).toBeDisabled();
+  expect(saved.saa.progress!.daily[day.id].completedAt).toBe(completedAt);
+  expect(saved.saa.progress!.course[day.lessonIds[0]]).toBe(0);
+});
+
+test('returning to missed lesson decisions after the end check completes the day', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const day = buildDailyCurriculum(tracks.saa)[0];
+  const progress = tracks.saa.state.emptyProgress();
+  progress.daily[day.id] = { step: 2, runId: null, warmupAnswers: {}, decisions: {}, quizAttempts: {}, quizPassed: [...day.questions], completedAt: null };
+  saved.saa.progress = progress;
+  await page.goto('/certification/saa');
+  for (const [index, id] of day.lessonIds.entries()) {
+    const lesson = tracks.saa.courseLessonById[id];
+    await page.getByRole('button', { name: lesson.check.options[lesson.check.answer], exact: true }).click();
+    if (index < day.lessonIds.length - 1) await page.getByRole('button', { name: 'Next idea', exact: true }).click();
+  }
+  await expect(page.getByRole('heading', { name: tracks.saa.courseLessonById[day.lessonIds.at(-1)!].title, exact: true })).toBeVisible();
+  await expect(page.getByText(tracks.saa.courseLessonById[day.lessonIds.at(-1)!].check.why, { exact: false })).toBeVisible();
+  await expect.poll(() => saved.saa.progress?.daily[day.id]?.completedAt).toBeGreaterThan(0);
+  await page.getByRole('button', { name: /^\d+\. End check$/ }).click();
+  await page.getByRole('button', { name: 'See summary', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'What you can now explain' })).toBeVisible();
+});
+
+test('an unfinished old Day 2 end check resumes the revised lesson without claiming completion', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const day = buildDailyCurriculum(tracks.saa).find(item => item.id === 's3-1')!;
+  const progress = tracks.saa.state.emptyProgress();
+  progress.daily[day.id] = {
+    step: 6, runId: null, warmupAnswers: {},
+    decisions: { 's3-model': true, 's3-access': true, 's3-recovery': true },
+    quizAttempts: {}, quizPassed: [], completedAt: null,
+  };
+  saved.saa.progress = progress;
+  await page.goto('/certification/saa');
+  await page.getByRole('button', { name: new RegExp(day.title) }).first().click();
+  await expect(page.getByText('Day complete', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Start with what you know', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Explore the updated lesson', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Warm-up', exact: true })).toBeVisible();
+  expect(saved.saa.progress!.daily[day.id].completedAt).toBeNull();
+  expect(saved.saa.progress!.daily[day.id].decisions['s3-recovery']).toBe(true);
 });

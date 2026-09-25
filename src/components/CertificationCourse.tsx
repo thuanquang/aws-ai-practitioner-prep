@@ -6,16 +6,17 @@ import type { TrackCourseLesson } from "@/lib/certification/types";
 import {
   chapterMinutes,
   formatMinutes,
-  optionOrder as aifOptionOrder,
   relevanceLabel,
   type CourseChapter,
 } from "@/lib/certification/course";
 import type { Progress } from "@/lib/certification/state";
 import s from "./CertificationStudio.module.css";
+import LessonTeaching from './LessonTeaching';
+import { learningOptionOrder } from '@/lib/certification/learning-options';
 
 export function nextCourseLesson(progress: Progress, chapter?: CourseChapter, lessons: TrackCourseLesson[] = []) {
   const pool = chapter ? chapter.lessons : lessons;
-  return (pool.find(l => progress.course[l.id] === undefined) ?? pool[0]).id;
+  return (pool.find(l => progress.course[`${l.id}:explained-v1`] === undefined && progress.course[l.id] === undefined) ?? pool[0]).id;
 }
 
 export default function CertificationCourse({ progress, update, lessonId, onLesson, onPractice }: {
@@ -35,24 +36,23 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
   const previous = courseLessons[position - 1];
   const next = courseLessons[position + 1];
   const lastInChapter = chapter.lessons[chapter.lessons.length - 1].id === lesson.id;
-  const answer = progress.course[lesson.id];
+  const progressKey = (id: string) => `${id}:explained-v1`;
+  const answer = progress.course[progressKey(lesson.id)];
   const answered = answer !== undefined;
   // Stable across re-renders, varied across lessons, and independent of track globals.
-  const order = track.id === "aif" ? [...aifOptionOrder(lesson.id)] : lesson.check.options.map((_, i) => i);
-  const offset = [...lesson.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % order.length;
-  if (track.id === "saa") order.push(...order.splice(0, offset));
-  const done = courseLessons.filter(l => progress.course[l.id] !== undefined);
-  const right = done.filter(l => progress.course[l.id] === l.check.answer).length;
+  const order = learningOptionOrder(`lesson-${lesson.id}`, lesson.check.options.length);
+  const done = courseLessons.filter(l => progress.course[progressKey(l.id)] !== undefined || progress.course[l.id] !== undefined);
+  const right = done.filter(l => progress.course[progressKey(l.id)] !== undefined ? progress.course[progressKey(l.id)] === l.check.answer : progress.course[l.id] === l.previousCheckAnswer).length;
   const readTotal = chapters.reduce((n, c) => n + chapterMinutes(c), 0);
   const coreLeft = chapters.filter(c => c.relevance === "core")
-    .reduce((n, c) => n + c.lessons.filter(l => progress.course[l.id] === undefined).length, 0);
+    .reduce((n, c) => n + c.lessons.filter(l => progress.course[progressKey(l.id)] === undefined && progress.course[l.id] === undefined).length, 0);
   const choose = (option: number) => {
     if (answered) return;
-    update(p => ({ ...p, course: { ...p.course, [lesson.id]: option } }));
+    update(p => ({ ...p, course: { ...p.course, [progressKey(lesson.id)]: option } }));
   };
   const retry = () => update(p => {
     const course = { ...p.course };
-    delete course[lesson.id];
+    delete course[progressKey(lesson.id)];
     return { ...p, course };
   });
 
@@ -75,22 +75,18 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
     <section className={`${s.reading} ${s.course}`}>
       <aside className={s.sideList}>
         <div className={s.courseSummary}>
-          <h2>{track.id === "saa" ? "Your course companion" : "The full course, condensed"}</h2>
-          <p>
-            {track.id === "saa"
-              ? `${courseLessons.length} lessons following your ${formatMinutes(track.courseVideoMinutes)} course. About ${formatMinutes(readTotal)} of reading and checks, mapped to all ${guideObjectives.length} exam tasks. Video viewing and labs take additional time.`
-              : `${formatMinutes(track.courseVideoMinutes)} of video in about ${formatMinutes(readTotal)} of reading, covering all ${guideObjectives.length} objectives in the April 2026 exam guide.`}
-          </p>
+          <h2>Your lesson library</h2>
+          <p>{courseLessons.length} explained lessons with worked examples. About {formatMinutes(readTotal)} of reading, plus time to practice. Use Today for the guided learning sequence; explore any topic here.</p>
           <progress aria-label="Lessons completed" value={done.length} max={courseLessons.length} />
           <small>
             {done.length}/{courseLessons.length} lessons · {done.length ? `${right} ${right === 1 ? "check" : "checks"} right` : `${coreLeft} are exam core`}
           </small>
           <a href={track.courseVideo} target="_blank" rel="noreferrer">
-            Original video <ArrowSquareOut size={13} />
+            Original video · optional <ArrowSquareOut size={13} />
           </a>
         </div>
         {chapters.map((c, i) => {
-          const finished = c.lessons.filter(l => progress.course[l.id] !== undefined).length;
+          const finished = c.lessons.filter(l => progress.course[progressKey(l.id)] !== undefined || progress.course[l.id] !== undefined).length;
           return (
             <button key={c.id} aria-current={c === chapter ? "step" : undefined} onClick={() => onLesson(nextCourseLesson(progress, c))}>
               <span className={s.dayNumber} data-done={finished === c.lessons.length || undefined}>
@@ -109,7 +105,6 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
       <article className={s.article} ref={articleRef}>
         <span className={s.meta}>
           Chapter {chapterIndex + 1} of {chapters.length} ·{" "}
-          {chapter.videoMinutes ? `${formatMinutes(chapter.videoMinutes)} of video → ` : "Not in the video · "}
           {formatMinutes(chapterMinutes(chapter))} to read
           <span className={s.courseMobileProgress}> · {done.length}/{courseLessons.length} lessons done</span>
         </span>
@@ -120,12 +115,12 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
         <p className={s.chapterSummary}>{chapter.summary}</p>
         {track.id === "saa" && (chapter.videoUrl || chapter.videoStart !== undefined) && (
           <a className={s.videoLink} href={chapter.videoUrl ?? `${track.courseVideo}&t=${chapter.videoStart}s`} target="_blank" rel="noreferrer">
-            Watch this chapter in the course <ArrowSquareOut size={15} />
+            Watch this chapter · optional <ArrowSquareOut size={15} />
           </a>
         )}
         <ol className={s.stepper} aria-label={`${chapter.title} lessons`}>
           {chapter.lessons.map((l, i) => {
-            const a = progress.course[l.id];
+            const a = progress.course[progressKey(l.id)];
             return (
               <li key={l.id}>
                 <button
@@ -148,46 +143,12 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
             {lesson.guide.length > 0 && <small>Exam guide {lesson.guide.join(" · ")}</small>}
           </div>
         )}
-        <p className={s.gist}>{lesson.gist}</p>
-        {lesson.flow && (
-          <ol className={s.flow}>
-            {lesson.flow.map((step, i) => (
-              <li key={step}>
-                <span>{i + 1}</span>
-                {step}
-                {i < lesson.flow!.length - 1 && <ArrowRight aria-hidden size={15} />}
-              </li>
-            ))}
-          </ol>
-        )}
-        {lesson.table && (
-          <dl className={s.termTable}>
-            {lesson.table.map(([term, meaning]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{meaning}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {lesson.points && (
-          <ul className={s.points}>
-            {lesson.points.map(p => <li key={p}>{p}</li>)}
-          </ul>
-        )}
-        {lesson.update && (
-          <aside className={s.callout} data-tone="update">
-            <strong>Changed since the video</strong>
-            <p>{lesson.update}</p>
-          </aside>
-        )}
-        <aside className={s.callout} data-tone="exam">
-          <strong>On the exam</strong>
-          <p>{lesson.exam}</p>
-        </aside>
+        {progress.course[lesson.id] !== undefined && answer === undefined && <p className={s.chapterSummary}>Your previous check is saved. This explanation has a new check you can try below.</p>}
+        {lesson.tutorial && <LessonTeaching tutorial={lesson.tutorial} />}
         <section className={s.quickCheck} aria-labelledby="quick-check-title">
           <h2 id="quick-check-title">Quick check</h2>
           <p className={s.checkQuestion}>{lesson.check.q}</p>
+          {lesson.check.hint && !answered && <details><summary>Help me reason it through</summary><p>{lesson.check.hint}</p></details>}
           <div className={s.checkOptions}>
             {order.map((option, i) => {
               const state = !answered ? undefined
@@ -236,7 +197,7 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
           </button>
         )}
         <p className={s.fine}>
-          Keys: 1–{order.length} to answer, ← → to move. {track.id === "saa" ? `Original summaries follow the linked course; current AWS references and post-video changes are noted. Sources checked ${track.checked}.` : "Lessons follow the video's chapters, with gaps filled from the April 2026 exam guide."}
+          Keys: 1–{order.length} to answer, ← → to move. Explanations and worked examples are included here. Linked sources and videos are optional references.
         </p>
       </article>
     </section>

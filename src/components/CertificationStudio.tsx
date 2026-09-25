@@ -313,7 +313,7 @@ function Studio() {
           totalAnswer.every((i) => i >= 0));
   const optionOrder =
     question && displayedRun ? displayedRun.optionOrder[question.id] : [];
-  const mockAvailable = domains.every(d => bankQuestions(bank).filter(q => q.domain === d.id).length >= d.mock);
+  const mockAvailable = domains.every(d => bankQuestions(bank).filter(q => q.source !== 'guided-lesson' && q.domain === d.id).length >= d.mock);
   const navDisabled = Boolean(run?.mode === "mock");
   return (
     <main className={s.shell}>
@@ -363,7 +363,7 @@ function Studio() {
                   : v === "practice"
                   ? "Practice"
                   : v === "course"
-                    ? "Video course"
+                    ? "Lessons"
                   : v === "library"
                     ? "Question bank"
                   : v === "learn"
@@ -431,7 +431,7 @@ function Studio() {
                   <option value="all">
                     All questions ({questions.length})
                   </option>
-                  {Object.entries(questionSources).map(([id, src]) => (
+                  {Object.entries(questionSources).filter(([id]) => bankQuestions(id).length > 0).map(([id, src]) => (
                     <option key={id} value={id}>
                       {src.name} ({bankQuestions(id).length})
                     </option>
@@ -523,7 +523,7 @@ function Studio() {
               )}
               <p className={s.muted}>
                 {mode === "mock"
-                  ? mockAvailable ? "No hints. Review after submitting." : "This source has too few questions for a full mock. Choose All questions."
+                  ? mockAvailable ? "No hints. Review after submitting." : bank === "guided-lesson" ? "Lesson checks are for learning. Choose All questions or an exam source for a full mock." : "This source has too few questions for a full mock. Choose All questions."
                   : `${eligible.length} available. Explanations and coaching as you go.`}
               </p>
               <button
@@ -540,8 +540,8 @@ function Studio() {
               </button>
               <button className={s.textButton} onClick={() => setView("course")}>
                 {Object.keys(progress.course).length
-                  ? `Continue the video course · ${courseLessons.filter(l => progress.course[l.id] !== undefined).length}/${courseLessons.length} lessons`
-                  : "Start the video course companion"}
+                  ? `Continue the lessons · ${courseLessons.filter(l => progress.course[l.id] !== undefined || progress.course[`${l.id}:explained-v1`] !== undefined).length}/${courseLessons.length} lessons`
+                  : "Explore the lesson library"}
                 <ArrowRight size={15} />
               </button>
               <p className={s.fine}>

@@ -28,6 +28,7 @@ export type CertificationTrack = {
   examNotes: string[];
   learnerContext: string;
   questions: ExamQuestion[];
+  learningQuestions?: ExamQuestion[];
   questionById: Record<string, ExamQuestion>;
   questionSources: Record<string, { name: string; url: string; license: string; licenseUrl?: string }>;
   chapters: CourseChapter[];

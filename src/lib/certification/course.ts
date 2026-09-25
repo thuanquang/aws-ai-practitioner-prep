@@ -1,3 +1,5 @@
+import type { LessonTutorial } from './tutorial';
+
 export type Relevance = "core" | "know" | "skim";
 export type CourseLesson = {
   id: string;
@@ -11,7 +13,9 @@ export type CourseLesson = {
   update?: string;
   extra?: boolean;
   light?: boolean;
-  check: { q: string; options: string[]; answer: number; why: string };
+  tutorial?: LessonTutorial;
+  previousCheckAnswer?: number;
+  check: { q: string; options: string[]; answer: number; why: string; hint?: string };
 };
 export type CourseChapter = {
   id: string;
@@ -1743,6 +1747,7 @@ export const courseLessonById: Record<string, CourseLessonRef> = Object.fromEntr
 export const COURSE_VIDEO_MINUTES = chapters.reduce((n, c) => n + c.videoMinutes, 0);
 
 function words(l: CourseLesson) {
+  if (l.tutorial) return [l.tutorial.scenario, ...l.tutorial.sections.flatMap(section => section.paragraphs), ...l.tutorial.example.steps, l.tutorial.example.result, l.tutorial.misconception.correction, ...l.tutorial.recap].join(' ').split(/\s+/).length;
   return [l.gist, ...(l.points ?? []), ...(l.table ?? []).flat(), ...(l.flow ?? []), l.exam, l.update ?? "", l.check.q, ...l.check.options, l.check.why].join(" ").split(/\s+/).length;
 }
 export const lessonMinutes = (l: CourseLesson) => Math.max(1, Math.round(words(l) / 200 + 0.4));

@@ -56,7 +56,7 @@ export default function CertificationLibrary({
           <option value="all">
             All questions ({bankQuestions("all").length})
           </option>
-          {Object.entries(questionSources).map(([id, s]) => (
+          {Object.entries(questionSources).filter(([id]) => bankQuestions(id).length > 0).map(([id, s]) => (
             <option value={id} key={id}>
               {s.name} ({bankQuestions(id).length})
             </option>

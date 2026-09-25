@@ -8,8 +8,12 @@ import { dailyOriginalQuestions as saaDailyOriginalQuestions, dailyQuestions as 
 import * as saaQuestions from './saa/questions';
 import { createCertificationState } from './state';
 import type { CertificationId, CertificationTrack } from './types';
+import { explainCourse } from './explained-course';
+import { saaTutorials } from './saa/tutorials';
+import { aifFoundationTutorials } from './aif/tutorials-foundations';
+import { aifAppliedTutorials } from './aif/tutorials-applied';
 
-export const tracks: Record<CertificationId, CertificationTrack> = {
+const baseTracks: Record<CertificationId, CertificationTrack> = {
   aif: {
     ...aifContent, ...aifQuestions, ...aifCourse,
     id: 'aif', code: 'AIF-C01', title: 'AWS Certified AI Practitioner', shortTitle: 'AI Practitioner',
@@ -35,6 +39,11 @@ export const tracks: Record<CertificationId, CertificationTrack> = {
     questionById: { ...saaQuestions.questionById, ...Object.fromEntries(saaDailyOriginalQuestions.map(question => [question.id, question])) },
     state: createCertificationState([...saaQuestions.questions, ...saaDailyOriginalQuestions], saaContent.domains, saaContent.roadmap.length),
   },
+};
+
+export const tracks: Record<CertificationId, CertificationTrack> = {
+  aif: explainCourse(baseTracks.aif, { ...aifFoundationTutorials, ...aifAppliedTutorials }),
+  saa: explainCourse(baseTracks.saa, saaTutorials),
 };
 
 /** Omitted track preserves all existing AIF bookmarks and API clients. */

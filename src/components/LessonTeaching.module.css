@@ -1,0 +1,19 @@
+.lesson{max-width:70ch;font-size:16px;line-height:1.8;overflow-wrap:anywhere;color:var(--ink-soft)}
+.lesson p{margin:12px 0 0}
+.lesson h3{font-size:21px;line-height:1.3;letter-spacing:-.025em;color:var(--ink);margin:7px 0 14px}
+.label,.number{display:block;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);line-height:1.5}
+.scenario{background:var(--surface-soft);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:20px 0 32px;color:var(--ink)}
+.scenario p{margin-top:10px}
+.section{margin:30px 0;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.number{color:var(--ink-faint)}
+.example{border-left:3px solid var(--accent);background:var(--accent-soft);padding:22px 25px;border-radius:0 10px 10px 0;margin:30px 0}
+.example h3{margin-top:10px}
+.example ol{padding-left:24px;margin:16px 0}
+.example li{padding-left:5px;margin:14px 0}
+.example li::marker{font-weight:750;color:var(--accent-strong)}
+.result{border-top:1px solid color-mix(in srgb,var(--accent) 25%,transparent);padding-top:16px;color:var(--ink)}
+.misconception{border:1px solid var(--line);border-radius:9px;padding:16px 18px;margin:25px 0;background:var(--surface)}
+.misconception summary{cursor:pointer;font-weight:650;color:var(--ink);line-height:1.6}
+.recap{margin:26px 0}.recap h3{font-size:18px}.recap ul{padding-left:22px}.recap li{margin:8px 0}
+.sources{font-size:13px;border-top:1px solid var(--line);padding:16px 0 25px}.sources summary{cursor:pointer;color:var(--accent-strong);font-weight:650}.sources a{color:var(--accent-strong)}.sources li{margin:8px 0}
+@media(max-width:560px){.lesson{font-size:15px;line-height:1.75}.scenario,.example{padding:17px}.lesson h3{font-size:19px}.section{margin-top:25px}}
