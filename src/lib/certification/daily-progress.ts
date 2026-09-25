@@ -18,7 +18,7 @@ export function saveDailyStep(progress: Progress, dayId: string, step: number): 
   return change(progress, dayId, record => ({ ...record, step }));
 }
 
-export function saveDailyRun(progress: Progress, dayId: string, runId: string): Progress {
+export function saveDailyRun(progress: Progress, dayId: string, runId: string | null): Progress {
   return change(progress, dayId, record => ({ ...record, runId }));
 }
 
@@ -48,7 +48,8 @@ export function completeDailySession(progress: Progress, day: DailySession): Pro
   return change(progress, day.id, record => {
     const decisionsDone = day.lessonIds.every(id => record.decisions[dayDecisionKey(day, id)]);
     const quizDone = day.questions.every(id => record.quizPassed.includes(id));
-    if (!decisionsDone || !quizDone) return record;
+    const bankDone = (day.bankQuestions ?? []).every(id => record.bankPassed?.includes(id));
+    if (!decisionsDone || !quizDone || !bankDone) return record;
     return { ...record, completedAt: record.completedAt ?? Date.now() };
   });
 }

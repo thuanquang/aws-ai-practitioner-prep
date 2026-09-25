@@ -48,6 +48,9 @@ test('guided day is the home screen and resumes the same lesson step', async ({ 
 test('guided day teaches, checks decisions, and advances only after passing', async ({ page }) => {
   const saved = await savedWorkspace(page);
   const day = buildDailyCurriculum(tracks.saa)[0];
+  const existing = tracks.saa.state.emptyProgress();
+  existing.daily[day.id] = { step: 0, runId: null, warmupAnswers: {}, decisions: {}, quizAttempts: {}, quizPassed: [], bankPassed: [...day.bankQuestions!], completedAt: null };
+  saved.saa.progress = existing;
   await page.goto('/certification/saa');
   await page.getByRole('button', { name: 'Start today' }).click();
   for (const id of day.warmupQuestions!) {
@@ -86,11 +89,13 @@ test('guided day teaches, checks decisions, and advances only after passing', as
   await expect(page.getByRole('heading', { name: 'End check' })).toBeVisible();
   const lastQuestion = tracks.saa.questionById[day.questions.at(-1)!];
   await expect(page.getByText(lastQuestion.explanation, { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue to bank quiz', exact: true }).click();
   await page.getByRole('button', { name: 'See summary', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What you can now explain' })).toBeVisible();
   await expect.poll(() => saved.saa.progress?.daily[day.id]?.completedAt).toBeGreaterThan(0);
   await page.getByRole('button', { name: /^\d+\. End check$/ }).click();
   await expect(page.getByText(lastQuestion.explanation, { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue to bank quiz', exact: true }).click();
   await page.getByRole('button', { name: 'See summary', exact: true }).click();
   await page.getByRole('button', { name: 'Continue learning' }).click();
   await expect(page.getByRole('heading', { name: 'Store files and control access' })).toBeVisible();
@@ -294,7 +299,7 @@ test('returning to missed lesson decisions after the end check completes the day
   const saved = await savedWorkspace(page);
   const day = buildDailyCurriculum(tracks.saa)[0];
   const progress = tracks.saa.state.emptyProgress();
-  progress.daily[day.id] = { step: 2, runId: null, warmupAnswers: {}, decisions: {}, quizAttempts: {}, quizPassed: [...day.questions], completedAt: null };
+  progress.daily[day.id] = { step: 2, runId: null, warmupAnswers: {}, decisions: {}, quizAttempts: {}, quizPassed: [...day.questions], bankPassed: [...day.bankQuestions!], completedAt: null };
   saved.saa.progress = progress;
   await page.goto('/certification/saa');
   for (const [index, id] of day.lessonIds.entries()) {
@@ -306,6 +311,7 @@ test('returning to missed lesson decisions after the end check completes the day
   await expect(page.getByText(tracks.saa.courseLessonById[day.lessonIds.at(-1)!].check.why, { exact: false })).toBeVisible();
   await expect.poll(() => saved.saa.progress?.daily[day.id]?.completedAt).toBeGreaterThan(0);
   await page.getByRole('button', { name: /^\d+\. End check$/ }).click();
+  await page.getByRole('button', { name: 'Continue to bank quiz', exact: true }).click();
   await page.getByRole('button', { name: 'See summary', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'What you can now explain' })).toBeVisible();
 });
@@ -328,4 +334,62 @@ test('an unfinished old Day 2 end check resumes the revised lesson without claim
   await expect(page.getByRole('heading', { name: 'Warm-up', exact: true })).toBeVisible();
   expect(saved.saa.progress!.daily[day.id].completedAt).toBeNull();
   expect(saved.saa.progress!.daily[day.id].decisions['s3-recovery']).toBe(true);
+});
+
+test('daily bank batches resume after reload and keep unattempted questions for the next batch', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const day = buildDailyCurriculum(tracks.saa).find(day => day.id === 's3-1')!;
+  const progress = tracks.saa.state.emptyProgress();
+  progress.daily[day.id] = { step: day.lessonIds.length + 4, runId: null, warmupAnswers: {},
+    decisions: Object.fromEntries(day.lessonIds.map(id => [`${id}:explained-v1`, true])),
+    quizAttempts: {}, quizPassed: [...day.questions], completedAt: null };
+  saved.saa.progress = progress;
+  await page.goto('/certification/saa');
+  await page.getByRole('button', { name: new RegExp(day.title) }).first().click();
+  await expect(page.getByRole('heading', { name: 'Bank quiz', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Start bank quiz/ }).click();
+  await expect.poll(() => saved.saa.progress?.active?.ids.length).toBe(20);
+  const run = saved.saa.progress!.active!;
+  const question = tracks.saa.questionById[run.ids[0]];
+  for (const index of question.correct) await page.getByText(question.options[index], { exact: true }).click();
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Correct', exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: question.prompt, exact: true })).toBeVisible();
+  expect(saved.saa.progress!.active!.id).toBe(run.id);
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.getByRole('button', { name: 'Submit & review', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Bank quiz', exact: true })).toBeVisible();
+  await expect.poll(() => saved.saa.progress?.daily[day.id].bankPassed).toEqual([question.id]);
+  expect(saved.saa.progress!.daily[day.id].completedAt).toBeNull();
+  await page.getByRole('button', { name: /^Continue bank quiz/ }).click();
+  await expect.poll(() => Boolean(saved.saa.progress?.active?.id && saved.saa.progress.active.id !== run.id)).toBe(true);
+  expect(saved.saa.progress!.active!.ids).not.toContain(question.id);
+  expect(saved.saa.progress!.active!.ids).toContain(run.ids[1]);
+});
+
+test('passing the last bank question completes the day and returns to its summary', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const day = buildDailyCurriculum(tracks.saa)[0];
+  const question = tracks.saa.questionById[day.bankQuestions!.find(id => tracks.saa.questionById[id].kind === 'single')!];
+  const progress = tracks.saa.state.emptyProgress();
+  progress.daily[day.id] = { step: day.lessonIds.length + 4, runId: null, warmupAnswers: {},
+    decisions: Object.fromEntries(day.lessonIds.map(id => [`${id}:explained-v1`, true])),
+    quizAttempts: {}, quizPassed: [...day.questions], bankPassed: day.bankQuestions!.filter(id => id !== question.id), completedAt: null };
+  saved.saa.progress = progress;
+  await page.goto('/certification/saa');
+  await page.getByRole('button', { name: /^Start bank quiz/ }).click();
+  await page.getByText(question.options[question.correct[0]], { exact: true }).click();
+  await page.getByRole('button', { name: 'Check answer', exact: true }).click();
+  await page.getByRole('button', { name: 'Finish', exact: true }).click();
+  await page.getByRole('button', { name: 'Submit & review', exact: true }).click();
+  await expect(page.getByText('All related bank questions passed.', { exact: true })).toBeVisible();
+  await expect.poll(() => saved.saa.progress?.daily[day.id].completedAt).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'See summary', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'What you can now explain' })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue learning', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Store files and control access', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Lessons', exact: true }).click();
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Store files and control access', exact: true })).toBeVisible();
 });

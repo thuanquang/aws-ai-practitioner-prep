@@ -10,6 +10,7 @@ export type DailySession = {
   lessonIds: string[];
   topicIds: string[];
   questions: string[];
+  bankQuestions?: string[];
   warmupQuestions?: string[];
   example: string;
   resources: string[];
@@ -58,6 +59,9 @@ export function buildDailyCurriculum(track: CertificationTrack): DailySession[] 
         lessonIds: lessons.map(lesson => lesson.id),
         topicIds: topics,
         questions: picked,
+        bankQuestions: track.questions.filter(question => question.conceptId
+          ? lessons.some(lesson => lesson.id === question.conceptId)
+          : topics.includes(question.lesson)).map(question => question.id),
         warmupQuestions,
         example,
         resources: (plan?.refs ?? []).filter(key => Boolean(track.sources[key])),

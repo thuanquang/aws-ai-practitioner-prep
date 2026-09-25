@@ -27,6 +27,7 @@ test('later warm-ups recall weak material and ongoing practice mixes weak, old, 
   progress = recordWarmupAnswer(progress, first.id, first.questions[1], []);
   for (const id of first.lessonIds) progress = recordDecision(progress, first.id, dayDecisionKey(first, id), true);
   for (const id of first.questions) progress = recordQuizAnswer(progress, first.id, id, true);
+  progress.daily[first.id].bankPassed = [...first.bankQuestions!];
   progress = completeDailySession(progress, first);
   progress = recordQuizAnswer(progress, first.id, first.questions[2], false);
   assert.equal(recallQuestion(days, days[1], progress, track.questionById), first.questions[1]);
@@ -54,6 +55,8 @@ test('a day resumes, explains misses, and completes only after all checks pass',
   assert.equal(progress.daily[day.id].quizAttempts[day.questions[0]], 1);
   assert.equal(completeDailySession(progress, day).daily[day.id].completedAt, null);
   for (const id of day.questions) progress = recordQuizAnswer(progress, day.id, id, true);
+  assert.equal(completeDailySession(progress, day).daily[day.id].completedAt, null);
+  progress.daily[day.id].bankPassed = [...day.bankQuestions!];
   progress = completeDailySession(progress, day);
   assert.ok(progress.daily[day.id].completedAt);
   assert.equal(nextDailySession(buildDailyCurriculum(track), progress).id, buildDailyCurriculum(track)[1].id);

@@ -30,6 +30,7 @@ import CertificationDay from "./CertificationDay";
 import type { DailySession } from "@/lib/certification/daily";
 import { dailyPracticeQuestions, saveDailyRun, saveDailyStep } from "@/lib/certification/daily-progress";
 import { buildDailyCurriculum } from "@/lib/certification/daily";
+import { finishDailyBankBatch, nextDailyBankBatch } from "@/lib/certification/daily-bank";
 
 type View = "day" | "practice" | "course" | "plan" | "learn" | "resources" | "results" | "library";
 const duration = (seconds: number) =>
@@ -62,6 +63,7 @@ function Studio() {
   }, [saved.conflict]);
   const [view, setView] = useState<View>("day");
   const [dayRun, setDayRun] = useState<string | null>(null);
+  const [returnDayId, setReturnDayId] = useState<string | null>(null);
   const [mode, setMode] = useState<"practice" | "mock">("practice");
   const [filter, setFilter] = useState("all");
   const [count, setCount] = useState(20);
@@ -84,6 +86,7 @@ function Studio() {
   );
   const run = progress.active;
   const activeDayRun = dayRun ?? Object.entries(progress.daily).find(([, record]) => record.runId === run?.id)?.[0] ?? null;
+  const isBankRun = Boolean(activeDayRun && !['full-mock', 'mock-review', 'ongoing-practice'].includes(activeDayRun));
   const review = progress.history.find((r) => r.id === reviewId) ?? null;
   const reviewIds =
     review?.ids.filter(
@@ -124,6 +127,7 @@ function Studio() {
   function finish() {
     if (!run) return;
     const completed = { ...run, finishedAt: Date.now() };
+    const learningDay = buildDailyCurriculum(track).find(day => day.id === activeDayRun && day.kind === 'learn');
     update((p) => {
       const base = {
         ...recordResponses(p, completed, completed.ids),
@@ -131,6 +135,7 @@ function Studio() {
         history: [completed, ...p.history.filter((r) => r.id !== completed.id)].slice(0, 60),
       };
       if (!activeDayRun || activeDayRun === "ongoing-practice") return base;
+      if (learningDay) return finishDailyBankBatch(base, learningDay, completed, questionById);
       const withDay = saveDailyStep(base, activeDayRun, 1);
       return { ...withDay, daily: { ...withDay.daily, [activeDayRun]: { ...withDay.daily[activeDayRun], completedAt: Date.now(), runId: null } } };
     });
@@ -138,6 +143,7 @@ function Studio() {
     setReviewIndex(0);
     setReviewFilter("all");
     setView(activeDayRun ? "day" : "results");
+    setReturnDayId(learningDay?.id ?? null);
     setDayRun(null);
     setFinishConfirm(false);
   }
@@ -224,7 +230,10 @@ function Studio() {
     setReviewId(null);
   }
   function startDayPractice(day: DailySession) {
-    const ids = dailyPracticeQuestions(buildDailyCurriculum(track), progress, questions, questionById, day.kind === 'review' ? 'review' : 'ongoing');
+    if (run) { setView('day'); return; }
+    const ids = day.kind === 'learn' ? nextDailyBankBatch(day, progress)
+      : dailyPracticeQuestions(buildDailyCurriculum(track), progress, questions, questionById, day.kind === 'review' ? 'review' : 'ongoing');
+    if (!ids.length) return;
     const next = makePracticeRunForIds(progress, ids);
     update((p) => ({ ...saveDailyRun(p, day.id, next.id), active: next }));
     setDayRun(day.id);
@@ -356,7 +365,7 @@ function Studio() {
                   (navDisabled && v !== "practice" && v !== "day")
                 }
                 aria-current={view === v ? "page" : undefined}
-                onClick={() => setView(v)}
+                onClick={() => { setReturnDayId(null); setView(v); }}
               >
                 {v === "day"
                   ? "Today"
@@ -395,7 +404,7 @@ function Studio() {
           </div>
         ) : view === "day" && !run ? (
           <CertificationDay track={track} progress={progress} clientId={clientId} update={update}
-            onMock={startDayMock} onPractice={startDayPractice} />
+            onMock={startDayMock} onPractice={startDayPractice} initialDayId={returnDayId} />
         ) : view === "practice" && !run ? (
           <section className={s.home}>
             <div className={s.startColumn}>
@@ -615,7 +624,7 @@ function Studio() {
               ) : (
                 <>
                   <span>
-                    {run!.mode === "mock" ? "Timed mock" : "Guided practice"}{" "}
+                    {run!.mode === "mock" ? "Timed mock" : isBankRun ? "Day bank quiz" : "Guided practice"}{" "}
                     <strong>
                       {run!.index + 1}/{run!.ids.length}
                     </strong>
@@ -627,7 +636,7 @@ function Studio() {
                     )}
                   >
                     <Clock size={17} />
-                    {duration(
+                    {isBankRun ? 'Untimed' : duration(
                       Math.floor(
                         run!.endsAt
                           ? (run!.endsAt - now) / 1000

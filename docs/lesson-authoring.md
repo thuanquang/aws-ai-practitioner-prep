@@ -18,6 +18,8 @@ Tutorials implement `LessonTutorial` in `src/lib/certification/tutorial.ts` and 
 
 The parent course assembles two ungraded starting questions (plus earlier recall), teaching with decisions, a design scenario, and an end check for every taught lesson. Retries must remain on the same concept; an unrelated question can never establish mastery. Saved answers, previous completed days, notes and practice history must remain readable after copy changes. New questions use distinct IDs so old completion never fabricates new answers.
 
+After the core end check, include the full related bank quiz. Imported questions match the day's topic tags; guided checks match exact lesson IDs. Show the full count, use resumable untimed batches, keep skipped/missed questions available, and save day-specific passed questions. Broad topic banks may span several sittings; explain this up front. Previous completion marks remain intact when adding bank quizzes.
+
 ## Editorial acceptance
 
 Read each lesson as someone seeing the terminology for the first time. Ask: could the learner explain why this works, predict a changed situation, and understand the wrong options using only this page? If not, add the missing explanation or reduce the scope. Word counts and structural tests cannot substitute for this review.

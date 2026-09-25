@@ -87,6 +87,9 @@ export function createCertificationState(
     decisions: z.record(z.string().max(80), z.boolean()),
     quizAttempts: z.record(questionId, z.number().int().min(0).max(1000)),
     quizPassed: z.array(questionId).max(100),
+    bankPassed: z.array(questionId).max(allQuestions.length).optional(),
+    bankAttempted: z.array(questionId).max(allQuestions.length).optional(),
+    bankLastRunId: z.string().uuid().optional(),
     completedAt: z.number().nonnegative().nullable(),
   });
   const progressSchema = z.object({

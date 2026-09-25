@@ -58,6 +58,7 @@ export function trackHandbookMarkdown(track: CertificationTrack): string {
         `**Answer: ${question.correct.map(answer => answer + 1).join(', ')}.** ${question.explanation}`);
     }
     if (day.resources.length) lines.push(`**Optional references:** ${day.resources.map(ref).join(' · ')}`);
+    lines.push(`**Day bank quiz:** Complete all ${day.bankQuestions?.length ?? 0} questions related by topic tag, plus this day's lesson checks, in the app. Work in untimed batches of up to 20. Answers save while you work; missed and skipped questions remain until passed. This may take additional sittings beyond the suggested lesson time. Previously completed days keep their completion mark and show bank-quiz progress separately.`);
   }
   lines.push(`## Previous ${track.roadmap.length}-day schedule · optional archive`,
     'This calendar schedule is kept for reference and for earlier completion marks. Today in the app is the current progress-based learning flow.',

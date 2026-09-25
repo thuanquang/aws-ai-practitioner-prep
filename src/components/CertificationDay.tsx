@@ -19,6 +19,7 @@ type Props = {
   update: (change: (current: Progress) => Progress) => void;
   onMock: () => void;
   onPractice: (day: DailySession) => void;
+  initialDayId?: string | null;
 };
 
 function CheckCard({ question, label, saved, passed, onAnswer, onRetry, coach }: {
@@ -87,9 +88,9 @@ function LessonDecision({ lesson, passed, onAnswer }: {
   </div>;
 }
 
-export default function CertificationDay({ track, progress, clientId, update, onMock, onPractice }: Props) {
+export default function CertificationDay({ track, progress, clientId, update, onMock, onPractice, initialDayId }: Props) {
   const days = useMemo(() => buildDailyCurriculum(track), [track]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialDayId ?? null);
   const [alternateShown, setAlternateShown] = useState<Record<string, boolean>>({});
   const articleRef = useRef<HTMLElement>(null);
   const recommended = nextDailySession(days, progress);
@@ -99,20 +100,26 @@ export default function CertificationDay({ track, progress, clientId, update, on
   const lessonCount = day.lessonIds.length;
   const exerciseStep = lessonCount + 2;
   const quizStep = exerciseStep + 1;
-  const summaryStep = quizStep + 1;
+  const bankStep = quizStep + 1;
+  const summaryStep = bankStep + 1;
   const completed = Boolean(record?.completedAt);
   const recallId = day.kind === 'learn' ? recallQuestion(days, day, progress, track.questionById) : null;
   const warmupIds = [...new Set([...(day.warmupQuestions ?? day.questions.slice(1, 3)), ...(recallId ? [recallId] : [])])];
   const warmupDone = warmupIds.every(id => Boolean(record?.warmupAnswers[id]));
   const decisionsDone = day.lessonIds.every(id => record?.decisions[dayDecisionKey(day, id)]);
   const quizDone = day.questions.every(id => record?.quizPassed.includes(id));
+  const bankIds = day.bankQuestions ?? [];
+  const bankPassed = bankIds.filter(id => record?.bankPassed?.includes(id)).length;
+  const bankDone = bankPassed === bankIds.length;
+  const lastBankRun = progress.history.find(run => run.id === record?.bankLastRunId);
   // A shorter revised day can reuse a legacy end-check index for its summary.
   // Preserve the record but offer the current route until its checks are done.
-  const step = !completed && storedStep >= summaryStep && (!decisionsDone || !quizDone) ? 0 : storedStep;
-  const totalChecks = warmupIds.length + lessonCount + day.questions.length;
+  const step = !completed && storedStep >= bankStep && (!decisionsDone || !quizDone) ? 0
+    : !completed && storedStep >= summaryStep && !bankDone ? bankStep : storedStep;
+  const totalChecks = warmupIds.length + lessonCount + day.questions.length + bankIds.length;
   const passedChecks = warmupIds.filter(id => record?.warmupAnswers[id]).length
     + day.lessonIds.filter(id => record?.decisions[dayDecisionKey(day, id)]).length
-    + day.questions.filter(id => record?.quizPassed.includes(id)).length;
+    + day.questions.filter(id => record?.quizPassed.includes(id)).length + bankPassed;
   const completion = totalChecks ? Math.round((passedChecks / totalChecks) * 100) : completed ? 100 : 0;
   const lesson = step >= 2 && step < exerciseStep ? track.courseLessonById[day.lessonIds[step - 2]] : null;
   const hasPreviousWork = completed || day.lessonIds.some(id => record?.decisions[id] !== undefined);
@@ -185,17 +192,21 @@ export default function CertificationDay({ track, progress, clientId, update, on
       {revisedChecksRemain && <div className={s.legacy}>{completed ? 'Your previous completion is saved.' : 'Your earlier work is saved.'} This day now has fuller explanations and {day.questions.filter(id => !record?.quizPassed.includes(id)).length + day.lessonIds.filter(id => !record?.decisions[dayDecisionKey(day, id)]).length} new checks.
         <button type="button" className={s.textButton} onClick={() => move(1)}>Explore the updated lesson</button>
       </div>}
+      {completed && !bankDone && <div className={s.legacy}>Your completed day stays complete. The new bank quiz has {bankIds.length - bankPassed} questions left.
+        <button type="button" className={s.textButton} onClick={() => move(bankStep)}>Open bank quiz</button>
+      </div>}
       {day.kind === 'learn' ? <>
         <div className={s.progressText}><span>Day progress</span><strong>{completion}%</strong></div>
         <progress aria-label="Day progress" value={completion} max={100} />
         <nav className={s.steps} aria-label="Steps in this day">
-          {['Overview', 'Warm-up', ...day.lessonIds.map(id => track.courseLessonById[id].title), 'Design exercise', 'End check', 'Summary'].map((title, index) =>
+          {['Overview', 'Warm-up', ...day.lessonIds.map(id => track.courseLessonById[id].title), 'Design exercise', 'End check', 'Bank quiz', 'Summary'].map((title, index) =>
             <button key={`${index}-${title}`} type="button" aria-current={step === index ? 'step' : undefined}
               disabled={index > step && !completed} onClick={() => move(index)}>{index + 1}. {title}</button>)}
         </nav>
         {step === 0 && <div className={s.panel}>
           <span className={s.eyebrow}>Your route today</span><h2>Start with what you know</h2>
           <p>Answer {warmupIds.length} ungraded questions, learn the ideas in short steps, make a decision after each idea, then pass the end check. Everything required is here.</p>
+          <p>Finish with all {bankIds.length} related bank questions, in untimed batches of up to 20. You can pause and resume; this extra practice may take several sittings beyond the suggested lesson time.</p>
           <div className={s.insights}>
             <div><span className={s.eyebrow}>Can now explain</span><strong>{learnedTitles.length} concepts</strong><p>{learnedTitles.slice(-2).join(' · ') || 'Your first concepts will appear here after this day.'}</p></div>
             <div><span className={s.eyebrow}>Worth revisiting</span><strong>{weakTitles.length} areas</strong><p>{weakTitles.slice(0, 2).join(' · ') || 'No weak areas recorded yet.'}</p></div>
@@ -238,7 +249,26 @@ export default function CertificationDay({ track, progress, clientId, update, on
             passed={Boolean(record?.quizPassed.includes(id))} onAnswer={answer => quiz(id, questionFor(id), answer)}
             onRetry={questionFor(id).id !== id || !track.questionById[id].retryId ? undefined : () => setAlternateShown(current => ({ ...current, [id]: true }))} coach={coachFor(questionFor(id).id)} />)}
           {!decisionsDone && <p className={s.helper}>Return to the lesson decisions to complete this day.</p>}
-          {quizDone && decisionsDone && <button className={s.primary} type="button" onClick={() => move(summaryStep)}>See summary <ArrowRight size={17} /></button>}
+          {quizDone && decisionsDone && <button className={s.primary} type="button" onClick={() => move(bankStep)}>Continue to bank quiz <ArrowRight size={17} /></button>}
+        </div>}
+        {step === bankStep && <div className={s.panel}>
+          <span className={s.eyebrow}>Practice the full topic bank</span><h2>Bank quiz</h2>
+          <p>{bankPassed} of {bankIds.length} questions passed. Every question related by its topic tag is included, along with this day’s lesson checks. Questions may combine these topics with other concepts.</p>
+          <p>Topics: {day.topicIds.map(id => track.lessons.find(lesson => lesson.id === id)?.title ?? id).join(' · ')}</p>
+          <p>Work through up to 20 questions at a time. Your answers save as you go. Check each answer for its explanation; missed questions return after the unattempted questions. There is no timer or daily deadline.</p>
+          <progress aria-label="Bank quiz progress" value={bankPassed} max={Math.max(1, bankIds.length)} />
+          {!bankDone && <button className={s.primary} type="button" onClick={() => onPractice(day)}>
+            {record?.bankAttempted?.length ? 'Continue bank quiz' : 'Start bank quiz'} · {Math.min(20, bankIds.length - bankPassed)} questions <ArrowRight size={17} />
+          </button>}
+          {bankDone && <><p>All related bank questions passed.</p><button className={s.primary} type="button" onClick={() => move(summaryStep)}>See summary <ArrowRight size={17} /></button></>}
+          {lastBankRun && <details className={s.reviewList}><summary>Review last batch · {lastBankRun.ids.length} questions</summary>
+            {lastBankRun.ids.map(id => {
+              const question = track.questionById[id];
+              return <details key={id}><summary>{isCorrect(question, lastBankRun.answers[id]) ? 'Correct' : 'To revisit'} · {question.prompt}</summary>
+                <p>{question.explanation}</p>
+              </details>;
+            })}
+          </details>}
         </div>}
         {step >= summaryStep && <div className={s.panel}>
           <span className={s.eyebrow}>{revisedChecksRemain ? 'Previous completion saved' : 'Day complete'}</span><h2>What you can now explain</h2>
