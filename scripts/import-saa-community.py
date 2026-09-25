@@ -42,6 +42,24 @@ def plain(value: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 
+def markdown(value: str) -> str:
+    """Retain authored Markdown instead of flattening educational structure.
+
+    GitHub's answer disclosure tags are presentation wrappers, not lesson text.
+    Remove those wrappers while keeping paragraphs, indentation, fenced code,
+    links, emphasis, and tables intact. The app renders Markdown without raw HTML.
+    """
+    value = value.replace("\r\n", "\n").replace("\r", "\n")
+    # Work outside fenced code so examples containing markup are not rewritten.
+    parts = re.split(r"(?ms)(^```[^\n]*\n.*?^```[^\n]*$|^~~~[^\n]*\n.*?^~~~[^\n]*$)", value)
+    for index in range(0, len(parts), 2):
+        text = re.sub(r"<summary\b[^>]*>.*?</summary\s*>", "", parts[index], flags=re.I | re.S)
+        text = re.sub(r"</?details\b[^>]*>", "", text, flags=re.I)
+        text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+        parts[index] = text
+    return "".join(parts).strip()
+
+
 def main() -> None:
     root = Path(sys.argv[1]).resolve()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -67,7 +85,7 @@ def main() -> None:
                 skipped.append(f"{folder} question {number}: invalid answer key")
                 continue
             choices = [plain(text) for _, text in options]
-            detail = plain(explanation.group(1))
+            detail = markdown(explanation.group(1))
             if not prompt or len(detail) < 30 or len(set(choices)) != len(choices):
                 skipped.append(f"{folder} question {number}: empty or duplicate content")
                 continue

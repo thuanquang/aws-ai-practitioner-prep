@@ -1,4 +1,5 @@
 "use client";
+import RichText from './RichText';
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowSquareOut, Check, X } from "@phosphor-icons/react";
 import { useCertification } from "./CertificationContext";
@@ -112,7 +113,7 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
           <strong>{chapter.title}</strong>
           <span data-relevance={chapter.relevance}>{relevanceLabel[chapter.relevance]}</span>
         </div>
-        <p className={s.chapterSummary}>{chapter.summary}</p>
+        <RichText className={s.chapterSummary}>{chapter.summary}</RichText>
         {track.id === "saa" && (chapter.videoUrl || chapter.videoStart !== undefined) && (
           <a className={s.videoLink} href={chapter.videoUrl ?? `${track.courseVideo}&t=${chapter.videoStart}s`} target="_blank" rel="noreferrer">
             Watch this chapter · optional <ArrowSquareOut size={15} />
@@ -147,8 +148,8 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
         {lesson.tutorial && <LessonTeaching tutorial={lesson.tutorial} />}
         <section className={s.quickCheck} aria-labelledby="quick-check-title">
           <h2 id="quick-check-title">Quick check</h2>
-          <p className={s.checkQuestion}>{lesson.check.q}</p>
-          {lesson.check.hint && !answered && <details><summary>Help me reason it through</summary><p>{lesson.check.hint}</p></details>}
+          <RichText className={s.checkQuestion}>{lesson.check.q}</RichText>
+          {lesson.check.hint && !answered && <details><summary>Help me reason it through</summary><RichText>{lesson.check.hint}</RichText></details>}
           <div className={s.checkOptions}>
             {order.map((option, i) => {
               const state = !answered ? undefined
@@ -157,7 +158,7 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
               return (
                 <button key={option} disabled={answered} data-state={state} onClick={() => choose(option)}>
                   <span>{i + 1}</span>
-                  {lesson.check.options[option]}
+                  <RichText inline>{lesson.check.options[option]}</RichText>
                   {state === "right" && <Check size={16} weight="bold" aria-label="Correct answer" />}
                   {state === "wrong" && <X size={16} weight="bold" aria-label="Your answer" />}
                 </button>
@@ -166,7 +167,7 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
           </div>
           {answered && (
             <div className={s.checkResult} role="status" data-state={answer === lesson.check.answer ? "right" : "wrong"}>
-              <strong>{answer === lesson.check.answer ? "Correct." : "Not quite."}</strong> {lesson.check.why}
+              <strong>{answer === lesson.check.answer ? "Correct." : "Not quite."}</strong><RichText>{lesson.check.why}</RichText>
               <button className={s.textButton} onClick={retry}>Try again</button>
             </div>
           )}

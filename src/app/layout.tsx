@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
+import "katex/dist/katex.min.css";
+import "./rich-text.css";
 
 const manrope = Manrope({
   subsets: ["latin", "vietnamese"],

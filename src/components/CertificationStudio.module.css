@@ -1923,7 +1923,7 @@
   line-height: 1.45;
   cursor: pointer;
 }
-.checkOptions button > span {
+.checkOptions button > span:first-child {
   width: 22px;
   height: 22px;
   flex-shrink: 0;

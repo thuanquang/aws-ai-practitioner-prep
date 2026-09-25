@@ -1,4 +1,5 @@
 "use client";
+import RichText from './RichText';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowSquareOut, Check, Clock, Sparkle } from '@phosphor-icons/react';
@@ -43,14 +44,14 @@ function CheckCard({ question, label, saved, passed, onAnswer, onRetry, coach }:
   }
   return <div className={s.checkCard}>
     <span className={s.eyebrow}>{label}</span>
-    <h3>{question.prompt}</h3>
+    <h3><RichText inline>{question.prompt}</RichText></h3>
     {question.kind === 'multiple' && <p className={s.helper}>Choose {question.correct.length} answers.</p>}
     <div className={s.options}>
       {learningOptionOrder(question.id, question.options.length).map(index => <button key={index} type="button"
         aria-pressed={selected.includes(index)} disabled={settled}
-        onClick={() => toggle(index)}>{question.options[index]}</button>)}
+        onClick={() => toggle(index)}><RichText inline>{question.options[index]}</RichText></button>)}
     </div>
-    {label !== 'Warm-up' && label !== 'Earlier idea' && !settled && <details className={s.hint}><summary>Need a hint?</summary><p>{question.hint ?? 'Start with the requirement the design must satisfy. Trace what happens to the request or data under each choice.'}</p></details>}
+    {label !== 'Warm-up' && label !== 'Earlier idea' && !settled && <details className={s.hint}><summary>Need a hint?</summary><RichText>{question.hint ?? 'Start with the requirement the design must satisfy. Trace what happens to the request or data under each choice.'}</RichText></details>}
     {settled ? <p className={s.feedback} data-right={passed || undefined}>
       {passed ? 'Concept demonstrated.' : 'Your starting answer is saved. Revisit this after the lesson.'}
     </p> : <button className={s.smallPrimary} type="button" disabled={!selected.length} onClick={submit}>
@@ -58,9 +59,9 @@ function CheckCard({ question, label, saved, passed, onAnswer, onRetry, coach }:
     </button>}
     {!settled && label === 'Warm-up' && <button type="button" className={s.textButton} onClick={() => onAnswer([])}>I don’t know yet</button>}
     {(result !== null || passed) && label !== 'Warm-up' && <div className={s.feedback} data-right={result || passed || undefined} role="status">
-      <strong>{result || passed ? 'Correct.' : 'Not yet. Try another route.'}</strong> {question.explanation}
+      <strong>{result || passed ? 'Correct.' : 'Not yet. Try another route.'}</strong><RichText>{question.explanation}</RichText>
       {label === 'Design exercise' && question.rationales && selected.map(index =>
-        <p key={index}><strong>Your choice:</strong> {question.rationales![index]}</p>)}
+        <div key={index}><strong>Your choice:</strong><RichText>{question.rationales![index]}</RichText></div>)}
       {!result && !passed && <button type="button" className={s.textButton} onClick={() => { setSelected([]); setResult(null); onRetry?.(); }}>{onRetry ? 'Try a different question' : 'Try again'}</button>}
     </div>}
     {coach?.(selected, result !== null || Boolean(passed))}
@@ -74,17 +75,17 @@ function LessonDecision({ lesson, passed, onAnswer }: {
   const correct = selected === lesson.check.answer;
   return <div className={s.decision}>
     <span className={s.eyebrow}>Make the decision</span>
-    <h3>{lesson.check.q}</h3>
-    {lesson.check.hint && !passed && <details className={s.hint}><summary>Help me reason it through</summary><p>{lesson.check.hint}</p></details>}
+    <h3><RichText inline>{lesson.check.q}</RichText></h3>
+    {lesson.check.hint && !passed && <details className={s.hint}><summary>Help me reason it through</summary><RichText>{lesson.check.hint}</RichText></details>}
     <div className={s.options}>
       {learningOptionOrder(`lesson-${lesson.id}`, lesson.check.options.length).map(index => <button key={index} type="button"
         aria-pressed={selected === index} disabled={passed} onClick={() => { setSelected(index); onAnswer(index === lesson.check.answer); }}>
-        {lesson.check.options[index]}
+        <RichText inline>{lesson.check.options[index]}</RichText>
       </button>)}
     </div>
-    {(selected !== null || passed) && <p className={s.feedback} data-right={correct || passed || undefined} role="status">
-      <strong>{correct || passed ? 'That works.' : 'Think again.'}</strong> {lesson.check.why}
-    </p>}
+    {(selected !== null || passed) && <div className={s.feedback} data-right={correct || passed || undefined} role="status">
+      <strong>{correct || passed ? 'That works.' : 'Think again.'}</strong><RichText>{lesson.check.why}</RichText>
+    </div>}
   </div>;
 }
 
@@ -187,7 +188,7 @@ export default function CertificationDay({ track, progress, clientId, update, on
     <article className={s.main} ref={articleRef}>
       <div className={s.topline}><span className={s.eyebrow}>Today’s learning</span><span><Clock size={16} /> {day.minutes} min {day.kind === 'mock' ? '· longer session' : '· suggested'}</span></div>
       <h1>{day.title}</h1>
-      <p className={s.objective}>{day.objective}</p>
+      <p className={s.objective}><RichText inline>{day.objective}</RichText></p>
       {day.legacyDay && progress.days.includes(day.legacyDay) && !completed && <p className={s.legacy}>You marked a related day complete in the previous plan. New activities are shown separately.</p>}
       {revisedChecksRemain && <div className={s.legacy}>{completed ? 'Your previous completion is saved.' : 'Your earlier work is saved.'} This day now has fuller explanations and {day.questions.filter(id => !record?.quizPassed.includes(id)).length + day.lessonIds.filter(id => !record?.decisions[dayDecisionKey(day, id)]).length} new checks.
         <button type="button" className={s.textButton} onClick={() => move(1)}>Explore the updated lesson</button>
@@ -264,22 +265,22 @@ export default function CertificationDay({ track, progress, clientId, update, on
           {lastBankRun && <details className={s.reviewList}><summary>Review last batch · {lastBankRun.ids.length} questions</summary>
             {lastBankRun.ids.map(id => {
               const question = track.questionById[id];
-              return <details key={id}><summary>{isCorrect(question, lastBankRun.answers[id]) ? 'Correct' : 'To revisit'} · {question.prompt}</summary>
-                <p>{question.explanation}</p>
+              return <details key={id}><summary>{isCorrect(question, lastBankRun.answers[id]) ? 'Correct' : 'To revisit'} · <RichText inline>{question.prompt}</RichText></summary>
+                <RichText>{question.explanation}</RichText>
               </details>;
             })}
           </details>}
         </div>}
         {step >= summaryStep && <div className={s.panel}>
           <span className={s.eyebrow}>{revisedChecksRemain ? 'Previous completion saved' : 'Day complete'}</span><h2>What you can now explain</h2>
-          <ul className={s.points}>{day.lessonIds.flatMap(id => (track.courseLessonById[id].tutorial?.recap ?? [track.courseLessonById[id].title]).map(point => <li key={`${id}-${point}`}>{point}</li>))}</ul>
+          <ul className={s.points}>{day.lessonIds.flatMap(id => (track.courseLessonById[id].tutorial?.recap ?? [track.courseLessonById[id].title]).map(point => <li key={`${id}-${point}`}><RichText inline>{point}</RichText></li>))}</ul>
           <div className={s.reviewList}><h3>Revisit your starting answers</h3>
             {warmupIds.filter(id => record?.warmupAnswers[id]).map(id => {
               const question = track.questionById[id];
               const answer = record!.warmupAnswers[id];
-              return <details key={id}><summary>{question.prompt}</summary>
-                <p><strong>Your starting answer:</strong> {answer.length ? answer.map(index => question.options[index]).join('; ') : 'I didn’t know yet.'}</p>
-                <p>{question.explanation}</p>
+              return <details key={id}><summary><RichText inline>{question.prompt}</RichText></summary>
+                <p><strong>Your starting answer:</strong> <RichText inline>{answer.length ? answer.map(index => question.options[index]).join('; ') : 'I didn’t know yet.'}</RichText></p>
+                <RichText>{question.explanation}</RichText>
               </details>;
             })}
           </div>
@@ -295,8 +296,8 @@ export default function CertificationDay({ track, progress, clientId, update, on
           {progress.history.find(run => run.mode === 'mock')!.ids
             .filter(id => !isCorrect(track.questionById[id], progress.history.find(run => run.mode === 'mock')!.answers[id]))
             .slice(0, 12).map(id => <details key={id}>
-              <summary>{track.questionById[id].prompt}</summary>
-              <p>{track.questionById[id].explanation}</p>
+              <summary><RichText inline>{track.questionById[id].prompt}</RichText></summary>
+              <RichText>{track.questionById[id].explanation}</RichText>
             </details>)}
         </div>}
         <button className={s.primary} type="button" onClick={day.kind === 'mock' ? onMock : () => onPractice(day)}>{day.kind === 'mock' ? 'Start full skill check' : 'Start targeted practice'} <ArrowRight size={17} /></button>

@@ -68,7 +68,7 @@ for (const [key, question] of [...seen].sort((a, b) => a[0].localeCompare(b[0]))
     prompt: question.prompt,
     options: question.options,
     correct,
-    explanation: correct.map(index => question.rationales[index]).join(' '),
+    explanation: correct.map(index => question.rationales[index]).join('\n\n'),
     rationales: question.rationales,
     lesson: lessonByTask[task],
     task,

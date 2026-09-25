@@ -681,7 +681,7 @@
       0,
       2
     ],
-    "explanation": "AWS DMS migrates the actual table data from the source Oracle database into the target schema that SCT produced, and it can run in continuous replication mode to keep the target in sync until cutover, making it the correct tool for the data-movement half of a heterogeneous migration. AWS SCT is specifically designed for heterogeneous migrations, where the source and target engines differ, and it automatically converts schema objects, stored procedures, and functions from Oracle syntax into the equivalent Aurora PostgreSQL constructs, which is a required step before this migration's data can be loaded.",
+    "explanation": "AWS DMS migrates the actual table data from the source Oracle database into the target schema that SCT produced, and it can run in continuous replication mode to keep the target in sync until cutover, making it the correct tool for the data-movement half of a heterogeneous migration.\n\nAWS SCT is specifically designed for heterogeneous migrations, where the source and target engines differ, and it automatically converts schema objects, stored procedures, and functions from Oracle syntax into the equivalent Aurora PostgreSQL constructs, which is a required step before this migration's data can be loaded.",
     "rationales": [
       "AWS DMS migrates the actual table data from the source Oracle database into the target schema that SCT produced, and it can run in continuous replication mode to keep the target in sync until cutover, making it the correct tool for the data-movement half of a heterogeneous migration.",
       "RDS Proxy is a connection pooling and failover service for database connections and does not translate SQL dialects between different database engines, so it plays no role in converting Oracle SQL into PostgreSQL syntax.",
@@ -2859,7 +2859,7 @@
       0,
       2
     ],
-    "explanation": "Scoping the IAM role attached to each service to only the required S3 and Data Catalog actions enforces least privilege and restricts access to the specific roles the company wants to control, directly satisfying the access-restriction requirement. A gateway VPC endpoint for S3 routes traffic between resources in the VPC and S3 privately over the AWS network backbone, which keeps Firehose and Glue S3 traffic off the internet entirely and satisfies the private connectivity requirement.",
+    "explanation": "Scoping the IAM role attached to each service to only the required S3 and Data Catalog actions enforces least privilege and restricts access to the specific roles the company wants to control, directly satisfying the access-restriction requirement.\n\nA gateway VPC endpoint for S3 routes traffic between resources in the VPC and S3 privately over the AWS network backbone, which keeps Firehose and Glue S3 traffic off the internet entirely and satisfies the private connectivity requirement.",
     "rationales": [
       "Scoping the IAM role attached to each service to only the required S3 and Data Catalog actions enforces least privilege and restricts access to the specific roles the company wants to control, directly satisfying the access-restriction requirement.",
       "Assigning public IP addresses to resources in private subnets contradicts the requirement to keep the subnets private and does not by itself provide a route to AWS service APIs without internet egress.",
@@ -4428,7 +4428,7 @@
       1,
       3
     ],
-    "explanation": "API Gateway response caching stores responses for a configurable TTL and serves repeated requests without invoking the backend integration, which directly reduces origin load for read-heavy, infrequently changing data. CloudFront caches responses at edge locations near end users, cutting both origin load and latency variability for a global read-heavy audience, which is the core purpose of an edge accelerator.",
+    "explanation": "API Gateway response caching stores responses for a configurable TTL and serves repeated requests without invoking the backend integration, which directly reduces origin load for read-heavy, infrequently changing data.\n\nCloudFront caches responses at edge locations near end users, cutting both origin load and latency variability for a global read-heavy audience, which is the core purpose of an edge accelerator.",
     "rationales": [
       "Multi-AZ improves availability during an infrastructure failure by providing an automatic standby failover target, but it does not cache responses or reduce the read load reaching the origin.",
       "API Gateway response caching stores responses for a configurable TTL and serves repeated requests without invoking the backend integration, which directly reduces origin load for read-heavy, infrequently changing data.",
@@ -5533,7 +5533,7 @@
       3,
       4
     ],
-    "explanation": "Right-sizing the snapshot retention window to the recovery period the business actually requires directly reduces the number of snapshots retained and therefore the storage cost, without weakening recovery ability as long as the window still meets the recovery point objective. Glacier Instant Retrieval is built for long-lived archive data that still needs millisecond access, which matches a dispute-resolution requirement to retrieve records within minutes while paying less than S3 Standard for storage.",
+    "explanation": "Right-sizing the snapshot retention window to the recovery period the business actually requires directly reduces the number of snapshots retained and therefore the storage cost, without weakening recovery ability as long as the window still meets the recovery point objective.\n\nGlacier Instant Retrieval is built for long-lived archive data that still needs millisecond access, which matches a dispute-resolution requirement to retrieve records within minutes while paying less than S3 Standard for storage.",
     "rationales": [
       "Deep Archive has retrieval times measured in hours, not minutes, so archiving dispute-relevant order records there would violate the stated requirement to retrieve a record within minutes when a dispute arises.",
       "Disabling automated backups removes point-in-time recovery capability and weakens disaster recovery, which the company explicitly wants to avoid, so this trades away resilience rather than optimizing cost safely.",
@@ -7392,7 +7392,7 @@
       0,
       3
     ],
-    "explanation": "Because EBS performs no write arbitration between attached instances, the cluster must run a cluster-aware file system or equivalent coordination layer so both nodes never corrupt each other's writes. Multi-Attach is a capability of the Provisioned IOPS SSD family — io1 and io2 — and cannot be enabled on gp3 or on either HDD-backed volume type, which limits the volume choice for this cluster design.",
+    "explanation": "Because EBS performs no write arbitration between attached instances, the cluster must run a cluster-aware file system or equivalent coordination layer so both nodes never corrupt each other's writes.\n\nMulti-Attach is a capability of the Provisioned IOPS SSD family — io1 and io2 — and cannot be enabled on gp3 or on either HDD-backed volume type, which limits the volume choice for this cluster design.",
     "rationales": [
       "Because EBS performs no write arbitration between attached instances, the cluster must run a cluster-aware file system or equivalent coordination layer so both nodes never corrupt each other's writes.",
       "Provisioned IOPS on a Multi-Attach volume is a fixed property of the volume itself and is shared across all attached instances; attaching more instances does not add or duplicate the volume's IOPS allocation.",

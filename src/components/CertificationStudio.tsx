@@ -1,4 +1,5 @@
 "use client";
+import RichText from './RichText';
 import { useEffect, useRef, useState } from "react";
 import { useSavedProgress } from "@/lib/use-saved-progress";
 import { SaveIndicator } from "./SaveIndicator";
@@ -287,13 +288,11 @@ function Studio() {
             ))}
           </ol>
         )}
-        {l.body.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+        <RichText>{l.body.join('\n\n')}</RichText>
         <h3>Make it concrete</h3>
-        <p>{l.example}</p>
+        <RichText>{l.example}</RichText>
         <h3>Watch for this</h3>
-        <p>{l.trap}</p>
+        <RichText>{l.trap}</RichText>
         <div className={s.references}>
           {l.refs.map((key) => (
             <a
@@ -756,7 +755,7 @@ function Studio() {
                           )}
                         </div>
                       </div>
-                      <h2 className={s.prompt}>{question.prompt}</h2>
+                      <h2 className={s.prompt}><RichText inline>{question.prompt}</RichText></h2>
                       <span className={s.instruction}>
                         {question.kind === "multiple"
                           ? `Select ${question.correct.length}.`
@@ -856,7 +855,7 @@ function Studio() {
                                 <span className={s.letter}>
                                   {String.fromCharCode(65 + visual)}
                                 </span>
-                                <span>{question.options[idx]}</span>
+                                <RichText inline>{question.options[idx]}</RichText>
                                 {revealed && question.correct.includes(idx) && (
                                   <Check
                                     aria-label="Correct option"
@@ -995,12 +994,7 @@ function Studio() {
                                 ? "Correct"
                                 : "Let’s clear this up"}
                             </h2>
-                            {question.explanation
-                              .split(/\n+/)
-                              .filter(Boolean)
-                              .map((part, i) => (
-                                <p key={i}>{part}</p>
-                              ))}
+                            <RichText>{question.explanation}</RichText>
                             {Boolean(question.rationales?.some(Boolean)) && (
                               <details className={s.rationaleDetails}>
                                 <summary>
@@ -1008,12 +1002,12 @@ function Studio() {
                                 </summary>
                                 {question.rationales!.map((text, i) =>
                                   text ? (
-                                    <p key={i}>
+                                    <div key={i}>
                                       <strong>
-                                        {question.options[i]}: {" "}
+                                        <RichText inline>{question.options[i]}</RichText>: {" "}
                                       </strong>
-                                      {text}
-                                    </p>
+                                      <RichText>{text}</RichText>
+                                    </div>
                                   ) : null,
                                 )}
                               </details>
@@ -1073,6 +1067,8 @@ function Studio() {
                             Saved with this question. Find it later in Question
                             bank → With notes.
                           </p>
+                          <details><summary>Formatting help</summary><p>Use **bold**, - bullets, numbered lists, and fenced code blocks. Write formulas between double-dollar signs, such as {'$$F_1 = 2PR/(P+R)$$'}. Single-dollar amounts stay as currency.</p></details>
+                          {progress.records[question.id]?.note && <section aria-label="Note preview"><h3>Preview</h3><RichText>{progress.records[question.id].note}</RichText></section>}
                         </>
                       ) : (
                         <CertificationCoach
@@ -1220,11 +1216,11 @@ function Studio() {
               </p>
               <ol className={s.tasks}>
                 {roadmap[day - 1].tasks.map((t) => (
-                  <li key={t}>{t}</li>
+                  <li key={t}><RichText inline>{t}</RichText></li>
                 ))}
               </ol>
               <h2>Understand before moving on</h2>
-              <p>{roadmap[day - 1].check}</p>
+              <RichText>{roadmap[day - 1].check}</RichText>
               <div className={s.topicLinks}>
                 {roadmap[day - 1].course.map((id) => {
                   const chapter = chapters.find((c) => c.id === id);
@@ -1382,7 +1378,7 @@ function Studio() {
                         {sources[r.key].title}
                         <ArrowSquareOut size={16} />
                       </a>
-                      <p>{r.note}</p>
+                      <RichText>{r.note}</RichText>
                     </div>
                     <span>{r.access}</span>
                   </div>

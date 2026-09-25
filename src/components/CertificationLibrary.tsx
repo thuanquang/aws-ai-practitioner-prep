@@ -1,4 +1,5 @@
 "use client";
+import RichText from './RichText';
 import { useState } from "react";
 import {
   BookmarkSimple,
@@ -154,9 +155,9 @@ export default function CertificationLibrary({
                     className={s.questionLink}
                     onClick={() => onPractice(q)}
                   >
-                    {q.prompt}
+                    <RichText inline>{q.prompt}</RichText>
                   </button>
-                  {r?.note && <p className={s.notePreview}>{r.note}</p>}
+                  {r?.note && <RichText className={s.notePreview}>{r.note}</RichText>}
                 </div>
                 <span className={s.libraryStatus}>
                   {r?.streak >= 2

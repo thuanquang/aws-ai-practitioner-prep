@@ -89,6 +89,8 @@ The app has no login. Anyone with the link would share the same progress and use
 
 ## Good to know
 
+- **Readable learning content:** lessons, explanations, reviews, coach messages and note previews support Markdown lists, tables, code and LaTeX formulas. Use `$$...$$` for math; ordinary dollar prices stay literal. Source formatting is preserved during question imports.
+
 - **AI coach:** optional. Without a key, everything else works and the coach says it's unavailable. Each message costs a small amount on your OpenAI account. The default model is `gpt-5.6-terra`; set `OPENAI_COACH_MODEL` to change it.
 - **One person per copy:** each installation keeps one set of progress. There are no accounts.
 - **AI Practitioner question sources:** 419 questions from CloudCertPrep and 528 from AWS AI Practitioner Exam Mock, both MIT-licensed. Existing community answer keys have not been audited question by question.

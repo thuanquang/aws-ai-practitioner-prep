@@ -393,3 +393,61 @@ test('passing the last bank question completes the day and returns to its summar
   await page.getByRole('button', { name: 'Today', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Store files and control access', exact: true })).toBeVisible();
 });
+
+test('the reported S3 explanation renders lists and nested retrieval details on desktop and phone', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const question = tracks.saa.questionById['saa-guide-04-002'];
+  const progress = tracks.saa.state.emptyProgress();
+  const run = tracks.saa.state.makePracticeRunForIds(progress, [question.id]);
+  run.answers[question.id] = [0];
+  run.checked = [question.id];
+  progress.active = run;
+  saved.saa.progress = progress;
+  await page.goto('/certification/saa');
+  await expect(page.getByRole('heading', { name: 'Let’s clear this up' })).toBeVisible();
+  await expect(page.locator('aside .rich-text > ul').first().locator(':scope > li')).toHaveCount(6);
+  await expect(page.locator('aside .rich-text ul ul')).toHaveCount(2);
+  await expect(page.locator('aside .rich-text strong').filter({hasText:'S3 Retrieval Times'})).toBeVisible();
+  await page.screenshot({path:'test-results/markdown-explanation-desktop.png'});
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button', {name:'Explanation',exact:true}).click();
+  await page.locator('aside .rich-text').first().scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path:'test-results/markdown-explanation-mobile.png'});
+});
+
+test('coach and notes render Markdown tables and LaTeX without changing currency', async ({ page }) => {
+  const saved = await savedWorkspace(page);
+  const progress = tracks.aif.state.emptyProgress();
+  const question = tracks.aif.questions[0];
+  progress.active = tracks.aif.state.makePracticeRunForIds(progress, [question.id]);
+  progress.chats[question.id] = [{role:'assistant',content:'### Compare\n\n| Metric | Meaning |\n| --- | --- |\n| Precision | Correct flags |\n\n$$F_1=\\frac{2PR}{P+R}$$\n\nCosts are $25 and $70.'}];
+  saved.aif.progress = progress;
+  await page.goto('/certification');
+  await page.getByRole('button', {name:'AI coach',exact:true}).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await expect(page.locator('.katex')).toBeVisible();
+  await expect(page.getByText('Costs are $25 and $70.',{exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'My notes',exact:true}).click();
+  await page.getByLabel('Question notes').fill('**Remember**\n\n- Precision checks flags\n- Recall checks actual cases');
+  const preview = page.getByRole('region',{name:'Note preview'});
+  await expect(preview.locator('strong')).toHaveText('Remember');
+  await expect(preview.getByRole('listitem')).toHaveCount(2);
+});
+
+
+test('lesson library answer text keeps its full width beside the number badge', async ({ page }) => {
+  await savedWorkspace(page);
+  await page.goto('/certification/saa');
+  await page.getByRole('button', { name: 'Lessons', exact: true }).click();
+  const check = page.getByRole('region', { name: 'Quick check', exact: true });
+  const answer = check.getByRole('button').first();
+  await answer.scrollIntoViewIfNeeded();
+  const sizes = await answer.evaluate(button => {
+    const [badge, text] = button.children;
+    return { badge: badge.getBoundingClientRect().width, text: text.getBoundingClientRect().width };
+  });
+  expect(sizes.badge).toBe(22);
+  expect(sizes.text).toBeGreaterThan(100);
+  await page.screenshot({ path: 'test-results/markdown-library-check.png' });
+});

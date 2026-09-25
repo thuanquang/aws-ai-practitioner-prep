@@ -1,4 +1,5 @@
 "use client";
+import RichText from './RichText';
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "@phosphor-icons/react";
 import type { ChatMessage } from "@/lib/certification/state";
@@ -112,14 +113,14 @@ export default function CertificationCoach({
         {history.map((m, i) => (
           <div key={i} className={m.role === "user" ? s.chatUser : s.chatCoach}>
             <span>{m.role === "user" ? "You" : "Coach"}</span>
-            <p>{m.content}</p>
+            <RichText>{m.content}</RichText>
           </div>
         ))}
         {pending && (
           <>
             <div className={s.chatUser}>
               <span>You</span>
-              <p>{pending}</p>
+              <RichText>{pending}</RichText>
             </div>
             <div className={s.chatCoach}>
               <span>Coach</span>

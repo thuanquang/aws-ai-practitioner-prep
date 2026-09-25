@@ -25,3 +25,17 @@ After the core end check, include the full related bank quiz. Imported questions
 Read each lesson as someone seeing the terminology for the first time. Ask: could the learner explain why this works, predict a changed situation, and understand the wrong options using only this page? If not, add the missing explanation or reduce the scope. Word counts and structural tests cannot substitute for this review.
 
 Ordinary days target 60–90 minutes including reflection and exercises; the displayed duration is a suggestion. Split independent problems rather than rushing through more names. Preserve freedom to browse ahead and previous completion when restructuring. Full skill checks remain explicit longer sessions followed by separate review. After the course, continue weak-topic and older-topic practice.
+
+## Readable text and formulas
+
+Learning content uses the shared `RichText` renderer in lessons, practice, reviews, references, coach messages and note previews. Use Markdown deliberately:
+
+- Separate ideas with blank lines. Existing single line breaks are also preserved.
+- Use short headings and bullets for facts, numbered lists for processes, and nested lists for subcases.
+- Use tables for comparisons and fenced code blocks for policies or code. These scroll independently on small screens.
+- Use bold for key terms and inline code for literal identifiers. Explain jargon alongside the term.
+- Use `$$...$$` for inline LaTeX, or put the double-dollar delimiters on their own lines for a displayed formula. Single-dollar amounts remain literal currency.
+- Question prompts and answer labels support inline formatting. Keep their structure simple; put longer lists and tables in explanations.
+- Raw HTML is displayed as escaped text, never executed. No HTML is required. Markdown images display their alternative text.
+
+Preserve Markdown when importing question banks. Do not flatten whitespace or strip list/emphasis markers from explanations. Keep question IDs, options and answer keys stable when repairing presentation. Do not automatically split prose into guessed bullets: restore source structure or author the organization explicitly.
