@@ -2,6 +2,24 @@ import { test, expect } from '@playwright/test';
 import { tracks } from '../../src/lib/certification/tracks';
 import { buildDailyCurriculum } from '../../src/lib/certification/daily';
 
+test('practice counts only the approved bank and standalone integration avoids an empty-bank instruction', async ({page}) => {
+  let writes = 0;
+  await page.route('**/api/certification/progress*', route => {
+    if (route.request().method() !== 'GET') writes++;
+    return route.fulfill({json:{progress:null,revision:0,workspaceId:'isolated-release-copy'}});
+  });
+  for (const [path, count] of [['/certification',961],['/certification/saa',787]] as const) {
+    await page.goto(path);
+    await page.getByRole('button',{name:'Practice',exact:true}).click();
+    await expect(page.getByLabel('Question source').locator('option:checked')).toHaveText(`All questions (${count})`);
+  }
+  await page.goto('/certification');
+  await page.getByRole('button',{name:/91 Defend value, evaluation, safety, security and cost together/}).click();
+  await expect(page.getByText('This integration session uses its own design exercise and end check.')).toBeVisible();
+  await expect(page.getByText('Finish with all 0', {exact:false})).toHaveCount(0);
+  expect(writes).toBe(0);
+});
+
 test('mock repair exposes every missed and flagged question without changing real progress', async ({ page }) => {
   const track = tracks.saa;
   const p = track.state.emptyProgress();

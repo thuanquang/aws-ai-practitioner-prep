@@ -432,7 +432,7 @@ function Studio() {
             <div className={s.startColumn}>
               <span className={s.meta}>
                 {track.code} ·{" "}
-                {questions.length} questions
+                {bankQuestions('all').length} approved bank questions
               </span>
               <h1>What will you practice?</h1>
               <div className={s.modeSwitch}>
@@ -460,7 +460,7 @@ function Studio() {
                   }}
                 >
                   <option value="all">
-                    All questions ({questions.length})
+                    All questions ({bankQuestions('all').length})
                   </option>
                   {Object.entries(questionSources).filter(([id]) => bankQuestions(id).length > 0).map(([id, src]) => (
                     <option key={id} value={id}>
