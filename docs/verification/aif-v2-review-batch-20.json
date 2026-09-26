@@ -1,0 +1,695 @@
+[
+  [
+    "community-mock:3.3-010",
+    "retrieval",
+    "root-ingestion-and-search",
+    "current-news-retrieval",
+    "Retrieval supplies current articles after ingestion/indexing; nightly fine-tuning is stale, per-article pre-training costly, and preference rankings do not add current factual evidence."
+  ],
+  [
+    "community-mock:3.3-011",
+    "customization",
+    "saa-customization-decisions",
+    "customization-workflow-order",
+    "Authorized examples and supported schema precede training; held-out evaluation precedes production approval. Serving support is model-specific, so the revised last step selects eligible inference rather than universally requiring provisioned throughput."
+  ],
+  [
+    "community-mock:3.3-012",
+    "customization",
+    "saa-customization-decisions",
+    "transfer-learning",
+    "Reusing learned representations is transfer learning. Feature engineering changes inputs, tuning chooses learning settings, and augmentation expands examples; none defines reuse of pretrained knowledge."
+  ],
+  [
+    "community-mock:3.3-013",
+    "generalization",
+    "saa-statistical-bias-variance",
+    "divergent-loss-curves",
+    "Improving training loss with worsening validation loss supports overfitting. A missing bucket or invalid format would disrupt the job; inference sampling temperature does not explain the stated training curves."
+  ],
+  [
+    "community-mock:3.3-014",
+    "customization",
+    "saa-customization-decisions",
+    "teacher-student-distillation",
+    "A student trained from teacher behavior addresses task-specific smaller-model goals. Continuing training of the large model does not shrink it; context length and dataset upload representation do not implement distillation."
+  ],
+  [
+    "community-mock:3.3-015",
+    "responsibility",
+    "saa-responsible-controls",
+    "curated-fairness-data",
+    "Representation review and removing irrelevant sensitive signals can reduce risks; unreviewed bulk records propagate history. Learning rate and alphabetical sorting do not repair missing or biased evidence, and removing an attribute does not eliminate proxies."
+  ],
+  [
+    "community-mock:3.3-016",
+    "prompting",
+    "prompt-contract",
+    "no-training-format-adaptation",
+    "Instructions and demonstrations satisfy the no-training constraint. Continued pre-training, full fine-tuning and reward-model training all require training work; no universal total-cost ranking is implied."
+  ],
+  [
+    "community-mock:3.3-017",
+    "sagemaker",
+    "tail-labeling-service",
+    "managed-training-labels",
+    "Ground Truth runs labeling workflows. Model Cards document use, evaluation scores outputs, and Clarify measures bias/attribution rather than creating the requested labels."
+  ],
+  [
+    "community-mock:3.3-018",
+    "customization",
+    "root-customization-tradeoffs",
+    "pretraining-resource-burden",
+    "Training a competitive general foundation model from scratch demands substantial data, computation and expertise. It can learn domain language, store artifacts and be evaluated; those are not the barrier."
+  ],
+  [
+    "community-mock:3.3-019",
+    "customization",
+    "saa-customization-decisions",
+    "instruction-versus-domain-training",
+    "Instruction pairs teach desired response behavior. Another raw-domain pass does not directly supply those examples; top-p changes sampling and serving units change capacity rather than the learning signal."
+  ],
+  [
+    "community-mock:3.3-020",
+    "generalization",
+    "saa-statistical-bias-variance",
+    "validation-overfitting-detection",
+    "Separate validation examples test generalization during development. Training-only loss and duplicated training records cannot provide that independent measurement; an invalid record format is not an evaluation method."
+  ],
+  [
+    "community-mock:3.3-021",
+    "data-governance",
+    "tail-lineage-lifecycle",
+    "training-data-provenance",
+    "Provenance, approval, retention and access belong to data governance. Optimization settings, student-model learning and generation parameters do not establish permitted data use."
+  ],
+  [
+    "community-mock:3.3-022",
+    "customization",
+    "saa-customization-decisions",
+    "custom-model-privacy",
+    "The custom model is account-controlled and managed by AWS; customer tuning data is not a shared provider/base-training corpus. This does not guarantee the model cannot reproduce private examples, so access and data curation still matter."
+  ],
+  [
+    "community-mock:3.3-023",
+    "customization",
+    "saa-customization-decisions",
+    "rlhf-reward-order",
+    "Generate candidates before people can rank them, learn a reward predictor from those judgments, then use its signal to optimize the policy. Raw corpus adaptation and ordinary supervised examples are different learning signals."
+  ],
+  [
+    "community-mock:3.3-024",
+    "prompting",
+    "prompt-contract",
+    "few-shot-before-training",
+    "Representative in-context examples fit the required no-training experiment. Fine-tuning, continued pre-training and distillation require training; 120 examples alone is not a universal proof that adaptation would fail."
+  ],
+  [
+    "community-mock:3.3-025",
+    "customization",
+    "saa-customization-decisions",
+    "custom-model-cost-components",
+    "The explicitly selected provisioned serving path incurs capacity charges in addition to the customization job. There is no mandatory annual enablement or per-user licensing charge in this scenario; other supported custom models can use on-demand deployment."
+  ],
+  [
+    "community-mock:3.3-026",
+    "customization",
+    "saa-customization-decisions",
+    "unlabeled-domain-adaptation",
+    "An unlabeled domain corpus supports continued pre-training. Instruction pairs target requested task behavior; prompt chaining and reward prediction do not describe the stated self-supervised adaptation."
+  ],
+  [
+    "community-mock:3.3-027",
+    "customization",
+    "br-custom-3",
+    "epoch-definition",
+    "An epoch is a full training-data pass. Context size, top-p-style sampling and serving model units belong to different phases and do not count training exposure."
+  ],
+  [
+    "community-mock:3.3-028",
+    "guardrails",
+    "saa-guardrail-actions",
+    "denied-topic-layer",
+    "Denied-topic policy checks supported content at inference without changing weights. Drift monitoring observes change, sampling alters generation, and another training pass does not supply the explicit runtime filter."
+  ],
+  [
+    "community-mock:3.3-029",
+    "customization",
+    "saa-customization-decisions",
+    "parameter-efficient-variants",
+    "Small learned adaptations can share a frozen base instead of duplicating every full parameter set. PEFT still needs suitable examples and evaluation and neither guarantees superior quality nor inherently removes all compute needs."
+  ],
+  [
+    "community-mock:3.3-030",
+    "customization",
+    "saa-customization-decisions",
+    "typical-foundation-pipeline",
+    "In the stated conventional pipeline a pretrained model exists before instruction adaptation and later preference alignment. Continued pre-training is an optional adaptation stage, not a mandatory last step; real pipelines can iterate."
+  ],
+  [
+    "community-mock:3.3-031",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "custom-base-comparison",
+    "Model Evaluation supports comparison under an appropriate supported path, including supplied inference responses where needed. Feature storage, application flows and service documentation do not perform that quality comparison."
+  ],
+  [
+    "community-mock:3.3-032",
+    "platforms",
+    "saa-training-control",
+    "training-control-versus-management",
+    "SageMaker AI offers control over code and instance choices; Bedrock exposes managed supported customization. JumpStart can support adaptation, and managed training does not require customers to administer every cluster manually."
+  ],
+  [
+    "community-mock:3.3-033",
+    "customization",
+    "saa-customization-decisions",
+    "authorized-training-data-order",
+    "Source approval precedes cleaning and schema validation; retain independent splits before training and stage the required files. The revised specified workflow uses a selected model schema rather than claiming one universal prompt/completion format."
+  ],
+  [
+    "community-mock:3.3-034",
+    "customization",
+    "saa-customization-decisions",
+    "supervised-versus-self-supervised-signal",
+    "Raw domain text and instruction-response demonstrations provide different learning signals. Both adaptation methods change parameters and require evaluation; preference rankings are not necessary for ordinary continued pre-training."
+  ],
+  [
+    "community-mock:3.3-035",
+    "customization",
+    "root-customization-tradeoffs",
+    "behavior-versus-current-evidence",
+    "Persistent style/format behavior can motivate fine-tuning after prompt experiments. Frequently changing facts and exact citations favor retrieval; no training work favors prompting/RAG. Learned format behavior still needs validation."
+  ],
+  [
+    "community-mock:3.3-036",
+    "customization",
+    "saa-customization-decisions",
+    "customization-refresh-lifecycle",
+    "Refresh governed examples and evaluate later releases, adding current retrieval where appropriate. Temperature, more capacity or extra epochs over stale examples cannot introduce the missing policy updates."
+  ],
+  [
+    "community-mock:3.4-001",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "summary-reference-overlap",
+    "ROUGE is the conventional summary-reference overlap family. BLEU is commonly translation-oriented, perplexity measures sequence prediction, and MAE measures numeric errors; no overlap metric guarantees factual coverage."
+  ],
+  [
+    "community-mock:3.4-002",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "translation-bleu",
+    "BLEU measures candidate/reference n-gram precision with a brevity penalty. Perplexity has a different prediction target, R-squared is regression-oriented and silhouette assesses clustering structure."
+  ],
+  [
+    "community-mock:3.4-004",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "intrinsic-perplexity",
+    "Perplexity tracks held-out sequence prediction under a defined setup. F1 compares labeled or token-overlap outcomes, BLEU compares translations, and toxicity judges harm rather than language-model likelihood."
+  ],
+  [
+    "community-mock:3.4-005",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "managed-automatic-evaluation",
+    "Supported automatic evaluation jobs provide task-specific scores on curated/custom data. Runtime Guardrails filters, labeling jobs and monitoring do not replace candidate benchmark evaluation."
+  ],
+  [
+    "community-mock:3.4-006",
+    "generative-evaluation",
+    "br-eval-2",
+    "human-subjective-rubric",
+    "Qualified human review can judge empathy and agency tone using a shared rubric. More overlap references, perplexity or exact strings do not directly measure these subjective requirements."
+  ],
+  [
+    "community-mock:3.4-007",
+    "generative-evaluation",
+    "br-eval-2",
+    "llm-judge-scale",
+    "A model evaluator can score many responses beyond literal overlap while requiring calibration. Reviewing every response manually conflicts with cost/throughput constraints; denied topics and serving capacity do not score general helpfulness/correctness."
+  ],
+  [
+    "community-mock:3.4-008",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "answer-faithfulness",
+    "Unsupported claims despite supplied passages call for faithfulness/groundedness checks. Token prediction, literal translation-style overlap and generation latency do not directly measure claim support."
+  ],
+  [
+    "community-mock:3.4-009",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "retrieval-precision-recall",
+    "Relevant returned passages and finding the needed evidence diagnose retrieval. Output token count, politeness and generator likelihood describe other stages and do not establish retrieval success."
+  ],
+  [
+    "community-mock:3.4-010",
+    "model-selection",
+    "saa-benchmark-screening",
+    "public-model-benchmarks",
+    "Public benchmark tasks provide standardized capability comparisons. CloudWatch, account advisory checks and billing reports describe operations or cost; internal representative evaluation still follows screening."
+  ],
+  [
+    "community-mock:3.4-011",
+    "model-selection",
+    "saa-benchmark-screening",
+    "benchmark-domain-shift",
+    "A general benchmark may not represent internal abbreviations and task distribution. Benchmarks are not universally latency-only, fine-tuned-only or a fixed perplexity-to-accuracy conversion."
+  ],
+  [
+    "community-mock:3.4-012",
+    "metrics",
+    "accuracy-and-averages",
+    "minority-class-f1",
+    "Fraud-class F1 reveals a classifier that never finds fraud despite high majority accuracy. Perplexity and BLEU concern text; cost does not measure the missed-positive behavior. The positive class is explicit in the correction."
+  ],
+  [
+    "community-mock:3.4-013",
+    "generative-evaluation",
+    "metric-boundaries",
+    "exact-answer-match",
+    "Exact match counts equality under the stated normalization. BERTScore and ROUGE allow different similarity evidence; perplexity is not equality with a ground-truth answer."
+  ],
+  [
+    "community-mock:3.4-014",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "semantic-robustness",
+    "Small meaning-preserving perturbations test stability, unlike toxicity, reference agreement alone or concurrent-load latency. For the documented summarization metric, less change means more robustness."
+  ],
+  [
+    "community-mock:3.4-015",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "toxicity-evaluation",
+    "Toxicity targets harmful output. BLEU, exact match and context precision measure overlap/equality/retrieval and cannot substitute for the stated harmful-language assessment."
+  ],
+  [
+    "community-mock:3.4-016",
+    "metrics",
+    "saa-business-outcomes",
+    "productivity-value",
+    "Ticket completion time and costs compared with measured productivity address business value. BERTScore, perplexity and ROUGE may diagnose quality but do not by themselves establish saved work or return."
+  ],
+  [
+    "community-mock:3.4-017",
+    "metrics",
+    "saa-business-outcomes",
+    "purchase-conversion",
+    "Completed-purchase conversion is closest to selling more. Token volume, overlap score and candidate count do not measure that outcome; use an appropriate comparison before attributing a causal improvement."
+  ],
+  [
+    "community-mock:3.4-018",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "live-ab-experiment",
+    "The stated randomized live split compares user outcomes across variants. Shadow responses are not served, the option specifies full cutover, and pre-training changes weights rather than allocating test traffic."
+  ],
+  [
+    "community-mock:3.4-019",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "shadow-response-isolation",
+    "Shadow execution observes candidate outputs without serving them. A/B and canary traffic expose users to candidate answers; a human scoring job is not itself live request mirroring. Data-handling and operational risks remain."
+  ],
+  [
+    "community-mock:3.4-020",
+    "sagemaker",
+    "saa-review-and-service-availability",
+    "online-review-versus-offline-rating",
+    "For an existing A2I customer, custom review can support application human loops; Bedrock human evaluation rates examples. Feature Store and Service Cards do not supply review workflows, while Flows orchestration alone does not provide a review workforce or approval gate."
+  ],
+  [
+    "community-mock:3.4-021",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "evaluation-design-order",
+    "Define success and metrics, assemble representative references, score candidates, then compare. Scoring before deciding what matters or before obtaining usable cases cannot support the intended selection."
+  ],
+  [
+    "community-mock:3.4-022",
+    "generative-evaluation",
+    "br-eval-2",
+    "automatic-human-complement",
+    "Programmatic scoring scales repeatable criteria; human rubrics address nuance. Automatic methods may need references, human review is not universally cheaper, and AWS-hosted models can be evaluated."
+  ],
+  [
+    "community-mock:3.4-023",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "built-in-evaluation-datasets",
+    "Supported task types offer curated evaluation data. A base training corpus, raw audit log or guardrail configuration is not automatically a suitable labeled evaluation set; representative custom cases still matter."
+  ],
+  [
+    "community-mock:3.4-024",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "overlap-value-mismatch",
+    "High shared wording can coexist with evasive answers. A misaligned metric need not be miscomputed; perplexity does not always cause generic output, and real-user judgments need not come from a public benchmark."
+  ],
+  [
+    "community-mock:3.4-025",
+    "generative-evaluation",
+    "br-eval-3",
+    "controlled-custom-model-comparison",
+    "Hold the representative evaluation and rubric constant across base/custom candidates. Provider-only benchmarks, training token counts and latency do not isolate task-quality gains from tuning."
+  ],
+  [
+    "community-mock:3.4-026",
+    "generative-evaluation",
+    "br-eval-2",
+    "internal-human-workteam",
+    "A human evaluation work team can use custom criteria/scales. Bias metrics, runtime grounding checks and an AutoML candidate leaderboard do not collect the requested employee ratings."
+  ],
+  [
+    "community-mock:3.4-027",
+    "metrics",
+    "saa-business-outcomes",
+    "engagement-signals",
+    "Acceptance and session behavior are user-outcome signals rather than intrinsic likelihood, perturbation robustness or passage relevance. Longer sessions can indicate confusion, so interpret them against the goal."
+  ],
+  [
+    "community-mock:3.4-028",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "faithfulness-versus-correctness",
+    "Support from retrieved passages and agreement with verified truth judge the answer. Passage relevance judges retrieval; index count and embedding dimension are configuration facts rather than either quality outcome."
+  ],
+  [
+    "community-mock:3.4-029",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "comparable-perplexity",
+    "With the same corpus and tokenization/evaluation basis, lower perplexity means better token prediction. It does not imply safety; different tokenization would invalidate the simple numeric comparison, now made explicit."
+  ],
+  [
+    "community-mock:3.4-030",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "staged-model-release",
+    "Offline tests precede shadow observations, then limited live comparison, then expansion under the specified risk-controlled plan. Iterative evaluation and rollback remain useful; this is a stated workflow rather than a universal legal requirement."
+  ],
+  [
+    "community-mock:3.4-031",
+    "generative-evaluation",
+    "br-eval-2",
+    "judge-bias-calibration",
+    "An evaluator can prefer style or make mistakes, so compare with knowledgeable human judgments. It is not translation-only, binary-only or required to be identical to the generating model."
+  ],
+  [
+    "community-mock:3.4-032",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "task-critical-expert-evidence",
+    "Structured expert review of critical omissions addresses the decisive legal-summary quality target better than a small overlap advantage. A leaderboard or lower temperature does not establish that important clauses are preserved."
+  ],
+  [
+    "community-mock:3.4-033",
+    "generative-evaluation",
+    "automated-evaluation-and-token-f1",
+    "answer-token-f1",
+    "Token precision/recall combine into partial-credit F1. Exact match is all-or-nothing, perplexity models sequence likelihood, and toxicity measures harmfulness; classification F1 counts different units."
+  ],
+  [
+    "community-mock:3.4-034",
+    "generative-evaluation",
+    "saa-evaluation-decisions",
+    "conventional-text-metrics",
+    "BLEU conventionally evaluates reference translation overlap and ROUGE summary overlap. BLEU is not a summary-recall metric, ROUGE is not clustering quality, and perplexity does not compare adequacy to references."
+  ],
+  [
+    "community-mock:3.4-035",
+    "metrics",
+    "saa-business-outcomes",
+    "benefit-versus-inference-cost",
+    "The session inference subtotal is 30 times $0.04, or $1.20; continuing also needs a measurable attributed benefit and full costs. Parameter count, vocabulary and benchmark rank cannot directly supply the benefit side."
+  ],
+  [
+    "community-mock:3.4-036",
+    "metrics",
+    "met-confusion-3",
+    "precision-recall-harmonic-mean",
+    "F1 balances precision and recall as their harmonic mean. Either alone misses the other dimension and BERTScore concerns semantic text comparison. The corrected stem avoids equating equal error costs with automatic optimality of F1."
+  ],
+  [
+    "community-mock:4.1-001",
+    "explainability",
+    "rai-explain-1",
+    "individual-decision-explanation",
+    "Understanding which inputs influenced one prediction is local explainability. Operational control, resource efficiency and data protection address other questions; attribution is not automatically causal proof."
+  ],
+  [
+    "community-mock:4.1-002",
+    "governance",
+    "governance-scopes",
+    "model-accountability",
+    "Owners, review boards and approval gates establish governance. Fairness, robustness and explanation are outcomes governed by those controls rather than synonyms for the oversight structure."
+  ],
+  [
+    "community-mock:4.1-003",
+    "responsibility",
+    "saa-responsible-controls",
+    "runtime-controllability",
+    "Observation plus authority to constrain or stop capabilities is controllability. Disclosure, truthfulness and equitable outcomes require different evidence and do not supply the operational control by themselves."
+  ],
+  [
+    "community-mock:4.1-004",
+    "responsibility",
+    "rai-bias-3",
+    "historical-label-bias",
+    "Mirroring the documented historical approval pattern supports learned historical bias. Serving capacity and sampling do not repair it; underfitting alone does not explain the specified inherited disparity."
+  ],
+  [
+    "community-mock:4.1-005",
+    "responsibility",
+    "saa-responsible-controls",
+    "pretraining-representation-metric",
+    "For the specified existing Clarify customer, pre-training metrics inspect raw demographic representation. Monitoring observes deployed behavior, feature storage retains features and guardrails filter generative content."
+  ],
+  [
+    "community-mock:4.1-006",
+    "guardrails",
+    "saa-guardrail-actions",
+    "topic-scope-filter",
+    "Denied topics target disallowed subjects. Retrieval adds evidence, Agents coordinate tasks and capacity serves requests; none is the explicit configured topic filter. Detection still requires evaluated thresholds and scope."
+  ],
+  [
+    "community-mock:4.1-007",
+    "guardrails",
+    "saa-guardrail-actions",
+    "sensitive-versus-harmful-content",
+    "Configured sensitive filters block/mask detected supported identifiers; violence content filtering addresses the harmful category. Capacity, importing and caching do not implement either check or guarantee full health-information protection."
+  ],
+  [
+    "community-mock:4.1-008",
+    "guardrails",
+    "br-guardrails-2",
+    "grounding-threshold-control",
+    "Contextual grounding compares response support and relevance under supported conditions. Word/topic/PII filters inspect other properties and cannot prove claim support; application fallbacks and testing remain necessary."
+  ],
+  [
+    "community-mock:4.1-009",
+    "sagemaker",
+    "saa-review-and-service-availability",
+    "custom-human-loop",
+    "An existing A2I customer can implement application thresholds and start custom human loops. Ground Truth produces training labels, monitoring detects shifts and Audit Manager collects evidence; none is that live review gate."
+  ],
+  [
+    "community-mock:4.1-010",
+    "responsibility",
+    "subgroup-and-oversight",
+    "shifted-image-robustness",
+    "Failure under new lighting shows a robustness/generalization gap. Governance, disclosure and privacy do not directly measure preservation of prediction quality under the changed visual input."
+  ],
+  [
+    "community-mock:4.1-011",
+    "responsibility",
+    "rai-data-1",
+    "representative-image-collection",
+    "Collecting useful missing-group examples addresses the stated representation deficit. More compute, learning rate or a universal threshold cannot create that absent evidence; measure resulting subgroup quality too."
+  ],
+  [
+    "community-mock:4.1-012",
+    "explainability",
+    "tail-clarify-attributions",
+    "local-shap-attribution",
+    "For an existing Clarify customer, SHAP attributes an individual prediction to inputs. Class imbalance and label proportions describe groups; data-quality baselines do not explain a particular score or establish legal notice sufficiency."
+  ],
+  [
+    "community-mock:4.1-013",
+    "responsibility",
+    "rai-legal-2",
+    "publication-ip-review",
+    "Provider terms and actual output review address rights risk. Temperature, Region and capacity do not establish permission or originality; review is a risk control rather than a universal legal clearance."
+  ],
+  [
+    "community-mock:4.1-014",
+    "generalization",
+    "saa-statistical-bias-variance",
+    "statistical-bias-variance",
+    "Restrictive assumptions can underfit while sensitivity to sample noise can overfit. Reversing these meanings is wrong; they are not model-family-exclusive and need not both rise with complexity."
+  ],
+  [
+    "community-mock:4.1-015",
+    "guardrails",
+    "saa-guardrail-actions",
+    "independent-guardrail-api",
+    "ApplyGuardrail lets the application check supplied supported content independently of generation. Attaching one inference path, evaluating a model or scheduling monitoring does not automatically apply that policy elsewhere."
+  ],
+  [
+    "community-mock:4.1-016",
+    "lifecycle",
+    "drift-and-reproducibility",
+    "continuous-model-monitoring",
+    "Repeated data/quality measurements can detect the described post-launch shift. A one-time audit, a larger old dataset or a static document cannot observe later production degradation."
+  ],
+  [
+    "community-mock:4.1-017",
+    "responsibility",
+    "rai-data-1",
+    "population-coverage",
+    "Inclusive representative evidence supports evaluation across served populations. Compression, one storage location and synthetic-only sourcing do not by themselves ensure meaningful representation or fairness."
+  ],
+  [
+    "community-mock:4.1-018",
+    "responsibility",
+    "rai-legal-1",
+    "governance-business-harms",
+    "Discriminatory/noncompliant outputs can create liability and toxic/fabricated outputs can damage reputation. Neither automatic storage savings, elimination of hallucination nor universal regional model-access revocation follows from weak governance."
+  ],
+  [
+    "community-mock:4.1-019",
+    "responsibility",
+    "rai-data-3",
+    "avoid-unnecessary-training",
+    "Reusing suitable pretrained capability avoids needless pretraining work. Extra epochs, default CPUs or training everything from scratch do not establish a lower measured footprint; meet quality requirements and measure the whole workload."
+  ],
+  [
+    "community-mock:4.1-020",
+    "retrieval-quality",
+    "sec-hallucination-1",
+    "fabrication-grounding",
+    "A nonexistent asserted policy is hallucination; supplying and verifying authoritative retrieved evidence targets it. Overfitting, drift and injection need separate evidence, and grounding reduces rather than eliminates all error."
+  ],
+  [
+    "community-mock:4.1-021",
+    "responsibility",
+    "saa-responsible-controls",
+    "posttraining-positive-rate-gap",
+    "For the existing Clarify customer, predicted positive-rate differences compare model outcomes across groups. Pre-training counts, a single-feature PDP and latency do not measure this requested outcome criterion."
+  ],
+  [
+    "community-mock:4.1-022",
+    "responsibility",
+    "fund-responsible-2",
+    "transparent-ai-disclosure",
+    "Disclosing AI involvement and limitations is transparency. Controllability governs intervention, robustness changed inputs and fairness group outcomes; explaining a particular prediction is related but distinct."
+  ],
+  [
+    "community-mock:4.1-023",
+    "responsibility",
+    "subgroup-and-oversight",
+    "consequential-human-oversight",
+    "Audit evidence, measure disparities and retain meaningful human decision authority. Repeating biased history or increasing model size does not specifically repair unfair treatment; keyword search is not inherently fairer."
+  ],
+  [
+    "community-mock:4.1-024",
+    "governance",
+    "saa-documentation-scopes",
+    "aws-ai-service-card",
+    "A Service Card documents the provider service\u2019s intended use, limitations and design considerations. It is not a bill, runtime filter setting or certificate that a customer deployment passes fairness requirements."
+  ],
+  [
+    "community-mock:4.1-025",
+    "responsibility",
+    "saa-responsible-controls",
+    "observable-approval-gate",
+    "Privacy-governed invocation evidence supports observation and explicit pre-send approval controls the action. No logging, unrestricted APIs and disabled safeguards remove needed controls rather than strengthen them."
+  ],
+  [
+    "community-mock:4.1-026",
+    "guardrails",
+    "saa-guardrail-actions",
+    "formal-policy-validation",
+    "Automated Reasoning returns logical findings against encoded policy; the application chooses the response action. Content, word and topic filters address different conditions; findings do not prove every unmodeled real-world claim."
+  ],
+  [
+    "community-mock:4.1-027",
+    "responsibility",
+    "rai-legal-3",
+    "risk-weighted-human-review",
+    "A consequential medical-claim denial deserves qualified oversight more urgently than reversible visual styling, search completion or generic scene tags. Review must have evidence and authority, not ceremonial approval."
+  ],
+  [
+    "community-mock:4.1-028",
+    "access",
+    "identity-encryption-network",
+    "protect-model-data-assets",
+    "Privacy/security protect training data, artifacts and access paths. Truthfulness, explaining decisions and group equity are related responsibilities but do not substitute for protection against unauthorized exposure."
+  ],
+  [
+    "community-mock:4.1-029",
+    "responsibility",
+    "saa-responsible-controls",
+    "responsible-review-sequence",
+    "Intended use and harms determine the data audit; safeguards precede launch, then monitoring feeds the next review. This sequence is iterative and does not mean responsibility ends at deployment."
+  ],
+  [
+    "community-mock:4.1-030",
+    "guardrails",
+    "saa-guardrail-actions",
+    "insult-content-blocking",
+    "Configured insult content filters can block detected harmful supported content without retraining. Output-length limits, capacity and caching do not target insults; PII masking is a distinct filter action."
+  ],
+  [
+    "community-mock:4.1-031",
+    "responsibility",
+    "rai-bias-2",
+    "aggregate-subgroup-comparison",
+    "With comparable total quality and other relevant requirements, smaller evaluated subgroup gaps address the identified concern. Training speed or concealed averaging does not repair harm; check estimates and relevant fairness measures."
+  ],
+  [
+    "community-mock:4.1-032",
+    "threats",
+    "saa-training-memorization",
+    "training-pii-minimization",
+    "Removing/redacting unsuitable personal strings before tuning reduces memorization exposure. More epochs may worsen memorization; streaming or simply choosing a larger model does not establish confidentiality."
+  ],
+  [
+    "community-mock:4.1-033",
+    "responsibility",
+    "fund-responsible-3",
+    "veracity-dimension",
+    "Veracity addresses truthful accurate output. Governance supplies oversight, controllability intervention and transparency disclosure; those controls do not mean every generated factual claim is correct."
+  ],
+  [
+    "community-mock:4.1-034",
+    "responsibility",
+    "saa-responsible-controls",
+    "coverage-and-provenance",
+    "Population coverage supplies relevant examples and provenance reveals collection/label risks. Archival storage, indiscriminate type conversion and duplicating majority records do not address those risks."
+  ],
+  [
+    "community-mock:4.1-035",
+    "threats",
+    "tail-prompt-attack-controls",
+    "instruction-boundary-attack",
+    "An attempt to override instructions and expose the prompt is an injection/jailbreak weakness. Drift, underfitting and imbalance describe other mechanisms; delimiters alone are not a security boundary and secrets should not be placed in prompts."
+  ],
+  [
+    "community-mock:4.1-036",
+    "responsibility",
+    "rai-bias-2",
+    "headline-accuracy-limits",
+    "A majority-dominated total can conceal minority errors. Fairness measurement does not inevitably reduce accuracy, no universal AWS fairness certification is required, and classification accuracy remains useful within its limits."
+  ],
+  [
+    "community-mock:4.1-037",
+    "governance",
+    "saa-documentation-scopes",
+    "model-documentation-artifact",
+    "Model Cards gather intended use, training/evaluation evidence and limitations. Feature Store retains features, experiment tracking records runs and Data Wrangler prepares data; none alone is that governed documentation artifact."
+  ]
+]

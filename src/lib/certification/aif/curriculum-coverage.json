@@ -1,0 +1,1288 @@
+[
+  {
+    "taskId": "1.1",
+    "objective": "Core AI vocabulary",
+    "concepts": [
+      "aif-suitability",
+      "aif-learning",
+      "aif-ai-ml-relationship",
+      "aif-inference"
+    ],
+    "unitIds": [
+      "aif-suitability",
+      "aif-learning"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q312",
+      "cloudcertprep:aif-q300"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.1",
+    "objective": "AI, ML, generative and agentic relationships",
+    "concepts": [
+      "aif-suitability",
+      "aif-agents",
+      "aif-generative-output",
+      "aif-agentic-ai"
+    ],
+    "unitIds": [
+      "aif-suitability",
+      "aif-agents"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q363",
+      "cloudcertprep:aif-q355"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.1",
+    "objective": "Inference modes",
+    "concepts": [
+      "aif-sagemaker",
+      "aif-asynchronous-inference",
+      "aif-batch-transform",
+      "aif-serverless-inference",
+      "aif-batch-versus-online"
+    ],
+    "unitIds": [
+      "aif-sagemaker"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q006",
+      "cloudcertprep:aif-q062",
+      "cloudcertprep:aif-q027",
+      "cloudcertprep:aif-q330"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.1",
+    "objective": "Data forms and labeling",
+    "concepts": [
+      "aif-data",
+      "aif-labeling",
+      "aif-time-series",
+      "aif-unstructured-data"
+    ],
+    "unitIds": [
+      "aif-data"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q277",
+      "cloudcertprep:aif-q280",
+      "cloudcertprep:aif-q367"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.1",
+    "objective": "Learning paradigms",
+    "concepts": [
+      "aif-learning",
+      "aif-learning-method-matching"
+    ],
+    "unitIds": [
+      "aif-learning"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q458"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "AI value and scalable assistance",
+    "concepts": [
+      "aif-suitability",
+      "aif-learned-patterns",
+      "aif-scalable-pattern-use"
+    ],
+    "unitIds": [
+      "aif-suitability"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q349",
+      "cloudcertprep:aif-q350"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "When deterministic solutions suffice",
+    "concepts": [
+      "aif-suitability",
+      "aif-deterministic-suitability",
+      "aif-deterministic-transformation"
+    ],
+    "unitIds": [
+      "aif-suitability"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q014",
+      "cloudcertprep:aif-q308"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "Regression, classification and clustering choices",
+    "concepts": [
+      "aif-learning",
+      "aif-knn-classification",
+      "aif-linear-regression",
+      "aif-kmeans-versus-knn"
+    ],
+    "unitIds": [
+      "aif-learning"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q103",
+      "cloudcertprep:aif-q135",
+      "cloudcertprep:aif-q256"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "Real-world language, vision, prediction and agent tasks",
+    "concepts": [
+      "aif-managed-services",
+      "aif-agents",
+      "aif-natural-language-processing",
+      "aif-object-detection",
+      "aif-multi-step-actions"
+    ],
+    "unitIds": [
+      "aif-managed-services",
+      "aif-agents"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q228",
+      "cloudcertprep:aif-q031",
+      "cloudcertprep:aif-q364"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "Ready-made AWS transformation capabilities",
+    "concepts": [
+      "aif-managed-services",
+      "aif-multilingual-audio-pipeline",
+      "aif-conversational-intents",
+      "aif-managed-text-analysis"
+    ],
+    "unitIds": [
+      "aif-managed-services"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q236",
+      "cloudcertprep:aif-q360",
+      "cloudcertprep:aif-q315"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.2",
+    "objective": "Traditional model versus FM constraints",
+    "concepts": [
+      "aif-model-selection",
+      "aif-explainability",
+      "aif-explainability-selection",
+      "aif-edge-model-constraints"
+    ],
+    "unitIds": [
+      "aif-model-selection",
+      "aif-explainability"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q347",
+      "cloudcertprep:aif-q348"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "Pipeline dependencies and stages",
+    "concepts": [
+      "aif-lifecycle",
+      "aif-lifecycle-ordering"
+    ],
+    "unitIds": [
+      "aif-lifecycle"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q457"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "Model sources and pretraining responsibility",
+    "concepts": [
+      "aif-platforms",
+      "aif-pretrained-sources",
+      "aif-jumpstart-models"
+    ],
+    "unitIds": [
+      "aif-platforms"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q351",
+      "cloudcertprep:aif-q352"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "Managed versus self-operated serving",
+    "concepts": [
+      "aif-platforms",
+      "aif-sagemaker",
+      "aif-managed-hosting"
+    ],
+    "unitIds": [
+      "aif-platforms",
+      "aif-sagemaker"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q118"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "AWS capabilities by development stage",
+    "concepts": [
+      "aif-platforms",
+      "aif-sagemaker",
+      "aif-agent-tooling",
+      "aif-sagemaker-lifecycle",
+      "aif-spec-driven-development"
+    ],
+    "unitIds": [
+      "aif-platforms",
+      "aif-sagemaker",
+      "aif-agent-tooling"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q331",
+      "cloudcertprep:aif-q358"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "Reproducibility, maintenance and monitoring",
+    "concepts": [
+      "aif-lifecycle",
+      "aif-infrastructure-as-code",
+      "aif-mlops-versioning-validation",
+      "aif-technical-debt",
+      "aif-experiment-tracking"
+    ],
+    "unitIds": [
+      "aif-lifecycle"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q177",
+      "cloudcertprep:aif-q290",
+      "cloudcertprep:aif-q368",
+      "cloudcertprep:aif-q369"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "1.3",
+    "objective": "Prediction metrics and business outcomes",
+    "concepts": [
+      "aif-metrics",
+      "aif-accuracy",
+      "aif-precision",
+      "aif-f1-score",
+      "aif-business-metrics"
+    ],
+    "unitIds": [
+      "aif-metrics"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q004",
+      "cloudcertprep:aif-q170",
+      "cloudcertprep:aif-q142",
+      "cloudcertprep:aif-q324"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Tokens, embeddings, transformers and diffusion",
+    "concepts": [
+      "aif-foundation-models",
+      "aif-context",
+      "aif-multimodal-embeddings",
+      "aif-diffusion-guidance",
+      "aif-context-window"
+    ],
+    "unitIds": [
+      "aif-foundation-models",
+      "aif-context"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q018",
+      "cloudcertprep:aif-q097",
+      "cloudcertprep:aif-q023"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Generative applications across modalities",
+    "concepts": [
+      "aif-foundation-models",
+      "aif-managed-services",
+      "aif-summarization",
+      "aif-image-generation"
+    ],
+    "unitIds": [
+      "aif-foundation-models",
+      "aif-managed-services"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q002",
+      "cloudcertprep:aif-q022"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Foundation-model lifecycle",
+    "concepts": [
+      "aif-customization",
+      "aif-fm-lifecycle",
+      "aif-fm-lifecycle-order"
+    ],
+    "unitIds": [
+      "aif-customization"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q340",
+      "community-mock:2.1-016"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Token costs and inference work",
+    "concepts": [
+      "aif-capacity",
+      "aif-context",
+      "aif-token-cost",
+      "aif-conversation-token-cost"
+    ],
+    "unitIds": [
+      "aif-capacity",
+      "aif-context"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q083",
+      "cloudcertprep:aif-q437"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Context assembly and retention",
+    "concepts": [
+      "aif-context",
+      "aif-agents",
+      "aif-persistent-agent-memory"
+    ],
+    "unitIds": [
+      "aif-context",
+      "aif-agents"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q380"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.1",
+    "objective": "Agent coordination, tools, memory and protocols",
+    "concepts": [
+      "aif-agents",
+      "aif-agent-tooling",
+      "aif-multi-agent-coordination",
+      "aif-persistent-agent-memory",
+      "aif-a2a-versus-mcp"
+    ],
+    "unitIds": [
+      "aif-agents",
+      "aif-agent-tooling"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q379",
+      "cloudcertprep:aif-q380",
+      "aif-v2-agent-protocol-boundary"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.2",
+    "objective": "Benefits of generated and conversational output",
+    "concepts": [
+      "aif-suitability",
+      "aif-foundation-models",
+      "aif-summarization",
+      "aif-fm-text-analysis"
+    ],
+    "unitIds": [
+      "aif-suitability",
+      "aif-foundation-models",
+      "aif-managed-services"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q002",
+      "cloudcertprep:aif-q270"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.2",
+    "objective": "Hallucination, variability and explanation limits",
+    "concepts": [
+      "aif-retrieval-quality",
+      "aif-generative-evaluation",
+      "aif-fabricated-reference",
+      "aif-lower-temperature"
+    ],
+    "unitIds": [
+      "aif-retrieval-quality",
+      "aif-generative-evaluation",
+      "aif-context"
+    ],
+    "questionIds": [
+      "community-mock:2.1-010",
+      "community-mock:2.1-007"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.2",
+    "objective": "Feasible model selection and quality trade-offs",
+    "concepts": [
+      "aif-model-selection",
+      "aif-edge-inference",
+      "aif-edge-model-constraints"
+    ],
+    "unitIds": [
+      "aif-model-selection"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q010",
+      "cloudcertprep:aif-q348"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.2",
+    "objective": "Business value and outcome measures",
+    "concepts": [
+      "aif-metrics",
+      "aif-generative-evaluation",
+      "aif-business-success-metrics"
+    ],
+    "unitIds": [
+      "aif-metrics",
+      "aif-generative-evaluation"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q325"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.3",
+    "objective": "AWS application, model and agent tooling",
+    "concepts": [
+      "aif-platforms",
+      "aif-agent-tooling",
+      "aif-agent-runtime",
+      "aif-jumpstart-models",
+      "aif-developer-versus-workplace-tools"
+    ],
+    "unitIds": [
+      "aif-platforms",
+      "aif-agent-tooling"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q382",
+      "cloudcertprep:aif-q352",
+      "aif-day-devtools-1"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.3",
+    "objective": "Managed-service effort and time-to-value",
+    "concepts": [
+      "aif-platforms",
+      "aif-pretrained-models",
+      "aif-sagemaker-lifecycle"
+    ],
+    "unitIds": [
+      "aif-platforms"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q320",
+      "cloudcertprep:aif-q331"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.3",
+    "objective": "Infrastructure responsibility and protection",
+    "concepts": [
+      "aif-access",
+      "aif-suitability",
+      "aif-customer-iam-duty",
+      "aif-managed-service-responsibility"
+    ],
+    "unitIds": [
+      "aif-access",
+      "aif-suitability"
+    ],
+    "questionIds": [
+      "community-mock:5.1-001",
+      "community-mock:5.1-033"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "2.3",
+    "objective": "Capacity, location and workload cost trade-offs",
+    "concepts": [
+      "aif-capacity",
+      "aif-on-demand-inference"
+    ],
+    "unitIds": [
+      "aif-capacity"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q032"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "Model constraints, context and caching",
+    "concepts": [
+      "aif-model-selection",
+      "aif-capacity",
+      "aif-context-window",
+      "aif-edge-inference",
+      "aif-cache-stable-prefix"
+    ],
+    "unitIds": [
+      "aif-model-selection",
+      "aif-capacity",
+      "aif-context"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q023",
+      "cloudcertprep:aif-q010",
+      "community-mock:2.3-008"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "Sampling and response limits",
+    "concepts": [
+      "aif-context",
+      "aif-top-p"
+    ],
+    "unitIds": [
+      "aif-context"
+    ],
+    "questionIds": [
+      "community-mock:3.1-018"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "RAG mechanism and business use",
+    "concepts": [
+      "aif-retrieval",
+      "aif-retrieval-quality",
+      "aif-knowledge-retrieval"
+    ],
+    "unitIds": [
+      "aif-retrieval",
+      "aif-retrieval-quality"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q361"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "Vector storage capabilities",
+    "concepts": [
+      "aif-retrieval",
+      "aif-vector-stores",
+      "aif-opensearch-vector-index"
+    ],
+    "unitIds": [
+      "aif-retrieval"
+    ],
+    "questionIds": [
+      "community-mock:2.1-005",
+      "cloudcertprep:aif-q285"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "Customization cost and intervention choice",
+    "concepts": [
+      "aif-customization",
+      "aif-capacity",
+      "aif-customization-refresh-lifecycle",
+      "aif-custom-model-serving",
+      "aif-domain-adaptation"
+    ],
+    "unitIds": [
+      "aif-customization",
+      "aif-capacity"
+    ],
+    "questionIds": [
+      "community-mock:3.3-036",
+      "cloudcertprep:aif-q050",
+      "cloudcertprep:aif-q064"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.1",
+    "objective": "Agent roles and tool actions",
+    "concepts": [
+      "aif-agents",
+      "aif-multi-step-actions",
+      "aif-agentic-ai"
+    ],
+    "unitIds": [
+      "aif-agents"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q364",
+      "cloudcertprep:aif-q355"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.2",
+    "objective": "Prompt components and negative guidance",
+    "concepts": [
+      "aif-prompting",
+      "aif-foundation-models",
+      "aif-negative-prompts",
+      "aif-few-shot-examples"
+    ],
+    "unitIds": [
+      "aif-prompting",
+      "aif-foundation-models"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q107",
+      "community-mock:2.1-011"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.2",
+    "objective": "Prompt demonstrations and reasoning techniques",
+    "concepts": [
+      "aif-prompting",
+      "aif-reasoning-procedure",
+      "aif-few-shot-examples"
+    ],
+    "unitIds": [
+      "aif-prompting"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q131",
+      "community-mock:2.1-011"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.2",
+    "objective": "Specific instructions and controlled experimentation",
+    "concepts": [
+      "aif-prompting",
+      "aif-prompt-chaining"
+    ],
+    "unitIds": [
+      "aif-prompting"
+    ],
+    "questionIds": [
+      "aif-day-partyrock-2"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.2",
+    "objective": "Prompt security risks",
+    "concepts": [
+      "aif-threats",
+      "aif-adversarial-testing",
+      "aif-prompt-injection-defense"
+    ],
+    "unitIds": [
+      "aif-threats"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q095",
+      "community-mock:5.1-006"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.2",
+    "objective": "Prompt versioning and managed reuse",
+    "concepts": [
+      "aif-prompting",
+      "aif-prompt-version-management"
+    ],
+    "unitIds": [
+      "aif-prompting"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q384"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.3",
+    "objective": "Pretraining, adaptation and distillation",
+    "concepts": [
+      "aif-customization",
+      "aif-transfer-learning"
+    ],
+    "unitIds": [
+      "aif-customization",
+      "aif-learning"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q007"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.3",
+    "objective": "Fine-tuning methods and learning signals",
+    "concepts": [
+      "aif-customization",
+      "aif-rlhf-reward-order",
+      "aif-student-distillation"
+    ],
+    "unitIds": [
+      "aif-customization"
+    ],
+    "questionIds": [
+      "community-mock:3.3-023",
+      "cloudcertprep:aif-q446"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.3",
+    "objective": "Curated training data and feedback",
+    "concepts": [
+      "aif-customization",
+      "aif-data",
+      "aif-representative-finetuning-data"
+    ],
+    "unitIds": [
+      "aif-customization",
+      "aif-data"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q251"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.4",
+    "objective": "Human, benchmark and managed evaluation",
+    "concepts": [
+      "aif-generative-evaluation",
+      "aif-public-model-benchmarks",
+      "aif-judge-bias-calibration",
+      "aif-human-model-evaluation"
+    ],
+    "unitIds": [
+      "aif-generative-evaluation",
+      "aif-model-selection"
+    ],
+    "questionIds": [
+      "community-mock:3.4-010",
+      "community-mock:3.4-031",
+      "community-mock:4.2-027"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.4",
+    "objective": "Text overlap, semantic metrics and judges",
+    "concepts": [
+      "aif-generative-evaluation",
+      "aif-semantic-text-evaluation"
+    ],
+    "unitIds": [
+      "aif-generative-evaluation"
+    ],
+    "questionIds": [
+      "community-mock:3.4-003"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.4",
+    "objective": "Business effectiveness of generated work",
+    "concepts": [
+      "aif-generative-evaluation",
+      "aif-verified-task-completion",
+      "aif-business-satisfaction-cost"
+    ],
+    "unitIds": [
+      "aif-generative-evaluation"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q385",
+      "cloudcertprep:aif-q386"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.4",
+    "objective": "RAG, agent and workflow evaluation",
+    "concepts": [
+      "aif-generative-evaluation",
+      "aif-assistant-checkpoint",
+      "aif-verified-task-completion",
+      "aif-verifiable-citations",
+      "aif-incident-response-order"
+    ],
+    "unitIds": [
+      "aif-generative-evaluation",
+      "aif-assistant-checkpoint",
+      "aif-retrieval-quality",
+      "aif-governance"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q385",
+      "community-mock:4.2-029",
+      "community-mock:5.1-028"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "3.4",
+    "objective": "Completion, satisfaction and interaction cost",
+    "concepts": [
+      "aif-generative-evaluation",
+      "aif-capstone",
+      "aif-business-satisfaction-cost",
+      "aif-completed-task-ratio"
+    ],
+    "unitIds": [
+      "aif-generative-evaluation",
+      "aif-capstone"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q386",
+      "aif-v2-cost-per-completed-task"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Fairness, inclusivity, safety and robustness",
+    "concepts": [
+      "aif-responsibility",
+      "aif-augmentation-fairness",
+      "aif-safety-probing",
+      "aif-fairness-versus-explanation"
+    ],
+    "unitIds": [
+      "aif-responsibility",
+      "aif-threats"
+    ],
+    "questionIds": [
+      "community-mock:4.1-038",
+      "community-mock:4.1-039",
+      "community-mock:4.1-040"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Responsible behavior controls",
+    "concepts": [
+      "aif-guardrails",
+      "aif-managed-configurable-safeguards",
+      "aif-grounding-threshold-control"
+    ],
+    "unitIds": [
+      "aif-guardrails"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q297",
+      "community-mock:4.1-008"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Environmental and sufficient-capacity choices",
+    "concepts": [
+      "aif-responsibility",
+      "aif-capacity",
+      "aif-rightsize-environmental-impact"
+    ],
+    "unitIds": [
+      "aif-responsibility",
+      "aif-capacity"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q454"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Intellectual property and harmful outcomes",
+    "concepts": [
+      "aif-responsibility",
+      "aif-intellectual-property-risk"
+    ],
+    "unitIds": [
+      "aif-responsibility"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q389"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Representative curated datasets",
+    "concepts": [
+      "aif-data",
+      "aif-responsibility",
+      "aif-balanced-augmentation",
+      "aif-representativeness"
+    ],
+    "unitIds": [
+      "aif-data",
+      "aif-responsibility"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q037",
+      "community-mock:1.1-031"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Bias, variance and group effects",
+    "concepts": [
+      "aif-generalization",
+      "aif-responsibility",
+      "aif-statistical-bias",
+      "aif-overfitting-regularization"
+    ],
+    "unitIds": [
+      "aif-generalization",
+      "aif-responsibility"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q371",
+      "cloudcertprep:aif-q109"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.1",
+    "objective": "Label audits and subgroup evaluation",
+    "concepts": [
+      "aif-responsibility",
+      "aif-sampling-bias-evidence",
+      "aif-historical-label-bias"
+    ],
+    "unitIds": [
+      "aif-responsibility"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q057",
+      "community-mock:4.1-004"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.2",
+    "objective": "Transparent models and post-hoc explanations",
+    "concepts": [
+      "aif-explainability",
+      "aif-partial-dependence",
+      "aif-explainability-selection"
+    ],
+    "unitIds": [
+      "aif-explainability"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q001",
+      "cloudcertprep:aif-q347"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.2",
+    "objective": "Documentation, evaluation and licensing evidence",
+    "concepts": [
+      "aif-explainability",
+      "aif-platforms",
+      "aif-documentation-scopes",
+      "aif-provider-transparency",
+      "aif-selection-evidence"
+    ],
+    "unitIds": [
+      "aif-explainability",
+      "aif-platforms",
+      "aif-model-selection"
+    ],
+    "questionIds": [
+      "community-mock:4.2-015",
+      "community-mock:4.2-023",
+      "community-mock:4.2-026"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.2",
+    "objective": "Performance, safety and disclosure trade-offs",
+    "concepts": [
+      "aif-explainability",
+      "aif-contextual-tradeoff",
+      "aif-validated-model-tradeoff"
+    ],
+    "unitIds": [
+      "aif-explainability"
+    ],
+    "questionIds": [
+      "community-mock:4.2-019",
+      "community-mock:4.2-031"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "4.2",
+    "objective": "Human-centered explanations and correction paths",
+    "concepts": [
+      "aif-explainability",
+      "aif-responsibility",
+      "aif-human-centered-design",
+      "aif-cognitive-load",
+      "aif-reversibility",
+      "aif-feedback-review"
+    ],
+    "unitIds": [
+      "aif-explainability",
+      "aif-responsibility"
+    ],
+    "questionIds": [
+      "community-mock:4.2-010",
+      "community-mock:4.2-011",
+      "community-mock:4.2-012",
+      "community-mock:4.2-032"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.1",
+    "objective": "Identity, policy, encryption and private access",
+    "concepts": [
+      "aif-access",
+      "aif-agent-tooling",
+      "aif-guardrails",
+      "aif-s3-protection-layers",
+      "aif-enforced-private-invocation",
+      "aif-tool-policy-parameters",
+      "aif-delegated-user-authority"
+    ],
+    "unitIds": [
+      "aif-access",
+      "aif-agent-tooling",
+      "aif-guardrails",
+      "aif-sagemaker"
+    ],
+    "questionIds": [
+      "community-mock:5.1-004",
+      "community-mock:5.1-019",
+      "aif-v2-agent-policy-boundary",
+      "aif-v2-agent-delegated-identity"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.1",
+    "objective": "Sources, lineage and model documentation",
+    "concepts": [
+      "aif-data-governance",
+      "aif-governance",
+      "aif-catalog-and-model-evidence",
+      "aif-dataset-rights",
+      "aif-model-data-lineage"
+    ],
+    "unitIds": [
+      "aif-data-governance",
+      "aif-governance"
+    ],
+    "questionIds": [
+      "community-mock:5.1-018",
+      "community-mock:5.1-023",
+      "community-mock:5.2-023"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.1",
+    "objective": "Data quality, privacy, integrity and access",
+    "concepts": [
+      "aif-threats",
+      "aif-data-governance",
+      "aif-fine-grained-lake-access"
+    ],
+    "unitIds": [
+      "aif-threats",
+      "aif-data-governance"
+    ],
+    "questionIds": [
+      "aif-day-lakeformation-1"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.1",
+    "objective": "Threats, leakage, validation and AI audit trails",
+    "concepts": [
+      "aif-threats",
+      "aif-governance",
+      "aif-invocation-content-logging",
+      "aif-ml-specific-threats",
+      "aif-model-extraction",
+      "aif-incident-response-order"
+    ],
+    "unitIds": [
+      "aif-threats",
+      "aif-governance"
+    ],
+    "questionIds": [
+      "community-mock:5.1-009",
+      "community-mock:5.1-011",
+      "community-mock:5.1-021",
+      "community-mock:5.1-028"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.1",
+    "objective": "Grounding and unsupported-claim detection",
+    "concepts": [
+      "aif-retrieval-quality",
+      "aif-guardrails",
+      "aif-grounding-not-hallucination-guarantee",
+      "aif-verifiable-citations"
+    ],
+    "unitIds": [
+      "aif-retrieval-quality",
+      "aif-guardrails"
+    ],
+    "questionIds": [
+      "cloudcertprep:aif-q229",
+      "community-mock:4.2-029"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.2",
+    "objective": "Configuration, vulnerability and provider evidence",
+    "concepts": [
+      "aif-governance",
+      "aif-software-vulnerability-scanning",
+      "aif-configuration-history-window",
+      "aif-config-versus-auditmanager"
+    ],
+    "unitIds": [
+      "aif-governance"
+    ],
+    "questionIds": [
+      "community-mock:5.1-027",
+      "community-mock:5.1-036",
+      "community-mock:5.2-029"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.2",
+    "objective": "Retention, residency and observed data lifecycles",
+    "concepts": [
+      "aif-governance",
+      "aif-data-governance",
+      "aif-data-residency",
+      "aif-balanced-log-retention",
+      "aif-retention-duration"
+    ],
+    "unitIds": [
+      "aif-governance",
+      "aif-data-governance"
+    ],
+    "questionIds": [
+      "community-mock:5.2-010",
+      "community-mock:5.2-032",
+      "community-mock:5.1-039"
+    ],
+    "reviewed": true
+  },
+  {
+    "taskId": "5.2",
+    "objective": "Policies, review owners and security scopes",
+    "concepts": [
+      "aif-governance",
+      "aif-capstone",
+      "aif-governance-program",
+      "aif-board-responsibilities",
+      "aif-ai-stack-responsibilities",
+      "aif-approval-gate"
+    ],
+    "unitIds": [
+      "aif-governance",
+      "aif-capstone",
+      "aif-access"
+    ],
+    "questionIds": [
+      "community-mock:5.2-005",
+      "community-mock:5.2-012",
+      "community-mock:5.2-019",
+      "community-mock:5.2-030"
+    ],
+    "reviewed": true
+  }
+]

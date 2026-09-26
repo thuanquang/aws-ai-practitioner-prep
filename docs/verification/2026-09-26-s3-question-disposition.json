@@ -1,0 +1,234 @@
+[
+  {
+    "id": "saa-original-1-013",
+    "prompt": "A financial archive must prevent deletion or shortening of object retention for seven years, including by the root user. Which S3 control satisfies the requirement?",
+    "proposedDay": 6,
+    "concept": "Compliance retention",
+    "reason": "Require immutable retained versions; teach bypass distinctions.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-1-014",
+    "prompt": "An internal bucket must never become public through a mistaken ACL or bucket policy. Existing application role access must continue. Which preventive control should be applied?",
+    "proposedDay": 5,
+    "concept": "Block Public Access",
+    "reason": "Separate preventive public-access controls from named role authorization.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-1-038",
+    "prompt": "A bucket receives objects from several AWS accounts. The owner wants centralized policy control and ownership without maintaining per-object ACLs. What should it enable?",
+    "proposedDay": 5,
+    "concept": "Object Ownership",
+    "reason": "Explain ownership and ACL-disabled policy control before assessing it.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-2-015",
+    "prompt": "A user overwrites an important S3 object with a corrupt file. Future overwrites must remain allowed, but the team needs to retrieve earlier contents directly from the same bucket. Which feature most directly meets this requirement?",
+    "proposedDay": 6,
+    "concept": "Overwrite recovery",
+    "reason": "Choose a version, not a different storage class.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-2-016",
+    "prompt": "New documents using S3-managed server-side encryption must be copied automatically to a bucket in another Region for recovery. Which TWO steps are part of an S3 cross-Region replication setup?",
+    "proposedDay": 6,
+    "concept": "Replication setup",
+    "reason": "Teach source/destination versioning and replication-role permissions.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-3-005",
+    "prompt": "A client uploads very large files over an unreliable connection. Repeatedly restarting an entire upload wastes time. Which S3 approach improves transfer efficiency?",
+    "proposedDay": 8,
+    "concept": "Multipart upload",
+    "reason": "Distinguish retrying parts from restarting the whole file.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-original-3-006",
+    "prompt": "A data pipeline downloads large S3 objects to many compute workers. The network path has spare capacity but one serial connection is a bottleneck. Which TWO tactics can improve throughput?",
+    "proposedDay": 8,
+    "concept": "Parallel downloads",
+    "reason": "Teach byte ranges and concurrent requests.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-cloud-d2-004",
+    "prompt": "Long-lived archival objects are accessed less than once per quarter. The application can wait for a standard restore, typically within 12 hours, and wants very low storage cost. Which class is the best fit among these options?",
+    "proposedDay": 7,
+    "concept": "Archive restore deadline",
+    "reason": "Match the stated retrieval deadline and storage cost.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-cloud-d4-004",
+    "prompt": "Which S3 feature transitions eligible objects to specified storage classes when configured object-age criteria are met?",
+    "proposedDay": 7,
+    "concept": "Lifecycle transitions",
+    "reason": "Distinguish transition from deletion.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-001",
+    "prompt": "A company needs to store frequently accessed data with the lowest latency and highest throughput. Cost is not the primary concern. Which S3 storage class should be used?",
+    "proposedDay": "review → 7",
+    "concept": "Storage class selection",
+    "reason": "Review superlative latency claim and explanatory comparison before use.",
+    "status": "content-review-required"
+  },
+  {
+    "id": "saa-guide-04-002",
+    "prompt": "A company stores infrequently accessed data in S3 Standard-IA. They need to access this data immediately when required. What is the retrieval time?",
+    "proposedDay": 7,
+    "concept": "Standard-IA retrieval",
+    "reason": "Immediate access versus infrequent access and retrieval charges.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-003",
+    "prompt": "A company needs to store compliance data that must be retained for 7 years and accessed once or twice per year. Cost optimization is critical. Which storage solution is MOST cost-effective?",
+    "proposedDay": "review → 7",
+    "concept": "Archive economics",
+    "reason": "Prompt omits retrieval deadline; add it before selecting the cheapest valid class.",
+    "status": "content-review-required"
+  },
+  {
+    "id": "saa-guide-04-004",
+    "prompt": "A web application serves static content (images, CSS, JS) to global users. The content is stored in S3. What is the BEST way to improve performance and reduce latency?",
+    "proposedDay": 22,
+    "concept": "CloudFront delivery",
+    "reason": "Requires caching and distribution concepts; do not gate the first S3 day.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-005",
+    "prompt": "A company needs block storage for an EC2 instance running a database that requires consistent high IOPS. Which storage option should be used?",
+    "proposedDay": 16,
+    "concept": "EBS performance",
+    "reason": "Requires block storage, IOPS and volume selection.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-006",
+    "prompt": "An application requires shared file storage accessible from multiple EC2 instances across multiple Availability Zones using NFS protocol. Which service should be used?",
+    "proposedDay": 17,
+    "concept": "EFS shared filesystem",
+    "reason": "Requires NFS and multi-AZ access, beyond object naming.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-007",
+    "prompt": "A company wants to automatically move S3 objects to cheaper storage classes based on access patterns. They don't want to manage this manually. What should they use?",
+    "proposedDay": 7,
+    "concept": "Intelligent-Tiering",
+    "reason": "Contrast access-driven tiering with age-based lifecycle.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-008",
+    "prompt": "A company needs to ensure S3 objects are encrypted at rest. They want AWS to manage the encryption keys. Which encryption method should be used?",
+    "proposedDay": 9,
+    "concept": "S3 encryption",
+    "reason": "Explain at-rest encryption and who manages the key.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-009",
+    "prompt": "A company needs to replicate S3 objects from us-east-1 to eu-west-1 for disaster recovery. What feature should be enabled?",
+    "proposedDay": 6,
+    "concept": "Cross-Region replication",
+    "reason": "Teach what is copied and asynchronous completion.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-010",
+    "prompt": "An application generates temporary data that needs high-performance storage. The data can be lost if the instance stops. Which storage should be used?",
+    "proposedDay": 16,
+    "concept": "Instance store",
+    "reason": "Teach host-local ephemeral block storage first.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-011",
+    "prompt": "A company wants to ensure deleted S3 objects can be recovered for 30 days. What should be enabled?",
+    "proposedDay": 6,
+    "concept": "Delete recovery",
+    "reason": "Explain delete markers, version permanence and retention configuration.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-012",
+    "prompt": "A Windows application running on EC2 needs shared file storage accessible via SMB protocol. Which service should be used?",
+    "proposedDay": 17,
+    "concept": "FSx for Windows",
+    "reason": "Requires SMB and filesystem requirements.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-013",
+    "prompt": "A company needs to store petabytes of data for machine learning training with the fastest possible throughput. Which storage service is MOST appropriate?",
+    "proposedDay": "review → 17",
+    "concept": "FSx for Lustre",
+    "reason": "Specify access model and processing context; petabytes/ML alone do not uniquely decide.",
+    "status": "content-review-required"
+  },
+  {
+    "id": "saa-guide-04-014",
+    "prompt": "A company wants to move infrequently accessed EBS snapshots to cheaper storage automatically. What feature should be used?",
+    "proposedDay": 16,
+    "concept": "Snapshot lifecycle",
+    "reason": "Teach snapshot tiering and lifecycle automation.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-015",
+    "prompt": "An application writes data to S3 frequently. The company wants to be notified immediately when objects are created. What should be configured?",
+    "proposedDay": 31,
+    "concept": "S3 event notifications",
+    "reason": "Requires destinations, event delivery and duplicate handling.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-016",
+    "prompt": "A company needs to ensure S3 objects are never deleted or overwritten for regulatory compliance. Which feature should be used?",
+    "proposedDay": "review → 6",
+    "concept": "Object Lock",
+    "reason": "Correct existing-bucket support and distinguish protected versions from writing a new version.",
+    "status": "content-review-required"
+  },
+  {
+    "id": "saa-guide-04-017",
+    "prompt": "An application needs to upload large files (100 GB+) to S3 with optimal performance. What should be used?",
+    "proposedDay": 8,
+    "concept": "Multipart upload",
+    "reason": "An explicit S3 transfer question.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-018",
+    "prompt": "A company wants to access S3 from EC2 instances without using internet gateway or NAT. What should be configured?",
+    "proposedDay": 13,
+    "concept": "S3 gateway endpoint",
+    "reason": "Requires VPC route tables and endpoint concepts.",
+    "status": "placement-reviewed-content-check-required"
+  },
+  {
+    "id": "saa-guide-04-019",
+    "prompt": "A database backup is stored in S3. The company wants to ensure the backup can be restored quickly if needed. What feature should be enabled?",
+    "proposedDay": "quarantine",
+    "concept": "Ambiguous backup restoration",
+    "reason": "Versioning protects prior values; it does not establish database restore time. Rewrite and source-check before scoring.",
+    "status": "content-review-required"
+  },
+  {
+    "id": "saa-guide-04-020",
+    "prompt": "A company has data in S3 Standard storage. Objects accessed within 30 days should remain in Standard, but older objects should move to S3 Glacier. How can this be automated?",
+    "proposedDay": 7,
+    "concept": "Age-based lifecycle",
+    "reason": "Teach lifecycle transition timing and name the intended Glacier class.",
+    "status": "placement-reviewed-content-check-required"
+  }
+]

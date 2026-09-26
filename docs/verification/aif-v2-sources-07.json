@@ -1,0 +1,17 @@
+{
+"community-mock:4.2-002":"https://docs.aws.amazon.com/en_en/sagemaker/latest/dg/clarify-availability-change.html",
+"community-mock:4.2-005":"https://docs.aws.amazon.com/sagemaker/latest/dg/model-dashboard-faqs.html",
+"community-mock:4.2-016":"https://docs.aws.amazon.com/sagemaker/latest/dg/model-dashboard-faqs.html",
+"community-mock:5.1-008":"https://aws.amazon.com/bedrock/amazon-models/privacy/",
+"community-mock:5.1-009":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+"community-mock:5.1-012":"https://docs.aws.amazon.com/sagemaker/latest/dg/mkt-algo-model-internet-free.html",
+"community-mock:5.1-016":"https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+"community-mock:5.1-017":"https://docs.aws.amazon.com/sagemaker/latest/dg/role-manager.html",
+"community-mock:5.1-019":"https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html",
+"community-mock:5.2-001":"https://aws.amazon.com/compliance/hipaa-compliance/",
+"community-mock:5.2-002":"https://aws.amazon.com/compliance/gdpr-center/",
+"community-mock:5.2-008":"https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-the-aws-approach-to-the-eu-ai-act/",
+"community-mock:5.2-011":"https://aws.amazon.com/compliance/pci-faqs/",
+"community-mock:5.2-025":"https://aws.amazon.com/compliance/soc-faqs/",
+"community-mock:5.2-028":"https://docs.aws.amazon.com/controltower/latest/controlreference/ou-region-deny.html"
+}

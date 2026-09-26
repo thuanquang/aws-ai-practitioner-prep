@@ -1,6 +1,8 @@
 import type { CourseChapter, CourseLesson } from './course';
 import type { ExamQuestion } from './questions';
 import type { createCertificationState } from './state';
+import type { CurriculumPackage, QuestionPlacement } from './curriculum-types';
+import type { DailySession } from './daily';
 
 export type CertificationId = 'aif' | 'saa';
 export type ReferenceLesson = {
@@ -38,4 +40,8 @@ export type CertificationTrack = {
   courseVideo: string;
   courseVideoMinutes: number;
   state: ReturnType<typeof createCertificationState>;
+  curriculum?: CurriculumPackage;
+  curriculumDays?: DailySession[];
+  placementByQuestionId?: Record<string, QuestionPlacement>;
+  curriculumReleaseIssues?: string[];
 };

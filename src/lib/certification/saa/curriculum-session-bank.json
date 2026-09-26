@@ -1,0 +1,1192 @@
+{
+  "saa-foundations": {
+    "teaching": [
+      "saa-guide-01-001",
+      "saa-guide-01-003",
+      "saa-guide-01-005",
+      "saa-guide-01-006",
+      "saa-guide-01-012",
+      "saa-guide-01-013",
+      "saa-guide-01-016"
+    ],
+    "application": [
+      "saa-guide-01-018",
+      "saa-guide-01-020",
+      "saa-certsafari-44dade660879",
+      "saa-certsafari-88c5ebbc7040",
+      "saa-certsafari-611b073364c1",
+      "saa-certsafari-464d81269f05",
+      "saa-certsafari-5f63e355db32",
+      "saa-certsafari-0303a575ecda",
+      "saa-certsafari-ae8e92222d0c",
+      "saa-redesign-failure-budget"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 25
+  },
+  "saa-identity": {
+    "teaching": [
+      "saa-original-1-001",
+      "saa-original-1-004",
+      "saa-original-1-005",
+      "saa-original-1-039",
+      "saa-guide-01-010",
+      "saa-guide-01-011",
+      "saa-guide-02-001",
+      "saa-guide-02-004",
+      "saa-guide-02-005",
+      "saa-guide-02-006",
+      "saa-guide-02-009"
+    ],
+    "application": [
+      "saa-guide-02-012",
+      "saa-guide-02-013",
+      "saa-guide-02-014",
+      "saa-guide-02-015",
+      "saa-guide-02-017",
+      "saa-guide-02-019",
+      "saa-guide-02-020",
+      "saa-guide-07-008",
+      "saa-guide-07-017",
+      "saa-certsafari-fb4e9879c788",
+      "saa-certsafari-6a69aa2f53aa",
+      "saa-certsafari-94a04714fc46",
+      "saa-certsafari-69628f6358c0",
+      "saa-certsafari-3771e4ad5090",
+      "saa-certsafari-7c95b579e09a",
+      "saa-certsafari-6a3063a79760",
+      "saa-certsafari-e1e47cbf9f4f"
+    ],
+    "teachingBankMinutes": 28.5,
+    "applicationBankMinutes": 44.5
+  },
+  "saa-federation": {
+    "teaching": [
+      "saa-original-1-002",
+      "saa-original-1-003",
+      "saa-original-1-006",
+      "saa-original-1-032",
+      "saa-original-1-033",
+      "saa-guide-01-009",
+      "saa-guide-01-019",
+      "saa-guide-01-021",
+      "saa-guide-01-022",
+      "saa-guide-01-023",
+      "saa-guide-01-027",
+      "saa-guide-02-002",
+      "saa-guide-02-007"
+    ],
+    "application": [
+      "saa-guide-02-008",
+      "saa-guide-02-016",
+      "saa-guide-07-014",
+      "saa-guide-07-025",
+      "saa-certsafari-36004cfd5f63",
+      "saa-certsafari-cf9771af1828",
+      "saa-certsafari-9b510fa0c875",
+      "saa-certsafari-e36964edb5aa",
+      "saa-certsafari-b5fa17f4b35a",
+      "saa-certsafari-70184a1ef1b6",
+      "saa-certsafari-06646f297853",
+      "saa-certsafari-a87792524fac",
+      "saa-certsafari-6ad4bb21887f",
+      "saa-certsafari-33f32f8bb230",
+      "saa-certsafari-0cf5c46bcced",
+      "saa-certsafari-0096becedc19",
+      "saa-certsafari-cbce1a987cee",
+      "saa-certsafari-9573dfea52ff"
+    ],
+    "teachingBankMinutes": 32.5,
+    "applicationBankMinutes": 45
+  },
+  "saa-object-model": {
+    "teaching": [
+      "saa-certsafari-8729a2a43e8e",
+      "saa-certsafari-745eb33ffb46",
+      "saa-certsafari-77d3be3b5b88",
+      "saa-certsafari-93b8fd8f62a4",
+      "saa-redesign-interface-change"
+    ],
+    "application": [],
+    "teachingBankMinutes": 12.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-object-access": {
+    "teaching": [
+      "saa-original-1-014",
+      "saa-original-1-028",
+      "saa-original-1-038",
+      "saa-cloud-d1-003",
+      "saa-guide-02-018",
+      "saa-certsafari-97f3c7bf893a",
+      "saa-certsafari-5183dd4fa492",
+      "saa-certsafari-65c7a9ba00a1",
+      "saa-certsafari-ddca14857119"
+    ],
+    "application": [],
+    "teachingBankMinutes": 22.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-object-recovery": {
+    "teaching": [
+      "saa-original-1-013",
+      "saa-original-1-036",
+      "saa-original-2-015",
+      "saa-original-2-016",
+      "saa-guide-04-009",
+      "saa-guide-04-011",
+      "saa-guide-04-016"
+    ],
+    "application": [
+      "saa-guide-04-019",
+      "saa-guide-07-013",
+      "saa-certsafari-6a3c9a32d356",
+      "saa-certsafari-fd4f3f4b291e",
+      "saa-certsafari-f972e8029594",
+      "saa-certsafari-a560ae8e3d79",
+      "saa-certsafari-700504ae5753",
+      "saa-certsafari-f8852dca03e5",
+      "saa-certsafari-360f9fe0c8eb",
+      "saa-certsafari-37c9f459f652"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 25
+  },
+  "saa-object-tiers": {
+    "teaching": [
+      "saa-original-4-004",
+      "saa-original-4-005",
+      "saa-original-4-006",
+      "saa-original-4-007",
+      "saa-original-4-025",
+      "saa-cloud-d2-004",
+      "saa-cloud-d4-004"
+    ],
+    "application": [
+      "saa-guide-04-001",
+      "saa-guide-04-002",
+      "saa-guide-04-003",
+      "saa-guide-04-007",
+      "saa-guide-04-020",
+      "saa-guide-13-003",
+      "saa-guide-13-008",
+      "saa-certsafari-82fc1508fc69",
+      "saa-certsafari-d629656ae956",
+      "saa-certsafari-7396ffc2860e",
+      "saa-certsafari-d48319500775",
+      "saa-certsafari-9c5536cfb046",
+      "saa-certsafari-c56dee60972b"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 32.5
+  },
+  "saa-object-transfer": {
+    "teaching": [
+      "saa-original-3-005",
+      "saa-original-3-006",
+      "saa-guide-04-017",
+      "saa-certsafari-cd69db7f8d5a"
+    ],
+    "application": [],
+    "teachingBankMinutes": 11,
+    "applicationBankMinutes": 0
+  },
+  "saa-data-keys": {
+    "teaching": [
+      "saa-original-1-011",
+      "saa-original-1-029",
+      "saa-original-1-030",
+      "saa-original-1-031",
+      "saa-original-1-040",
+      "saa-cloud-d1-001",
+      "saa-cloud-d1-002"
+    ],
+    "application": [
+      "saa-guide-04-008",
+      "saa-guide-07-001",
+      "saa-guide-07-015",
+      "saa-guide-07-023",
+      "saa-certsafari-f9fda117c397",
+      "saa-certsafari-369c09944c63",
+      "saa-certsafari-29446f201199",
+      "saa-certsafari-90baef322597",
+      "saa-certsafari-129bc0291364",
+      "saa-certsafari-2c7c444ad3d5",
+      "saa-certsafari-454821523d97",
+      "saa-certsafari-d322798de579",
+      "saa-certsafari-8d8e65327647",
+      "saa-certsafari-c78b2853b1f9",
+      "saa-certsafari-dd71969f58bf",
+      "saa-certsafari-be45d15e1e51",
+      "saa-certsafari-c365bbc12335",
+      "saa-certsafari-e9db4c48f279"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 45
+  },
+  "saa-storage-checkpoint": {
+    "teaching": [
+      "saa-redesign-archive-changed-deadline"
+    ],
+    "application": [],
+    "teachingBankMinutes": 2.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-packet-routing": {
+    "teaching": [
+      "saa-guide-06-001",
+      "saa-guide-06-003",
+      "saa-guide-06-007",
+      "saa-certsafari-0cfa18232f74",
+      "saa-certsafari-0b5e0110a6ab",
+      "saa-certsafari-83fe51b3024e"
+    ],
+    "application": [],
+    "teachingBankMinutes": 15,
+    "applicationBankMinutes": 0
+  },
+  "saa-packet-filtering": {
+    "teaching": [
+      "saa-original-1-007",
+      "saa-original-1-008",
+      "saa-original-1-026",
+      "saa-original-1-027",
+      "saa-original-1-037",
+      "saa-guide-06-011",
+      "saa-certsafari-5876971c19ab",
+      "saa-certsafari-b3a5cf2d1741",
+      "saa-certsafari-a2cb37226384",
+      "saa-certsafari-ff732bd7fabe",
+      "saa-certsafari-a8786ee156da"
+    ],
+    "application": [],
+    "teachingBankMinutes": 27.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-private-services": {
+    "teaching": [
+      "saa-original-1-009",
+      "saa-original-1-010",
+      "saa-original-1-025",
+      "saa-original-2-023",
+      "saa-original-4-017",
+      "saa-guide-04-018",
+      "saa-guide-06-002"
+    ],
+    "application": [
+      "saa-guide-06-004",
+      "saa-guide-06-018",
+      "saa-certsafari-0b0c861e61c8",
+      "saa-certsafari-104af1bf13cd",
+      "saa-certsafari-eed6bb6b0d8d",
+      "saa-certsafari-25cb9d9741cd",
+      "saa-certsafari-7d4886f51235",
+      "saa-certsafari-2e8fd2dc9225",
+      "saa-certsafari-26f8c71839b6",
+      "saa-certsafari-cee3e7577b99",
+      "saa-certsafari-b676cd3bcd9e",
+      "saa-certsafari-41184f69349d",
+      "saa-certsafari-133357cbb8a3",
+      "saa-certsafari-ba434e2db707",
+      "saa-certsafari-92620a9ce117",
+      "saa-certsafari-e698611a18f6",
+      "saa-certsafari-1566f8712925",
+      "saa-certsafari-711aeb2ad5ff"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 45
+  },
+  "saa-hybrid-connectivity": {
+    "teaching": [
+      "saa-original-2-033",
+      "saa-original-3-019",
+      "saa-original-3-020",
+      "saa-guide-06-005",
+      "saa-guide-06-006",
+      "saa-guide-06-013",
+      "saa-guide-06-016"
+    ],
+    "application": [
+      "saa-guide-06-017",
+      "saa-guide-07-018",
+      "saa-certsafari-a9f30722d9b3",
+      "saa-certsafari-6e1a7a84ccc3",
+      "saa-certsafari-899c644497b6",
+      "saa-certsafari-09c28cc7b76c",
+      "saa-certsafari-3ab6970f9d23",
+      "saa-certsafari-c172e4fcea81",
+      "saa-certsafari-6516b597ccd1",
+      "saa-certsafari-eb86476710f5",
+      "saa-certsafari-ccfc045698bc",
+      "saa-certsafari-c95a4289c109",
+      "saa-certsafari-d51be3ef5fc9"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 32.5
+  },
+  "saa-compute-lifecycle": {
+    "teaching": [
+      "saa-guide-01-008",
+      "saa-guide-01-017",
+      "saa-guide-03-008",
+      "saa-guide-03-012",
+      "saa-guide-03-015",
+      "saa-guide-03-021",
+      "saa-guide-03-025"
+    ],
+    "application": [
+      "saa-guide-06-021",
+      "saa-certsafari-c32e652dffed",
+      "saa-certsafari-20cad7f70e03",
+      "saa-certsafari-66970a501b84",
+      "saa-certsafari-af793db583cd",
+      "saa-certsafari-60f4863d8930",
+      "saa-certsafari-e3ba577a25ad",
+      "saa-certsafari-4b9f89582d4a"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-block-storage": {
+    "teaching": [
+      "saa-original-3-001",
+      "saa-original-3-029",
+      "saa-original-4-009",
+      "saa-guide-04-005",
+      "saa-guide-04-010",
+      "saa-guide-04-014",
+      "saa-guide-13-018"
+    ],
+    "application": [
+      "saa-certsafari-8070d1d8de9f",
+      "saa-certsafari-84b7ddff18a8",
+      "saa-certsafari-a5e356b75140",
+      "saa-certsafari-4bacd10c93c9",
+      "saa-certsafari-5b3e2966bb12",
+      "saa-certsafari-85aa57c987c1",
+      "saa-certsafari-621bfa8eeaaa",
+      "saa-certsafari-cb0aa816fc58",
+      "saa-certsafari-f129d4adc8fb",
+      "saa-certsafari-4119943f7654",
+      "saa-certsafari-e051f1381ec8",
+      "saa-certsafari-c9e06f5eecf5"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 31
+  },
+  "saa-shared-files": {
+    "teaching": [
+      "saa-original-2-018",
+      "saa-original-3-002",
+      "saa-original-3-003",
+      "saa-original-3-004",
+      "saa-cloud-d3-005",
+      "saa-guide-04-006",
+      "saa-guide-04-012"
+    ],
+    "application": [
+      "saa-guide-04-013",
+      "saa-certsafari-744de37050de",
+      "saa-certsafari-75b65a91dd5c",
+      "saa-certsafari-2019940ac68f",
+      "saa-certsafari-9e11c876dd94",
+      "saa-certsafari-564388648c84",
+      "saa-certsafari-f48e08e6bb68",
+      "saa-certsafari-29693b6dffec"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-load-balancing": {
+    "teaching": [
+      "saa-original-2-034",
+      "saa-original-3-021",
+      "saa-guide-03-003",
+      "saa-guide-03-004",
+      "saa-guide-03-017",
+      "saa-guide-06-014",
+      "saa-certsafari-60c6f5ae7e5e"
+    ],
+    "application": [
+      "saa-certsafari-249e05dea4e4",
+      "saa-certsafari-cf6a57011380",
+      "saa-certsafari-96eb8276d8ad",
+      "saa-certsafari-aa16ca238b64",
+      "saa-certsafari-476b14ed53f3",
+      "saa-certsafari-df04c0bf87a7",
+      "saa-certsafari-59786e1a89cb",
+      "saa-certsafari-558d5e11398a",
+      "saa-certsafari-4895fddf22d9",
+      "saa-certsafari-f7654e06e944",
+      "saa-certsafari-0e72b39836ed",
+      "saa-certsafari-e63436d8454a"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 30
+  },
+  "saa-fleet-scaling": {
+    "teaching": [
+      "saa-original-2-019",
+      "saa-original-2-022",
+      "saa-original-3-010",
+      "saa-guide-03-002",
+      "saa-guide-03-006",
+      "saa-guide-03-013",
+      "saa-guide-03-020"
+    ],
+    "application": [
+      "saa-certsafari-6fa3c5ea62bd",
+      "saa-certsafari-e39a084aa3d7",
+      "saa-certsafari-06bfc5bb165f",
+      "saa-certsafari-b8c3fbcd31ba",
+      "saa-certsafari-7794a45b3383",
+      "saa-certsafari-92244a82d806",
+      "saa-certsafari-bab216a35c90",
+      "saa-certsafari-1a842951c6a4",
+      "saa-certsafari-f593a50cbf7d",
+      "saa-certsafari-f67bdcbe158b",
+      "saa-certsafari-e1d9ac008369",
+      "saa-certsafari-638de96e4bb5",
+      "saa-certsafari-0731b5abe61d",
+      "saa-certsafari-90a622fb8d96"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 35
+  },
+  "saa-network-checkpoint": {
+    "teaching": [
+      "saa-original-2-001",
+      "saa-cloud-d2-001",
+      "saa-guide-12-002",
+      "saa-guide-12-010",
+      "saa-redesign-private-path-layering"
+    ],
+    "application": [],
+    "teachingBankMinutes": 12.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-dns-routing": {
+    "teaching": [
+      "saa-original-2-010",
+      "saa-original-2-025",
+      "saa-guide-06-010",
+      "saa-certsafari-250a9ef1c353",
+      "saa-certsafari-b31e2550156a",
+      "saa-certsafari-3d2f58002cef"
+    ],
+    "application": [],
+    "teachingBankMinutes": 15,
+    "applicationBankMinutes": 0
+  },
+  "saa-content-delivery": {
+    "teaching": [
+      "saa-original-1-015",
+      "saa-original-1-016",
+      "saa-original-3-017",
+      "saa-original-4-018",
+      "saa-cloud-d3-001",
+      "saa-guide-01-002",
+      "saa-guide-01-014"
+    ],
+    "application": [
+      "saa-guide-04-004",
+      "saa-guide-06-015",
+      "saa-guide-12-009",
+      "saa-guide-13-015",
+      "saa-certsafari-d79a3fb35f30",
+      "saa-certsafari-ef2beeb02cd5",
+      "saa-certsafari-00a2eb590082",
+      "saa-certsafari-78b4cf3fad03",
+      "saa-certsafari-b6e7ee26aae1",
+      "saa-certsafari-7a270a7ff7ac"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 25
+  },
+  "saa-global-access": {
+    "teaching": [
+      "saa-original-3-018",
+      "saa-guide-06-019",
+      "saa-certsafari-567ff0c0c5e8",
+      "saa-certsafari-2bc0c1802647",
+      "saa-certsafari-6a43fbf9ccbb"
+    ],
+    "application": [],
+    "teachingBankMinutes": 12.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-relational-resilience": {
+    "teaching": [
+      "saa-original-2-002",
+      "saa-original-2-027",
+      "saa-original-3-011",
+      "saa-cloud-d2-002",
+      "saa-guide-05-007",
+      "saa-guide-05-010",
+      "saa-guide-05-012"
+    ],
+    "application": [
+      "saa-guide-05-015",
+      "saa-certsafari-9c6e9e0cd18b",
+      "saa-certsafari-5134448a353d",
+      "saa-certsafari-1fc8548efee3",
+      "saa-certsafari-29aa6ec531d9",
+      "saa-certsafari-3befd0a4142a",
+      "saa-certsafari-c618c7aa9979",
+      "saa-certsafari-c78f079148d7",
+      "saa-certsafari-6dad5883aaca",
+      "saa-certsafari-e72d107f761f",
+      "saa-certsafari-d17dc8b1aaff",
+      "saa-certsafari-218e701a95ac",
+      "saa-certsafari-06b765205837",
+      "saa-certsafari-612a9caed19f",
+      "saa-certsafari-e7f05d53923d",
+      "saa-certsafari-68109a7fc5c3"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 40
+  },
+  "saa-aurora-connections": {
+    "teaching": [
+      "saa-original-2-024",
+      "saa-guide-05-001",
+      "saa-guide-05-019",
+      "saa-guide-12-015",
+      "saa-certsafari-15365b0f972f",
+      "saa-certsafari-7313712a4864",
+      "saa-certsafari-89b031d25440"
+    ],
+    "application": [
+      "saa-certsafari-812989112e96",
+      "saa-certsafari-6156ddde13c6",
+      "saa-certsafari-65ed2f993497",
+      "saa-certsafari-8d93c6a5cf7a",
+      "saa-certsafari-0ad6f53cf40c",
+      "saa-certsafari-413ae68b2eb2",
+      "saa-certsafari-0a0de5452c7c",
+      "saa-certsafari-23c9bba8a34d"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-key-value-model": {
+    "teaching": [
+      "saa-original-3-014",
+      "saa-original-3-015",
+      "saa-original-3-016",
+      "saa-original-4-013",
+      "saa-original-4-014",
+      "saa-original-4-015",
+      "saa-cloud-d4-005"
+    ],
+    "application": [
+      "saa-guide-05-002",
+      "saa-guide-05-008",
+      "saa-guide-05-016",
+      "saa-certsafari-5f8f2ee61bdd",
+      "saa-certsafari-7a267973fa73",
+      "saa-certsafari-f6f0f1adb7c7",
+      "saa-certsafari-1dc36f77be81",
+      "saa-certsafari-82acef76fffe",
+      "saa-certsafari-ea226fc478b1"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 22.5
+  },
+  "saa-key-value-recovery": {
+    "teaching": [
+      "saa-original-2-032",
+      "saa-original-3-013",
+      "saa-cloud-d2-005",
+      "saa-cloud-d3-003",
+      "saa-guide-05-009",
+      "saa-guide-05-011",
+      "saa-guide-05-017",
+      "saa-guide-05-018",
+      "saa-guide-12-008",
+      "saa-guide-12-012",
+      "saa-certsafari-6bcd893e5f3e",
+      "saa-certsafari-465462e38da3",
+      "saa-certsafari-9ae6c8678ec4"
+    ],
+    "application": [],
+    "teachingBankMinutes": 32.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-cache-database-fit": {
+    "teaching": [
+      "saa-original-3-012",
+      "saa-original-3-030",
+      "saa-guide-03-027",
+      "saa-guide-05-003",
+      "saa-guide-05-005",
+      "saa-guide-05-006",
+      "saa-guide-05-013"
+    ],
+    "application": [
+      "saa-guide-05-021",
+      "saa-guide-12-004",
+      "saa-certsafari-e37715b84db5",
+      "saa-certsafari-898ec38bed00",
+      "saa-certsafari-cfa5674f0bb8",
+      "saa-certsafari-4d2bb2e79291",
+      "saa-certsafari-d68393c48e5a",
+      "saa-certsafari-a0e57db23636",
+      "saa-certsafari-f4436c858b65",
+      "saa-certsafari-e659e21f3588",
+      "saa-certsafari-f6f6fc9a0de6",
+      "saa-day-database-1"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 30
+  },
+  "saa-database-checkpoint": {
+    "teaching": [
+      "saa-guide-05-020",
+      "saa-redesign-history-versus-live-copies",
+      "saa-redesign-cache-freshness-boundary"
+    ],
+    "application": [],
+    "teachingBankMinutes": 7.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-queue-delivery": {
+    "teaching": [
+      "saa-original-2-003",
+      "saa-original-2-004",
+      "saa-original-2-005",
+      "saa-original-2-006",
+      "saa-original-2-007",
+      "saa-original-2-026",
+      "saa-original-2-030"
+    ],
+    "application": [
+      "saa-cloud-d2-003",
+      "saa-guide-08-002",
+      "saa-guide-08-008",
+      "saa-guide-12-005",
+      "saa-guide-12-019",
+      "saa-certsafari-be51f123c1e9",
+      "saa-certsafari-f73bb35178fb",
+      "saa-certsafari-91dfb43db480",
+      "saa-certsafari-851f9ab232d2",
+      "saa-certsafari-e16e5f1a80d5"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 25
+  },
+  "saa-event-fanout": {
+    "teaching": [
+      "saa-original-2-008",
+      "saa-original-2-020",
+      "saa-guide-04-015",
+      "saa-guide-08-001",
+      "saa-guide-08-004",
+      "saa-guide-08-007",
+      "saa-guide-12-006"
+    ],
+    "application": [
+      "saa-guide-12-013",
+      "saa-certsafari-f757df3b7140",
+      "saa-certsafari-7842558b25b3",
+      "saa-certsafari-d8b8d4e5fd6a",
+      "saa-certsafari-cc78c9988ba9",
+      "saa-certsafari-2ad480510aba",
+      "saa-certsafari-fdcf07b76079",
+      "saa-certsafari-38dc8d174bfe",
+      "saa-certsafari-dfe27b897b09"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 22.5
+  },
+  "saa-function-capacity": {
+    "teaching": [
+      "saa-original-2-021",
+      "saa-original-3-008",
+      "saa-original-3-009",
+      "saa-original-4-026",
+      "saa-guide-02-010",
+      "saa-guide-03-005",
+      "saa-guide-03-011"
+    ],
+    "application": [
+      "saa-guide-03-019",
+      "saa-guide-13-013",
+      "saa-certsafari-87f0cebf117f",
+      "saa-certsafari-35087334f665",
+      "saa-certsafari-5c3269d5a65f",
+      "saa-certsafari-9f9021c35b52",
+      "saa-certsafari-cbbbeac2caac",
+      "saa-certsafari-38533e836901"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-api-authorization": {
+    "teaching": [
+      "saa-original-1-019",
+      "saa-guide-08-010",
+      "saa-guide-08-012",
+      "saa-certsafari-3ce21f0c3d8f",
+      "saa-certsafari-25aa611a0900",
+      "saa-certsafari-e29d8a0312ad",
+      "saa-certsafari-d0fee1942fbd",
+      "saa-certsafari-572ca7a77ea6",
+      "saa-certsafari-207caa6275d8",
+      "saa-certsafari-e7e4db5326b3"
+    ],
+    "application": [],
+    "teachingBankMinutes": 27,
+    "applicationBankMinutes": 0
+  },
+  "saa-workflow-state": {
+    "teaching": [
+      "saa-original-2-009",
+      "saa-original-2-029",
+      "saa-original-2-031",
+      "saa-guide-03-014",
+      "saa-guide-08-005",
+      "saa-guide-12-011",
+      "saa-certsafari-c2767751ea85",
+      "saa-certsafari-22bd1d4aee93",
+      "saa-certsafari-8f30755e426b"
+    ],
+    "application": [],
+    "teachingBankMinutes": 23.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-container-platform": {
+    "teaching": [
+      "saa-original-1-034",
+      "saa-original-3-007",
+      "saa-cloud-d3-002",
+      "saa-guide-03-007",
+      "saa-guide-03-016",
+      "saa-guide-03-026",
+      "saa-guide-08-013"
+    ],
+    "application": [
+      "saa-certsafari-0ce30dd66d2f",
+      "saa-certsafari-8f6633ee465b",
+      "saa-certsafari-a5edef165acd",
+      "saa-certsafari-afbf3eb471cd",
+      "saa-certsafari-e8129785f5c2",
+      "saa-certsafari-d341756cb9ff",
+      "saa-certsafari-3422b41e7ec7",
+      "saa-certsafari-d06d1c322e70"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-stream-processing": {
+    "teaching": [
+      "saa-original-3-022",
+      "saa-original-3-023",
+      "saa-cloud-d3-004",
+      "saa-guide-08-003",
+      "saa-guide-08-006",
+      "saa-guide-08-016",
+      "saa-guide-11-003"
+    ],
+    "application": [
+      "saa-guide-11-004",
+      "saa-guide-11-006",
+      "saa-guide-11-010",
+      "saa-guide-11-012",
+      "saa-guide-11-015",
+      "saa-guide-11-018",
+      "saa-guide-11-024",
+      "saa-certsafari-1712957360ab",
+      "saa-certsafari-bf12b1215569",
+      "saa-certsafari-6faf0441675f",
+      "saa-certsafari-57b8bc88189a",
+      "saa-certsafari-cd1dbfd0a49d",
+      "saa-day-streaming-1",
+      "saa-redesign-modern-stream-choice"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 35
+  },
+  "saa-governed-lake": {
+    "teaching": [
+      "saa-original-3-024",
+      "saa-original-3-025",
+      "saa-original-4-024",
+      "saa-guide-09-010",
+      "saa-guide-11-001",
+      "saa-guide-11-002",
+      "saa-guide-11-005"
+    ],
+    "application": [
+      "saa-guide-11-009",
+      "saa-guide-11-013",
+      "saa-guide-11-016",
+      "saa-guide-11-017",
+      "saa-guide-11-020",
+      "saa-guide-11-022",
+      "saa-certsafari-bdd51f5d3646",
+      "saa-certsafari-1ff6c23a2cf2",
+      "saa-certsafari-0704de604500",
+      "saa-certsafari-cc50a65e4c6b",
+      "saa-certsafari-4ab7ce70fe0a",
+      "saa-redesign-lake-access-test"
+    ],
+    "teachingBankMinutes": 18.5,
+    "applicationBankMinutes": 30
+  },
+  "saa-analytics-engines": {
+    "teaching": [
+      "saa-guide-05-004",
+      "saa-guide-11-007",
+      "saa-guide-11-008",
+      "saa-guide-11-011",
+      "saa-guide-11-014",
+      "saa-guide-11-021",
+      "saa-guide-11-023"
+    ],
+    "application": [
+      "saa-certsafari-f5a0befd6bf9",
+      "saa-certsafari-59bed0bd339b",
+      "saa-certsafari-ee5f9588ddd3",
+      "saa-certsafari-81bcbfd19bdc",
+      "saa-certsafari-3c73c965bee5",
+      "saa-certsafari-7869be48ac2e",
+      "saa-certsafari-55f1c0629c50",
+      "saa-redesign-visualization-freshness"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 20
+  },
+  "saa-hybrid-storage": {
+    "teaching": [
+      "saa-original-3-027",
+      "saa-original-3-028",
+      "saa-guide-10-002",
+      "saa-guide-10-005",
+      "saa-guide-10-008",
+      "saa-guide-10-012",
+      "saa-guide-10-013"
+    ],
+    "application": [
+      "saa-guide-10-015",
+      "saa-guide-10-019",
+      "saa-certsafari-f30fc9dd5c2c",
+      "saa-certsafari-81449c4d7a80",
+      "saa-certsafari-b5c8040d3a3a",
+      "saa-certsafari-a92895dcedcd",
+      "saa-certsafari-2da16c6ee5ad",
+      "saa-certsafari-d61ff3b6f667",
+      "saa-certsafari-081173b69024",
+      "saa-certsafari-09306fd24fc3",
+      "saa-certsafari-c4a7c942f5f7",
+      "saa-certsafari-62bf3c02a8ac",
+      "saa-certsafari-dc4392b4d9cc",
+      "saa-certsafari-e3e6fd596b7e",
+      "saa-certsafari-fdcec18c5655"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 37.5
+  },
+  "saa-migration-cutover": {
+    "teaching": [
+      "saa-original-3-026",
+      "saa-guide-03-018",
+      "saa-guide-03-024",
+      "saa-guide-05-014",
+      "saa-guide-10-001",
+      "saa-guide-10-003",
+      "saa-guide-10-004"
+    ],
+    "application": [
+      "saa-guide-10-006",
+      "saa-guide-10-007",
+      "saa-guide-10-009",
+      "saa-guide-10-010",
+      "saa-guide-10-011",
+      "saa-guide-10-014",
+      "saa-guide-10-016",
+      "saa-guide-10-017",
+      "saa-guide-10-018",
+      "saa-guide-10-020",
+      "saa-certsafari-61a8d251c29c",
+      "saa-certsafari-11ee04d38ad3",
+      "saa-certsafari-3003b16c44ab",
+      "saa-certsafari-850feead6454"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 36
+  },
+  "saa-recovery-targets": {
+    "teaching": [
+      "saa-original-2-011",
+      "saa-original-2-012",
+      "saa-original-2-013",
+      "saa-original-2-014",
+      "saa-original-2-017",
+      "saa-original-2-028",
+      "saa-guide-12-003"
+    ],
+    "application": [
+      "saa-certsafari-721496ec8fcd",
+      "saa-certsafari-7cccf82024bb",
+      "saa-certsafari-0a102ee63c69",
+      "saa-certsafari-27d306026b66",
+      "saa-certsafari-75dbc0781e69",
+      "saa-certsafari-fcc3818c75e6",
+      "saa-certsafari-a2acff9e7129",
+      "saa-certsafari-bbc2c68e7520",
+      "saa-certsafari-cf0ec87978bf",
+      "saa-certsafari-db7ff8b487a1",
+      "saa-certsafari-568c41f7fcb0",
+      "saa-certsafari-1e3ef2995c70",
+      "saa-certsafari-b23846ace7d3"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 32.5
+  },
+  "saa-integration-checkpoint": {
+    "teaching": [
+      "saa-guide-12-014",
+      "saa-redesign-two-delivery-boundaries",
+      "saa-redesign-recovery-control-plane"
+    ],
+    "application": [],
+    "teachingBankMinutes": 7.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-operational-evidence": {
+    "teaching": [
+      "saa-original-1-020",
+      "saa-original-1-021",
+      "saa-cloud-d1-004",
+      "saa-cloud-d1-005",
+      "saa-guide-07-003",
+      "saa-guide-07-005",
+      "saa-guide-08-009"
+    ],
+    "application": [
+      "saa-guide-09-001",
+      "saa-guide-09-002",
+      "saa-guide-09-003",
+      "saa-guide-09-006",
+      "saa-guide-09-007",
+      "saa-guide-09-009",
+      "saa-guide-09-011",
+      "saa-guide-09-014",
+      "saa-guide-09-016",
+      "saa-guide-09-017",
+      "saa-guide-09-018",
+      "saa-guide-09-020",
+      "saa-guide-11-019",
+      "saa-certsafari-e40b05846354",
+      "saa-certsafari-26341767d816"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 37.5
+  },
+  "saa-application-protection": {
+    "teaching": [
+      "saa-original-1-017",
+      "saa-original-1-018",
+      "saa-original-1-035",
+      "saa-guide-06-008",
+      "saa-guide-06-020",
+      "saa-guide-07-009",
+      "saa-guide-07-010",
+      "saa-guide-07-016",
+      "saa-certsafari-6b6057fb0fcc",
+      "saa-certsafari-2ed68c43fa38",
+      "saa-certsafari-8ac79bc10f44",
+      "saa-certsafari-6ae11fe796f2"
+    ],
+    "application": [],
+    "teachingBankMinutes": 31,
+    "applicationBankMinutes": 0
+  },
+  "saa-threat-evidence": {
+    "teaching": [
+      "saa-original-1-022",
+      "saa-original-1-023",
+      "saa-guide-07-004",
+      "saa-guide-07-006",
+      "saa-guide-07-007",
+      "saa-guide-07-011",
+      "saa-guide-07-020"
+    ],
+    "application": [
+      "saa-guide-07-021",
+      "saa-guide-07-022",
+      "saa-guide-07-024",
+      "saa-certsafari-403a1877fc3b",
+      "saa-certsafari-c355987e08a1",
+      "saa-certsafari-1f792b5ca70c",
+      "saa-certsafari-30acdf8c493c",
+      "saa-certsafari-792ca318e9f2",
+      "saa-certsafari-eb56a76f0ca2"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 22.5
+  },
+  "saa-secret-lifecycle": {
+    "teaching": [
+      "saa-original-1-012",
+      "saa-guide-07-002",
+      "saa-guide-09-013",
+      "saa-certsafari-a57339f36676",
+      "saa-certsafari-43584dd50a75",
+      "saa-certsafari-ea8a2a6c4579",
+      "saa-certsafari-1534e5e3f657",
+      "saa-certsafari-20141bc086ab",
+      "saa-certsafari-4a04f328636d"
+    ],
+    "application": [],
+    "teachingBankMinutes": 22.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-governance": {
+    "teaching": [
+      "saa-original-1-024",
+      "saa-guide-01-024",
+      "saa-guide-01-025",
+      "saa-guide-07-012",
+      "saa-guide-07-019",
+      "saa-guide-09-004",
+      "saa-guide-09-005",
+      "saa-guide-09-008",
+      "saa-guide-09-012",
+      "saa-guide-09-015",
+      "saa-guide-09-019",
+      "saa-certsafari-f2c094d97822",
+      "saa-certsafari-68eba8d2d8f2",
+      "saa-redesign-drift-versus-runtime"
+    ],
+    "application": [],
+    "teachingBankMinutes": 35,
+    "applicationBankMinutes": 0
+  },
+  "saa-compute-cost": {
+    "teaching": [
+      "saa-original-4-001",
+      "saa-original-4-002",
+      "saa-original-4-003",
+      "saa-original-4-011",
+      "saa-original-4-012",
+      "saa-original-4-023",
+      "saa-cloud-d4-001",
+      "saa-cloud-d4-003"
+    ],
+    "application": [
+      "saa-guide-03-001",
+      "saa-guide-03-010",
+      "saa-guide-12-007",
+      "saa-guide-12-020",
+      "saa-guide-13-001",
+      "saa-guide-13-002",
+      "saa-guide-13-004",
+      "saa-guide-13-005",
+      "saa-guide-13-006",
+      "saa-guide-13-010",
+      "saa-guide-13-014",
+      "saa-guide-13-017",
+      "saa-guide-13-020",
+      "saa-certsafari-56c354245dcf",
+      "saa-certsafari-a4ec2538ccc7",
+      "saa-certsafari-696b33037281",
+      "saa-certsafari-7c38ee21fe72",
+      "saa-certsafari-00f8bf5bed44"
+    ],
+    "teachingBankMinutes": 22,
+    "applicationBankMinutes": 45
+  },
+  "saa-data-cost": {
+    "teaching": [
+      "saa-original-4-008",
+      "saa-original-4-010",
+      "saa-original-4-016",
+      "saa-guide-13-019",
+      "saa-certsafari-9b77cd8943c7",
+      "saa-certsafari-280dc83211a0"
+    ],
+    "application": [],
+    "teachingBankMinutes": 16,
+    "applicationBankMinutes": 0
+  },
+  "saa-network-billing": {
+    "teaching": [
+      "saa-original-4-019",
+      "saa-original-4-020",
+      "saa-certsafari-903620eb455f",
+      "saa-certsafari-22d991bc09f7",
+      "saa-certsafari-f62340bab640",
+      "saa-certsafari-2dda8c4b4580",
+      "saa-certsafari-2b599a92a560",
+      "saa-certsafari-e56677e160f4",
+      "saa-certsafari-48ad807c2869"
+    ],
+    "application": [],
+    "teachingBankMinutes": 23.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-billing-evidence": {
+    "teaching": [
+      "saa-original-4-021",
+      "saa-original-4-022",
+      "saa-cloud-d4-002",
+      "saa-guide-01-007",
+      "saa-guide-01-015",
+      "saa-guide-01-026",
+      "saa-guide-13-007"
+    ],
+    "application": [
+      "saa-guide-13-009",
+      "saa-guide-13-012",
+      "saa-guide-13-016",
+      "saa-certsafari-50c4d762dc31",
+      "saa-certsafari-820e0a5c92a0",
+      "saa-certsafari-3d58f5e1fbe5",
+      "saa-certsafari-9982a4f516c0",
+      "saa-certsafari-4b3ba2266c59",
+      "saa-certsafari-43699b464f07",
+      "saa-certsafari-adb26e2a9313",
+      "saa-certsafari-c16c3a720329",
+      "saa-certsafari-8122ab7905d4",
+      "saa-certsafari-f67104d7225f",
+      "saa-certsafari-b1d1236ca0a2",
+      "saa-certsafari-a5621a225acb",
+      "saa-certsafari-be74a883bea4",
+      "saa-certsafari-e69b1640dd1f"
+    ],
+    "teachingBankMinutes": 17.5,
+    "applicationBankMinutes": 42.5
+  },
+  "saa-managed-applications": {
+    "teaching": [
+      "saa-guide-01-004",
+      "saa-guide-03-009",
+      "saa-guide-03-022",
+      "saa-guide-03-023",
+      "saa-guide-08-011",
+      "saa-guide-08-014",
+      "saa-certsafari-41ebc7fac57c",
+      "saa-certsafari-2263389138c0",
+      "saa-certsafari-b26f6c5538ee",
+      "saa-certsafari-405fd592cba8",
+      "saa-certsafari-3b7667aad605"
+    ],
+    "application": [],
+    "teachingBankMinutes": 27.5,
+    "applicationBankMinutes": 0
+  },
+  "saa-architecture-capstone": {
+    "teaching": [
+      "saa-guide-12-001",
+      "saa-guide-12-016",
+      "saa-guide-12-018",
+      "saa-redesign-residency-and-failure",
+      "saa-redesign-pricing-after-repair"
+    ],
+    "application": [],
+    "teachingBankMinutes": 12.5,
+    "applicationBankMinutes": 0
+  }
+}

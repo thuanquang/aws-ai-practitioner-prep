@@ -1,0 +1,464 @@
+[
+  [
+    "004",
+    "metrics",
+    "accuracy-and-averages",
+    "accuracy",
+    "Proportion of all classifications correct is accuracy; MAE/RMSE measure numeric error and epochs configure training."
+  ],
+  [
+    "006",
+    "sagemaker",
+    "inference-boundaries",
+    "asynchronous-inference",
+    "Large individual payload and hour-long processing require queued asynchronous completion; batch is an upfront dataset, and synchronous/serverless options do not fit these bounds."
+  ],
+  [
+    "007",
+    "learning",
+    "learning-signals-and-formats",
+    "transfer-learning",
+    "Reusing pretrained learned representations is transfer learning; epochs only change pass count and unsupervised learning names the training signal rather than reuse."
+  ],
+  [
+    "014",
+    "suitability",
+    "value-and-responsibility",
+    "deterministic-suitability",
+    "The known arithmetic rule produces an exact probability with minimal work; regression, clustering and reward learning approximate a procedure already known."
+  ],
+  [
+    "015",
+    "metrics",
+    "accuracy-and-averages",
+    "inference-latency",
+    "Runtime response time measures serving efficiency; CSAT is a user outcome and example count/training-epoch time describe training rather than runtime."
+  ],
+  [
+    "017",
+    "learning",
+    "fund-learning-2",
+    "unsupervised-clustering",
+    "No labels or predefined classes are supplied, so grouping is unsupervised; supervised and semi-supervised need labels and reinforcement learning needs reward feedback."
+  ],
+  [
+    "020",
+    "learning",
+    "algorithm-choices",
+    "anomaly-detection",
+    "Suspicious-source pattern detection fits anomaly detection; speech, named entities and future fraud forecasting require different inputs or outputs."
+  ],
+  [
+    "027",
+    "sagemaker",
+    "inference-boundaries",
+    "serverless-inference",
+    "Serverless Inference hosts eligible models with managed scaling; CloudFront distributes content and API Gateway fronts APIs but neither itself executes the model. No strict sub-second deadline is specified."
+  ],
+  [
+    "031",
+    "managed-services",
+    "ai-vision-1",
+    "object-detection",
+    "Finding and categorizing animals in images is object detection; named entities concern text, inpainting edits pixels and anomaly detection flags unusual patterns."
+  ],
+  [
+    "045",
+    "managed-services",
+    "transformation-map",
+    "text-sentiment",
+    "Comprehend and a suitable Bedrock FM can analyze text sentiment; Polly creates audio, Lex manages conversation and Rekognition analyzes images/video."
+  ],
+  [
+    "056",
+    "sagemaker",
+    "inference-boundaries",
+    "no-code-modeling",
+    "Canvas supplies no-code model building; Data Wrangler prepares data while built-in algorithm code workflows still require model development configuration."
+  ],
+  [
+    "058",
+    "learning",
+    "fund-learning-3",
+    "reinforcement-learning",
+    "The stated feedback can serve as reward to improve behavior; supervised example labels and a retrieved FAQ are distinct signals, and clustering alone does not optimize conversational reward."
+  ],
+  [
+    "059",
+    "metrics",
+    "accuracy-and-averages",
+    "confusion-matrix",
+    "A confusion matrix counts actual-versus-predicted dog classes; correlation compares variables, and R-squared/MSE evaluate continuous outputs."
+  ],
+  [
+    "062",
+    "sagemaker",
+    "inference-boundaries",
+    "batch-transform",
+    "An upfront archived dataset without immediate results fits batch transform; an interactive endpoint or per-arrival async queue adds an unneeded serving pattern."
+  ],
+  [
+    "068",
+    "managed-services",
+    "transformation-map",
+    "document-extraction",
+    "Textract reads document text; Transcribe consumes speech, Lex manages dialog, and Personalize recommends items."
+  ],
+  [
+    "072",
+    "data",
+    "quality-and-imbalance",
+    "exploratory-data-analysis",
+    "Summary statistics and plots inspect the collected dataset: EDA. Collection acquires data, feature engineering constructs inputs and training adjusts a model."
+  ],
+  [
+    "073",
+    "learning",
+    "algorithm-choices",
+    "masked-language-modeling",
+    "BERT's bidirectional masked-text objective supports filling gaps; topic modeling/clustering group content and prescriptive analytics is not a masked-language model family."
+  ],
+  [
+    "092",
+    "agent-tooling",
+    "dev-q-1",
+    "code-generation",
+    "Generating code is a language-generation task; binary labels, clusters and defect-count forecasts do not produce the requested code."
+  ],
+  [
+    "093",
+    "learning",
+    "algorithm-choices",
+    "time-series-forecasting",
+    "DeepAR learns temporal patterns from ordered time series; raw text/audio/image labels are not the required demand history representation."
+  ],
+  [
+    "103",
+    "learning",
+    "algorithm-choices",
+    "knn-classification",
+    "Labeled neighboring examples can vote for flower species; linear regression predicts a number, k-means discovers unlabeled groups, and ARIMA forecasts a time series."
+  ],
+  [
+    "115",
+    "learning",
+    "fund-learning-1",
+    "supervised-learning",
+    "The species labels provide target answers for supervised learning. Active learning requests new labels, which the stem excludes; unsupervised grouping and reward learning use different signals."
+  ],
+  [
+    "117",
+    "sagemaker",
+    "sm-govern-3",
+    "retraining-and-monitoring",
+    "SageMaker supports custom predictive training and retraining with newer relevant data; image analysis, recommendation based only on old data and metric inspection alone do not implement this lifecycle."
+  ],
+  [
+    "118",
+    "sagemaker",
+    "inference-boundaries",
+    "managed-hosting",
+    "A SageMaker endpoint manages model hosting; EC2/EKS require infrastructure or cluster operation, while S3 plus CloudFront serves content rather than model computation."
+  ],
+  [
+    "120",
+    "managed-services",
+    "ai-vision-1",
+    "computer-vision",
+    "Recognizing defects in product images is computer vision. Image processing is a broader manipulation category and does not specifically identify the semantic inspection task; recommendation and NLP differ in output/input."
+  ],
+  [
+    "121",
+    "sagemaker",
+    "sm-train-2",
+    "automatic-model-tuning",
+    "SageMaker Automatic Model Tuning searches hyperparameter configurations; Athena queries data, Comprehend analyzes text and Personalize focuses on recommendations rather than a general custom satisfaction model."
+  ],
+  [
+    "127",
+    "access",
+    "identity-encryption-network",
+    "operational-monitoring",
+    "CloudWatch supplies operational metrics/logs/alarms; CloudTrail is API audit, Config resource configuration, and Trusted Advisor best-practice checks."
+  ],
+  [
+    "130",
+    "managed-services",
+    "transformation-map",
+    "speech-recognition-and-synthesis",
+    "Original key names only speech recognition although the stem also requires spoken output. Corrected option must include speech synthesis; numerical patterns, summarization alone and vision do not provide the full audio path."
+  ],
+  [
+    "135",
+    "learning",
+    "algorithm-choices",
+    "linear-regression",
+    "Original stem allows k-NN regression as well as linear regression. Add an explicit weighted linear relationship requirement so linear regression uniquely fits; logistic classification and k-means grouping do not predict that quantity."
+  ],
+  [
+    "142",
+    "metrics",
+    "met-confusion-3",
+    "f1-score",
+    "F1 combines precision and recall; it is not latency, financial expense or energy consumption."
+  ],
+  [
+    "170",
+    "metrics",
+    "accuracy-and-averages",
+    "precision",
+    "Wasted reviews are false positives, so precision measures the trustworthiness of flags. Recall addresses missed fraud, F1 combines objectives, and accuracy can hide the rare positive class."
+  ],
+  [
+    "177",
+    "lifecycle",
+    "drift-and-reproducibility",
+    "infrastructure-as-code",
+    "IaC records repeatable scalable infrastructure definitions; it does not eliminate tuning, guarantee accuracy through large instances or always pick the lowest-cost instance."
+  ],
+  [
+    "181",
+    "learning",
+    "fund-tasks-2",
+    "binary-classification",
+    "Two predefined transaction labels form binary classification; regression predicts a quantity, multiclass has more than two labels, and diffusion generates content."
+  ],
+  [
+    "182",
+    "managed-services",
+    "transformation-map",
+    "speech-to-text",
+    "Transcribe converts spoken notes to text; Comprehend analyzes text, Polly produces speech and Rekognition analyzes images/video."
+  ],
+  [
+    "183",
+    "learning",
+    "fund-tasks-1",
+    "regression",
+    "Regression names the task of predicting continuous quantities. Transformer/multimodal describe architecture or capability and diffusion is a generation mechanism."
+  ],
+  [
+    "204",
+    "metrics",
+    "accuracy-and-averages",
+    "classification-evaluation",
+    "F1 evaluates classification precision/recall; R-squared and MSE are numeric prediction measures, while training duration is not predictive quality."
+  ],
+  [
+    "205",
+    "metrics",
+    "accuracy-and-averages",
+    "accuracy",
+    "Correct classifications divided by all classifications is accuracy; recall's denominator is actual positives, precision's is predicted positives and F1 combines those two ratios."
+  ],
+  [
+    "206",
+    "sagemaker",
+    "inference-boundaries",
+    "batch-inference",
+    "One prediction run over the daily accumulated dataset fits batch; real-time/serverless serve arriving requests and asynchronous inference queues individual long requests."
+  ],
+  [
+    "209",
+    "learning",
+    "fund-learning-1",
+    "supervised-learning",
+    "Known target values supply supervision. Transfer learning concerns reuse and can be combined with supervision; unlabeled structure and reward feedback are different training signals."
+  ],
+  [
+    "216",
+    "managed-services",
+    "transformation-map",
+    "speech-transcription",
+    "Subtitles from spoken dialog require Transcribe; Translate changes language after text exists, Polly makes audio and Comprehend analyzes text."
+  ],
+  [
+    "217",
+    "learning",
+    "fund-tasks-3",
+    "clustering",
+    "Discovering customer segments without named target categories is clustering; classification chooses established labels, regression estimates numbers and generation creates content."
+  ],
+  [
+    "228",
+    "managed-services",
+    "ai-language-1",
+    "natural-language-processing",
+    "Interpreting written support text by meaning is NLP; there is no audio, image or future time-series output in the task."
+  ],
+  [
+    "232",
+    "learning",
+    "fund-learning-2",
+    "unsupervised-learning",
+    "Grouping by similarity without supplied category answers is unsupervised; supervised/semi-supervised require labels and reinforcement learning optimizes reward from actions."
+  ],
+  [
+    "233",
+    "managed-services",
+    "transformation-map",
+    "translation",
+    "Translate changes written English into other languages. Transcribe requires speech, Textract extracts document content and Personalize ranks recommendations."
+  ],
+  [
+    "236",
+    "managed-services",
+    "transformation-map",
+    "multilingual-audio-pipeline",
+    "Transcribe plus Translate yields multilingual subtitles and Polly synthesizes voiceovers. Translate does not emit speech, and Textract is document extraction rather than speech transcription."
+  ],
+  [
+    "240",
+    "lifecycle",
+    "sm-lifecycle-2",
+    "training-versus-inference",
+    "Using learned parameters on a patient's current features is inference. Collecting historical examples, evaluating scores and EDA happen at other lifecycle stages."
+  ],
+  [
+    "241",
+    "agents",
+    "memory-and-safe-actions",
+    "human-review-workflows",
+    "A2I connects model outputs to human review conditions; Ground Truth creates training labels, Inspector assesses vulnerabilities and Audit Manager organizes compliance evidence."
+  ],
+  [
+    "243",
+    "sagemaker",
+    "inference-boundaries",
+    "canvas",
+    "Canvas supports no-code predictive development. Rekognition and Comprehend offer specific ready-made capabilities and DeepRacer concerns reinforcement-learning demonstrations."
+  ],
+  [
+    "251",
+    "customization",
+    "customization-data",
+    "representative-finetuning-data",
+    "Relevant diverse domain conversations supply the assistant's needed learning signal; generic sales time series, unrelated news sentiment and IDs do not represent the requested dialog behavior."
+  ],
+  [
+    "256",
+    "learning",
+    "algorithm-choices",
+    "kmeans-versus-knn",
+    "k-means discovers unlabeled groups. k-NN uses labeled neighbors; decision trees and SVM classification require a target definition and labels."
+  ],
+  [
+    "264",
+    "learning",
+    "fund-learning-2",
+    "unsupervised-learning",
+    "Unnamed news-topic groups are unsupervised. Risk categories and electricity targets provide labels, while rewarded robot movements are reinforcement learning."
+  ],
+  [
+    "268",
+    "managed-services",
+    "ai-language-1",
+    "sentiment-nlp",
+    "Sentiment interprets language, so NLP is the relevant broader field; images, temporal quantity forecasting and audio transcription address different representations."
+  ],
+  [
+    "270",
+    "managed-services",
+    "transformation-map",
+    "fm-text-analysis",
+    "An LLM can classify sentiment in free-form text through NLP. A numeric regression formulation, item recommender or time-series model does not fit the given input/output task."
+  ],
+  [
+    "273",
+    "learning",
+    "fund-learning-2",
+    "unsupervised-learning",
+    "Grouping similar data without targets is unsupervised. Animal labels and prices are supervised targets; producing text describes generation rather than identifying the learning signal."
+  ],
+  [
+    "276",
+    "metrics",
+    "accuracy-and-averages",
+    "f1-and-imbalance",
+    "F1 balances precision and recall; each alone tracks one error aspect and overall accuracy may hide a common-class predictor. For multiple classes the averaging rule and subgroup counts must be disclosed."
+  ],
+  [
+    "277",
+    "data",
+    "quality-and-imbalance",
+    "labeling",
+    "Attaching personal/business target categories is labeling. Normalization scales values, encoding changes representation and balancing changes class representation."
+  ],
+  [
+    "280",
+    "data",
+    "data-types-3",
+    "time-series",
+    "The defining requirement is readings ordered over time for temporal forecasting. Such data can also be tabular in storage; time series is the more specific decision-relevant description."
+  ],
+  [
+    "281",
+    "learning",
+    "algorithm-choices",
+    "autoencoder-anomaly-detection",
+    "An autoencoder can learn typical unlabeled readings and flag reconstruction anomalies. The listed supervised algorithms need targets and do not meet the stated no-label condition as presented."
+  ],
+  [
+    "286",
+    "managed-services",
+    "transformation-map",
+    "personalized-recommendations",
+    "Personalize uses interactions for item recommendations; Transcribe, Polly and Comprehend convert or analyze language rather than rank songs for a listener."
+  ],
+  [
+    "290",
+    "lifecycle",
+    "drift-and-reproducibility",
+    "mlops-versioning-validation",
+    "Versioned models and automated testing support reproducibility and release quality. Manual-only deployment, missing documentation and no production monitoring undermine reliable MLOps."
+  ],
+  [
+    "300",
+    "learning",
+    "fund-terms-3",
+    "inference",
+    "Inference applies a trained model to new inputs. Data collection, algorithm design and combining models are different activities."
+  ],
+  [
+    "001",
+    "explainability",
+    "local-global-pdp",
+    "partial-dependence",
+    "PDPs summarize feature-response behavior; sample inputs, convergence tables and training code alone do not supply this model-behavior explanation. The interpretation is global and not causal."
+  ],
+  [
+    "379",
+    "agent-tooling",
+    "br-multiagent-1",
+    "multi-agent-coordination",
+    "Specialists collaborating on a request form a multi-agent system; a single reward-learning agent, classification pipeline and bulk batch job do not express this coordination."
+  ],
+  [
+    "380",
+    "agents",
+    "memory-and-safe-actions",
+    "persistent-agent-memory",
+    "Cross-session retained findings need memory. Tool use enables external actions, orchestration orders steps and pretraining learns general parameters rather than this user's session history."
+  ],
+  [
+    "382",
+    "agent-tooling",
+    "agentcore-roles",
+    "agent-runtime",
+    "AgentCore supplies agent hosting and operational capabilities. Canvas is no-code model development, Kendra enterprise search and Polly speech synthesis, not agent workload hosting."
+  ],
+  [
+    "community-mock:3.1-018",
+    "context",
+    "context-budget",
+    "top-p",
+    "Top-p uses cumulative probability mass. Top-k fixes candidate count, maximum tokens bounds length and stop sequences terminate at configured strings."
+  ],
+  [
+    "community-mock:3.4-003",
+    "generative-evaluation",
+    "metric-boundaries",
+    "semantic-text-evaluation",
+    "BERTScore compares contextual representations, crediting paraphrases. Exact match and ROUGE-1 are surface comparisons; word error rate measures transcription differences rather than semantic equivalence."
+  ]
+]

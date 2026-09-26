@@ -9,7 +9,7 @@ export type TutorialCheck = {
 
 export type LessonTutorial = {
   scenario: string;
-  sections: { title: string; paragraphs: string[] }[];
+  sections: { id?: string; title: string; paragraphs: string[] }[];
   example: { title: string; steps: string[]; result: string };
   misconception: { claim: string; correction: string };
   recap: string[];

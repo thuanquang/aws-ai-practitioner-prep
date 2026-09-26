@@ -1,0 +1,7 @@
+{
+ "008":"https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/ml-lifecycle-build.html",
+ "019":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-prepare.html",
+ "088":"https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-foundation-model-evaluate-whatis.html",
+ "102":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks-text-summary.html",
+ "381":"https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+}

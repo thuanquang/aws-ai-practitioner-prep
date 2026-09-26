@@ -1,0 +1,345 @@
+[
+  [
+    "190",
+    "customization",
+    "customization-data",
+    "tone-fine-tuning-examples",
+    "Suitable paired high-quality conversations can train persistent style with a supported fine-tuning model; Personalize ranks recommendations, HyperPod pretraining is excessive and TensorRT optimizes execution rather than tone."
+  ],
+  [
+    "195",
+    "context",
+    "context-budget",
+    "nucleus-threshold",
+    "Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output."
+  ],
+  [
+    "200",
+    "context",
+    "context-budget",
+    "temperature-zero-limit",
+    "A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability."
+  ],
+  [
+    "210",
+    "context",
+    "context-budget",
+    "top-k-count",
+    "Top-k limits the number of next-token candidates; maximum tokens limits response length, temperature changes distribution shape and batch size groups processed examples."
+  ],
+  [
+    "220",
+    "context",
+    "context-budget",
+    "temperature-diversity",
+    "Higher temperature can admit less likely tokens and more variation; longer output adds length but does not directly define creative diversity."
+  ],
+  [
+    "239",
+    "customization",
+    "customization-data",
+    "style-training-pairs",
+    "Paired input and desired output examples teach the mapping and tone in supervised tuning; unpaired input-only/output-only collections do not define that mapping."
+  ],
+  [
+    "246",
+    "context",
+    "context-budget",
+    "candidate-sampling-controls",
+    "Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls."
+  ],
+  [
+    "247",
+    "foundation-models",
+    "diffusion-and-guidance",
+    "denoising-step-count",
+    "Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations."
+  ],
+  [
+    "257",
+    "foundation-models",
+    "diffusion-and-guidance",
+    "negative-image-prompt",
+    "A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model."
+  ],
+  [
+    "260",
+    "customization",
+    "customization-data",
+    "domain-corpus-pretraining",
+    "Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation."
+  ],
+  [
+    "266",
+    "generative-evaluation",
+    "metric-boundaries",
+    "human-model-comparison",
+    "Bedrock evaluation supports human review of model outputs with a rubric; sentiment analysis and image moderation answer narrower content tasks, and Personalize is not this FM evaluator."
+  ],
+  [
+    "042",
+    "metrics",
+    "accuracy-and-averages",
+    "call-duration-business-impact",
+    "Average call duration reflects handling efficiency for this support workflow; engagement belongs to a different channel and broad compliance/CSR are not the requested operational improvement."
+  ],
+  [
+    "244",
+    "retrieval",
+    "store-selection",
+    "pgvector-relational-search",
+    "pgvector adds vector similarity operations to PostgreSQL-compatible storage; it neither generates models nor supplies pretrained language models."
+  ],
+  [
+    "384",
+    "prompting",
+    "prompt-contract",
+    "prompt-version-management",
+    "Prompt Management stores variants and versions for controlled iteration and rollback; evaluation measures quality but does not replace prompt version ownership."
+  ],
+  [
+    "385",
+    "generative-evaluation",
+    "metric-boundaries",
+    "verified-task-completion",
+    "Task completion measures resolved issues against the defined success condition; BLEU, perplexity and parameter count do not show whether a customer issue was resolved without escalation."
+  ],
+  [
+    "386",
+    "generative-evaluation",
+    "metric-boundaries",
+    "business-satisfaction-cost",
+    "User satisfaction and cost per interaction connect user experience and economics; reference-text overlap measures content similarity and training time is a technical process measure."
+  ],
+  [
+    "387",
+    "retrieval",
+    "store-selection",
+    "neptune-analytics-vector-graph",
+    "Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features."
+  ],
+  [
+    "388",
+    "generative-evaluation",
+    "metric-boundaries",
+    "llm-judge",
+    "An LLM judge scores outputs with a rubric; it scales review but should be calibrated because it can be biased or inconsistent. BLEU and live-user A/B tests use different evidence."
+  ],
+  [
+    "436",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "retrieval-ground-truth",
+    "Compare retrieved passages against relevant known sources for representative queries; generated-output BLEU and perplexity conflate or miss the retrieval stage, while API counts measure usage."
+  ],
+  [
+    "444",
+    "capacity",
+    "capacity-hardware",
+    "repeated-prefix-caching",
+    "Prompt caching can reuse eligible repeated prefix computation under model-specific rules; language support and image diffusion do not address repeated system-prompt processing."
+  ],
+  [
+    "445",
+    "model-selection",
+    "candidate-table",
+    "multimodal-input-contract",
+    "Input/output modality determines whether images and text are accepted; temperature and context length matter only after that hard capability constraint is met."
+  ],
+  [
+    "446",
+    "customization",
+    "customization-data",
+    "student-distillation",
+    "Distillation trains a smaller student from a larger teacher and requires reevaluating quality; retrieval supplies facts and continued pretraining does not specifically compress the teacher."
+  ],
+  [
+    "447",
+    "agents",
+    "memory-and-safe-actions",
+    "transactional-agent-workflow",
+    "The workflow requires authorized search, booking and email tools plus outcome checks; a recommendation or generated summary alone does not reserve tickets or send confirmations."
+  ],
+  [
+    "448",
+    "prompting",
+    "prompt-contract",
+    "prompt-iteration",
+    "Specific instructions and controlled iterations improve the task contract; vague instructions and maximum irrelevant context are not evidence of quality."
+  ],
+  [
+    "449",
+    "prompting",
+    "prompt-contract",
+    "prompt-rollback",
+    "Versioned prompts and variants belong to Prompt Management; guardrails apply policies, knowledge bases retrieve and model evaluation supplies assessment."
+  ],
+  [
+    "461",
+    "customization",
+    "tail-customization-release",
+    "fine-tuning-release-order",
+    "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput."
+  ],
+  [
+    "462",
+    "generative-evaluation",
+    "metric-boundaries",
+    "metric-matching",
+    "ROUGE maps to summary overlap, BLEU to translation n-gram precision, BERTScore to contextual embedding similarity and perplexity to token prediction uncertainty; ordered pairing verified as 2,0,3,1."
+  ],
+  [
+    "003",
+    "explainability",
+    "local-global-pdp",
+    "tree-rule-path",
+    "Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path."
+  ],
+  [
+    "047",
+    "responsibility",
+    "subgroup-and-oversight",
+    "bias-benchmark-selection",
+    "A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes."
+  ],
+  [
+    "049",
+    "responsibility",
+    "subgroup-and-oversight",
+    "disparity-and-transparency",
+    "Inspect representation/disparities and measured behavior; frequency, latency and ROUGE cannot establish equitable decisions or explain their effects."
+  ],
+  [
+    "052",
+    "responsibility",
+    "subgroup-and-oversight",
+    "unattributed-copying",
+    "Presenting generated text as original work without attribution raises plagiarism concerns; toxicity, false claims and privacy disclosure are different failure modes."
+  ],
+  [
+    "057",
+    "responsibility",
+    "tail-bias-diagnosis",
+    "sampling-bias-evidence",
+    "Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias."
+  ],
+  [
+    "067",
+    "guardrails",
+    "tail-sensitive-alerts",
+    "pii-controls-and-metrics",
+    "Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis."
+  ],
+  [
+    "071",
+    "responsibility",
+    "subgroup-and-oversight",
+    "fairness-targeted-interventions",
+    "Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation."
+  ],
+  [
+    "091",
+    "explainability",
+    "local-global-pdp",
+    "custom-model-card",
+    "SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record."
+  ],
+  [
+    "094",
+    "responsibility",
+    "subgroup-and-oversight",
+    "representation-not-fairness-guarantee",
+    "Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias."
+  ],
+  [
+    "100",
+    "responsibility",
+    "subgroup-and-oversight",
+    "representative-image-populations",
+    "Representation across relevant genders, ethnicities and regions supports fairer evaluation and learning; explanation and transparency describe understandable behavior/documentation rather than this collection choice."
+  ],
+  [
+    "101",
+    "explainability",
+    "tail-clarify-attributions",
+    "clarify-bias-explanations",
+    "Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+  ],
+  [
+    "111",
+    "explainability",
+    "local-global-pdp",
+    "complexity-interpretability",
+    "Complex behavior can be harder to explain directly than a simple model's rules; training/deployment duration is not the structural source of interpretability, though complexity is not the only factor."
+  ],
+  [
+    "113",
+    "explainability",
+    "tail-clarify-attributions",
+    "linear-score-coefficients",
+    "Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct."
+  ],
+  [
+    "122",
+    "responsibility",
+    "subgroup-and-oversight",
+    "postprocessing-human-review",
+    "Human review can inspect and correct outputs before release; augmentation, feature engineering and adversarial training operate on training or input preparation rather than that postprocessing decision."
+  ],
+  [
+    "141",
+    "explainability",
+    "local-global-pdp",
+    "model-card-standardization",
+    "Model Cards standardize intended purpose, evaluation and limitations; they do not reduce compute or physically store the model artifact."
+  ],
+  [
+    "144",
+    "responsibility",
+    "subgroup-and-oversight",
+    "resume-sampling-fairness",
+    "Underrepresented groups in training threaten fair performance; transparency explains system information and privacy protects records, but neither names this representation issue."
+  ],
+  [
+    "149",
+    "explainability",
+    "local-global-pdp",
+    "documentation-versus-attribution",
+    "Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation."
+  ],
+  [
+    "165",
+    "explainability",
+    "local-global-pdp",
+    "versioned-model-documentation",
+    "Cards record development and evaluation for model versions; Git versions code and S3 stores objects, while Model Registry separately manages model artifact versions and approvals."
+  ],
+  [
+    "172",
+    "explainability",
+    "local-global-pdp",
+    "audience-appropriate-reasons",
+    "Useful explanations must be understandable to doctors and patients; governance assigns responsibility and privacy controls disclosure rather than explaining the recommendation."
+  ],
+  [
+    "187",
+    "guardrails",
+    "control-composition",
+    "medical-assistant-safeguards",
+    "Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight."
+  ],
+  [
+    "203",
+    "responsibility",
+    "subgroup-and-oversight",
+    "representative-recommender-data",
+    "Include the actual customer population rather than only high-value or active users; speed and small sample size do not justify excluding affected groups."
+  ],
+  [
+    "207",
+    "sagemaker",
+    "tail-monitor-current-scope",
+    "existing-monitor-bias-drift",
+    "Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context."
+  ]
+]

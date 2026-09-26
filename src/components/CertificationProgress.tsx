@@ -2,6 +2,7 @@
 import { useCertification } from "./CertificationContext";
 import { type Progress } from "@/lib/certification/state";
 import s from "./CertificationStudio.module.css";
+import ReadinessEvidence from './ReadinessEvidence';
 
 export default function CertificationProgress({
   progress,
@@ -12,7 +13,8 @@ export default function CertificationProgress({
   source: string;
   onDomain: (id: number) => void;
 }) {
-  const { domains, state: { progressFor } } = useCertification();
+  const track = useCertification();
+  const { domains, state: { progressFor } } = track;
   const total = progressFor(progress, source);
   return (
     <>
@@ -30,13 +32,13 @@ export default function CertificationProgress({
           />
         </div>
         <div>
-          <span>Mastered</span>
+          <span>Repeated success</span>
           <strong>
             {total.mastered}
             <small>/{total.total}</small>
           </strong>
           <progress
-            aria-label="Question mastery"
+            aria-label="Repeated question success"
             value={total.mastered}
             max={total.total}
           />
@@ -54,7 +56,7 @@ export default function CertificationProgress({
       <details className={s.metricHelp}>
         <summary>How progress is measured</summary>
         <p>
-          Coverage counts questions you answered and reviewed. Mastered means
+          Coverage counts questions you answered and reviewed. Repeated success means
           two correct attempts in separate sessions, with no later miss.
           Accuracy counts all reviewed attempts, including repeats. These are
           learning measures, not an exam-pass prediction.
@@ -72,7 +74,7 @@ export default function CertificationProgress({
             <span>
               {d.name}
               <small>
-                {v.attempted}/{v.total} covered · {v.mastered} mastered
+                {v.attempted}/{v.total} covered · {v.mastered} with repeated success
               </small>
             </span>
             <strong>
@@ -81,6 +83,7 @@ export default function CertificationProgress({
           </button>
         );
       })}
+      <ReadinessEvidence track={track} progress={progress} />
     </>
   );
 }

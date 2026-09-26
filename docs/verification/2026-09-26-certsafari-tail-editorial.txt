@@ -1,0 +1,299 @@
+50|fleet-scaling|stateless-session-externalization|ALB stickiness and Auto Scaling do not replicate in-memory sessions; interchangeable workers keep user state outside the instance.
+51|compute-cost|compute-savings-plan-flexibility|Compute Savings Plans follow eligible usage across Region and family; EC2 Instance plans and zonal reservations constrain the configuration.
+52|recovery-targets|dr-quota-preparation|Recovery scale-out requires preapproved regional vCPU quota; health-check grace does not raise it and Spot is also quota constrained.
+53|fleet-scaling|startup-and-health-delay|Launching capacity is different from being healthy and serving requests; target tracking has neither a daily-only schedule nor a one-instance limit.
+54|aurora-connections|rds-proxy-pooling|Connection storms require pooling rather than cold-start reduction; increasing max_connections or database size consumes database resources.
+55|aurora-connections|serverless-v2-capacity|Relational compatibility and variable idle compute favor Aurora Serverless v2; Multi-AZ is failover and reserved pricing does not autoscale.
+56|private-services|per-az-nat-routing|Private IPv4 egress routes to a public NAT in the same AZ; an IGW alone cannot give private addresses public internet reachability.
+57|private-services|s3-gateway-endpoint-policy|A route-table gateway endpoint reaches S3 privately; its resource-scoped policy constrains access while IAM must also authorize the request.
+58|recovery-targets|warm-standby-rto|A running reduced stack avoids provisioning all tiers during recovery; active-active costs more and restore/pilot-light depend on measured startup time.
+59|federation|identity-center-permission-sets|Directory-backed federation maps groups to account roles; replicated IAM users and long-lived keys defeat centralized temporary access.
+60|network-billing|cost-allocation-reporting|Activated allocation tags plus Cost Explorer answer team/project spend; Budgets alerts and Trusted Advisor recommendations are different outputs.
+61|recovery-targets|centralized-backup-plans|AWS Backup schedules and retention span supported data services; isolated PITR or hand-built scripts do not centrally enforce the policy.
+62|federation|ad-connector-identity-center|AD Connector connects an existing directory to Identity Center; recreating users or distributing long-term keys adds identity administration.
+63|relational-resilience|rds-multi-az-failover|A Multi-AZ DB-instance standby supports automatic writer failover; ordinary read replicas serve reads and require promotion.
+64|federation|cross-account-role-two-sided-trust|The target role trust policy and source identity permission are both required; SCPs restrict maximum permission and never grant it.
+65|data-keys|kms-key-policy-delegation|A restrictive allow alone does not defeat default IAM delegation or other grants; use an explicit deny for nonapproved principals when exclusivity is required.
+66|recovery-targets|pilot-light-data-replication|Continuously replicated core data with inactive application capacity is pilot light; nightly backups lose too much data and warm standby runs all tiers.
+67|hybrid-connectivity|vpn-versus-direct-connect|IPsec VPN uses existing internet connectivity rapidly; Direct Connect needs a circuit and peering only joins VPCs.
+68|governed-lake|lake-formation-fine-grained-permissions|Lake Formation applies table row/column filters through integrated query paths; job bookmarks track work and raw IAM/S3 policies do not express row filters.
+69|network-billing|database-cost-tags|Resource cost-allocation tags attribute database bills; performance metrics and Config checks do not themselves produce project billing allocation.
+70|application-protection|secret-rotation|Secrets Manager stores and rotates credentials; KMS protects encryption keys and standard Parameter Store has no built-in scheduled credential rotation.
+71|block-storage|encrypt-existing-ebs|Existing EBS plaintext cannot be toggled encrypted in place; snapshot/copy/create/swap changes the volume identity and requires cutover planning.
+72|federation|third-party-assume-role|A trusted cross-account role yields temporary scoped credentials; root sharing or persistent IAM users violate the requirement.
+73|managed-applications|managed-text-to-speech|Polly supplies managed synthesis; hosting the same engine on containers or an ASG still leaves engine patching and application operations with the team.
+74|content-delivery|cloudfront-acm-region|The viewer certificate must be in us-east-1; the origin location and viewer geography do not determine this ACM requirement.
+75|application-protection|macie-sensitive-content|Macie classifies sensitive S3 content; GuardDuty detects threats, Inspector software vulnerabilities and Config configuration compliance.
+76|network-billing|consolidated-billing|Organizations consolidates invoices and shares eligible discounts; tags attribute spend while policies and roles control access.
+77|fleet-scaling|scaling-plan-lifecycle|The item proposes the older cross-service scaling-plan interface; current guidance directs migration to EC2 Auto Scaling and Application Auto Scaling policies.
+78|event-fanout|cross-account-sns-resource-policy|The topic policy can trust a publishing role in another account; the publisher still needs its own IAM permission and no role in the owner account is required.
+79|object-recovery|vault-lock-versus-object-lock|Glacier vaults and S3 Glacier storage classes use distinct APIs; vault lock cannot enforce retention on an S3 bucket object.
+80|packet-filtering|nacl-explicit-deny|An ordered low-number NACL deny blocks a CIDR at the subnet boundary; security groups have allow rules only and IAM does not filter packets.
+81|stream-processing|firehose-format-conversion|Managed Firehose buffers and converts delivery records; Data Streams requires consumers, DataSync moves files and Glue scheduling is not streaming ingestion.
+82|object-tiers|deep-archive-retrieval-tier|Deep Archive standard restore is typically within 12 hours; bulk can take 48 hours, and immutable retention separately requires Object Lock.
+83|governed-lake|glue-crawler-schema|A crawler discovers schemas and updates catalog tables; Athena workgroups govern query settings and bookmarks do not infer table columns.
+84|network-billing|granular-cur-export|CUR supplies hourly resource-level line items for external SQL analysis; Budgets alerts and Cost Explorer console reports serve different needs.
+85|compute-lifecycle|ec2-hibernation|Hibernation saves RAM to encrypted root EBS on supported instances; ordinary stop discards RAM and reboot continues compute billing.
+86|block-storage|st1-sequential-throughput|st1 fits frequently accessed large sequential I/O; sc1 targets colder data while io2 buys random IOPS and gp3 offers a different SSD cost profile.
+87|identity|iam-group-permissions|Groups centralize permissions for existing IAM users; scripted per-user grants remain duplicated and universal administrator access breaks least privilege.
+88|network-billing|shared-network-cost-allocation|Tags identify billable tagged resources, but a shared NAT gateway tag cannot identify each tenant's individual traffic without additional usage attribution.
+89|network-billing|activate-cost-allocation-tags|Project/team tags must be activated in Billing for cost allocation; CloudWatch metrics and regional separation do not infer project ownership.
+90|function-capacity|event-driven-short-compute|An S3-triggered short Lambda avoids idle worker capacity; EC2 polling and ECS-on-EC2 retain operational and idle costs.
+91|network-billing|cur-line-items|CUR exports line-item usage into S3; Budgets provides thresholds, Trusted Advisor recommendations, and Cost Explorer interactive aggregation.
+92|analytics-engines|quicksight-spice|SPICE serves imported dashboard data without repeatedly querying the source; Direct Query runs source queries during interactions.
+93|recovery-targets|rpo-replication-lag|Continuous replication can fit a 15-minute RPO if monitored and tested; six-hour or daily snapshots cannot bound data loss to 15 minutes.
+94|queue-delivery|fifo-business-idempotency|FIFO orders within message groups and deduplicates sends for a bounded interval; consumer redelivery can still occur and business effects need idempotency.
+95|object-recovery|object-lock-compliance|Compliance retention protects object versions even against root deletion; versioning alone and lifecycle transition do not enforce WORM.
+96|object-tiers|deep-archive-standard-retrieval|Deep Archive fits rare access with a standard hours-long restore; Instant Retrieval buys millisecond access and Standard-IA still has retrieval charges.
+97|data-keys|enforce-sse-kms-bucket-policy|An explicit bucket deny enforces required encryption headers/key; default encryption fills omissions but does not reject an explicitly different method/key.
+98|private-services|glue-endpoint-and-firehose-boundaries|An S3 gateway endpoint does not privately expose Glue Catalog APIs; the item also incorrectly places the managed Firehose service wholly in customer subnets.
+99|aurora-connections|aurora-reader-failover|A cross-AZ Aurora reader supplies a promotable compute target; distributed storage already spans AZs and Serverless capacity scaling is not a failover replica.
+100|hybrid-connectivity|direct-connect-predictable-path|A dedicated circuit removes public-internet path variability; VPN cannot guarantee public bandwidth and CloudFront is content caching.
+101|object-recovery|compliance-versus-governance|Compliance retention cannot be bypassed by root; governance can be bypassed with explicit permission and versioning alone does not prohibit deletion.
+102|network-billing|sustained-hybrid-transfer-cost|Direct Connect can reduce transfer cost for sustained large traffic after circuit charges; doubling VPNs raises capacity without changing the internet path.
+103|load-balancing|nlb-static-addresses|NLB handles transport protocols and per-AZ static addresses; ALB routes HTTP and Gateway Load Balancer connects virtual appliances.
+104|block-storage|io2-block-express|Required random IOPS above 80000 and submillisecond latency favor io2 on a suitable instance; HDD throughput and gp3 limits are different constraints.
+105|block-storage|io2-instance-capability|io2 Block Express plus supported instance bandwidth meets the disk target without sharding; gp3 does not inherit io2's IOPS ceiling.
+106|load-balancing|nlb-client-ip-preservation|NLB fits TCP and fixed IPs, with source preservation dependent on target/protocol settings; ALB cannot inspect arbitrary TCP as HTTP.
+107|network-billing|cur-resource-line-items|Exported CUR usage detail supports external reconciliation; recommendations, budget thresholds and interactive graphs are not a full raw billing dataset.
+108|network-billing|cur-rates-discounts|A recurring CUR export carries billing lines and rate/discount columns; Cost Explorer visualizes and Budgets alerts rather than supplying that dataset.
+109|relational-resilience|rds-pitr-retention-cost|Set automated retention to 35 days for PITR and remove only redundant manual snapshots after checking retention obligations; replication adds cost.
+110|compute-lifecycle|storage-optimized-local-nvme|Local random I/O with application replication fits storage-optimized instances; extra RAM or vCPUs is not a substitute for local storage IOPS.
+111|relational-resilience|read-replica-query-routing|Read replicas scale read traffic when clients route queries; a Multi-AZ DB-instance standby is not an automatic read-balancing endpoint.
+112|key-value-model|dynamodb-key-access|DynamoDB fits key lookups and managed low latency; relational joins and columnar warehouse scans target different access patterns.
+113|analytics-engines|emr-managed-spark|EMR supplies distributed Spark framework management; generic containers and batch scheduling do not automatically provide that managed framework.
+114|content-delivery|edge-static-cache|CloudFront caches web assets near users and reduces origin requests; Transfer Family moves files, EventBridge routes events and Direct Connect links networks.
+115|recovery-targets|multi-region-active-active|Concurrent regional stacks minimize recovery delay, but health detection, connections and data consistency still prevent an unconditional zero-downtime guarantee.
+116|federation|workforce-sso|Identity Center supplies workforce account/application SSO; Cognito is customer application identity and SCPs never grant employee permissions.
+117|stream-processing|independent-stream-offsets|A durable stream lets each consumer replay independently; one SQS queue divides work instead of giving every consumer the full sequence.
+118|data-keys|customer-key-rotation-revocation|Customer managed KMS keys provide policy, audit and rotation controls; disabling a key is eventually consistent and does not revoke already decrypted plaintext instantly.
+119|data-keys|kms-key-policy-audit|Customer key policies define cryptographic access and CloudTrail records KMS calls; bucket encryption settings alone do not define key authorization.
+120|relational-resilience|automated-backup-pitr|Snapshots plus transaction logs enable second-granularity PITR within the available restore window; Multi-AZ replicates corruption and is not historical restore.
+121|governed-lake|lake-formation-column-filter|Lake Formation authorizes columns through supported engines; Macie discovers sensitive data and bookmarks track prior processing.
+122|application-protection|macie-content-discovery|Sensitive object contents are Macie's job; Config checks settings and GuardDuty detects suspicious activity rather than classifying stored PII.
+123|hybrid-storage|datasync-scheduled-verified-copy|DataSync transfers existing NFS files with verification and scheduling; File Gateway presents a continuing storage interface and offline shipping violates the WAN requirement.
+124|hybrid-storage|file-gateway-cached-nfs|S3 File Gateway preserves NFS/SMB access with local cache and S3 backing; Volume Gateway exposes block iSCSI and nightly copies do not provide a continuous file interface.
+125|workflow-state|versioned-service-contracts|Response-required synchronous calls can remain independently deployable via stable API contracts; direct database reads couple schemas and shared releases couple deployment.
+126|function-capacity|lambda-execution-role|A least-privilege execution role supplies temporary SDK credentials; storing or frequently rotating static keys retains the unnecessary credential risk.
+127|function-capacity|lambda-memory-cpu-tradeoff|More configured memory allocates more CPU and can shorten a CPU-bound run; reserved concurrency and timeout do not accelerate each invocation; benchmark total cost.
+128|aurora-connections|proxy-failover-connection-pooling|RDS Proxy centralizes pooling and reduces failover reconnect delay; monitoring only observes and a cache requires application integration.
+129|aurora-connections|proxy-failover-limitations|RDS Proxy does not promise transparent survival of all transactions; a truly hardcoded endpoint also needs a connection-configuration change to use the proxy.
+130|hybrid-connectivity|transit-gateway-vpn-ecmp|Transit Gateway can spread flows across multiple VPN tunnels; one flow and each tunnel retain limits and neither peering nor PrivateLink replaces site routing.
+131|workflow-state|step-functions-callback-retry|A state machine tracks workflow position, retries and callbacks; a single function has duration limits and an event rule is not a sequential coordinator.
+132|container-platform|ecs-ec2-host-control|ECS on EC2 retains custom AMI/kernel control; Fargate removes host administration and API Gateway is not a container scheduler.
+133|object-recovery|s3-cross-region-replication|CRR requires versioning and role/destination authorization; SSE-KMS needs explicit replication configuration and a destination-Region KMS key.
+134|block-storage|hdd-sequential-workload|st1 favors sustained sequential throughput at HDD cost; io2 favors latency/IOPS and sc1 has a lower throughput ceiling for cold data.
+135|key-value-recovery|dax-read-caching|DynamoDB keys match shipment lookups; DAX can accelerate cached eventually consistent reads, while frequent writes and fresh-read requirements limit cache usefulness.
+136|managed-applications|outposts-connectivity-limit|Outposts supplies local AWS infrastructure, but disconnected operation is bounded and service/control-plane dependent; it is not a general indefinite-offline guarantee.
+137|hybrid-connectivity|direct-connect-private-vif|Dedicated Direct Connect with a private VIF reaches VPC resources without public internet; PrivateLink and peering are not physical site circuits.
+138|network-billing|direct-connect-total-cost|Sustained transfer can favor Direct Connect after circuit/port charges; VPN is fast to establish but does not provide dedicated bandwidth or inherently lowest transfer cost.
+139|hybrid-storage|datasync-incremental-copy|DataSync tracks changed files and verifies transfer integrity; Glue JDBC is not NFS copying and File Gateway targets a continuing mount interface.
+140|hybrid-connectivity|dedicated-circuit-versus-accelerated-vpn|Direct Connect changes the physical path; accelerated VPN still has an internet segment and CloudFront is not a private site link.
+141|object-model|s3-analytics-object-scale|S3 provides durable shared object storage for Athena/EMR; EBS is attached block storage and Athena does not natively query EFS over NFS.
+142|application-protection|secret-versus-parameter|Managed password rotation belongs in Secrets Manager; manually updated values can use encrypted Parameter Store when its feature/cost tradeoff fits.
+143|cache-database-fit|redis-shards-and-failover|Cluster-mode Redis shards writes and needs replicas for failover; a single node cannot fail over and Memcached does not replicate shards automatically.
+144|compute-cost|spot-diversification|Checkpointable flexible jobs fit diversified Spot pools; commitments charge for committed usage even when this queue has no work.
+145|compute-lifecycle|compute-optimized-cpu|Compute-optimized families fit sustained CPU with modest RAM; burst credits and extra local disks or memory address different bottlenecks.
+146|managed-applications|batch-resource-scheduling|AWS Batch queues jobs and sizes managed compute to resource requests; Fargate runs tasks but is not itself the job-queue scheduler.
+147|compute-cost|checkpointable-spot|Interruption-tolerant rendering can exploit Spot discounts across pools; dedicated hardware or year-round peak On-Demand costs do not match this flexible workload.
+148|block-storage|st1-throughput-versus-iops|st1 serves sequential throughput at up to its published per-volume limit; io2's IOPS is not always useful and sc1 does not share st1's ceiling.
+149|private-services|free-s3-gateway-path|An S3 gateway endpoint avoids NAT processing fees for same-Region traffic; an interface endpoint adds endpoint charges and a faster NAT still bills bytes.
+150|application-protection|shield-advanced-response|Shield Advanced adds attack visibility and response-team access subject to support prerequisites; Standard does not include that engagement and GuardDuty is detection.
+151|hybrid-storage|continuous-nfs-file-gateway|File Gateway maintains the application's NFS interface with local cache and S3 persistence; periodic DataSync is a transfer workflow rather than an always-present storage interface.
+152|api-authorization|rest-api-and-edge-caching|API Gateway REST response caching and CloudFront edge caching reduce duplicate origin requests; credentials rotation and Multi-AZ failover do not cache responses.
+153|cache-database-fit|edge-versus-database-cache|CloudFront caches HTTP objects at edges; ElastiCache holds application/query results in memory near compute, with application-managed expiration/invalidation.
+154|content-delivery|popular-object-edge-hits|Repeated popular reads favor CloudFront cache hits; S3 has no user-provisioned bucket request-capacity setting and universal regional replication adds cost.
+155|object-tiers|lifecycle-into-intelligent-tiering|Lifecycle can move objects into Intelligent-Tiering when age changes the pattern; access-tier automation handles unpredictable subsequent hot/cold behavior.
+156|object-recovery|cross-region-durability|S3 regional redundancy plus CRR covers an additional Region; EFS Standard and a single EBS volume do not independently survive regional loss.
+157|stream-processing|firehose-private-parquet-delivery|Firehose uses a Glue schema for Parquet and its own PrivateLink endpoint for producers; a Data Streams consumer is custom code and DataSync is file migration.
+158|object-tiers|intelligent-tiering-size-threshold|Intelligent-Tiering responds to observed access, but small objects below the monitoring size threshold remain in the frequent tier; thumbnail size must be stated.
+159|hybrid-storage|file-gateway-nfs-cache|S3 File Gateway presents NFS with on-premises cache; Tape Gateway speaks tape protocols, EBS is block storage and managed FSx does not deploy on-premises.
+160|hybrid-storage|file-gateway-cache-eviction|An SMB File Gateway caches hot files, but infrequently read evicted data must be fetched again; no finite cache guarantees every cold file stays local.
+161|content-delivery|s3-cloudfront-origin|CloudFront supplies distributed object caches; Global Accelerator routes connections and Route53 returns DNS answers without storing asset bytes.
+162|data-keys|independent-tls-legs|ALB TLS termination does not secure the database leg; enforce RDS TLS and verify its certificate from the application separately.
+163|content-delivery|cdn-origin-offload|CloudFront serves cache hits near users and reduces S3 origin traffic; Global Accelerator does not accept an S3 bucket as its ordinary endpoint.
+164|operational-evidence|distributed-tracing|X-Ray connects request segments across services; CloudTrail logs AWS API actions and Config records configuration, not end-to-end request timing.
+165|key-value-model|on-demand-warm-throughput|On-demand avoids provisioned-capacity management but cannot promise an arbitrary sudden 20x increase without throttling; previous peaks, warm throughput and limits matter.
+166|container-platform|gpu-container-ec2|GPU EC2 hosts under ECS support a warm inference service; Lambda provisioned concurrency changes startup latency but does not add GPU hardware.
+167|api-authorization|cognito-user-and-identity-pools|User pools authenticate application users; identity pools exchange tokens for scoped temporary AWS credentials, with IAM resource restrictions for photos.
+168|key-value-model|on-demand-session-key-value|DynamoDB on-demand matches variable key lookups without relational operations; reserved fixed relational capacity mismatches uncertain demand.
+169|api-authorization|cognito-temporary-game-credentials|Cognito identity pools provide temporary player-scoped AWS credentials; Identity Center serves workforce SSO and Organizations governs accounts.
+170|key-value-model|on-demand-burst-limits|Pay-per-request on-demand suits unpredictable usage, but 50x instant bursts require planned warm throughput and quota checks rather than a blanket no-throttle guarantee.
+171|global-access|global-accelerator-udp-anycast|Global Accelerator fronts supported regional endpoints with two static anycast IPs and TCP/UDP routing; CloudFront is HTTP and DNS TTL delays differ.
+172|global-access|udp-backbone-routing|Global Accelerator transports non-HTTP TCP/UDP traffic over AWS backbone paths; CloudFront caches HTTP and individual player Direct Connect circuits are impractical.
+173|network-billing|hourly-network-cur|CUR provides billing line items by resource and usage type; CloudWatch provides byte metrics and Budgets sends threshold alerts.
+174|fleet-scaling|independent-tier-scaling|Separately deployed tiers allow scaling the actual bottleneck; shared subnets do not transfer work or allocate memory automatically.
+175|object-recovery|classification-retention-implementation|Tags support access and lifecycle filters, but Object Lock is configured per version/default retention; there is no native Object Lock rule that filters retention by object tag.
+176|container-platform|eks-kubernetes-compatibility|EKS preserves Kubernetes APIs and manifests through a managed control plane; ECS task definitions and Beanstalk configuration use different abstractions.
+177|identity|boundary-on-create-role|A CreateRole condition requires the approved boundary ARN; enforce complementary controls on removing boundaries/changing that policy to prevent later escalation.
+178|identity|role-permission-ceiling|A permissions boundary limits selected roles within one account without granting access; groups attach policies but do not establish a hard maximum.
+179|private-services|secrets-manager-interface-endpoint|Secrets Manager uses an interface endpoint with private DNS and security groups; gateway endpoints are not available for that service and permanent secret caching breaks rotation.
+180|private-services|zonal-nat-failure|Per-AZ NAT routes isolate zonal egress failure; two equal default routes do not create automatic NAT failover and an IGW cannot translate private IPv4 addresses.
+181|cache-database-fit|application-query-cache-integration|ElastiCache can store reused query results, but the application must use/populate/invalidate the cache; it is not a transparent SQL proxy.
+182|object-access|requester-pays-authentication|Requester Pays shifts request/transfer charges to authenticated requesters accepting billing; anonymous public access is not supported.
+183|object-tiers|recreatable-single-az-ia|Reproducible data with infrequent millisecond reads can accept One Zone-IA's single-AZ failure boundary; deeper archives require restores or different cost tradeoffs.
+184|analytics-engines|emr-core-versus-task-spot|Core nodes hold HDFS data while task nodes add compute; put interruption-sensitive data nodes on steadier capacity and exploit Spot for recomputable work.
+185|compute-lifecycle|hibernation-preserves-ram|Hibernation writes RAM to root EBS for restoration; disk snapshots do not capture RAM and a two-minute Spot notice may not save a large working set.
+186|managed-applications|batch-queue-compute-environment|Batch manages pending jobs and scalable compute environments; Auto Scaling maintains fleet capacity but is not a complete job scheduler.
+187|object-tiers|automatic-access-tiers|Intelligent-Tiering adapts monitored objects to observed access; fixed-age archive rules do not distinguish a still-hot object from a cold peer.
+188|application-protection|waf-rate-rule|A WAF rate rule counts requests using configured aggregation criteria and mitigates excess; NACLs have no request-per-minute counter.
+189|fleet-scaling|asg-maximum-bottleneck|Raising an exhausted maximum lets horizontal scaling proceed if quotas and dependencies permit; hibernation adds no processing capacity.
+190|data-cost|retention-and-retrieval-cost|Remove backups only beyond the actual recovery window and choose an archive tier meeting minute-scale access; Deep Archive cannot serve that deadline.
+191|event-fanout|sns-subscriber-fanout|SNS can give Lambda, SQS and a Firehose subscription their own event delivery; one queue load-balances consumers instead of broadcasting.
+192|application-protection|macie-job-coverage|Macie classifies supported S3 object data through discovery jobs; enabling sampling-based automated discovery alone does not guarantee immediate scanning of every upload.
+193|event-fanout|publisher-subscriber-independence|One SNS topic separates publisher from subscriber endpoints; direct calls couple consumers and one SQS queue distributes rather than copies work.
+194|relational-resilience|reporting-read-replica|A read replica endpoint isolates read-only reporting with replication lag; a classic Multi-AZ standby cannot serve reporting queries.
+195|network-billing|az-local-nat-paths|Per-AZ NAT removes cross-AZ egress paths and their zonal dependency, though extra gateway hourly charges must still be evaluated.
+196|relational-resilience|read-workload-isolation|Route reporting to read replicas; scaling the primary keeps workloads contending and repeated snapshot restores introduce manual delay.
+197|object-recovery|delete-marker-recovery|An unversioned DeleteObject on a versioned bucket inserts a marker; permanent DeleteObjectVersion is a separate permission and failure case.
+198|application-protection|waf-sql-injection|WAF inspects HTTP payload patterns; GuardDuty observes threats, NACLs filter packet headers and Shield is principally DDoS protection.
+199|data-keys|sse-s3-managed-keys|SSE-S3 lets S3 manage encryption and keys; SSE-C and client encryption require supplied key material and customer KMS keys require customer policy administration.
+200|dns-routing|route53-health-failover|Failover DNS selects primary/secondary using health; cached answers can persist until TTL and weighted records do not let Auto Scaling change DNS automatically.
+201|recovery-targets|tested-rto-versus-strategy-label|Warm standby is a plausible faster recovery design, but no strategy name guarantees a four-hour RTO; restore and scale times must be measured for this workload.
+202|migration-cutover|heterogeneous-sct-dms|SCT converts compatible schema and exposes manual conversion work; DMS loads and captures changed data until cutover, without transparently converting all application SQL.
+203|hybrid-connectivity|direct-connect-vpn-backup|Use dedicated connectivity for steady transfer and retain VPN failover with tested routing; failover bandwidth and encryption requirements must be checked separately.
+204|stream-processing|kinesis-on-demand|On-demand removes manual shard planning within throughput/ramp limits; retention stores accepted records and does not automatically retry throttled producer writes.
+205|analytics-engines|managed-spark-service-boundaries|EMR, Glue and Athena all support Spark workloads in different forms; a custom managed-cluster requirement must distinguish them without claiming Glue only supports small data.
+206|stream-processing|partition-key-consumer-checkpoints|Driver partition keys preserve per-shard order and independent consumers checkpoint/replay; one SQS queue does not deliver all records to both consumers.
+207|load-balancing|alb-host-routing|An ALB listener can dispatch Host headers to tenant target groups; NLB does not evaluate HTTP names and one shared target group does not isolate routing.
+208|network-billing|organizations-tags-combined|Consolidation combines account bills while activated tags add internal attribution; a shared role does not consolidate invoices and Cost Explorer cannot invent cost-center labels.
+209|data-keys|acm-dns-managed-renewal|An eligible in-use DNS-validated ACM certificate renews using its retained validation record; imported/self-signed certificates do not gain managed renewal.
+210|identity|root-mfa-temporary-privilege|Protect root with MFA and remove root access keys; assume tightly scoped MFA-protected roles for privileged tasks rather than distributing standing destructive credentials.
+211|governance|scp-management-account-exception|SCPs constrain member-account principals, not the management account; an explicit deny does not wait for Access Analyzer or need a matching allow.
+212|packet-filtering|ordered-stateless-nacl|NACL inbound and outbound rule lists independently enforce deny order; SGs merge allow permissions and cannot express a deny.
+213|application-protection|guardduty-threat-signals|GuardDuty analyzes threat intelligence and activity signals for compromised credentials; Macie classifies stored data and WAF cannot revoke IAM sessions.
+214|load-balancing|gwlb-inline-geneve|GWLB steers packet flows to GENEVE-capable inspection appliances; ALB inspects HTTP and NLB is not the transparent appliance insertion service.
+215|load-balancing|gwlb-appliance-compatibility|Transparent insertion still requires appliances to support GENEVE and correct routing; claiming the appliance needs no awareness contradicts the encapsulation requirement.
+216|aurora-connections|lambda-proxy-shared-connections|RDS Proxy shares backend connections across bursts; a concurrency cap can shed work but is not pooling and scaling a DB cannot guarantee arbitrary concurrency.
+217|aurora-connections|proxy-versus-per-function-pool|Separate pools in every Lambda environment still multiply database connections; a managed shared proxy pools across those environments.
+218|aurora-connections|proxy-minimal-application-change|Changing to the RDS Proxy endpoint reduces connection churn; write-behind caching changes data semantics and code substantially.
+219|aurora-connections|aurora-proxy-multiplexing|Proxy pooling limits backend connection pressure; provisioned concurrency prewarms functions rather than capping every concurrent database connection.
+220|event-fanout|independent-event-handlers|Independent subscribers isolate video tasks and failures; sequential calls make later work depend on earlier success.
+221|load-balancing|tcp-tls-pass-through|An NLB TCP listener can forward encrypted bytes without TLS termination; ALB and CloudFront operate on application-layer HTTP traffic.
+222|cache-database-fit|write-through-versus-lazy|Write-through updates cache on writes at added latency/storage cost; TTL expires entries and lazy loading fills only on reads.
+223|block-storage|io2-limits-and-latency|io2 targets consistent low-latency IOPS, but the volume IOPS-to-size ratio and instance EBS limits still constrain delivery; no disk ignores contention everywhere.
+224|private-services|gateway-versus-interface|Gateway endpoints route S3/DynamoDB via route tables; interface endpoints use ENIs and private addresses, typically with hourly/data charges.
+225|shared-files|efs-regional-versus-ebs-zonal|EFS Standard spans AZs as a shared file system; EBS replication remains inside one AZ and its block attachment model differs.
+226|load-balancing|nlb-flow-hash-alb-rules|NLB selects targets by transport flow; ALB evaluates request listener rules, including host/path, rather than hashing HTTP-independent transport only.
+227|recovery-targets|zone-versus-region-failure|Multi-AZ handles a zone failure while multi-Region addresses wider disruption; residency constraints can also prohibit copying data to a proposed Region.
+228|recovery-targets|aws-backup-versus-dlm|AWS Backup coordinates supported services; DLM focuses EBS snapshots/AMIs and Storage Gateway is a storage interface, not backup-plan orchestration.
+229|foundations|availability-zone-isolation|An AZ has independent physical failure boundaries; separate accounts in one AZ do not create independent power/network infrastructure.
+230|packet-routing|public-private-routing|Public subnets route to an IGW while private application egress uses NAT; NAT does not accept unsolicited inbound connections for a web server.
+231|api-authorization|rest-api-auth-validation|REST APIs support Lambda/Cognito authorizers plus validators and usage plans; native JWT authorizers belong to HTTP APIs, not the stated REST feature set.
+232|relational-resilience|db-instance-multiaz-versus-replicas|A Multi-AZ DB-instance standby handles failover without reads; distinguish newer Multi-AZ DB clusters with readable standbys before generalizing.
+233|block-storage|provisioned-iops-ssd|io2 targets demanding sustained I/O and latency, but IOPS are bounded by size ratio and instance capabilities; gp3 also permits separately provisioned IOPS.
+234|application-protection|macie-classification-posture|Macie reports sensitive S3 data and bucket posture; GuardDuty activity, Inspector vulnerabilities and Config state are distinct evidence.
+235|private-services|s3-gateway-private-route|An S3 gateway endpoint provides the required in-VPC path without NAT; VPC peering and a Direct Connect gateway are different network relationships.
+236|function-capacity|s3-event-image-resize|Short sporadic resize work fits event-triggered Lambda; idle instance fleets and scheduled polling buy capacity even with no uploads.
+237|object-access|requester-pays-download-cost|Requester Pays requires authenticated callers that accept request charges; it changes billing, not storage class, replication or content licensing.
+238|container-platform|eks-managed-control-plane|EKS exposes Kubernetes APIs while managing control-plane availability; ECS, Beanstalk and Batch do not preserve that API contract.
+239|recovery-targets|backup-restore-lenient-targets|A tested backup/restore workflow can meet lenient 24-hour targets at lower idle cost; keep recoverable data and infrastructure definitions outside the failed Region.
+240|network-billing|nat-instance-development-tradeoff|A small stoppable NAT instance can fit low-volume nonproduction budgets but requires patching, source/destination-check configuration and availability management.
+241|network-billing|nat-instance-operating-cost|Low traffic with accepted self-management can favor NAT-instance cost; managed per-AZ gateways buy availability and operations at extra fixed charges.
+242|aurora-connections|serverless-v2-idle-capacity|Serverless v2 changes ACUs within configured limits; zero-ACU pause needs a supported engine/version and storage charges continue.
+243|function-capacity|sporadic-invocation-billing|On-demand Lambda avoids idle invocation compute; an always-on container or minimum-one EC2 group keeps allocating capacity during idle gaps.
+244|identity|root-versus-federated-admin|Root should use MFA and be reserved for root-only tasks; prefer workforce federation with temporary administrative roles over creating permanent administrator IAM credentials.
+245|container-platform|fargate-host-operations|Fargate removes EC2 host provisioning/patching from the customer; ECS EC2 and self-managed EKS nodes retain host management.
+246|global-access|static-udp-regional-failover|Global Accelerator supplies stable anycast IPs for UDP and healthy regional endpoints; DNS cannot change firmware IP literals and CloudFront does not proxy arbitrary UDP.
+247|queue-delivery|sqs-dead-letter-redrive|A redrive policy moves repeatedly received poison messages to a DLQ; shortening retention loses evidence and deduplication does not resolve consumer failure.
+248|fleet-scaling|immutable-ami-refresh|Bake tested images and replace instances with controlled refresh/health checks; repeated in-place scripts retain configuration drift and partial-update risks.
+249|function-capacity|memory-proportional-cpu|Increasing Lambda memory raises available CPU for a CPU-bound resize; provisioned concurrency addresses initialization and timeout alone does not speed processing.
+250|workflow-state|long-lived-callback-state-machine|Step Functions Standard can persist a multi-day wait and per-state retries; a schedule triggers work and a queue does not model its complete state transition graph.
+251|dns-routing|failover-versus-weighted|Failover expresses primary/secondary intent directly; weighted records can also use health checks, so manual-weight-change claims are not a general rule.
+252|container-platform|ecs-fargate|ECS schedules the task while Fargate operates its underlying capacity; EC2 launch type retains host ownership and EKS is a different orchestrator.
+253|block-storage|io2-multi-attach|Same-AZ supported io2 Multi-Attach exposes one shared block device; clients still need coordinated writes and gp3 cannot enable this feature.
+254|block-storage|multi-attach-filesystem-coordination|io1/io2 support Multi-Attach subject to support limits; cluster-aware software maintains filesystem consistency, and io2 fencing is not an automatically installed filesystem lock manager.
+255|cache-database-fit|postgresql-jsonb-types|PostgreSQL provides JSONB and extensible types without commercial engine licensing; JSON support alone does not mean MySQL has PostgreSQL's type system.
+256|relational-resilience|managed-multiaz-database|RDS Multi-AZ combines managed failover and backups; replacing a single EC2 host is not equivalent to synchronously maintaining database state in another AZ.
+257|application-protection|standard-parameter-configuration|Standard Parameter Store suits static configuration with optional SecureString encryption; KMS requests may still cost money and Secrets Manager adds rotation features.
+258|foundations|region-az-relationship|A Region includes multiple isolated AZs linked with low-latency networks; AZ and Region are distinct failure boundaries.
+259|load-balancing|alb-path-target-groups|ALB HTTPS listener path rules route orders and inventory separately; NLB forwards connections without URL-path inspection.
+260|block-storage|gp3-independent-performance|gp3 separates size from provisioned performance within its limits; gp2 ties baseline IOPS to capacity and HDD cannot supply this small-random-I/O profile.
+261|object-recovery|versioning-current-noncurrent-lifecycle|Versioning enables delete-marker recovery; lifecycle must address both older current backups and noncurrent versions if both should transition.
+262|network-billing|forecast-budget-alert|AWS Budgets can alert on forecasted scoped service spend; CUR exports data and Cost Explorer visualizes forecasts without replacing the budget alert workflow.
+263|relational-resilience|rds-endpoint-failover|RDS updates its endpoint DNS after promoting the standby; clients must reconnect and avoid stale DNS, rather than pin instance IPs.
+264|network-billing|az-local-read-routing|AZ-affinity can reduce eligible replica-read traffic, but writes must still reach the writer and not every local replica accepts them.
+265|load-balancing|nlb-high-throughput-tcp|NLB is optimized for transport-level flow balancing; exact performance/cost depends on workload and neither ALB nor GWLB is the generic lowest-latency TCP choice.
+266|shared-files|multi-az-linux-shared-files|EFS supplies a shared Linux file system across AZs; gp3 Multi-Attach is unsupported and S3 is not mounted with an EFS client.
+267|fleet-scaling|external-session-state|Shared session storage survives worker replacement; sticky sessions pin requests but do not preserve state on a failed instance.
+268|fleet-scaling|cpu-target-tracking|Target tracking manages capacity around a metric target; scheduled policies follow time and step policies require explicit alarm adjustments.
+269|fleet-scaling|asg-multiaz-targets|Healthy workers must exist in surviving AZs; larger instances and additional load-balancer nodes in the same failure boundary do not fix lost targets.
+270|cache-database-fit|lazy-loading-cache-miss|Cache-aside populates only on a read miss and leaves the database authoritative; write-through eagerly caches writes at extra cost.
+271|packet-filtering|nacl-ephemeral-return-path|Stateless NACLs need a return-path ephemeral-port allow; specify a valid routed ingress path because a private instance is not directly internet-reachable.
+272|object-access|cross-account-prefix-policy|A scoped bucket policy trusts the existing external role; source-account IAM must allow access and copying data does not remove authorization requirements.
+273|object-access|external-role-bucket-grant|Resource policy grants an existing account-B role without duplicate credentials; making the bucket public is neither scoped nor limited to authenticated users.
+274|packet-filtering|restricted-administration-ingress|Restrict SSH to an approved bastion/VPN path; a public Elastic IP does not reduce exposure and denying all SSH does not preserve the required path.
+275|private-services|nat-route-table-diagnosis|A private subnet needs the correct NAT default route; a NAT gateway has no attachable security group and clients need no Elastic IP to use it.
+276|object-model|object-versus-file-block|S3 stores keyed objects, unlike EFS file paths and EBS disk blocks; applications use the appropriate API for the storage model.
+277|event-fanout|lambda-resource-invocation-policy|The Lambda resource policy grants S3 permission to invoke for a scoped source bucket; the execution role controls what running code can call afterward.
+278|object-transfer|small-object-batching|Batching reduces PUT count and tiny-file query overhead; encryption and accelerated transport do not consolidate separate object requests.
+279|analytics-engines|athena-serverless-sql|Athena queries cataloged S3 files without managing a cluster and its on-demand SQL pricing follows scanned bytes; provisioned warehouses add capacity management.
+280|governed-lake|parquet-partition-pruning|Columnar Parquet and query-aligned partitions reduce scanned bytes; encryption and crawler capacity do not turn CSV rows into prunable columns.
+281|fleet-scaling|target-tracking-managed-alarms|Target tracking adjusts capacity from a utilization target and manages alarms; calendar/manual scaling does not respond directly to current CPU.
+282|load-balancing|target-health-versus-replacement|ALB excludes an individually unhealthy target when others are healthy; termination/replacement belongs to the ASG when its ELB health integration is enabled.
+283|key-value-recovery|dax-ttl-write-path|DAX caches DynamoDB requests after a client change; cache freshness depends on TTL and write path, and bypassed writes/query caches are not instantly invalidated universally.
+284|private-services|private-s3-access|A gateway route sends eligible S3 API traffic privately without public addresses or NAT; VPN through an external site adds an unnecessary route.
+285|application-protection|secrets-manager-runtime-rotation|Applications fetch the current rotated secret with controlled caching; encrypting a fixed configuration file does not rotate the database credential.
+286|identity|ec2-instance-role|An instance role issues renewable temporary credentials through metadata/SDKs; moving static keys between files and environment variables does not remove their risk.
+287|network-billing|same-az-nat-egress|Per-AZ NAT keeps egress traffic local and removes the single-zone dependency; adding an address does not erase cross-AZ or NAT processing charges.
+288|application-protection|secrets-manager-api|Secrets Manager combines a secret API with rotation workflows; KMS encrypts material but does not rotate a database password by itself.
+289|relational-resilience|multiaz-automatic-endpoint|Multi-AZ DB-instance deployment promotes a synchronous standby and preserves the endpoint name; typical failover is not a guaranteed fixed one-minute SLA.
+290|data-keys|dynamodb-customer-key|DynamoDB supports customer-managed KMS encryption at creation or update, permitting policy and CloudTrail visibility; exporting/recreating is not mandatory.
+291|packet-routing|three-tier-segmentation|Only the public load balancer needs internet-facing routing; private application and database tiers reduce direct exposure and a NAT is not public inbound publishing.
+292|packet-filtering|security-group-reference|Allow the application TLS port from the ALB security group; a whole VPC range or extra SSH port expands access beyond the stated need.
+293|fleet-scaling|asg-zone-rebalancing|ASG attempts to restore desired capacity in remaining enabled zones, subject to available capacity/quotas; it does not deliberately lower desired capacity on failure.
+294|fleet-scaling|elb-health-asg-integration|Enable ELB health checks so application failures influence replacement; EC2 status checks alone do not detect an otherwise-running web process hang.
+295|relational-resilience|replica-reporting-offload|Read-only reporting on replicas protects primary CPU for writes; additional storage IOPS does not directly solve CPU contention from analytical queries.
+296|key-value-recovery|dax-hot-read-latency|DAX accelerates hot cacheable reads; on-demand changes capacity billing and global tables reduce geographic distance, not local cached-read latency.
+297|data-keys|kms-rotation-old-ciphertext|KMS retains prior key material for decrypt and the key ARN remains stable through rotation; callers do not select material versions manually.
+298|event-fanout|sns-sqs-durable-subscribers|SNS plus a queue per consumer preserves independent buffering and scaling; one shared queue divides messages among consumers instead of broadcasting copies.
+299|shared-files|s3-object-efs-file|S3 suits object images while EFS provides concurrent file mounts; a generic EBS attachment is not a shared multi-AZ filesystem.
+300|cache-database-fit|repeated-query-cache|An application ElastiCache layer can reuse catalog results without schema changes; replicas still execute every repeated query and monitoring only diagnoses cost.
+301|federation|console-switch-role|A target role trust plus source AssumeRole permission enables console switching with temporary credentials; an identity allow alone cannot cross the account boundary.
+302|compute-lifecycle|profile-cpu-family|A CPU-dominated encoder matches compute-optimized ratios; RAM-heavy and local-I/O families solve different measured bottlenecks.
+303|compute-cost|environment-risk-cost|Production needs surviving-zone capacity while small nonproduction can accept a lower availability target; identical fleets are not automatically the best cost/risk choice.
+304|data-keys|envelope-encryption-sequence|GenerateDataKey returns plaintext and protected copies; encrypt bulk data locally, erase plaintext key, and retain the encrypted key beside ciphertext for later KMS decrypt.
+305|compute-cost|cross-service-savings-plan|Compute Savings Plans cover qualifying EC2/Fargate/Lambda with regional/family flexibility; EC2-specific reservations cannot discount the other compute services.
+306|hybrid-storage|cached-volume-gateway|Cached Volume Gateway exposes iSCSI with primary cloud data and local hot blocks; stored mode keeps the full primary local and File Gateway presents files.
+307|hybrid-storage|smb-file-gateway|S3 File Gateway preserves SMB while caching active files; DataSync moves files and Transfer Family does not offer an SMB endpoint.
+308|identity|explicit-deny-precedence|An applicable explicit deny wins over any allow; policy attachment order or group age does not determine permission.
+309|compute-lifecycle|memory-family-fit|A memory-optimized family increases RAM relative to CPU for a RAM-bound workload; exact cost still requires sizing and regional pricing comparison.
+310|private-services|privatelink-saas-endpoint|An NLB-backed endpoint service exposes only the vendor service via PrivateLink without full VPC routing or nonoverlapping CIDRs.
+311|cache-database-fit|timestream-existing-customer|LiveAnalytics is purpose-built for tiered time-series retention but closed to new customers; the question needs an existing-customer constraint or a current alternative.
+312|data-keys|symmetric-kms-automatic-rotation|Supported symmetric customer keys rotate material while preserving identity; not every asymmetric/imported key type supports the same automatic schedule.
+313|private-services|private-secrets-api|A Secrets Manager interface endpoint offers a private service API path; S3 gateway endpoints do not transitively expose Secrets Manager and NAT gateways have no SG.
+314|hybrid-storage|s3-file-gateway-nfs|S3 File Gateway maps NFS to S3 with cache; FSx File Gateway targets FSx Windows rather than S3 and DataSync is a transfer service.
+315|cache-database-fit|ttl-is-expiration-not-refresh|TTL removes an expired entry; application cache-aside logic must fetch and repopulate it, and TTL does not automatically perform a database refresh.
+316|key-value-model|flash-sale-on-demand|On-demand matches per-request pricing and avoids provisioned-unit adjustments, but prewarm or ramp a sharp new peak and respect account/partition limits.
+317|fleet-scaling|instance-refresh-health|Instance refresh replaces gradually using healthy-capacity constraints and health checks; simultaneous mutation or manual SSH increases deployment failure impact.
+318|queue-delivery|backlog-per-worker-metric|Target tracking requires a utilization-like metric such as queue backlog per active worker; raw visible-message count is not proportional to group capacity.
+319|event-fanout|sns-per-consumer-queue|A queue per SNS subscriber isolates backlog and retries; a single queue shares work and synchronous calls propagate slow-consumer failures.
+320|queue-delivery|standard-queue-idempotency|An SQS standard queue durably buffers spikes but may redeliver; workers must implement idempotent order effects rather than assume exactly-once processing.
+321|queue-delivery|asynchronous-failure-isolation|Queue intake separately from payment attempts so accepted work survives downstream outage; longer synchronous timeouts keep the same failure coupling.
+322|relational-resilience|read-replica-cpu-offload|Move heavy read queries to replicas while retaining writes on the primary; more IOPS does not remove a CPU-bound reporting workload.
+323|private-services|private-ipv4-nat-egress|Public NAT permits private IPv4 clients to initiate internet calls without directly publishing those clients; cost must include gateway fixed and byte charges.
+324|private-services|gateway-s3-without-internet|The route-table S3 gateway endpoint satisfies private access without NAT; an IGW attaches to a VPC and a public NAT needs an internet route.
+325|private-services|s3-nat-bypass|Specific S3 gateway routes bypass NAT byte processing; retaining the gateway for other egress still incurs its hourly charge.
+326|private-services|zonal-egress-resilience|Each AZ uses its own NAT and private route table to avoid a shared egress failure point; private instances need no public EIP.
+327|federation|permission-set-provisioned-roles|Identity Center permission sets provision distinct IAM roles into assigned accounts; they are not one global role or a replacement for IAM evaluation.
+328|private-services|more-specific-s3-route|An S3 prefix-list route overrides the general NAT default only for S3; internet egress for other destinations can stay unchanged.
+329|foundations|ec2-shared-responsibility|Customers manage guest OS patches, identities and access rules; AWS operates physical facilities and hypervisor infrastructure.
+330|foundations|guest-versus-host-responsibility|EC2 guest configuration belongs to the customer; physical disk replacement and host isolation infrastructure belong to AWS.
+331|identity|least-privilege-start|Begin with required actions/resources and expand from evidence; copying broad administrator roles creates permissions unrelated to the job.
+332|shared-files|efs-elastic-throughput|Elastic throughput follows demand for unpredictable I/O; Max I/O is a performance-mode concept, not a throughput provisioning choice.
+333|network-billing|cost-tag-dimension|Allocation tags are reporting dimensions after activation; Cost Explorer/CUR consume those dimensions and Budgets alerts against them.
+334|network-billing|billing-export-cur|CUR exports detailed recurring billing data to S3; tags label, Budgets alerts, and Cost Explorer gives interactive analysis.
+335|analytics-engines|quicksight-business-intelligence|QuickSight's BI capability supplies dashboards within the broader Amazon Quick suite; Lake Formation governs, DataBrew prepares and Grafana targets observability dashboards.
+336|application-protection|rds-secret-rotation-templates|Secrets Manager provides database rotation workflows/templates; Parameter Store holds configuration and KMS rotates cryptographic material rather than passwords.
+337|operational-evidence|xray-request-segments|X-Ray traces latency/error propagation across services; centralized text logs, vulnerability scans and automatic redundancy are different capabilities.
+338|governance|root-only-task-correction|Changing support plans is delegable and Organizations can close member accounts; the offered paired action is not universally root-only, leaving no correct answer.
+339|foundations|region-multiple-azs|A Region contains isolated AZs, each with one or more data centers; neither term means an interchangeable single building.
+340|analytics-engines|emr-frameworks|EMR manages distributed framework environments such as Spark/Hadoop; it is not a storage gateway, DynamoDB or Athena SQL billing abstraction.
+341|object-model|s3-standard-multiaz-durability|S3 Standard stores across at least three AZs; versioning covers accidental changes and CRR adds a separate Region rather than enabling the base durability design.
+342|foundations|az-isolation-in-region|Independent AZ power/cooling boundaries sit within a Region and communicate over low-latency links; multi-AZ does not require multiple Regions.
+343|shared-files|elastic-versus-burst-throughput|Elastic throughput follows workload demand; Bursting uses stored-size/burst-credit relationships and Provisioned requests an explicit throughput amount.
+344|content-delivery|cloudfront-edge-copy|CloudFront caches copies while the S3 origin remains authoritative; it does not move the bucket's physical storage to each viewer.
+345|governed-lake|crawler-versus-etl|Crawlers infer/catalog schema and ETL jobs transform the data; a catalog entry alone does not convert file format or build a dashboard.
+346|event-fanout|pubsub-versus-work-queue|SNS delivers to subscribers while SQS retains work for polling/deletion; visibility and duplicate delivery still require idempotent consumers.
+347|application-protection|threat-versus-sensitive-data|GuardDuty identifies anomalous activity and threats; Macie classifies sensitive S3 contents rather than serving as a network log detector.
+348|object-model|object-api-versus-block-device|S3 addresses objects via API while EBS supplies device blocks; a filesystem is common on EBS but raw-block database access is also possible.

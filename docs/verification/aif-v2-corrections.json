@@ -1,0 +1,95 @@
+{
+  "325": {
+    "prompt": "A company has rolled out an AI solution and wants two business-impact measures, distinct from technical prediction-quality measures. Which two options should it choose?",
+    "explanation": "Improvements to business operations and ROI measure business impact. Prediction accuracy is relevant to a complete evaluation, but it measures technical model quality rather than the business-impact category explicitly requested. Technical-only and satisfaction-only assessments are incomplete."
+  },
+  "016": {
+    "prompt": "A telecom team has recorded customer calls and will later analyze their topics and important points. Which step first makes the spoken content available as text for that analysis?",
+    "explanation": "Transcribe converts the recordings into transcripts. A later text-analysis or summarization step must extract topics and important points; transcription alone does not perform that whole analysis. Lex manages dialog, and Model Monitor does not transcribe audio."
+  },
+  "153": {
+    "prompt": "A hospital has unstructured clinical narrative notes and wants to extract medical entities and relationships, then place the extracted facts into a checked concise template. Which solution fits?",
+    "explanation": "Comprehend Medical extracts entities and relationships from unstructured clinical text. Application logic can place checked extracted facts into a template; extraction alone does not create a free-form clinical summary or diagnosis. Textract is unnecessary without scanned input, and recommendation/search services do not supply the required medical-entity extraction."
+  },
+  "261": {
+    "prompt": "An existing SageMaker Model Monitor customer investigates a drift alert and confirms that legitimate new patterns have reduced measured prediction quality. Which next action most directly addresses the outdated model, provided the replacement is evaluated before release?",
+    "explanation": "Train on suitable newer representative data and evaluate the candidate against the current model before release. Drift alone would not justify blind retraining; the revised scenario establishes the changed relationship and measured impact. Restarting an endpoint, weakening alert sensitivity or merely tracking experiments does not adapt learned behavior."
+  },
+  "263": {
+    "prompt": "An existing SageMaker Model Monitor customer confirms that a predictive model has degraded as legitimate patterns changed. The team wants to adapt the model with validation and receive alerts if quality degrades again. Which solution fits?",
+    "explanation": "Evaluated retraining can adapt the model and Model Monitor can detect supported data/model-quality deviations. This does not guarantee future degradation cannot recur. Feature Store serves reusable inputs and Clarify analyzes bias/explanations; CloudWatch operational alarms alone do not provide the same model-quality comparison."
+  },
+  "330": {
+    "options": [
+      "Batch inferencing is always more accurate",
+      "Real-time inferencing can only be done on small datasets",
+      "Batch inferencing scores a prepared dataset offline; real-time inferencing returns low-latency results for arriving requests",
+      "Real-time inferencing is always faster than batch inferencing"
+    ],
+    "explanation": "The distinction is the response and scheduling requirement, not a claim that a real-time endpoint can never accept multiple records. Batch jobs process an upfront dataset without an interactive response deadline; real-time endpoints serve arriving requests. Accuracy depends on the model and data, not this serving label."
+  },
+  "366": {
+    "prompt": "A retail chain will use application image-processing code to blur faces in captured security images. Which AWS service can detect face locations and return bounding boxes for that code?",
+    "explanation": "Rekognition detects faces and returns bounding boxes. The application must apply the blur and evaluate missed detections; the detection API does not itself rewrite image pixels. Textract reads documents, Comprehend analyzes text and Transcribe accepts audio."
+  },
+  "109": {
+    "prompt": "A churn model has low training error but high error on an independent representative validation set. The team has checked label quality and split integrity and suspects overfitting. Which controlled change most directly targets model complexity?",
+    "explanation": "Stronger regularization can discourage fitting noise and is a reasonable trial, with validation used to judge whether it helps. It is not a guaranteed cure. Weaker regularization or more epochs can worsen overfitting; adding arbitrary features does not directly limit complexity."
+  },
+  "044": {
+    "prompt": "A retail price model overfits a small representative training sample: training error is low and independent validation error is high. Data quality and feature availability have been checked, and more representative examples are available. Which next experiment is most appropriate among these options?",
+    "explanation": "Increasing representative training data can help the model learn general patterns rather than sample-specific detail. Evaluate the result; simply training longer may worsen overfitting, reducing data loses information, and adding hyperparameters is not a remedy. A production performance drop alone would not establish this cause."
+  },
+  "356": {
+    "prompt": "Compared with a standalone predictive endpoint that returns one model result per request, what capability defines a tool-enabled agent application?",
+    "options": [
+      "It necessarily requires more training data",
+      "It can process only text",
+      "It can coordinate a multi-step tool/action loop toward a goal",
+      "It is always more accurate"
+    ],
+    "explanation": "The agent application coordinates decisions, external tools and feedback over multiple steps. Traditional AI is too broad a category to claim all such systems only handle single requests; the revised comparison is specifically with a standalone prediction endpoint. Autonomy does not guarantee accuracy, require only text or determine training-data volume."
+  },
+  "097": {
+    "prompt": "A company uses Amazon Nova Canvas for product-image drafts. With a low guidance setting, images often miss details in the text prompt. Which parameter should the team experiment with increasing to strengthen prompt adherence while checking visual quality?",
+    "explanation": "Classifier-free guidance scale affects how strongly generation follows prompt conditioning. Increasing it can improve adherence but excessive values can harm naturalness, so evaluate the images. Generation steps concern denoising work, a fixed seed controls initial randomness, and a negative prompt describes unwanted elements. RAG is not the mechanism tested by this item."
+  },
+  "050": {
+    "options": [
+      "Deploy the custom model to an Amazon SageMaker AI endpoint for real-time inference",
+      "Register the model in the Amazon SageMaker Model Registry",
+      "Request model access for the custom model in Amazon Bedrock",
+      "Configure a supported Bedrock custom-model deployment for on-demand inference or supported Provisioned Throughput"
+    ],
+    "explanation": "A customized model needs a supported serving setup. Eligible models can use on-demand custom-model deployments; other supported configurations use Provisioned Throughput. The original claim that every custom model must purchase Provisioned Throughput is not valid for all current models. SageMaker registration or base-model access alone does not create the requested Bedrock inference setup."
+  },
+  "055": {
+    "prompt": "A company wants to generate synthetic examples from its existing data by training a generator against a discriminator that distinguishes generated examples from real ones. Which model family uses this mechanism?",
+    "explanation": "A GAN trains a generator and discriminator with competing objectives. The original generic synthetic-data question could also describe specialized generative models such as WaveNet; the revised stem identifies the adversarial mechanism. XGBoost and ResNet are not that generator/discriminator architecture."
+  },
+  "105": {
+    "options": [
+      "Text summarization",
+      "Text classification",
+      "Text generation",
+      "Speech transcription"
+    ],
+    "explanation": "Writing code from language instructions generates new text. Summarization condenses existing content, classification assigns a label and transcription converts audio to text. The original text-completion option overlapped text generation, so it has been replaced to make the choice unambiguous."
+  },
+  "174": {
+    "prompt": "A company serves a supported customized Bedrock model at a measured predictable workload. It verified that eligible on-demand inference would cost $900 per month, while sufficient Provisioned Throughput would cost $600 per month including idle capacity and any commitment. Both meet quality and latency requirements. Which listed serving option has the lower evaluated cost?",
+    "explanation": "The supplied comparison establishes Provisioned Throughput as cheaper for this workload: $600 versus $900. Steady traffic alone would not establish this result. Eligible custom models can support on-demand, so compare actual supported capacity, measured demand and prices rather than assuming all custom models require reserved throughput."
+  },
+  "250": {
+    "prompt": "A team wants a browser-based, no-code playground to experiment with generative AI widgets and prompt chaining without building a backend application. Which option directly fits?",
+    "explanation": "PartyRock is the GenAI playground for constructing and connecting widgets. Q Developer assists software work, JumpStart supplies model deployment starting points and Q Business addresses company knowledge. This choice follows the requested experience, not an unsupported claim that one option is always cheapest."
+  },
+  "353": {
+    "prompt": "A media company wants to explore Amazon-built foundation models for marketing text and image generation. Which AWS model family includes such first-party models?",
+    "explanation": "Amazon Nova is a family of Amazon-built foundation models, with different models for language/multimodal understanding and media generation. It is a model family rather than the hosting service itself. Rekognition, Comprehend and Polly provide specialized analysis or speech capabilities."
+  },
+  "032": {
+    "prompt": "A small studio wants to prototype with a supported base model on Amazon Bedrock, paying for actual input/output token usage without reserving dedicated throughput capacity. Which pricing mode fits?",
+    "explanation": "On-demand inference follows actual supported usage without reserving dedicated throughput. Provisioned Throughput allocates capacity and is billed for that capacity, with commitment choices varying by support; customization is a training activity and Spot Instances are an EC2 purchasing mode."
+  }
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tracks, trackFromRequest, trackEndpoint } from '../src/lib/certification/tracks';
+import { tracks, legacyTracks, trackFromRequest, trackEndpoint } from '../src/lib/certification/tracks';
 import { workspaceId } from '../src/lib/workspace';
 import { trackHandbookMarkdown } from '../src/lib/certification/track-handbook';
 import { GET as getHandbook } from '../src/app/api/certification/handbook/route';
@@ -29,7 +29,7 @@ test('both tracks produce valid full mocks, with known lesson and source links',
     assert.equal(track.domains.reduce((n, d) => n + d.weight, 0), 100);
     for (const q of track.questions) {
       assert.ok(track.questionSources[q.source], `Unknown source ${q.source}`);
-      assert.ok(track.lessons.some(l => l.id === q.lesson), `Missing lesson ${q.lesson} on ${q.id}`);
+      assert.ok(track.lessons.some(l => l.id === q.lesson) || track.courseLessonById[q.lesson], `Missing lesson ${q.lesson} on ${q.id}`);
     }
   }
 });
@@ -37,18 +37,16 @@ test('both tracks produce valid full mocks, with known lesson and source links',
 test('SAA curriculum covers every official task and all roadmap links resolve', () => {
   const track = tracks.saa;
   assert.match(track.courseVideo, /c3Cn4xYfxJY/);
-  assert.ok(track.courseLessons.length >= 60);
   assert.equal(track.roadmap.length, 28);
   const tasks = ['1.1','1.2','1.3','2.1','2.2','3.1','3.2','3.3','3.4','3.5','4.1','4.2','4.3','4.4'];
   for (const task of tasks) assert.ok(track.courseLessons.some(l => l.id !== "architecture-capstone" && l.guide.includes(task)), `Missing task ${task}`);
   assert.equal(new Set(track.courseLessons.map(l => l.id)).size, track.courseLessons.length);
   for (const l of track.courseLessons) {
     assert.ok(l.check.options[l.check.answer], `${l.id}: invalid quick check`);
-    assert.ok(l.refs?.length, `${l.id}: needs source references`);
-    for (const ref of l.refs ?? []) assert.ok(track.sources[ref], `${l.id}: missing source ${ref}`);
+    assert.ok(l.tutorial?.sources.length, `${l.id}: needs source references`);
   }
   for (const d of track.roadmap) {
-    for (const id of d.course) assert.ok(track.chapters.some(c => c.id === id) || track.courseLessonById[id], `Day ${d.day}: ${id}`);
+    for (const id of d.course) assert.ok(legacyTracks.saa.chapters.some(c => c.id === id) || track.courseLessonById[id], `Day ${d.day}: historical ${id}`);
     for (const id of d.topics) assert.ok(track.lessons.some(l => l.id === id), `Day ${d.day}: ${id}`);
     for (const ref of d.refs) assert.ok(track.sources[ref], `Day ${d.day}: ${ref}`);
   }

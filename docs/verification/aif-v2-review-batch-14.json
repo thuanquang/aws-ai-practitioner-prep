@@ -1,0 +1,702 @@
+[
+  [
+    "community-mock:2.1-014",
+    "foundation-models",
+    "tail-attention",
+    "transformer-attention",
+    "Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention."
+  ],
+  [
+    "community-mock:2.1-015",
+    "retrieval",
+    "tail-retrieval-mechanisms",
+    "chunk-size-limits",
+    "Coherent chunks fit embedding limits and focus retrieval; they neither expand model parameters nor remove vector storage, and smaller is not universally better."
+  ],
+  [
+    "community-mock:2.1-016",
+    "customization",
+    "tail-customization-release",
+    "fm-lifecycle-order",
+    "For the stated training-and-adaptation workflow: prepare data, pretrain, fine-tune, evaluate, deploy/monitor. Ordered key1,3,0,4,2; tuning is optional in other lifecycles."
+  ],
+  [
+    "community-mock:2.1-017",
+    "suitability",
+    "value-and-responsibility",
+    "conversational-use",
+    "Back-and-forth natural-language answers describe a chatbot; forecasting predicts quantities and segmentation/anomaly detection do not generate the requested dialog."
+  ],
+  [
+    "community-mock:2.1-018",
+    "agent-tooling",
+    "tail-workplace-products",
+    "developer-ide-assistant",
+    "Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task."
+  ],
+  [
+    "community-mock:2.1-019",
+    "foundation-models",
+    "diffusion-and-guidance",
+    "summarization-and-headlines",
+    "Abstracts and alternative headlines are text generation; transaction fraud scoring and revenue forecasting have predictive targets, while video compression is a codec task."
+  ],
+  [
+    "community-mock:2.1-020",
+    "agents",
+    "memory-and-safe-actions",
+    "existing-classic-orchestration",
+    "Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility."
+  ],
+  [
+    "community-mock:2.1-021",
+    "retrieval",
+    "store-selection",
+    "existing-aurora-vector-fit",
+    "pgvector adds similarity search beside existing PostgreSQL data; a new database or custom EC2 index adds management, and scanning CSV vectors lacks an efficient index."
+  ],
+  [
+    "community-mock:2.1-022",
+    "retrieval",
+    "tail-vector-economics",
+    "infrequent-vector-storage",
+    "S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work."
+  ],
+  [
+    "community-mock:2.1-023",
+    "retrieval",
+    "tail-vector-economics",
+    "memorydb-vector-latency",
+    "MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong."
+  ],
+  [
+    "community-mock:2.1-024",
+    "retrieval",
+    "tail-retrieval-mechanisms",
+    "graph-plus-vectors",
+    "Neptune Analytics combines graph traversal and vector similarity; DocumentDB supports vectors but is a document model, and DynamoDB/Timestream are not that graph engine."
+  ],
+  [
+    "community-mock:2.1-025",
+    "managed-services",
+    "transformation-map",
+    "review-translation",
+    "Translate converts written languages; Transcribe starts from audio, Textract extracts documents and Comprehend analyzes text content."
+  ],
+  [
+    "community-mock:2.1-026",
+    "context",
+    "context-budget",
+    "output-token-truncation",
+    "A low output-token cap can stop the summary early; it neither selects another model nor guarantees accuracy or an automatic refusal."
+  ],
+  [
+    "community-mock:2.1-027",
+    "context",
+    "context-budget",
+    "creative-sampling",
+    "Higher temperature and a larger supported top-p pool can increase variation; short output caps and stop sequences constrain length rather than creativity."
+  ],
+  [
+    "community-mock:2.1-028",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "stale-parametric-knowledge",
+    "Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic."
+  ],
+  [
+    "community-mock:2.1-029",
+    "managed-services",
+    "transformation-map",
+    "personalized-movie-ranking",
+    "Personalize learns rankings from interactions; Rekognition analyzes images, Polly voices text and Lex manages conversations."
+  ],
+  [
+    "community-mock:2.1-030",
+    "retrieval",
+    "tail-retrieval-mechanisms",
+    "rag-ingestion-order",
+    "Collect/clean, chunk, embed, store/index. Ordered key2,1,3,0; querying happens after this ingestion path and uses a compatible query embedding."
+  ],
+  [
+    "community-mock:2.1-031",
+    "prompting",
+    "prompt-contract",
+    "zero-shot-instruction",
+    "Category definitions without demonstrations are zero-shot; adding examples changes shot count, whereas fine-tuning changes weights and RAG retrieves evidence."
+  ],
+  [
+    "community-mock:2.1-032",
+    "customization",
+    "customization-data",
+    "rag-versus-tuning",
+    "Retrieval injects permitted updated content without weight changes; tuning changes learned behavior and is not an automatically refreshed factual database."
+  ],
+  [
+    "community-mock:2.1-033",
+    "foundation-models",
+    "diffusion-and-guidance",
+    "autoregressive-language-model",
+    "The described generative LLM predicts tokens using learned neural parameters; dictionaries, canned-response rules and sentence databases do not explain that generation."
+  ],
+  [
+    "community-mock:2.1-034",
+    "context",
+    "context-budget",
+    "sampling-candidate-sets",
+    "Top-k limits candidate count and top-p uses cumulative probability; neither sets output count or model identity and temperature does not set response length."
+  ],
+  [
+    "community-mock:2.1-035",
+    "retrieval",
+    "store-selection",
+    "semantic-product-search",
+    "Compatible embeddings enable similarity by meaning; exact keywords and regular expressions operate on surface patterns while ETL prepares data."
+  ],
+  [
+    "community-mock:2.1-036",
+    "model-selection",
+    "candidate-table",
+    "visual-output-modality",
+    "Storyboard images and generated video require visual output support; summaries, subtitle translation and rewriting are text-to-text tasks."
+  ],
+  [
+    "community-mock:2.1-037",
+    "context",
+    "context-budget",
+    "combined-token-budget",
+    "Budget instructions/evidence/history and output under model-specific limits; tokens are not universally words, and output consumes capacity too."
+  ],
+  [
+    "community-mock:2.1-038",
+    "customization",
+    "customization-data",
+    "pretraining-adaptation",
+    "Broad pretraining and narrower curated fine-tuning are distinct stages; evaluation and data selection remain necessary and deployment starts ongoing feedback."
+  ],
+  [
+    "community-mock:2.1-039",
+    "retrieval",
+    "store-selection",
+    "vector-index-responsibilities",
+    "A vector database stores embeddings/metadata and supports nearest-neighbor retrieval; it does not inherently train the FM, create all embeddings or certify generated facts."
+  ],
+  [
+    "community-mock:2.1-040",
+    "guardrails",
+    "tail-evidence-validation",
+    "grounded-abstention",
+    "Retrieve approved evidence and instruct abstention when missing; higher randomness or longer answers adds no facts. Evaluate support because instructions and sources are imperfect."
+  ],
+  [
+    "community-mock:2.2-001",
+    "platforms",
+    "control-versus-effort",
+    "managed-speed-to-market",
+    "A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain."
+  ],
+  [
+    "community-mock:2.2-002",
+    "prompting",
+    "prompt-contract",
+    "multitask-prompts",
+    "One suitable FM can handle several language tasks with tested prompts and supplied policy evidence; separate pretraining or custom models add work before a need is demonstrated."
+  ],
+  [
+    "community-mock:2.2-003",
+    "capacity",
+    "tail-serving-boundaries",
+    "on-demand-quota-boundary",
+    "On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption."
+  ],
+  [
+    "community-mock:2.2-004",
+    "suitability",
+    "value-and-responsibility",
+    "reviewed-drafting-benefit",
+    "Faster readable first drafts are realistic; legally binding correctness, removal of experts and identical wording are unsupported guarantees."
+  ],
+  [
+    "community-mock:2.2-005",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "unsupported-product-feature",
+    "A confident invented feature is hallucination; overfitting and drift need training/data evidence, and no malicious input is stated."
+  ],
+  [
+    "community-mock:2.2-006",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "protocol-citations",
+    "Managed RAG supplies source passages and citations; validate that each claim is supported. Tuning and output-length/randomness changes do not add the missing evidence chain."
+  ],
+  [
+    "community-mock:2.2-007",
+    "suitability",
+    "value-and-responsibility",
+    "exact-warranty-arithmetic",
+    "Use deterministic code/query logic for exact audited calculations; a model may explain a computed result but its generated arithmetic is not the authority."
+  ],
+  [
+    "community-mock:2.2-008",
+    "threats",
+    "threat-to-control",
+    "system-prompt-injection",
+    "The hostile live instruction tries to override developer rules; training poisoning and membership inference cross different boundaries. Filters supplement enforced tool permissions."
+  ],
+  [
+    "community-mock:2.2-009",
+    "threats",
+    "threat-to-control",
+    "consumer-chat-data-exposure",
+    "Unapproved external disclosure and provider retention/training terms are the key risks; inspect the actual contract instead of assuming every external service has identical handling."
+  ],
+  [
+    "community-mock:2.2-010",
+    "explainability",
+    "local-global-pdp",
+    "lending-explanation-limit",
+    "Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements."
+  ],
+  [
+    "community-mock:2.2-011",
+    "responsibility",
+    "subgroup-and-oversight",
+    "publishing-fact-ip-risk",
+    "Unsupported claims and resemblance to protected material require review; managed services do not inherently violate residency and models are not limited to business hours or one paragraph."
+  ],
+  [
+    "community-mock:2.2-012",
+    "capacity",
+    "capacity-hardware",
+    "input-output-token-cost",
+    "Under token-metered pricing, prompt/evidence length and generated length affect usage even at stable user count; a fixed per-user license or hourlySpot renegotiation is not this model."
+  ],
+  [
+    "community-mock:2.2-013",
+    "guardrails",
+    "control-composition",
+    "hateful-output-filter",
+    "Bedrock Guardrails applies supported harmful-content policies to prompts/responses; Macie scans S3 and CloudTrail logs activity, neither performs this runtime filtering."
+  ],
+  [
+    "community-mock:2.2-014",
+    "context",
+    "context-budget",
+    "sampling-variation",
+    "Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service."
+  ],
+  [
+    "community-mock:2.2-015",
+    "model-selection",
+    "candidate-table",
+    "modality-region-hard-constraints",
+    "Text/image input support and approved processing location are hard requirements; popularity, name and age cannot satisfy them. Validate routing as well as regional availability."
+  ],
+  [
+    "community-mock:2.2-016",
+    "context",
+    "context-budget",
+    "whole-contract-context",
+    "A single-call full contract must fit the model input/output budgets; top-k and language support do not determine how many tokens fit."
+  ],
+  [
+    "community-mock:2.2-017",
+    "model-selection",
+    "candidate-table",
+    "small-model-fit",
+    "Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here."
+  ],
+  [
+    "community-mock:2.2-018",
+    "model-selection",
+    "candidate-table",
+    "target-language-evaluation",
+    "Evaluate actual Spanish/Japanese/German behavior; parameter count, purchase mode and output limits do not establish language capability."
+  ],
+  [
+    "community-mock:2.2-019",
+    "generative-evaluation",
+    "metric-boundaries",
+    "representative-model-comparison",
+    "Compare both candidates on real meeting transcripts and task criteria; a public benchmark or token price alone cannot decide practical suitability."
+  ],
+  [
+    "community-mock:2.2-020",
+    "customization",
+    "customization-data",
+    "fine-tuning-eligibility",
+    "Check supported model/Region customization before choosing; low price, streaming and image output do not establish fine-tuning support."
+  ],
+  [
+    "community-mock:2.2-021",
+    "platforms",
+    "control-versus-effort",
+    "managed-versus-self-hosted",
+    "A managed API reduces infrastructure responsibility while self-hosting adds control and operational work; neither has universally lower cost and open-weight commercial rights depend on license."
+  ],
+  [
+    "community-mock:2.2-022",
+    "metrics",
+    "tail-business-measurement",
+    "conversion-outcome",
+    "Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ."
+  ],
+  [
+    "community-mock:2.2-023",
+    "metrics",
+    "tail-business-measurement",
+    "customer-lifetime-value",
+    "Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase."
+  ],
+  [
+    "community-mock:2.2-024",
+    "metrics",
+    "tail-business-measurement",
+    "handling-efficiency",
+    "Handling time per resolved ticket measures effort with quality/reopen rates checked; model counts and prompt counts describe activity, not realized benefit."
+  ],
+  [
+    "community-mock:2.2-025",
+    "metrics",
+    "tail-business-measurement",
+    "comparable-cost-denominator",
+    "Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator."
+  ],
+  [
+    "community-mock:2.2-026",
+    "foundation-models",
+    "diffusion-and-guidance",
+    "cross-domain-transfer",
+    "Broad pretraining can support several tasks via context and prompting; each domain still needs evaluation, and no deterministic/interpretable/free-inference guarantee follows."
+  ],
+  [
+    "community-mock:2.2-027",
+    "learning",
+    "algorithm-choices",
+    "tabular-claim-classification",
+    "Historical next-year claim labels support supervised probability estimation; an LLM guess or document retrieval does not train and calibrate that predictor."
+  ],
+  [
+    "community-mock:2.2-028",
+    "managed-services",
+    "transformation-map",
+    "scanned-table-extraction",
+    "Textract extracts printed text/forms/tables from scans; the other services analyze already-extracted text, transcribe speech or translate language."
+  ],
+  [
+    "community-mock:2.2-029",
+    "managed-services",
+    "transformation-map",
+    "sentiment-entities-pii",
+    "Comprehend supplies supported sentiment/entity/PII analysis on text; search, speech synthesis and vision APIs have different outputs."
+  ],
+  [
+    "community-mock:2.2-030",
+    "agent-tooling",
+    "tail-workplace-products",
+    "existing-enterprise-assistant",
+    "Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment."
+  ],
+  [
+    "community-mock:2.2-031",
+    "agents",
+    "memory-and-safe-actions",
+    "clinical-human-review",
+    "A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+  ],
+  [
+    "community-mock:2.2-032",
+    "generative-evaluation",
+    "metric-boundaries",
+    "model-selection-order",
+    "Define requirements, build representative tests, compare on common evidence, then pilot. Ordered key1,3,0,2; choosing first biases the evaluation."
+  ],
+  [
+    "community-mock:2.2-033",
+    "threats",
+    "tail-training-data-removal",
+    "transcript-memorization-risk",
+    "Sensitive training records can be reproduced or influence output; data minimization and runtime controls reduce risk without making deterministic output or perfect privacy promises."
+  ],
+  [
+    "community-mock:2.2-034",
+    "responsibility",
+    "subgroup-and-oversight",
+    "image-ip-governance",
+    "Review use/license/indemnity terms and publication risks with qualified reviewers; resolution or output count does not establish copyright permission."
+  ],
+  [
+    "community-mock:2.2-035",
+    "platforms",
+    "control-versus-effort",
+    "small-team-managed-fit",
+    "Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums."
+  ],
+  [
+    "community-mock:2.2-036",
+    "capacity",
+    "tail-serving-boundaries",
+    "steady-provisioned-capacity",
+    "Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization."
+  ],
+  [
+    "community-mock:2.2-037",
+    "managed-services",
+    "transformation-map",
+    "interaction-recommendations",
+    "Personalize produces item rankings from browsing/purchase interactions; agent orchestration, dialog management and sentiment analysis are different responsibilities."
+  ],
+  [
+    "community-mock:2.2-038",
+    "suitability",
+    "value-and-responsibility",
+    "fixed-rule-boundaries",
+    "Exact balances and postal-code pattern validation belong in deterministic logic; drafting, thematic summarization and rewriting tolerate reviewed generated language."
+  ],
+  [
+    "community-mock:2.2-039",
+    "capacity",
+    "capacity-hardware",
+    "prompt-pruning-evidence",
+    "Remove examples that do not measurably help and rerun the same quality tests; deleting all instructions or changing model size without evidence adds unnecessary risk."
+  ],
+  [
+    "community-mock:2.2-040",
+    "lifecycle",
+    "drift-and-reproducibility",
+    "pilot-before-production",
+    "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production."
+  ],
+  [
+    "community-mock:2.3-001",
+    "platforms",
+    "control-versus-effort",
+    "bedrock-managed-access",
+    "Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option."
+  ],
+  [
+    "community-mock:2.3-002",
+    "platforms",
+    "tail-bedrock-interfaces",
+    "playground-experimentation",
+    "Playgrounds support no-code exploratory prompts and parameter changes; purchasing capacity or importing weights does not provide this evaluation interface."
+  ],
+  [
+    "community-mock:2.3-003",
+    "platforms",
+    "tail-bedrock-interfaces",
+    "converse-common-interface",
+    "Converse normalizes conversational messages and supported tool inputs across supported models; feature differences still need checking, while InvokeModel uses provider-specific payloads."
+  ],
+  [
+    "community-mock:2.3-004",
+    "platforms",
+    "tail-bedrock-interfaces",
+    "invoke-native-payload",
+    "Changing provider with InvokeModel can change request/response JSON; the parser must handle that schema, unlike the normalized supported Converse surface."
+  ],
+  [
+    "community-mock:2.3-005",
+    "capacity",
+    "tail-serving-boundaries",
+    "cross-region-inference-profile",
+    "An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change."
+  ],
+  [
+    "community-mock:2.3-006",
+    "capacity",
+    "tail-serving-boundaries",
+    "committed-model-units",
+    "Provisioned Throughput buys supported model capacity with applicable term options; token pricing alone is not a dedicated reservation and batch has a different deadline."
+  ],
+  [
+    "community-mock:2.3-007",
+    "capacity",
+    "capacity-hardware",
+    "overnight-bedrock-batch",
+    "Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight."
+  ],
+  [
+    "community-mock:2.3-008",
+    "capacity",
+    "capacity-hardware",
+    "cache-stable-prefix",
+    "Eligible prompt caching reuses repeated-prefix work under model-specific limits and pricing; it does not modify weights, filter content or orchestrate steps."
+  ],
+  [
+    "community-mock:2.3-009",
+    "customization",
+    "customization-data",
+    "task-distillation",
+    "A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count."
+  ],
+  [
+    "community-mock:2.3-010",
+    "platforms",
+    "tail-bedrock-interfaces",
+    "supported-custom-import",
+    "Custom Model Import serves compatible externally trained weights through Bedrock; architecture/artifact/Region eligibility remains required and import is not generic fine-tuning."
+  ],
+  [
+    "community-mock:2.3-011",
+    "retrieval",
+    "tail-retrieval-mechanisms",
+    "managed-ingestion-retrieval",
+    "Knowledge Bases provides supported ingestion/retrieval with source attribution; synchronization, permissions and answer-support tests remain customer responsibilities."
+  ],
+  [
+    "community-mock:2.3-012",
+    "agents",
+    "memory-and-safe-actions",
+    "classic-action-groups",
+    "Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund."
+  ],
+  [
+    "community-mock:2.3-013",
+    "agent-tooling",
+    "tail-bedrock-workflows",
+    "visual-flow-orchestration",
+    "Bedrock Flows visually links supported nodes/conditions and versions workflows; playgrounds experiment with prompts, while capacity and import solve hosting needs."
+  ],
+  [
+    "community-mock:2.3-014",
+    "guardrails",
+    "control-composition",
+    "filter-category-plus-topic",
+    "Violence/sexual filters address harmful categories and denied topics address competitor discussion; evaluate false positives/misses and preserve other application controls."
+  ],
+  [
+    "community-mock:2.3-015",
+    "generative-evaluation",
+    "metric-boundaries",
+    "managed-model-evaluation",
+    "Bedrock evaluation supports configured automatic/human assessment on task datasets; runtime filters and prompt versioning do not replace comparative measurement."
+  ],
+  [
+    "community-mock:2.3-016",
+    "managed-services",
+    "tail-data-automation",
+    "multimodal-extraction",
+    "Data Automation transforms supported documents/images/audio/video into structured outputs; Ground Truth supplies annotations and prompt/capacity management does not perform this extraction."
+  ],
+  [
+    "community-mock:2.3-017",
+    "prompting",
+    "prompt-contract",
+    "prompt-resource-versions",
+    "Prompt Management centralizes templates/variants and version references; it changes application input artifacts rather than model weights or the document corpus."
+  ],
+  [
+    "community-mock:2.3-018",
+    "platforms",
+    "tail-bedrock-interfaces",
+    "marketplace-model-endpoints",
+    "Bedrock Marketplace exposes additional subscribed models through managed endpoint deployment and supported Bedrock APIs; it does not make every such model a directly integrated serverless model."
+  ],
+  [
+    "community-mock:2.3-019",
+    "agent-tooling",
+    "tail-workplace-products",
+    "existing-q-business-permissions",
+    "Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope."
+  ],
+  [
+    "community-mock:2.3-020",
+    "agent-tooling",
+    "tail-workplace-products",
+    "q-developer-role",
+    "Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products."
+  ],
+  [
+    "community-mock:2.3-021",
+    "agent-tooling",
+    "tail-workplace-products",
+    "generative-bi-persona",
+    "QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks."
+  ],
+  [
+    "community-mock:2.3-022",
+    "agent-tooling",
+    "tail-workplace-products",
+    "contact-center-assistance",
+    "Amazon Connect generative assistance (historically Q in Connect) supplies caller-context responses and articles; code tools and evaluation suites do not serve that workspace."
+  ],
+  [
+    "community-mock:2.3-023",
+    "prompting",
+    "prompt-contract",
+    "partyrock-prototype",
+    "PartyRock provides browser-based prompt/app experimentation; it is not a production authorization/hosting guarantee or capacity reservation."
+  ],
+  [
+    "community-mock:2.3-024",
+    "platforms",
+    "control-versus-effort",
+    "jumpstart-controlled-deployment",
+    "JumpStart offers eligible model examples and deployment/tuning with SageMaker instance choices; a playground tests prompts and Model Monitor watches existing deployment behavior."
+  ],
+  [
+    "community-mock:2.3-025",
+    "capacity",
+    "capacity-hardware",
+    "trainium-training-target",
+    "Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference."
+  ],
+  [
+    "community-mock:2.3-026",
+    "capacity",
+    "capacity-hardware",
+    "inferentia-design-purpose",
+    "Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability."
+  ],
+  [
+    "community-mock:2.3-027",
+    "capacity",
+    "capacity-hardware",
+    "neuron-software-stack",
+    "Neuron provides compiler/runtime/framework integration for supported Trainium/Inferentia workloads; infrastructure templates and agent APIs do not compile the model."
+  ],
+  [
+    "community-mock:2.3-028",
+    "platforms",
+    "control-versus-effort",
+    "os-kernel-control",
+    "GPU EC2 gives OS/driver/library control with corresponding operations work; managed Bedrock inference and business assistants do not expose kernel tuning."
+  ],
+  [
+    "community-mock:2.3-029",
+    "capacity",
+    "capacity-hardware",
+    "token-metered-bill",
+    "For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens."
+  ],
+  [
+    "community-mock:2.3-030",
+    "model-selection",
+    "candidate-table",
+    "rightsize-simple-language-task",
+    "Evaluate a cheaper adequate model before adding complex hosting or capacity purchases; temperature does not reliably reduce token usage or repair a cost/quality mismatch."
+  ],
+  [
+    "community-mock:2.3-031",
+    "capacity",
+    "tail-serving-boundaries",
+    "measured-provisioned-economics",
+    "The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover."
+  ],
+  [
+    "community-mock:2.3-032",
+    "access",
+    "tail-encryption-boundaries",
+    "bedrock-provider-privacy",
+    "Bedrock customer prompts/completions are not shared with model providers or used to train base models through standard service handling; customer logging and external integrations still need controls."
+  ],
+  [
+    "community-mock:2.3-033",
+    "platforms",
+    "control-versus-effort",
+    "managed-prototype-speed",
+    "Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper."
+  ]
+]

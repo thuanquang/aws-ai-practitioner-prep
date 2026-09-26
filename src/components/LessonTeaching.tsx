@@ -9,7 +9,7 @@ export default function LessonTeaching({ tutorial }: { tutorial: LessonTutorial 
       <span className={s.label}>The problem to solve</span>
       <RichText>{tutorial.scenario}</RichText>
     </section>
-    {tutorial.sections.map((section, index) => <section className={s.section} key={section.title}>
+    {tutorial.sections.map((section, index) => <section className={s.section} key={section.id ?? section.title} id={section.id}>
       <span className={s.number}>Understand · {index + 1}</span>
       <h3>{section.title}</h3>
       <RichText>{section.paragraphs.join('\n\n')}</RichText>

@@ -1,0 +1,2423 @@
+{
+  "aif-suitability": [
+    {
+      "id": "aif-suitability",
+      "questionIds": [
+        "cloudcertprep:aif-q014",
+        "cloudcertprep:aif-q308",
+        "cloudcertprep:aif-q312",
+        "cloudcertprep:aif-q333",
+        "cloudcertprep:aif-q349",
+        "cloudcertprep:aif-q350",
+        "cloudcertprep:aif-q363",
+        "cloudcertprep:aif-q284",
+        "cloudcertprep:aif-q336",
+        "cloudcertprep:aif-q180",
+        "community-mock:1.2-003",
+        "community-mock:1.2-008",
+        "community-mock:1.2-016",
+        "community-mock:1.2-018"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "fund-ai-types-1",
+        "fund-ai-types-2",
+        "fund-ai-types-3",
+        "fund-when-ai-1",
+        "fund-when-ai-2",
+        "fund-when-ai-3",
+        "value-and-responsibility",
+        "known-transformations"
+      ],
+      "teaching": 7,
+      "bank": 36
+    },
+    {
+      "id": "aif-suitability-apply-1-2-022",
+      "questionIds": [
+        "community-mock:1.2-022",
+        "community-mock:1.2-030",
+        "community-mock:2.1-017",
+        "community-mock:2.2-004",
+        "community-mock:2.2-007",
+        "community-mock:2.2-038"
+      ],
+      "sectionIds": [
+        "known-transformations",
+        "value-and-responsibility"
+      ],
+      "teaching": 3,
+      "bank": 17
+    }
+  ],
+  "aif-learning": [
+    {
+      "id": "aif-learning",
+      "questionIds": [
+        "cloudcertprep:aif-q007",
+        "cloudcertprep:aif-q017",
+        "cloudcertprep:aif-q020",
+        "cloudcertprep:aif-q058",
+        "cloudcertprep:aif-q073",
+        "cloudcertprep:aif-q093",
+        "cloudcertprep:aif-q103",
+        "cloudcertprep:aif-q115",
+        "cloudcertprep:aif-q135",
+        "cloudcertprep:aif-q181"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "fund-terms-1",
+        "fund-terms-2",
+        "fund-terms-3",
+        "fund-tasks-1",
+        "fund-tasks-2",
+        "fund-tasks-3",
+        "fund-learning-1",
+        "fund-learning-2",
+        "fund-learning-3",
+        "fund-neural-1",
+        "fund-neural-2",
+        "fund-neural-3",
+        "fund-activation-1",
+        "fund-activation-2",
+        "fund-activation-3",
+        "algorithm-choices",
+        "learning-signals-and-formats",
+        "training-iteration",
+        "tail-foundational-vocabulary"
+      ],
+      "teaching": 20,
+      "bank": 25
+    },
+    {
+      "id": "aif-learning-apply-q183",
+      "questionIds": [
+        "cloudcertprep:aif-q183",
+        "cloudcertprep:aif-q209",
+        "cloudcertprep:aif-q217",
+        "cloudcertprep:aif-q232",
+        "cloudcertprep:aif-q256",
+        "cloudcertprep:aif-q264",
+        "cloudcertprep:aif-q273",
+        "cloudcertprep:aif-q281",
+        "cloudcertprep:aif-q300",
+        "cloudcertprep:aif-q306",
+        "cloudcertprep:aif-q313",
+        "cloudcertprep:aif-q319",
+        "cloudcertprep:aif-q326",
+        "cloudcertprep:aif-q329"
+      ],
+      "sectionIds": [
+        "fund-tasks-1",
+        "fund-learning-1",
+        "fund-tasks-3",
+        "fund-learning-2",
+        "algorithm-choices",
+        "fund-terms-3",
+        "learning-signals-and-formats",
+        "fund-learning-3"
+      ],
+      "teaching": 9,
+      "bank": 35
+    },
+    {
+      "id": "aif-learning-apply-q036",
+      "questionIds": [
+        "cloudcertprep:aif-q036",
+        "cloudcertprep:aif-q365",
+        "cloudcertprep:aif-q458",
+        "community-mock:1.1-001",
+        "community-mock:1.1-002",
+        "community-mock:1.1-003",
+        "community-mock:1.1-004",
+        "community-mock:1.1-005",
+        "community-mock:1.1-006",
+        "community-mock:1.1-007",
+        "community-mock:1.1-014",
+        "community-mock:1.1-017",
+        "community-mock:1.1-021"
+      ],
+      "sectionIds": [
+        "fund-terms-3",
+        "fund-neural-1",
+        "learning-signals-and-formats",
+        "tail-foundational-vocabulary",
+        "algorithm-choices"
+      ],
+      "teaching": 7,
+      "bank": 35
+    },
+    {
+      "id": "aif-learning-apply-1-1-022",
+      "questionIds": [
+        "community-mock:1.1-022",
+        "community-mock:1.1-024",
+        "community-mock:1.1-025",
+        "community-mock:1.1-028",
+        "community-mock:1.1-029",
+        "community-mock:1.1-030",
+        "community-mock:1.1-032",
+        "community-mock:1.1-034",
+        "community-mock:1.1-035",
+        "community-mock:1.1-036",
+        "community-mock:1.1-037",
+        "community-mock:1.1-038",
+        "community-mock:1.2-010"
+      ],
+      "sectionIds": [
+        "training-iteration",
+        "learning-signals-and-formats",
+        "algorithm-choices"
+      ],
+      "teaching": 6,
+      "bank": 39
+    },
+    {
+      "id": "aif-learning-apply-1-2-019",
+      "questionIds": [
+        "community-mock:1.2-019",
+        "community-mock:1.2-027",
+        "community-mock:2.2-027"
+      ],
+      "sectionIds": [
+        "algorithm-choices"
+      ],
+      "teaching": 3,
+      "bank": 7.5
+    }
+  ],
+  "aif-data": [
+    {
+      "id": "aif-data",
+      "questionIds": [
+        "cloudcertprep:aif-q072",
+        "cloudcertprep:aif-q277",
+        "cloudcertprep:aif-q280",
+        "cloudcertprep:aif-q316",
+        "cloudcertprep:aif-q328",
+        "cloudcertprep:aif-q367",
+        "community-mock:1.1-008",
+        "community-mock:1.1-009",
+        "community-mock:1.1-015",
+        "community-mock:1.1-016",
+        "community-mock:1.1-027",
+        "community-mock:1.1-031"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "data-types-1",
+        "data-types-2",
+        "data-types-3",
+        "data-terms-1",
+        "data-terms-2",
+        "data-terms-3",
+        "data-roles-1",
+        "data-roles-2",
+        "data-roles-3",
+        "data-splits-1",
+        "data-splits-2",
+        "data-splits-3",
+        "quality-and-imbalance",
+        "safe-preprocessing-order",
+        "tail-feature-engineering"
+      ],
+      "teaching": 14,
+      "bank": 30
+    },
+    {
+      "id": "aif-data-apply-1-3-005",
+      "questionIds": [
+        "community-mock:1.3-005",
+        "community-mock:1.3-031",
+        "community-mock:1.3-032"
+      ],
+      "sectionIds": [
+        "safe-preprocessing-order"
+      ],
+      "teaching": 3,
+      "bank": 11
+    }
+  ],
+  "aif-lifecycle": [
+    {
+      "id": "aif-lifecycle",
+      "questionIds": [
+        "cloudcertprep:aif-q177",
+        "cloudcertprep:aif-q240",
+        "cloudcertprep:aif-q290",
+        "cloudcertprep:aif-q317",
+        "cloudcertprep:aif-q322",
+        "cloudcertprep:aif-q116",
+        "cloudcertprep:aif-q332",
+        "cloudcertprep:aif-q368",
+        "cloudcertprep:aif-q369",
+        "cloudcertprep:aif-q457",
+        "community-mock:1.1-026"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "sm-lifecycle-1",
+        "sm-lifecycle-2",
+        "sm-lifecycle-3",
+        "sm-mlops-1",
+        "sm-mlops-2",
+        "sm-mlops-3",
+        "drift-and-reproducibility",
+        "mlops-evidence",
+        "operational-ml-workflow"
+      ],
+      "teaching": 11,
+      "bank": 31.5
+    },
+    {
+      "id": "aif-lifecycle-apply-1-2-020",
+      "questionIds": [
+        "community-mock:1.2-020",
+        "community-mock:1.3-001",
+        "community-mock:1.3-003",
+        "community-mock:1.3-008",
+        "community-mock:1.3-011",
+        "community-mock:1.3-012",
+        "community-mock:1.3-013",
+        "community-mock:1.3-015",
+        "community-mock:1.3-016",
+        "community-mock:1.3-022",
+        "community-mock:1.3-023",
+        "community-mock:1.3-029",
+        "community-mock:1.3-030"
+      ],
+      "sectionIds": [
+        "operational-ml-workflow",
+        "drift-and-reproducibility",
+        "mlops-evidence"
+      ],
+      "teaching": 6,
+      "bank": 37.5
+    },
+    {
+      "id": "aif-lifecycle-apply-1-3-034",
+      "questionIds": [
+        "community-mock:1.3-034",
+        "community-mock:1.3-036",
+        "community-mock:2.2-040",
+        "community-mock:4.1-016"
+      ],
+      "sectionIds": [
+        "operational-ml-workflow",
+        "drift-and-reproducibility"
+      ],
+      "teaching": 5,
+      "bank": 14
+    }
+  ],
+  "aif-metrics": [
+    {
+      "id": "aif-metrics",
+      "questionIds": [
+        "cloudcertprep:aif-q004",
+        "cloudcertprep:aif-q015",
+        "cloudcertprep:aif-q059",
+        "cloudcertprep:aif-q142",
+        "cloudcertprep:aif-q170",
+        "cloudcertprep:aif-q204",
+        "cloudcertprep:aif-q205",
+        "cloudcertprep:aif-q276",
+        "cloudcertprep:aif-q318",
+        "cloudcertprep:aif-q323",
+        "cloudcertprep:aif-q324",
+        "cloudcertprep:aif-q325"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "met-confusion-1",
+        "met-confusion-2",
+        "met-confusion-3",
+        "met-other-1",
+        "met-other-2",
+        "met-other-3",
+        "met-business-1",
+        "met-business-2",
+        "met-business-3",
+        "accuracy-and-averages",
+        "metric-vocabulary",
+        "tail-business-measurement",
+        "saa-business-outcomes"
+      ],
+      "teaching": 13,
+      "bank": 32
+    },
+    {
+      "id": "aif-metrics-apply-q223",
+      "questionIds": [
+        "cloudcertprep:aif-q223",
+        "cloudcertprep:aif-q134",
+        "cloudcertprep:aif-q282",
+        "cloudcertprep:aif-q441",
+        "cloudcertprep:aif-q442",
+        "cloudcertprep:aif-q450",
+        "cloudcertprep:aif-q272",
+        "cloudcertprep:aif-q070",
+        "cloudcertprep:aif-q042",
+        "community-mock:1.3-006",
+        "community-mock:1.3-007",
+        "community-mock:1.3-018",
+        "community-mock:1.3-019",
+        "community-mock:1.3-020",
+        "community-mock:1.3-028"
+      ],
+      "sectionIds": [
+        "accuracy-and-averages",
+        "metric-vocabulary",
+        "met-business-2"
+      ],
+      "teaching": 4,
+      "bank": 39.5
+    },
+    {
+      "id": "aif-metrics-apply-2-2-022",
+      "questionIds": [
+        "community-mock:2.2-022",
+        "community-mock:2.2-023",
+        "community-mock:2.2-024",
+        "community-mock:2.2-025",
+        "community-mock:3.4-012",
+        "community-mock:3.4-016",
+        "community-mock:3.4-017",
+        "community-mock:3.4-027",
+        "community-mock:3.4-035",
+        "community-mock:3.4-036"
+      ],
+      "sectionIds": [
+        "tail-business-measurement",
+        "accuracy-and-averages",
+        "saa-business-outcomes",
+        "met-confusion-3"
+      ],
+      "teaching": 6,
+      "bank": 27
+    }
+  ],
+  "aif-generalization": [
+    {
+      "id": "aif-generalization",
+      "questionIds": [
+        "cloudcertprep:aif-q370",
+        "cloudcertprep:aif-q371",
+        "cloudcertprep:aif-q109",
+        "cloudcertprep:aif-q044",
+        "cloudcertprep:aif-q041",
+        "cloudcertprep:aif-q311",
+        "community-mock:1.1-012",
+        "community-mock:1.1-013",
+        "community-mock:1.1-023",
+        "community-mock:1.3-021",
+        "community-mock:3.3-013",
+        "community-mock:3.3-020",
+        "community-mock:4.1-014"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "sm-train-1",
+        "sm-train-2",
+        "sm-train-3",
+        "diagnose-fit",
+        "saa-statistical-bias-variance"
+      ],
+      "teaching": 6,
+      "bank": 34.5
+    }
+  ],
+  "aif-platforms": [
+    {
+      "id": "aif-platforms",
+      "questionIds": [
+        "cloudcertprep:aif-q320",
+        "cloudcertprep:aif-q331",
+        "cloudcertprep:aif-q351",
+        "cloudcertprep:aif-q352",
+        "cloudcertprep:aif-q033",
+        "cloudcertprep:aif-q129",
+        "cloudcertprep:aif-q138",
+        "cloudcertprep:aif-q338",
+        "cloudcertprep:aif-q341",
+        "cloudcertprep:aif-q289",
+        "cloudcertprep:aif-q439",
+        "cloudcertprep:aif-q460"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "genai-sources-1",
+        "genai-sources-2",
+        "genai-sources-3",
+        "br-what-1",
+        "br-what-2",
+        "br-what-3",
+        "sm-nocode-1",
+        "sm-nocode-2",
+        "sm-nocode-3",
+        "control-versus-effort",
+        "managed-deployment-boundaries",
+        "platform-role-map",
+        "tail-curated-hubs",
+        "tail-bedrock-interfaces",
+        "saa-training-control"
+      ],
+      "teaching": 13,
+      "bank": 31.5
+    },
+    {
+      "id": "aif-platforms-apply-q218",
+      "questionIds": [
+        "cloudcertprep:aif-q218",
+        "community-mock:1.2-013",
+        "community-mock:1.2-025",
+        "community-mock:1.2-029",
+        "community-mock:1.3-024",
+        "community-mock:1.3-025",
+        "community-mock:2.2-001",
+        "community-mock:2.2-021",
+        "community-mock:2.2-035",
+        "community-mock:2.3-001",
+        "community-mock:2.3-002",
+        "community-mock:2.3-003",
+        "community-mock:2.3-004",
+        "community-mock:2.3-010",
+        "community-mock:2.3-018",
+        "community-mock:2.3-024"
+      ],
+      "sectionIds": [
+        "tail-curated-hubs",
+        "platform-role-map",
+        "control-versus-effort",
+        "tail-bedrock-interfaces"
+      ],
+      "teaching": 4,
+      "bank": 41
+    },
+    {
+      "id": "aif-platforms-apply-2-3-028",
+      "questionIds": [
+        "community-mock:2.3-028",
+        "community-mock:2.3-033",
+        "community-mock:2.3-035",
+        "community-mock:2.3-037",
+        "community-mock:3.1-038",
+        "community-mock:3.3-007",
+        "community-mock:3.3-032"
+      ],
+      "sectionIds": [
+        "control-versus-effort",
+        "managed-deployment-boundaries",
+        "saa-training-control"
+      ],
+      "teaching": 3,
+      "bank": 19.5
+    }
+  ],
+  "aif-prediction-checkpoint": [
+    {
+      "id": "aif-prediction-checkpoint",
+      "questionIds": [],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "prediction-case",
+        "prediction-counterfactual",
+        "prediction-design-studio"
+      ],
+      "teaching": 6,
+      "bank": 0
+    }
+  ],
+  "aif-foundation-models": [
+    {
+      "id": "aif-foundation-models",
+      "questionIds": [
+        "cloudcertprep:aif-q362",
+        "cloudcertprep:aif-q002",
+        "cloudcertprep:aif-q018",
+        "cloudcertprep:aif-q022",
+        "cloudcertprep:aif-q035",
+        "cloudcertprep:aif-q055",
+        "cloudcertprep:aif-q063",
+        "cloudcertprep:aif-q105",
+        "cloudcertprep:aif-q112",
+        "cloudcertprep:aif-q152"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "genai-fm-1",
+        "genai-fm-2",
+        "genai-fm-3",
+        "genai-transformer-1",
+        "genai-transformer-2",
+        "genai-transformer-3",
+        "genai-tokens-1",
+        "genai-tokens-2",
+        "genai-tokens-3",
+        "genai-embeddings-1",
+        "genai-embeddings-2",
+        "genai-embeddings-3",
+        "br-images-1",
+        "br-images-2",
+        "br-images-3",
+        "diffusion-and-guidance",
+        "multimodal-representations",
+        "generative-model-families",
+        "tail-attention"
+      ],
+      "teaching": 18,
+      "bank": 25
+    },
+    {
+      "id": "aif-foundation-models-apply-q158",
+      "questionIds": [
+        "cloudcertprep:aif-q158",
+        "cloudcertprep:aif-q184",
+        "cloudcertprep:aif-q197",
+        "cloudcertprep:aif-q199",
+        "cloudcertprep:aif-q275",
+        "cloudcertprep:aif-q278",
+        "cloudcertprep:aif-q293",
+        "cloudcertprep:aif-q298",
+        "cloudcertprep:aif-q303",
+        "cloudcertprep:aif-q310",
+        "cloudcertprep:aif-q334",
+        "cloudcertprep:aif-q339",
+        "cloudcertprep:aif-q082",
+        "cloudcertprep:aif-q193"
+      ],
+      "sectionIds": [
+        "genai-transformer-2",
+        "genai-embeddings-2",
+        "multimodal-representations",
+        "genai-embeddings-1",
+        "generative-model-families",
+        "genai-fm-2",
+        "genai-tokens-1",
+        "genai-fm-1"
+      ],
+      "teaching": 8,
+      "bank": 36
+    },
+    {
+      "id": "aif-foundation-models-apply-q353",
+      "questionIds": [
+        "cloudcertprep:aif-q353",
+        "cloudcertprep:aif-q097",
+        "cloudcertprep:aif-q107",
+        "cloudcertprep:aif-q247",
+        "cloudcertprep:aif-q257",
+        "community-mock:1.1-018",
+        "community-mock:1.1-019",
+        "community-mock:1.1-040",
+        "community-mock:2.1-001",
+        "community-mock:2.1-012",
+        "community-mock:2.1-013",
+        "community-mock:2.1-014",
+        "community-mock:2.1-019",
+        "community-mock:2.1-033"
+      ],
+      "sectionIds": [
+        "generative-model-families",
+        "diffusion-and-guidance",
+        "br-images-2",
+        "multimodal-representations",
+        "tail-attention"
+      ],
+      "teaching": 6,
+      "bank": 37
+    },
+    {
+      "id": "aif-foundation-models-apply-2-2-026",
+      "questionIds": [
+        "community-mock:2.2-026",
+        "community-mock:3.1-013",
+        "community-mock:3.3-001"
+      ],
+      "sectionIds": [
+        "diffusion-and-guidance",
+        "multimodal-representations",
+        "generative-model-families"
+      ],
+      "teaching": 5,
+      "bank": 7.5
+    }
+  ],
+  "aif-model-selection": [
+    {
+      "id": "aif-model-selection",
+      "questionIds": [
+        "cloudcertprep:aif-q348",
+        "cloudcertprep:aif-q010",
+        "cloudcertprep:aif-q201",
+        "cloudcertprep:aif-q271",
+        "cloudcertprep:aif-q445",
+        "community-mock:2.1-036",
+        "community-mock:2.2-015",
+        "community-mock:2.2-017",
+        "community-mock:2.2-018",
+        "community-mock:2.3-030",
+        "community-mock:3.1-006",
+        "community-mock:3.1-010",
+        "community-mock:3.1-011",
+        "community-mock:3.1-015"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "genai-choose-1",
+        "genai-choose-2",
+        "genai-choose-3",
+        "candidate-table",
+        "saa-benchmark-screening"
+      ],
+      "teaching": 6,
+      "bank": 38
+    },
+    {
+      "id": "aif-model-selection-apply-3-1-031",
+      "questionIds": [
+        "community-mock:3.1-031",
+        "community-mock:3.1-034",
+        "community-mock:3.4-010",
+        "community-mock:3.4-011",
+        "community-mock:4.2-026"
+      ],
+      "sectionIds": [
+        "candidate-table",
+        "saa-benchmark-screening"
+      ],
+      "teaching": 3,
+      "bank": 13.5
+    }
+  ],
+  "aif-prompting": [
+    {
+      "id": "aif-prompting",
+      "questionIds": [
+        "cloudcertprep:aif-q202",
+        "cloudcertprep:aif-q250",
+        "cloudcertprep:aif-q342",
+        "cloudcertprep:aif-q005",
+        "cloudcertprep:aif-q024",
+        "cloudcertprep:aif-q025",
+        "cloudcertprep:aif-q069",
+        "cloudcertprep:aif-q108",
+        "cloudcertprep:aif-q128",
+        "cloudcertprep:aif-q131",
+        "cloudcertprep:aif-q146"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-prompting-1",
+        "br-prompting-2",
+        "br-prompting-3",
+        "br-flows-1",
+        "br-flows-2",
+        "br-flows-3",
+        "pr-what-1",
+        "pr-what-2",
+        "pr-what-3",
+        "prompt-contract",
+        "reasoning-techniques",
+        "branching-reasoning",
+        "root-output-and-reasoning",
+        "root-prompt-lifecycle",
+        "tail-prompt-sequences"
+      ],
+      "teaching": 16,
+      "bank": 27.5
+    },
+    {
+      "id": "aif-prompting-apply-q163",
+      "questionIds": [
+        "cloudcertprep:aif-q163",
+        "cloudcertprep:aif-q176",
+        "cloudcertprep:aif-q212",
+        "cloudcertprep:aif-q234",
+        "cloudcertprep:aif-q288",
+        "cloudcertprep:aif-q344",
+        "cloudcertprep:aif-q048",
+        "cloudcertprep:aif-q075",
+        "cloudcertprep:aif-q384",
+        "cloudcertprep:aif-q448",
+        "cloudcertprep:aif-q449",
+        "community-mock:2.1-006",
+        "community-mock:2.1-011",
+        "community-mock:2.1-031",
+        "community-mock:2.2-002",
+        "community-mock:2.3-017"
+      ],
+      "sectionIds": [
+        "tail-prompt-sequences",
+        "prompt-contract"
+      ],
+      "teaching": 3,
+      "bank": 42
+    },
+    {
+      "id": "aif-prompting-apply-2-3-023",
+      "questionIds": [
+        "community-mock:2.3-023",
+        "community-mock:3.1-003",
+        "community-mock:3.1-036",
+        "community-mock:3.2-001",
+        "community-mock:3.2-002",
+        "community-mock:3.2-003",
+        "community-mock:3.2-004",
+        "community-mock:3.2-005",
+        "community-mock:3.2-008",
+        "community-mock:3.2-010",
+        "community-mock:3.2-011",
+        "community-mock:3.2-012",
+        "community-mock:3.2-013",
+        "community-mock:3.2-015"
+      ],
+      "sectionIds": [
+        "prompt-contract",
+        "br-flows-1",
+        "root-output-and-reasoning",
+        "root-prompt-lifecycle"
+      ],
+      "teaching": 7,
+      "bank": 36
+    },
+    {
+      "id": "aif-prompting-apply-3-2-016",
+      "questionIds": [
+        "community-mock:3.2-016",
+        "community-mock:3.2-018",
+        "community-mock:3.2-019",
+        "community-mock:3.2-020",
+        "community-mock:3.2-022",
+        "community-mock:3.2-023",
+        "community-mock:3.2-025",
+        "community-mock:3.2-027",
+        "community-mock:3.2-028",
+        "community-mock:3.2-029",
+        "community-mock:3.2-031",
+        "community-mock:3.2-032",
+        "community-mock:3.2-034"
+      ],
+      "sectionIds": [
+        "root-prompt-lifecycle",
+        "root-output-and-reasoning",
+        "prompt-contract"
+      ],
+      "teaching": 6,
+      "bank": 38.5
+    },
+    {
+      "id": "aif-prompting-apply-3-2-036",
+      "questionIds": [
+        "community-mock:3.2-036",
+        "community-mock:3.2-040",
+        "community-mock:3.3-016",
+        "community-mock:3.3-024",
+        "aif-day-partyrock-1",
+        "aif-day-partyrock-2",
+        "aif-day-partyrock-3"
+      ],
+      "sectionIds": [
+        "prompt-contract",
+        "root-prompt-lifecycle",
+        "pr-what-2",
+        "pr-what-3"
+      ],
+      "teaching": 6,
+      "bank": 17.5
+    }
+  ],
+  "aif-context": [
+    {
+      "id": "aif-context",
+      "questionIds": [
+        "cloudcertprep:aif-q023",
+        "cloudcertprep:aif-q137",
+        "cloudcertprep:aif-q302",
+        "cloudcertprep:aif-q376",
+        "cloudcertprep:aif-q377",
+        "cloudcertprep:aif-q155",
+        "cloudcertprep:aif-q065",
+        "cloudcertprep:aif-q136",
+        "cloudcertprep:aif-q140",
+        "cloudcertprep:aif-q195",
+        "cloudcertprep:aif-q200",
+        "cloudcertprep:aif-q210",
+        "cloudcertprep:aif-q220",
+        "cloudcertprep:aif-q246"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-params-1",
+        "br-params-2",
+        "br-params-3",
+        "br-context-1",
+        "br-context-2",
+        "br-context-3",
+        "context-budget",
+        "context-engineering",
+        "root-prompt-caching"
+      ],
+      "teaching": 9,
+      "bank": 36
+    },
+    {
+      "id": "aif-context-apply-2-1-002",
+      "questionIds": [
+        "community-mock:2.1-002",
+        "community-mock:2.1-003",
+        "community-mock:2.1-007",
+        "community-mock:2.1-008",
+        "community-mock:2.1-009",
+        "community-mock:2.1-026",
+        "community-mock:2.1-027",
+        "community-mock:2.1-034",
+        "community-mock:2.1-037",
+        "community-mock:2.2-014",
+        "community-mock:2.2-016",
+        "community-mock:3.1-002",
+        "community-mock:3.1-014",
+        "community-mock:3.1-018",
+        "community-mock:3.1-028",
+        "community-mock:3.1-037"
+      ],
+      "sectionIds": [
+        "context-budget"
+      ],
+      "teaching": 3,
+      "bank": 41
+    },
+    {
+      "id": "aif-context-apply-3-2-009",
+      "questionIds": [
+        "community-mock:3.2-009",
+        "community-mock:3.2-037"
+      ],
+      "sectionIds": [
+        "root-prompt-caching"
+      ],
+      "teaching": 3,
+      "bank": 5
+    }
+  ],
+  "aif-retrieval": [
+    {
+      "id": "aif-retrieval",
+      "questionIds": [
+        "cloudcertprep:aif-q361",
+        "cloudcertprep:aif-q459",
+        "cloudcertprep:aif-q021",
+        "cloudcertprep:aif-q038",
+        "cloudcertprep:aif-q046",
+        "cloudcertprep:aif-q098",
+        "cloudcertprep:aif-q162",
+        "cloudcertprep:aif-q167",
+        "cloudcertprep:aif-q173"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-kb-1",
+        "br-kb-2",
+        "br-kb-3",
+        "vec-how-1",
+        "vec-how-2",
+        "vec-how-3",
+        "vec-choose-1",
+        "vec-choose-2",
+        "vec-choose-3",
+        "os-what-1",
+        "os-what-2",
+        "os-what-3",
+        "store-selection",
+        "root-ingestion-and-search",
+        "tail-retrieval-mechanisms",
+        "tail-vector-economics"
+      ],
+      "teaching": 17,
+      "bank": 25
+    },
+    {
+      "id": "aif-retrieval-apply-q194",
+      "questionIds": [
+        "cloudcertprep:aif-q194",
+        "cloudcertprep:aif-q196",
+        "cloudcertprep:aif-q224",
+        "cloudcertprep:aif-q259",
+        "cloudcertprep:aif-q283",
+        "cloudcertprep:aif-q285",
+        "cloudcertprep:aif-q296",
+        "cloudcertprep:aif-q110",
+        "cloudcertprep:aif-q244",
+        "cloudcertprep:aif-q387",
+        "community-mock:1.1-020",
+        "community-mock:1.1-033",
+        "community-mock:1.2-032",
+        "community-mock:2.1-004"
+      ],
+      "sectionIds": [
+        "store-selection",
+        "tail-retrieval-mechanisms"
+      ],
+      "teaching": 3,
+      "bank": 39.5
+    },
+    {
+      "id": "aif-retrieval-apply-2-1-005",
+      "questionIds": [
+        "community-mock:2.1-005",
+        "community-mock:2.1-015",
+        "community-mock:2.1-021",
+        "community-mock:2.1-022",
+        "community-mock:2.1-023",
+        "community-mock:2.1-024",
+        "community-mock:2.1-030",
+        "community-mock:2.1-035",
+        "community-mock:2.1-039",
+        "community-mock:2.3-011",
+        "community-mock:2.3-043",
+        "community-mock:3.1-001",
+        "community-mock:3.1-004"
+      ],
+      "sectionIds": [
+        "store-selection",
+        "tail-retrieval-mechanisms",
+        "tail-vector-economics",
+        "root-ingestion-and-search"
+      ],
+      "teaching": 6,
+      "bank": 38.5
+    },
+    {
+      "id": "aif-retrieval-apply-3-1-009",
+      "questionIds": [
+        "community-mock:3.1-009",
+        "community-mock:3.1-019",
+        "community-mock:3.1-020",
+        "community-mock:3.1-027",
+        "community-mock:3.1-033",
+        "community-mock:3.3-010"
+      ],
+      "sectionIds": [
+        "root-ingestion-and-search",
+        "store-selection"
+      ],
+      "teaching": 3,
+      "bank": 17.5
+    }
+  ],
+  "aif-retrieval-quality": [
+    {
+      "id": "aif-retrieval-quality",
+      "questionIds": [
+        "cloudcertprep:aif-q077",
+        "cloudcertprep:aif-q337",
+        "cloudcertprep:aif-q343",
+        "cloudcertprep:aif-q143",
+        "cloudcertprep:aif-q164",
+        "cloudcertprep:aif-q226",
+        "cloudcertprep:aif-q237",
+        "cloudcertprep:aif-q436",
+        "cloudcertprep:aif-q171",
+        "community-mock:2.1-028",
+        "community-mock:2.2-005",
+        "community-mock:2.2-006",
+        "community-mock:3.1-007",
+        "community-mock:3.1-024",
+        "community-mock:3.1-039"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "sec-hallucination-1",
+        "sec-hallucination-2",
+        "sec-hallucination-3",
+        "retrieval-failure-tree"
+      ],
+      "teaching": 5,
+      "bank": 38.5
+    },
+    {
+      "id": "aif-retrieval-quality-apply-3-4-008",
+      "questionIds": [
+        "community-mock:3.4-008",
+        "community-mock:3.4-009",
+        "community-mock:4.1-020",
+        "community-mock:4.2-029",
+        "community-mock:5.1-030",
+        "community-mock:5.1-040"
+      ],
+      "sectionIds": [
+        "retrieval-failure-tree",
+        "sec-hallucination-1"
+      ],
+      "teaching": 3,
+      "bank": 16
+    }
+  ],
+  "aif-customization": [
+    {
+      "id": "aif-customization",
+      "questionIds": [
+        "cloudcertprep:aif-q251",
+        "cloudcertprep:aif-q050",
+        "cloudcertprep:aif-q085",
+        "cloudcertprep:aif-q198",
+        "cloudcertprep:aif-q340",
+        "cloudcertprep:aif-q443",
+        "cloudcertprep:aif-q019",
+        "cloudcertprep:aif-q064",
+        "cloudcertprep:aif-q081",
+        "cloudcertprep:aif-q175"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "genai-customize-1",
+        "genai-customize-2",
+        "genai-customize-3",
+        "genai-lifecycle-1",
+        "genai-lifecycle-2",
+        "genai-lifecycle-3",
+        "br-custom-1",
+        "br-custom-2",
+        "br-custom-3",
+        "customization-data",
+        "custom-model-serving",
+        "root-customization-tradeoffs",
+        "root-training-formats",
+        "tail-customization-release",
+        "saa-customization-decisions"
+      ],
+      "teaching": 19,
+      "bank": 25
+    },
+    {
+      "id": "aif-customization-apply-q178",
+      "questionIds": [
+        "cloudcertprep:aif-q178",
+        "cloudcertprep:aif-q189",
+        "cloudcertprep:aif-q238",
+        "cloudcertprep:aif-q132",
+        "cloudcertprep:aif-q190",
+        "cloudcertprep:aif-q239",
+        "cloudcertprep:aif-q260",
+        "cloudcertprep:aif-q446",
+        "cloudcertprep:aif-q461",
+        "community-mock:2.1-016",
+        "community-mock:2.1-032",
+        "community-mock:2.1-038",
+        "community-mock:2.2-020",
+        "community-mock:2.3-009"
+      ],
+      "sectionIds": [
+        "customization-data",
+        "tail-customization-release"
+      ],
+      "teaching": 3,
+      "bank": 39
+    },
+    {
+      "id": "aif-customization-apply-2-3-042",
+      "questionIds": [
+        "community-mock:2.3-042",
+        "community-mock:3.1-008",
+        "community-mock:3.1-012",
+        "community-mock:3.1-016",
+        "community-mock:3.1-023",
+        "community-mock:3.1-029",
+        "community-mock:3.1-035",
+        "community-mock:3.1-040",
+        "community-mock:3.2-039",
+        "community-mock:3.3-002",
+        "community-mock:3.3-003",
+        "community-mock:3.3-004",
+        "community-mock:3.3-005"
+      ],
+      "sectionIds": [
+        "customization-data",
+        "root-customization-tradeoffs",
+        "custom-model-serving",
+        "root-training-formats"
+      ],
+      "teaching": 7,
+      "bank": 37
+    },
+    {
+      "id": "aif-customization-apply-3-3-006",
+      "questionIds": [
+        "community-mock:3.3-006",
+        "community-mock:3.3-008",
+        "community-mock:3.3-009",
+        "community-mock:3.3-011",
+        "community-mock:3.3-012",
+        "community-mock:3.3-014",
+        "community-mock:3.3-018",
+        "community-mock:3.3-019",
+        "community-mock:3.3-022",
+        "community-mock:3.3-023",
+        "community-mock:3.3-025",
+        "community-mock:3.3-026"
+      ],
+      "sectionIds": [
+        "custom-model-serving",
+        "root-training-formats",
+        "saa-customization-decisions",
+        "root-customization-tradeoffs"
+      ],
+      "teaching": 9,
+      "bank": 34
+    },
+    {
+      "id": "aif-customization-apply-3-3-027",
+      "questionIds": [
+        "community-mock:3.3-027",
+        "community-mock:3.3-029",
+        "community-mock:3.3-030",
+        "community-mock:3.3-033",
+        "community-mock:3.3-034",
+        "community-mock:3.3-035",
+        "community-mock:3.3-036"
+      ],
+      "sectionIds": [
+        "br-custom-3",
+        "saa-customization-decisions",
+        "root-customization-tradeoffs"
+      ],
+      "teaching": 7,
+      "bank": 21
+    }
+  ],
+  "aif-agents": [
+    {
+      "id": "aif-agents",
+      "questionIds": [
+        "cloudcertprep:aif-q241",
+        "cloudcertprep:aif-q355",
+        "cloudcertprep:aif-q356",
+        "cloudcertprep:aif-q364",
+        "cloudcertprep:aif-q080",
+        "cloudcertprep:aif-q380",
+        "cloudcertprep:aif-q383",
+        "cloudcertprep:aif-q119",
+        "cloudcertprep:aif-q156",
+        "cloudcertprep:aif-q214",
+        "cloudcertprep:aif-q301",
+        "cloudcertprep:aif-q447",
+        "cloudcertprep:aif-q391",
+        "community-mock:2.1-020"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-agents-1",
+        "br-agents-2",
+        "br-agents-3",
+        "br-context-1",
+        "br-context-2",
+        "br-context-3",
+        "memory-and-safe-actions",
+        "agents-availability",
+        "tail-react-tools"
+      ],
+      "teaching": 9,
+      "bank": 35
+    },
+    {
+      "id": "aif-agents-apply-2-2-031",
+      "questionIds": [
+        "community-mock:2.2-031",
+        "community-mock:2.3-012",
+        "community-mock:3.1-005",
+        "community-mock:3.1-021",
+        "community-mock:3.1-032",
+        "community-mock:5.1-016"
+      ],
+      "sectionIds": [
+        "memory-and-safe-actions"
+      ],
+      "teaching": 3,
+      "bank": 16
+    }
+  ],
+  "aif-agent-tooling": [
+    {
+      "id": "aif-agent-tooling",
+      "questionIds": [
+        "cloudcertprep:aif-q092",
+        "cloudcertprep:aif-q354",
+        "cloudcertprep:aif-q357",
+        "cloudcertprep:aif-q358",
+        "cloudcertprep:aif-q359",
+        "cloudcertprep:aif-q012",
+        "cloudcertprep:aif-q074",
+        "cloudcertprep:aif-q099",
+        "cloudcertprep:aif-q242",
+        "cloudcertprep:aif-q295",
+        "cloudcertprep:aif-q309",
+        "cloudcertprep:aif-q378"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-multiagent-1",
+        "br-multiagent-2",
+        "br-multiagent-3",
+        "dev-q-1",
+        "dev-q-2",
+        "dev-q-3",
+        "agentcore-roles",
+        "developer-tools-and-analytics",
+        "protocol-identity-policy",
+        "root-workplace-boundaries",
+        "tail-bedrock-workflows",
+        "tail-workplace-products"
+      ],
+      "teaching": 13,
+      "bank": 30
+    },
+    {
+      "id": "aif-agent-tooling-apply-q379",
+      "questionIds": [
+        "cloudcertprep:aif-q379",
+        "cloudcertprep:aif-q381",
+        "cloudcertprep:aif-q382",
+        "cloudcertprep:aif-q393",
+        "community-mock:1.2-014",
+        "community-mock:2.1-018",
+        "community-mock:2.2-030",
+        "community-mock:2.3-013",
+        "community-mock:2.3-019",
+        "community-mock:2.3-020",
+        "community-mock:2.3-021",
+        "community-mock:2.3-022",
+        "community-mock:2.3-039",
+        "community-mock:3.1-030"
+      ],
+      "sectionIds": [
+        "br-multiagent-1",
+        "agentcore-roles",
+        "developer-tools-and-analytics",
+        "tail-workplace-products",
+        "tail-bedrock-workflows",
+        "root-workplace-boundaries"
+      ],
+      "teaching": 7,
+      "bank": 36
+    },
+    {
+      "id": "aif-agent-tooling-apply-aif-day-devtools-1",
+      "questionIds": [
+        "aif-day-devtools-1",
+        "aif-v2-agent-policy-boundary",
+        "aif-v2-agent-protocol-boundary",
+        "aif-v2-agent-delegated-identity"
+      ],
+      "sectionIds": [
+        "agentcore-roles",
+        "protocol-identity-policy"
+      ],
+      "teaching": 4,
+      "bank": 10
+    }
+  ],
+  "aif-generative-evaluation": [
+    {
+      "id": "aif-generative-evaluation",
+      "questionIds": [
+        "cloudcertprep:aif-q079",
+        "cloudcertprep:aif-q088",
+        "cloudcertprep:aif-q096",
+        "cloudcertprep:aif-q102",
+        "cloudcertprep:aif-q106",
+        "cloudcertprep:aif-q188",
+        "cloudcertprep:aif-q219",
+        "cloudcertprep:aif-q227",
+        "cloudcertprep:aif-q265",
+        "cloudcertprep:aif-q294"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-eval-1",
+        "br-eval-2",
+        "br-eval-3",
+        "met-genai-1",
+        "met-genai-2",
+        "met-genai-3",
+        "met-apps-1",
+        "met-apps-2",
+        "met-apps-3",
+        "metric-boundaries",
+        "text-error-measures",
+        "automated-evaluation-and-token-f1",
+        "completed-task-arithmetic",
+        "root-release-sequence",
+        "tail-evidence-validation",
+        "saa-evaluation-decisions"
+      ],
+      "teaching": 18,
+      "bank": 26
+    },
+    {
+      "id": "aif-generative-evaluation-apply-q051",
+      "questionIds": [
+        "cloudcertprep:aif-q051",
+        "cloudcertprep:aif-q114",
+        "cloudcertprep:aif-q266",
+        "cloudcertprep:aif-q385",
+        "cloudcertprep:aif-q386",
+        "cloudcertprep:aif-q388",
+        "cloudcertprep:aif-q462",
+        "cloudcertprep:aif-q395",
+        "community-mock:2.1-010",
+        "community-mock:2.2-019",
+        "community-mock:2.2-032",
+        "community-mock:2.3-015",
+        "community-mock:2.3-044"
+      ],
+      "sectionIds": [
+        "metric-boundaries",
+        "tail-evidence-validation",
+        "root-release-sequence"
+      ],
+      "teaching": 4,
+      "bank": 39
+    },
+    {
+      "id": "aif-generative-evaluation-apply-3-1-026",
+      "questionIds": [
+        "community-mock:3.1-026",
+        "community-mock:3.3-031",
+        "community-mock:3.4-001",
+        "community-mock:3.4-002",
+        "community-mock:3.4-003",
+        "community-mock:3.4-004",
+        "community-mock:3.4-005",
+        "community-mock:3.4-006",
+        "community-mock:3.4-007",
+        "community-mock:3.4-013",
+        "community-mock:3.4-014",
+        "community-mock:3.4-015",
+        "community-mock:3.4-018",
+        "community-mock:3.4-019"
+      ],
+      "sectionIds": [
+        "root-release-sequence",
+        "saa-evaluation-decisions",
+        "metric-boundaries",
+        "br-eval-2"
+      ],
+      "teaching": 8,
+      "bank": 35
+    },
+    {
+      "id": "aif-generative-evaluation-apply-3-4-021",
+      "questionIds": [
+        "community-mock:3.4-021",
+        "community-mock:3.4-022",
+        "community-mock:3.4-023",
+        "community-mock:3.4-024",
+        "community-mock:3.4-025",
+        "community-mock:3.4-026",
+        "community-mock:3.4-028",
+        "community-mock:3.4-029",
+        "community-mock:3.4-030",
+        "community-mock:3.4-031",
+        "community-mock:3.4-032",
+        "community-mock:3.4-033",
+        "community-mock:3.4-034"
+      ],
+      "sectionIds": [
+        "saa-evaluation-decisions",
+        "br-eval-2",
+        "br-eval-3",
+        "automated-evaluation-and-token-f1"
+      ],
+      "teaching": 7,
+      "bank": 37.5
+    },
+    {
+      "id": "aif-generative-evaluation-apply-4-2-027",
+      "questionIds": [
+        "community-mock:4.2-027",
+        "aif-v2-cost-per-completed-task"
+      ],
+      "sectionIds": [
+        "automated-evaluation-and-token-f1",
+        "completed-task-arithmetic"
+      ],
+      "teaching": 3,
+      "bank": 5
+    }
+  ],
+  "aif-capacity": [
+    {
+      "id": "aif-capacity",
+      "questionIds": [
+        "cloudcertprep:aif-q032",
+        "cloudcertprep:aif-q083",
+        "cloudcertprep:aif-q168",
+        "cloudcertprep:aif-q174",
+        "cloudcertprep:aif-q437",
+        "cloudcertprep:aif-q438",
+        "cloudcertprep:aif-q076",
+        "cloudcertprep:aif-q444",
+        "cloudcertprep:aif-q053",
+        "community-mock:2.2-003",
+        "community-mock:2.2-012",
+        "community-mock:2.2-036",
+        "community-mock:2.2-039",
+        "community-mock:2.3-005"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-pricing-1",
+        "br-pricing-2",
+        "br-pricing-3",
+        "capacity-hardware",
+        "output-limit-effects",
+        "tail-serving-boundaries"
+      ],
+      "teaching": 7,
+      "bank": 36
+    },
+    {
+      "id": "aif-capacity-apply-2-3-006",
+      "questionIds": [
+        "community-mock:2.3-006",
+        "community-mock:2.3-007",
+        "community-mock:2.3-008",
+        "community-mock:2.3-025",
+        "community-mock:2.3-026",
+        "community-mock:2.3-027",
+        "community-mock:2.3-029",
+        "community-mock:2.3-031",
+        "community-mock:2.3-036",
+        "community-mock:2.3-041",
+        "community-mock:3.1-017",
+        "community-mock:3.1-022",
+        "community-mock:3.1-025"
+      ],
+      "sectionIds": [
+        "tail-serving-boundaries",
+        "capacity-hardware"
+      ],
+      "teaching": 4,
+      "bank": 36.5
+    }
+  ],
+  "aif-assistant-checkpoint": [
+    {
+      "id": "aif-assistant-checkpoint",
+      "questionIds": [],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "assistant-case",
+        "assistant-counterfactual",
+        "assistant-design-studio"
+      ],
+      "teaching": 6,
+      "bank": 0
+    }
+  ],
+  "aif-sagemaker": [
+    {
+      "id": "aif-sagemaker",
+      "questionIds": [
+        "cloudcertprep:aif-q006",
+        "cloudcertprep:aif-q027",
+        "cloudcertprep:aif-q056",
+        "cloudcertprep:aif-q062",
+        "cloudcertprep:aif-q117",
+        "cloudcertprep:aif-q118",
+        "cloudcertprep:aif-q121",
+        "cloudcertprep:aif-q206"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "sm-data-1",
+        "sm-data-2",
+        "sm-data-3",
+        "sm-nocode-1",
+        "sm-nocode-2",
+        "sm-nocode-3",
+        "sm-train-1",
+        "sm-train-2",
+        "sm-train-3",
+        "sm-inference-1",
+        "sm-inference-2",
+        "sm-inference-3",
+        "sm-govern-1",
+        "sm-govern-2",
+        "sm-govern-3",
+        "inference-boundaries",
+        "automl-and-data-tools",
+        "labeling-quality",
+        "model-inventory",
+        "private-inference-boundaries",
+        "tail-labeling-service",
+        "tail-monitor-current-scope",
+        "saa-review-and-service-availability"
+      ],
+      "teaching": 23,
+      "bank": 20
+    },
+    {
+      "id": "aif-sagemaker-apply-q243",
+      "questionIds": [
+        "cloudcertprep:aif-q243",
+        "cloudcertprep:aif-q304",
+        "cloudcertprep:aif-q321",
+        "cloudcertprep:aif-q330",
+        "cloudcertprep:aif-q148",
+        "cloudcertprep:aif-q166",
+        "cloudcertprep:aif-q230",
+        "cloudcertprep:aif-q261",
+        "cloudcertprep:aif-q346",
+        "cloudcertprep:aif-q221",
+        "cloudcertprep:aif-q263",
+        "cloudcertprep:aif-q011",
+        "cloudcertprep:aif-q253",
+        "cloudcertprep:aif-q008",
+        "cloudcertprep:aif-q258"
+      ],
+      "sectionIds": [
+        "inference-boundaries",
+        "automl-and-data-tools",
+        "sm-govern-1",
+        "sm-data-3",
+        "labeling-quality",
+        "tail-labeling-service"
+      ],
+      "teaching": 6,
+      "bank": 37.5
+    },
+    {
+      "id": "aif-sagemaker-apply-q207",
+      "questionIds": [
+        "cloudcertprep:aif-q207",
+        "cloudcertprep:aif-q464",
+        "community-mock:1.1-010",
+        "community-mock:1.1-011",
+        "community-mock:1.1-039",
+        "community-mock:1.2-011",
+        "community-mock:1.3-002",
+        "community-mock:1.3-004",
+        "community-mock:1.3-009",
+        "community-mock:1.3-010",
+        "community-mock:1.3-014",
+        "community-mock:1.3-017",
+        "community-mock:1.3-033",
+        "community-mock:1.3-035"
+      ],
+      "sectionIds": [
+        "tail-monitor-current-scope",
+        "inference-boundaries",
+        "automl-and-data-tools",
+        "labeling-quality"
+      ],
+      "teaching": 5,
+      "bank": 37.5
+    },
+    {
+      "id": "aif-sagemaker-apply-3-3-017",
+      "questionIds": [
+        "community-mock:3.3-017",
+        "community-mock:3.4-020",
+        "community-mock:4.1-009",
+        "community-mock:4.2-005",
+        "community-mock:4.2-016",
+        "community-mock:5.1-012",
+        "community-mock:5.1-019",
+        "community-mock:5.2-026"
+      ],
+      "sectionIds": [
+        "tail-labeling-service",
+        "saa-review-and-service-availability",
+        "model-inventory",
+        "private-inference-boundaries"
+      ],
+      "teaching": 6,
+      "bank": 21
+    }
+  ],
+  "aif-managed-services": [
+    {
+      "id": "aif-managed-services",
+      "questionIds": [
+        "cloudcertprep:aif-q031",
+        "cloudcertprep:aif-q045",
+        "cloudcertprep:aif-q068",
+        "cloudcertprep:aif-q120",
+        "cloudcertprep:aif-q130",
+        "cloudcertprep:aif-q182",
+        "cloudcertprep:aif-q216",
+        "cloudcertprep:aif-q228",
+        "cloudcertprep:aif-q233"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "ai-language-1",
+        "ai-language-2",
+        "ai-language-3",
+        "ai-speech-1",
+        "ai-speech-2",
+        "ai-speech-3",
+        "ai-vision-1",
+        "ai-vision-2",
+        "ai-vision-3",
+        "ai-predict-1",
+        "ai-predict-2",
+        "ai-predict-3",
+        "ai-search-1",
+        "ai-search-2",
+        "ai-search-3",
+        "ai-picker-1",
+        "ai-picker-2",
+        "ai-picker-3",
+        "transformation-map",
+        "analysis-versus-transformation",
+        "clinical-speech",
+        "managed-service-workflows",
+        "tail-data-automation"
+      ],
+      "teaching": 21,
+      "bank": 23.5
+    },
+    {
+      "id": "aif-managed-services-apply-q236",
+      "questionIds": [
+        "cloudcertprep:aif-q236",
+        "cloudcertprep:aif-q268",
+        "cloudcertprep:aif-q270",
+        "cloudcertprep:aif-q286",
+        "cloudcertprep:aif-q314",
+        "cloudcertprep:aif-q315",
+        "cloudcertprep:aif-q327",
+        "cloudcertprep:aif-q345",
+        "cloudcertprep:aif-q016",
+        "cloudcertprep:aif-q125",
+        "cloudcertprep:aif-q150",
+        "cloudcertprep:aif-q153",
+        "cloudcertprep:aif-q245",
+        "cloudcertprep:aif-q274"
+      ],
+      "sectionIds": [
+        "transformation-map",
+        "ai-language-1",
+        "ai-vision-1",
+        "analysis-versus-transformation",
+        "ai-search-1"
+      ],
+      "teaching": 5,
+      "bank": 38
+    },
+    {
+      "id": "aif-managed-services-apply-q147",
+      "questionIds": [
+        "cloudcertprep:aif-q147",
+        "cloudcertprep:aif-q360",
+        "cloudcertprep:aif-q366",
+        "cloudcertprep:aif-q375",
+        "community-mock:1.2-001",
+        "community-mock:1.2-002",
+        "community-mock:1.2-004",
+        "community-mock:1.2-005",
+        "community-mock:1.2-006",
+        "community-mock:1.2-007",
+        "community-mock:1.2-009",
+        "community-mock:1.2-012",
+        "community-mock:1.2-015",
+        "community-mock:1.2-017"
+      ],
+      "sectionIds": [
+        "analysis-versus-transformation",
+        "ai-speech-2",
+        "clinical-speech",
+        "managed-service-workflows",
+        "transformation-map"
+      ],
+      "teaching": 6,
+      "bank": 37
+    },
+    {
+      "id": "aif-managed-services-apply-1-2-021",
+      "questionIds": [
+        "community-mock:1.2-021",
+        "community-mock:1.2-023",
+        "community-mock:1.2-024",
+        "community-mock:1.2-026",
+        "community-mock:1.2-028",
+        "community-mock:1.2-031",
+        "community-mock:2.1-025",
+        "community-mock:2.1-029",
+        "community-mock:2.2-028",
+        "community-mock:2.2-029",
+        "community-mock:2.2-037",
+        "community-mock:2.3-016"
+      ],
+      "sectionIds": [
+        "analysis-versus-transformation",
+        "transformation-map",
+        "managed-service-workflows",
+        "tail-data-automation"
+      ],
+      "teaching": 6,
+      "bank": 32
+    }
+  ],
+  "aif-data-governance": [
+    {
+      "id": "aif-data-governance",
+      "questionIds": [
+        "cloudcertprep:aif-q179",
+        "cloudcertprep:aif-q396",
+        "cloudcertprep:aif-q451",
+        "cloudcertprep:aif-q456",
+        "community-mock:3.3-021",
+        "community-mock:5.2-003",
+        "community-mock:5.2-004",
+        "community-mock:5.2-009",
+        "community-mock:5.2-013",
+        "aif-day-athena-1",
+        "aif-day-athena-2",
+        "aif-day-athena-3"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "ath-what-1",
+        "ath-what-2",
+        "ath-what-3",
+        "glue-catalog-1",
+        "glue-catalog-2",
+        "glue-catalog-3",
+        "glue-etl-1",
+        "glue-etl-2",
+        "glue-etl-3",
+        "lf-what-1",
+        "lf-what-2",
+        "lf-what-3",
+        "governance-boundaries",
+        "tail-federated-privacy",
+        "tail-lineage-lifecycle"
+      ],
+      "teaching": 13,
+      "bank": 30
+    },
+    {
+      "id": "aif-data-governance-apply-aif-day-glue-1",
+      "questionIds": [
+        "aif-day-glue-1",
+        "aif-day-lakeformation-1",
+        "aif-day-lakeformation-2"
+      ],
+      "sectionIds": [
+        "governance-boundaries"
+      ],
+      "teaching": 3,
+      "bank": 7.5
+    }
+  ],
+  "aif-responsibility": [
+    {
+      "id": "aif-responsibility",
+      "questionIds": [
+        "cloudcertprep:aif-q047",
+        "cloudcertprep:aif-q049",
+        "cloudcertprep:aif-q052",
+        "cloudcertprep:aif-q057",
+        "cloudcertprep:aif-q071",
+        "cloudcertprep:aif-q094",
+        "cloudcertprep:aif-q100",
+        "cloudcertprep:aif-q122",
+        "cloudcertprep:aif-q144",
+        "cloudcertprep:aif-q203"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "fund-responsible-1",
+        "fund-responsible-2",
+        "fund-responsible-3",
+        "rai-data-1",
+        "rai-data-2",
+        "rai-data-3",
+        "rai-bias-1",
+        "rai-bias-2",
+        "rai-bias-3",
+        "rai-legal-1",
+        "rai-legal-2",
+        "rai-legal-3",
+        "subgroup-and-oversight",
+        "tail-bias-diagnosis",
+        "saa-responsible-controls"
+      ],
+      "teaching": 16,
+      "bank": 27
+    },
+    {
+      "id": "aif-responsibility-apply-q222",
+      "questionIds": [
+        "cloudcertprep:aif-q222",
+        "cloudcertprep:aif-q225",
+        "cloudcertprep:aif-q252",
+        "cloudcertprep:aif-q037",
+        "cloudcertprep:aif-q123",
+        "cloudcertprep:aif-q389",
+        "cloudcertprep:aif-q390",
+        "cloudcertprep:aif-q392",
+        "cloudcertprep:aif-q454",
+        "cloudcertprep:aif-q463",
+        "cloudcertprep:aif-q254",
+        "community-mock:2.2-011",
+        "community-mock:2.2-034"
+      ],
+      "sectionIds": [
+        "subgroup-and-oversight",
+        "tail-bias-diagnosis"
+      ],
+      "teaching": 3,
+      "bank": 37
+    },
+    {
+      "id": "aif-responsibility-apply-3-3-015",
+      "questionIds": [
+        "community-mock:3.3-015",
+        "community-mock:4.1-003",
+        "community-mock:4.1-004",
+        "community-mock:4.1-005",
+        "community-mock:4.1-010",
+        "community-mock:4.1-011",
+        "community-mock:4.1-013",
+        "community-mock:4.1-017",
+        "community-mock:4.1-018",
+        "community-mock:4.1-019",
+        "community-mock:4.1-021",
+        "community-mock:4.1-022",
+        "community-mock:4.1-023"
+      ],
+      "sectionIds": [
+        "saa-responsible-controls",
+        "rai-bias-3",
+        "subgroup-and-oversight",
+        "rai-data-1",
+        "rai-legal-2",
+        "rai-legal-1",
+        "rai-data-3",
+        "fund-responsible-2"
+      ],
+      "teaching": 9,
+      "bank": 35.5
+    },
+    {
+      "id": "aif-responsibility-apply-4-1-025",
+      "questionIds": [
+        "community-mock:4.1-025",
+        "community-mock:4.1-027",
+        "community-mock:4.1-029",
+        "community-mock:4.1-031",
+        "community-mock:4.1-033",
+        "community-mock:4.1-034",
+        "community-mock:4.1-036",
+        "community-mock:4.1-038",
+        "community-mock:4.1-040"
+      ],
+      "sectionIds": [
+        "saa-responsible-controls",
+        "rai-legal-3",
+        "rai-bias-2",
+        "fund-responsible-3",
+        "subgroup-and-oversight"
+      ],
+      "teaching": 6,
+      "bank": 26
+    }
+  ],
+  "aif-explainability": [
+    {
+      "id": "aif-explainability",
+      "questionIds": [
+        "cloudcertprep:aif-q347",
+        "cloudcertprep:aif-q001",
+        "cloudcertprep:aif-q003",
+        "cloudcertprep:aif-q091",
+        "cloudcertprep:aif-q101",
+        "cloudcertprep:aif-q111",
+        "cloudcertprep:aif-q113",
+        "cloudcertprep:aif-q141",
+        "cloudcertprep:aif-q149",
+        "cloudcertprep:aif-q165",
+        "cloudcertprep:aif-q172",
+        "cloudcertprep:aif-q231",
+        "cloudcertprep:aif-q255",
+        "cloudcertprep:aif-q262"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "rai-explain-1",
+        "rai-explain-2",
+        "rai-explain-3",
+        "local-global-pdp",
+        "human-centered-controls",
+        "tail-clarify-attributions"
+      ],
+      "teaching": 9,
+      "bank": 35
+    },
+    {
+      "id": "aif-explainability-apply-q267",
+      "questionIds": [
+        "cloudcertprep:aif-q267",
+        "cloudcertprep:aif-q279",
+        "cloudcertprep:aif-q287",
+        "cloudcertprep:aif-q039",
+        "cloudcertprep:aif-q455",
+        "cloudcertprep:aif-q151",
+        "cloudcertprep:aif-q397",
+        "community-mock:1.3-026",
+        "community-mock:1.3-027",
+        "community-mock:2.2-010",
+        "community-mock:4.1-001",
+        "community-mock:4.1-012",
+        "community-mock:4.2-001",
+        "community-mock:4.2-002",
+        "community-mock:4.2-003"
+      ],
+      "sectionIds": [
+        "tail-clarify-attributions",
+        "local-global-pdp",
+        "rai-explain-1",
+        "human-centered-controls"
+      ],
+      "teaching": 7,
+      "bank": 37.5
+    },
+    {
+      "id": "aif-explainability-apply-4-2-004",
+      "questionIds": [
+        "community-mock:4.2-004",
+        "community-mock:4.2-006",
+        "community-mock:4.2-007",
+        "community-mock:4.2-008",
+        "community-mock:4.2-009",
+        "community-mock:4.2-010",
+        "community-mock:4.2-011",
+        "community-mock:4.2-012",
+        "community-mock:4.2-013",
+        "community-mock:4.2-014",
+        "community-mock:4.2-015",
+        "community-mock:4.2-017",
+        "community-mock:4.2-018",
+        "community-mock:4.2-019",
+        "community-mock:4.2-020"
+      ],
+      "sectionIds": [
+        "local-global-pdp",
+        "human-centered-controls"
+      ],
+      "teaching": 5,
+      "bank": 39.5
+    },
+    {
+      "id": "aif-explainability-apply-4-2-022",
+      "questionIds": [
+        "community-mock:4.2-022",
+        "community-mock:4.2-023",
+        "community-mock:4.2-024",
+        "community-mock:4.2-025",
+        "community-mock:4.2-028",
+        "community-mock:4.2-030",
+        "community-mock:4.2-031",
+        "community-mock:4.2-032",
+        "community-mock:5.2-015",
+        "community-mock:5.2-024"
+      ],
+      "sectionIds": [
+        "human-centered-controls",
+        "local-global-pdp"
+      ],
+      "teaching": 5,
+      "bank": 26
+    }
+  ],
+  "aif-guardrails": [
+    {
+      "id": "aif-guardrails",
+      "questionIds": [
+        "cloudcertprep:aif-q067",
+        "cloudcertprep:aif-q187",
+        "cloudcertprep:aif-q292",
+        "cloudcertprep:aif-q160",
+        "cloudcertprep:aif-q192",
+        "cloudcertprep:aif-q054",
+        "cloudcertprep:aif-q169",
+        "cloudcertprep:aif-q249",
+        "cloudcertprep:aif-q297",
+        "cloudcertprep:aif-q060",
+        "cloudcertprep:aif-q229",
+        "cloudcertprep:aif-q394"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-guardrails-1",
+        "br-guardrails-2",
+        "br-guardrails-3",
+        "sec-hallucination-1",
+        "sec-hallucination-2",
+        "sec-hallucination-3",
+        "control-composition",
+        "root-service-boundaries",
+        "tail-sensitive-alerts",
+        "tail-content-provenance",
+        "tail-evidence-validation",
+        "saa-guardrail-actions"
+      ],
+      "teaching": 13,
+      "bank": 32
+    },
+    {
+      "id": "aif-guardrails-apply-2-1-040",
+      "questionIds": [
+        "community-mock:2.1-040",
+        "community-mock:2.2-013",
+        "community-mock:2.3-014",
+        "community-mock:2.3-040",
+        "community-mock:3.2-021",
+        "community-mock:3.2-038",
+        "community-mock:3.3-028",
+        "community-mock:4.1-006",
+        "community-mock:4.1-007",
+        "community-mock:4.1-008",
+        "community-mock:4.1-015",
+        "community-mock:4.1-026",
+        "community-mock:4.1-030"
+      ],
+      "sectionIds": [
+        "tail-evidence-validation",
+        "control-composition",
+        "root-service-boundaries",
+        "saa-guardrail-actions",
+        "br-guardrails-2"
+      ],
+      "teaching": 6,
+      "bank": 35.5
+    }
+  ],
+  "aif-access": [
+    {
+      "id": "aif-access",
+      "questionIds": [
+        "cloudcertprep:aif-q127",
+        "cloudcertprep:aif-q440",
+        "cloudcertprep:aif-q009",
+        "cloudcertprep:aif-q013",
+        "cloudcertprep:aif-q066",
+        "cloudcertprep:aif-q084",
+        "cloudcertprep:aif-q087",
+        "cloudcertprep:aif-q090",
+        "cloudcertprep:aif-q104",
+        "cloudcertprep:aif-q139",
+        "cloudcertprep:aif-q185",
+        "cloudcertprep:aif-q208",
+        "cloudcertprep:aif-q215"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "sec-services-1",
+        "sec-services-2",
+        "sec-services-3",
+        "identity-encryption-network",
+        "shared-responsibility",
+        "network-and-secrets",
+        "tail-encryption-boundaries",
+        "tail-macie-discovery"
+      ],
+      "teaching": 10,
+      "bank": 33.5
+    },
+    {
+      "id": "aif-access-apply-q235",
+      "questionIds": [
+        "cloudcertprep:aif-q235",
+        "cloudcertprep:aif-q248",
+        "cloudcertprep:aif-q269",
+        "cloudcertprep:aif-q034",
+        "cloudcertprep:aif-q466",
+        "community-mock:2.3-032",
+        "community-mock:2.3-038",
+        "community-mock:4.1-028",
+        "community-mock:5.1-001",
+        "community-mock:5.1-002",
+        "community-mock:5.1-004",
+        "community-mock:5.1-007",
+        "community-mock:5.1-010"
+      ],
+      "sectionIds": [
+        "identity-encryption-network",
+        "tail-encryption-boundaries",
+        "shared-responsibility",
+        "network-and-secrets"
+      ],
+      "teaching": 7,
+      "bank": 36
+    },
+    {
+      "id": "aif-access-apply-5-1-015",
+      "questionIds": [
+        "community-mock:5.1-015",
+        "community-mock:5.1-017",
+        "community-mock:5.1-022",
+        "community-mock:5.1-033",
+        "community-mock:5.1-034",
+        "community-mock:5.1-038",
+        "community-mock:5.2-019"
+      ],
+      "sectionIds": [
+        "network-and-secrets",
+        "shared-responsibility"
+      ],
+      "teaching": 4,
+      "bank": 17.5
+    }
+  ],
+  "aif-threats": [
+    {
+      "id": "aif-threats",
+      "questionIds": [
+        "cloudcertprep:aif-q029",
+        "cloudcertprep:aif-q086",
+        "cloudcertprep:aif-q095",
+        "cloudcertprep:aif-q161",
+        "cloudcertprep:aif-q089",
+        "cloudcertprep:aif-q078",
+        "cloudcertprep:aif-q213",
+        "cloudcertprep:aif-q299",
+        "cloudcertprep:aif-q191",
+        "community-mock:2.2-008",
+        "community-mock:2.2-009"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-prompt-practice-1",
+        "br-prompt-practice-2",
+        "br-prompt-practice-3",
+        "sec-injection-1",
+        "sec-injection-2",
+        "sec-injection-3",
+        "sec-data-1",
+        "sec-data-2",
+        "sec-data-3",
+        "threat-to-control",
+        "adversarial-evaluation",
+        "model-data-attacks",
+        "tail-training-data-removal",
+        "tail-prompt-attack-controls",
+        "saa-training-memorization"
+      ],
+      "teaching": 15,
+      "bank": 28.5
+    },
+    {
+      "id": "aif-threats-apply-2-2-033",
+      "questionIds": [
+        "community-mock:2.2-033",
+        "community-mock:3.2-006",
+        "community-mock:3.2-007",
+        "community-mock:3.2-014",
+        "community-mock:3.2-017",
+        "community-mock:3.2-024",
+        "community-mock:3.2-026",
+        "community-mock:3.2-030",
+        "community-mock:3.2-033",
+        "community-mock:3.2-035",
+        "community-mock:4.1-032",
+        "community-mock:4.1-035",
+        "community-mock:4.1-039",
+        "community-mock:5.1-006"
+      ],
+      "sectionIds": [
+        "tail-training-data-removal",
+        "threat-to-control",
+        "saa-training-memorization",
+        "tail-prompt-attack-controls",
+        "adversarial-evaluation",
+        "model-data-attacks"
+      ],
+      "teaching": 7,
+      "bank": 38
+    },
+    {
+      "id": "aif-threats-apply-5-1-011",
+      "questionIds": [
+        "community-mock:5.1-011",
+        "community-mock:5.1-013",
+        "community-mock:5.1-021",
+        "community-mock:5.1-025",
+        "community-mock:5.1-026",
+        "community-mock:5.1-032",
+        "community-mock:5.1-037"
+      ],
+      "sectionIds": [
+        "model-data-attacks"
+      ],
+      "teaching": 3,
+      "bank": 18.5
+    }
+  ],
+  "aif-governance": [
+    {
+      "id": "aif-governance",
+      "questionIds": [
+        "cloudcertprep:aif-q026",
+        "cloudcertprep:aif-q028",
+        "cloudcertprep:aif-q030",
+        "cloudcertprep:aif-q061",
+        "cloudcertprep:aif-q124",
+        "cloudcertprep:aif-q126",
+        "cloudcertprep:aif-q145",
+        "cloudcertprep:aif-q186"
+      ],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "br-logging-1",
+        "br-logging-2",
+        "br-logging-3",
+        "sec-standards-1",
+        "sec-standards-2",
+        "sec-standards-3",
+        "sec-matrix-1",
+        "sec-matrix-2",
+        "sec-matrix-3",
+        "sec-governance-1",
+        "sec-governance-2",
+        "sec-governance-3",
+        "audit-evidence",
+        "audit-retention-and-privacy",
+        "governance-scopes",
+        "tail-artifact-notifications",
+        "tail-audit-retention",
+        "saa-documentation-scopes"
+      ],
+      "teaching": 23,
+      "bank": 22
+    },
+    {
+      "id": "aif-governance-apply-q305",
+      "questionIds": [
+        "cloudcertprep:aif-q305",
+        "cloudcertprep:aif-q307",
+        "cloudcertprep:aif-q040",
+        "cloudcertprep:aif-q133",
+        "cloudcertprep:aif-q159",
+        "cloudcertprep:aif-q452",
+        "cloudcertprep:aif-q453",
+        "cloudcertprep:aif-q465",
+        "community-mock:2.3-034",
+        "community-mock:4.1-002",
+        "community-mock:4.1-024",
+        "community-mock:4.1-037"
+      ],
+      "sectionIds": [
+        "tail-audit-retention",
+        "audit-evidence",
+        "governance-scopes",
+        "saa-documentation-scopes"
+      ],
+      "teaching": 9,
+      "bank": 32.5
+    },
+    {
+      "id": "aif-governance-apply-4-2-021",
+      "questionIds": [
+        "community-mock:4.2-021",
+        "community-mock:5.1-003",
+        "community-mock:5.1-005",
+        "community-mock:5.1-008",
+        "community-mock:5.1-009",
+        "community-mock:5.1-014",
+        "community-mock:5.1-018",
+        "community-mock:5.1-020",
+        "community-mock:5.1-023",
+        "community-mock:5.1-024",
+        "community-mock:5.1-027",
+        "community-mock:5.1-028",
+        "community-mock:5.1-029"
+      ],
+      "sectionIds": [
+        "audit-retention-and-privacy",
+        "governance-scopes"
+      ],
+      "teaching": 8,
+      "bank": 35
+    },
+    {
+      "id": "aif-governance-apply-5-1-031",
+      "questionIds": [
+        "community-mock:5.1-031",
+        "community-mock:5.1-035",
+        "community-mock:5.1-036",
+        "community-mock:5.1-039",
+        "community-mock:5.2-001",
+        "community-mock:5.2-002",
+        "community-mock:5.2-005",
+        "community-mock:5.2-006",
+        "community-mock:5.2-007",
+        "community-mock:5.2-008",
+        "community-mock:5.2-010",
+        "community-mock:5.2-011",
+        "community-mock:5.2-012"
+      ],
+      "sectionIds": [
+        "audit-retention-and-privacy",
+        "governance-scopes"
+      ],
+      "teaching": 8,
+      "bank": 35.5
+    },
+    {
+      "id": "aif-governance-apply-5-2-014",
+      "questionIds": [
+        "community-mock:5.2-014",
+        "community-mock:5.2-016",
+        "community-mock:5.2-017",
+        "community-mock:5.2-018",
+        "community-mock:5.2-020",
+        "community-mock:5.2-021",
+        "community-mock:5.2-022",
+        "community-mock:5.2-023",
+        "community-mock:5.2-025",
+        "community-mock:5.2-027",
+        "community-mock:5.2-028",
+        "community-mock:5.2-029",
+        "community-mock:5.2-030",
+        "community-mock:5.2-031"
+      ],
+      "sectionIds": [
+        "governance-scopes",
+        "audit-retention-and-privacy"
+      ],
+      "teaching": 8,
+      "bank": 36
+    },
+    {
+      "id": "aif-governance-apply-5-2-032",
+      "questionIds": [
+        "community-mock:5.2-032"
+      ],
+      "sectionIds": [
+        "audit-retention-and-privacy"
+      ],
+      "teaching": 4,
+      "bank": 2.5
+    }
+  ],
+  "aif-capstone": [
+    {
+      "id": "aif-capstone",
+      "questionIds": [],
+      "sectionIds": [
+        "prerequisite-bridge",
+        "capstone-case",
+        "capstone-decision-record",
+        "capstone-design-studio"
+      ],
+      "teaching": 7,
+      "bank": 0
+    }
+  ]
+}

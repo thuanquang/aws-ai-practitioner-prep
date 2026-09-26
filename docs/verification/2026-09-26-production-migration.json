@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-09-26T15:22:17.973Z",
+  "mode": "Production GET and in-memory migration only; no persistence",
+  "tracks": [
+    {
+      "track": "aif",
+      "remoteRevision": 217,
+      "readOnly": true,
+      "writes": 0,
+      "history": 1,
+      "hasActive": false,
+      "records": 65,
+      "notes": 0,
+      "bookmarks": 0,
+      "oldDailyRecords": 0,
+      "result": "all checked personal study fields and historical records preserved"
+    },
+    {
+      "track": "saa",
+      "remoteRevision": 344,
+      "readOnly": true,
+      "writes": 0,
+      "history": 6,
+      "hasActive": false,
+      "records": 39,
+      "notes": 0,
+      "bookmarks": 0,
+      "oldDailyRecords": 4,
+      "result": "all checked personal study fields and historical records preserved"
+    }
+  ]
+}

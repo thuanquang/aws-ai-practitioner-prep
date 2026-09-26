@@ -1,0 +1,389 @@
+{
+  "saa-fleet-scaling": [
+    "ALB stickiness and Auto Scaling do not replicate in-memory sessions; interchangeable workers keep user state outside the instance.",
+    "Launching capacity is different from being healthy and serving requests; target tracking has neither a daily-only schedule nor a one-instance limit.",
+    "An AWS Auto Scaling scaling plan can coordinate supported resources across multiple services. EC2 Auto Scaling manages EC2 groups, whereas Application Auto Scaling manages supported scalable targets; a single-service policy does not by itself cover the whole requested collection.",
+    "Separately deployed tiers allow scaling the actual bottleneck; shared subnets do not transfer work or allocate memory automatically.",
+    "Raising an exhausted maximum lets horizontal scaling proceed if quotas and dependencies permit; hibernation adds no processing capacity.",
+    "Bake tested images and replace instances with controlled refresh/health checks; repeated in-place scripts retain configuration drift and partial-update risks.",
+    "Shared session storage survives worker replacement; sticky sessions pin requests but do not preserve state on a failed instance.",
+    "Target tracking manages capacity around a metric target; scheduled policies follow time and step policies require explicit alarm adjustments.",
+    "Healthy workers must exist in surviving AZs; larger instances and additional load-balancer nodes in the same failure boundary do not fix lost targets.",
+    "Target tracking adjusts capacity from a utilization target and manages alarms; calendar/manual scaling does not respond directly to current CPU.",
+    "ASG attempts to restore desired capacity in remaining enabled zones, subject to available capacity/quotas; it does not deliberately lower desired capacity on failure.",
+    "Enable ELB health checks so application failures influence replacement; EC2 status checks alone do not detect an otherwise-running web process hang.",
+    "Instance refresh replaces gradually using healthy-capacity constraints and health checks; simultaneous mutation or manual SSH increases deployment failure impact."
+  ],
+  "saa-compute-cost": [
+    "Compute Savings Plans follow eligible usage across Region and family; EC2 Instance plans and zonal reservations constrain the configuration.",
+    "Checkpointable flexible jobs fit diversified Spot pools; commitments charge for committed usage even when this queue has no work.",
+    "Interruption-tolerant rendering can exploit Spot discounts across pools; dedicated hardware or year-round peak On-Demand costs do not match this flexible workload.",
+    "Production needs surviving-zone capacity while small nonproduction can accept a lower availability target; identical fleets are not automatically the best cost/risk choice.",
+    "Compute Savings Plans cover qualifying EC2/Fargate/Lambda with regional/family flexibility; EC2-specific reservations cannot discount the other compute services."
+  ],
+  "saa-recovery-targets": [
+    "Recovery scale-out requires preapproved regional vCPU quota; health-check grace does not raise it and Spot is also quota constrained.",
+    "A running reduced stack avoids provisioning all tiers during recovery; active-active costs more and restore/pilot-light depend on measured startup time.",
+    "AWS Backup schedules and retention span supported data services; isolated PITR or hand-built scripts do not centrally enforce the policy.",
+    "Continuously replicated core data with inactive application capacity is pilot light; nightly backups lose too much data and warm standby runs all tiers.",
+    "Continuous replication can fit a 15-minute RPO if monitored and tested; six-hour or daily snapshots cannot bound data loss to 15 minutes.",
+    "Active-active avoids provisioning a dormant application during recovery but cannot promise instantaneous detection, routing convergence or preservation of every in-flight session.",
+    "Warm standby retains a working reduced-capacity stack. The measured recovery procedure establishes the four-hour target; the strategy name alone is not a timing guarantee.",
+    "Multi-AZ handles a zone failure while multi-Region addresses wider disruption; residency constraints can also prohibit copying data to a proposed Region.",
+    "AWS Backup coordinates supported services; DLM focuses EBS snapshots/AMIs and Storage Gateway is a storage interface, not backup-plan orchestration.",
+    "A tested backup/restore workflow can meet lenient 24-hour targets at lower idle cost; keep recoverable data and infrastructure definitions outside the failed Region."
+  ],
+  "saa-aurora-connections": [
+    "Connection storms require pooling rather than cold-start reduction; increasing max_connections or database size consumes database resources.",
+    "Relational compatibility and variable idle compute favor Aurora Serverless v2; Multi-AZ is failover and reserved pricing does not autoscale.",
+    "A cross-AZ Aurora reader supplies a promotable compute target; distributed storage already spans AZs and Serverless capacity scaling is not a failover replica.",
+    "RDS Proxy centralizes pooling and reduces failover reconnect delay; monitoring only observes and a cache requires application integration.",
+    "RDS Proxy reduces failover impact and connection churn; it is not a guarantee that every in-flight transaction survives or a substitute for updating the configured endpoint and retrying failures.",
+    "RDS Proxy shares backend connections across bursts; a concurrency cap can shed work but is not pooling and scaling a DB cannot guarantee arbitrary concurrency.",
+    "Separate pools in every Lambda environment still multiply database connections; a managed shared proxy pools across those environments.",
+    "Changing to the RDS Proxy endpoint reduces connection churn; write-behind caching changes data semantics and code substantially.",
+    "Proxy pooling limits backend connection pressure; provisioned concurrency prewarms functions rather than capping every concurrent database connection.",
+    "Serverless v2 changes ACUs within configured limits; zero-ACU pause needs a supported engine/version and storage charges continue."
+  ],
+  "saa-private-services": [
+    "Private IPv4 egress routes to a public NAT in the same AZ; an IGW alone cannot give private addresses public internet reachability.",
+    "A route-table gateway endpoint reaches S3 privately; its resource-scoped policy constrains access while IAM must also authorize the request.",
+    "An S3 gateway endpoint avoids NAT processing fees for same-Region traffic; an interface endpoint adds endpoint charges and a faster NAT still bills bytes.",
+    "Secrets Manager uses an interface endpoint with private DNS and security groups; gateway endpoints are not available for that service and permanent secret caching breaks rotation.",
+    "Per-AZ NAT routes isolate zonal egress failure; two equal default routes do not create automatic NAT failover and an IGW cannot translate private IPv4 addresses.",
+    "Gateway endpoints route S3/DynamoDB via route tables; interface endpoints use ENIs and private addresses, typically with hourly/data charges.",
+    "An S3 gateway endpoint provides the required in-VPC path without NAT; VPC peering and a Direct Connect gateway are different network relationships.",
+    "A private subnet needs the correct NAT default route; a NAT gateway has no attachable security group and clients need no Elastic IP to use it.",
+    "A gateway route sends eligible S3 API traffic privately without public addresses or NAT; VPN through an external site adds an unnecessary route.",
+    "An NLB-backed endpoint service exposes only the vendor service via PrivateLink without full VPC routing or nonoverlapping CIDRs.",
+    "A Secrets Manager interface endpoint offers a private service API path; S3 gateway endpoints do not transitively expose Secrets Manager and NAT gateways have no SG.",
+    "Public NAT permits private IPv4 clients to initiate internet calls without directly publishing those clients; cost must include gateway fixed and byte charges.",
+    "The route-table S3 gateway endpoint satisfies private access without NAT; an IGW attaches to a VPC and a public NAT needs an internet route.",
+    "Specific S3 gateway routes bypass NAT byte processing; retaining the gateway for other egress still incurs its hourly charge.",
+    "Each AZ uses its own NAT and private route table to avoid a shared egress failure point; private instances need no public EIP.",
+    "An S3 prefix-list route overrides the general NAT default only for S3; internet egress for other destinations can stay unchanged."
+  ],
+  "saa-federation": [
+    "Directory-backed federation maps groups to account roles; replicated IAM users and long-lived keys defeat centralized temporary access.",
+    "AD Connector connects an existing directory to Identity Center; recreating users or distributing long-term keys adds identity administration.",
+    "The target role trust policy and source identity permission are both required; SCPs restrict maximum permission and never grant it.",
+    "A trusted cross-account role yields temporary scoped credentials; root sharing or persistent IAM users violate the requirement.",
+    "Identity Center supplies workforce account/application SSO; Cognito is customer application identity and SCPs never grant employee permissions.",
+    "A target role trust plus source AssumeRole permission enables console switching with temporary credentials; an identity allow alone cannot cross the account boundary.",
+    "Identity Center permission sets provision distinct IAM roles into assigned accounts; they are not one global role or a replacement for IAM evaluation."
+  ],
+  "saa-network-billing": [
+    "Activated allocation tags plus Cost Explorer answer team/project spend; Budgets alerts and Trusted Advisor recommendations are different outputs.",
+    "Resource cost-allocation tags attribute database bills; performance metrics and Config checks do not themselves produce project billing allocation.",
+    "Consolidated billing pools eligible usage and shares eligible purchased discounts; Savings Plans are a spend commitment, not a volume discount tier.",
+    "CUR supplies hourly resource-level line items for external SQL analysis; Budgets alerts and Cost Explorer console reports serve different needs.",
+    "Tags identify billable tagged resources, but a shared NAT gateway tag cannot identify each tenant's individual traffic without additional usage attribution.",
+    "Tag resources consistently and activate user-defined cost allocation tags in Billing. Cost Explorer then uses the activated dimensions; tags do not retroactively identify untagged shared-resource consumption.",
+    "CUR exports line-item usage into S3; Budgets provides thresholds, Trusted Advisor recommendations, and Cost Explorer interactive aggregation.",
+    "Direct Connect can reduce transfer cost for sustained large traffic after circuit charges; doubling VPNs raises capacity without changing the internet path.",
+    "Exported CUR usage detail supports external reconciliation; recommendations, budget thresholds and interactive graphs are not a full raw billing dataset.",
+    "A recurring CUR export carries billing lines and rate/discount columns; Cost Explorer visualizes and Budgets alerts rather than supplying that dataset.",
+    "Sustained transfer can favor Direct Connect after circuit/port charges; VPN is fast to establish but does not provide dedicated bandwidth or inherently lowest transfer cost.",
+    "CUR provides billing line items by resource and usage type; CloudWatch provides byte metrics and Budgets sends threshold alerts.",
+    "Per-AZ NAT removes cross-AZ egress paths and their zonal dependency, though extra gateway hourly charges must still be evaluated.",
+    "Consolidation combines account bills while activated tags add internal attribution; a shared role does not consolidate invoices and Cost Explorer cannot invent cost-center labels.",
+    "A small stoppable NAT instance can fit low-volume nonproduction budgets but requires patching, source/destination-check configuration and availability management.",
+    "Low traffic with accepted self-management can favor NAT-instance cost; managed per-AZ gateways buy availability and operations at extra fixed charges.",
+    "AWS Budgets can alert on forecasted scoped service spend; CUR exports data and Cost Explorer visualizes forecasts without replacing the budget alert workflow.",
+    "AZ affinity can reduce cross-AZ read traffic when local readable replicas exist. It cannot send primary-only writes to an arbitrary local standby or remove required replication.",
+    "Per-AZ NAT keeps egress traffic local and removes the single-zone dependency; adding an address does not erase cross-AZ or NAT processing charges.",
+    "Allocation tags are reporting dimensions after activation; Cost Explorer/CUR consume those dimensions and Budgets alerts against them.",
+    "CUR exports detailed recurring billing data to S3; tags label, Budgets alerts, and Cost Explorer gives interactive analysis."
+  ],
+  "saa-relational-resilience": [
+    "A Multi-AZ DB-instance standby supports automatic writer failover; ordinary read replicas serve reads and require promotion.",
+    "Set automated retention to 35 days for PITR and remove only redundant manual snapshots after checking retention obligations; replication adds cost.",
+    "Read replicas scale read traffic when clients route queries; a Multi-AZ DB-instance standby is not an automatic read-balancing endpoint.",
+    "Snapshots plus transaction logs enable second-granularity PITR within the available restore window; Multi-AZ replicates corruption and is not historical restore.",
+    "A read replica endpoint isolates read-only reporting with replication lag; a classic Multi-AZ standby cannot serve reporting queries.",
+    "Route reporting to read replicas; scaling the primary keeps workloads contending and repeated snapshot restores introduce manual delay.",
+    "A conventional Multi-AZ DB instance standby supplies synchronous failover rather than read scaling. A Multi-AZ DB cluster is a different deployment with readable instances.",
+    "RDS Multi-AZ combines managed failover and backups; replacing a single EC2 host is not equivalent to synchronously maintaining database state in another AZ.",
+    "RDS updates its endpoint DNS after promoting the standby; clients must reconnect and avoid stale DNS, rather than pin instance IPs.",
+    "RDS Multi-AZ automates failover while retaining the endpoint name. DNS caching, reconnects, recovery work and transactions affect elapsed interruption; the timing is not universally one minute.",
+    "Read-only reporting on replicas protects primary CPU for writes; additional storage IOPS does not directly solve CPU contention from analytical queries.",
+    "Move heavy read queries to replicas while retaining writes on the primary; more IOPS does not remove a CPU-bound reporting workload."
+  ],
+  "saa-data-keys": [
+    "A key-policy allow alone does not defeat IAM permissions delegated by the default account statement or other grants. The explicit deny establishes the required exclusion.",
+    "An explicit bucket deny enforces required encryption headers/key; default encryption fills omissions but does not reject an explicitly different method/key.",
+    "A customer managed KMS key exposes policy, disable and supported rotation controls. Revocation is eventually consistent and does not erase plaintext data keys already cached; KMS API audit is not a record of every plaintext read.",
+    "Customer managed keys provide editable access policies and disable controls. Default IAM delegation and grants must be considered; disabling a key does not revoke plaintext already obtained.",
+    "ALB TLS termination does not secure the database leg; enforce RDS TLS and verify its certificate from the application separately.",
+    "SSE-S3 lets S3 manage encryption and keys; SSE-C and client encryption require supplied key material and customer KMS keys require customer policy administration.",
+    "An eligible in-use DNS-validated ACM certificate renews using its retained validation record; imported/self-signed certificates do not gain managed renewal.",
+    "DynamoDB supports customer-managed KMS encryption at creation or update, permitting policy and CloudTrail visibility; exporting/recreating is not mandatory.",
+    "KMS retains prior key material for decrypt and the key ARN remains stable through rotation; callers do not select material versions manually.",
+    "GenerateDataKey returns plaintext and protected copies; encrypt bulk data locally, erase plaintext key, and retain the encrypted key beside ciphertext for later KMS decrypt.",
+    "Supported automatic rotation refreshes backing material without changing the key identity; it does not re-encrypt existing ciphertext. Eligibility depends on key type and origin."
+  ],
+  "saa-hybrid-connectivity": [
+    "IPsec VPN uses existing internet connectivity rapidly; Direct Connect needs a circuit and peering only joins VPCs.",
+    "A dedicated circuit removes public-internet path variability; VPN cannot guarantee public bandwidth and CloudFront is content caching.",
+    "Transit Gateway can spread flows across multiple VPN tunnels; one flow and each tunnel retain limits and neither peering nor PrivateLink replaces site routing.",
+    "Dedicated Direct Connect with a private VIF reaches VPC resources without public internet; PrivateLink and peering are not physical site circuits.",
+    "Direct Connect changes the physical path; accelerated VPN still has an internet segment and CloudFront is not a private site link.",
+    "Use dedicated connectivity for steady transfer and retain VPN failover with tested routing; failover bandwidth and encryption requirements must be checked separately."
+  ],
+  "saa-governed-lake": [
+    "Lake Formation applies table row/column filters through integrated query paths; job bookmarks track work and raw IAM/S3 policies do not express row filters.",
+    "A crawler discovers schemas and updates catalog tables; Athena workgroups govern query settings and bookmarks do not infer table columns.",
+    "Lake Formation authorizes columns through supported engines; Macie discovers sensitive data and bookmarks track prior processing.",
+    "Columnar Parquet and query-aligned partitions reduce scanned bytes; encryption and crawler capacity do not turn CSV rows into prunable columns.",
+    "Crawlers infer/catalog schema and ETL jobs transform the data; a catalog entry alone does not convert file format or build a dashboard."
+  ],
+  "saa-application-protection": [
+    "Secrets Manager stores and rotates credentials; KMS protects encryption keys and standard Parameter Store has no built-in scheduled credential rotation.",
+    "Macie classifies sensitive S3 content; GuardDuty detects threats, Inspector software vulnerabilities and Config configuration compliance.",
+    "Sensitive object contents are Macie's job; Config checks settings and GuardDuty detects suspicious activity rather than classifying stored PII.",
+    "Managed password rotation belongs in Secrets Manager; manually updated values can use encrypted Parameter Store when its feature/cost tradeoff fits.",
+    "Shield Advanced adds attack visibility and response-team access subject to support prerequisites; Standard does not include that engagement and GuardDuty is detection.",
+    "A WAF rate rule counts requests using configured aggregation criteria and mitigates excess; NACLs have no request-per-minute counter.",
+    "A correctly scoped 100% discovery job examines eligible objects. Automated sensitive-data discovery samples data and does not guarantee inspection of every upload or every unsupported/encrypted format.",
+    "WAF inspects HTTP payload patterns; GuardDuty observes threats, NACLs filter packet headers and Shield is principally DDoS protection.",
+    "GuardDuty analyzes threat intelligence and activity signals for compromised credentials; Macie classifies stored data and WAF cannot revoke IAM sessions.",
+    "Macie reports sensitive S3 data and bucket posture; GuardDuty activity, Inspector vulnerabilities and Config state are distinct evidence.",
+    "Standard Parameter Store suits static configuration with optional SecureString encryption; KMS requests may still cost money and Secrets Manager adds rotation features.",
+    "Applications fetch the current rotated secret with controlled caching; encrypting a fixed configuration file does not rotate the database credential.",
+    "Secrets Manager combines a secret API with rotation workflows; KMS encrypts material but does not rotate a database password by itself.",
+    "Secrets Manager provides database rotation workflows/templates; Parameter Store holds configuration and KMS rotates cryptographic material rather than passwords.",
+    "GuardDuty identifies anomalous activity and threats; Macie classifies sensitive S3 contents rather than serving as a network log detector."
+  ],
+  "saa-block-storage": [
+    "Existing EBS plaintext cannot be toggled encrypted in place; snapshot/copy/create/swap changes the volume identity and requires cutover planning.",
+    "st1 fits frequently accessed large sequential I/O; sc1 targets colder data while io2 buys random IOPS and gp3 offers a different SSD cost profile.",
+    "Required random IOPS above 80000 and submillisecond latency favor io2 on a suitable instance; HDD throughput and gp3 limits are different constraints.",
+    "io2 Block Express plus supported instance bandwidth meets the disk target without sharding; gp3 does not inherit io2's IOPS ceiling.",
+    "st1 favors sustained sequential throughput at HDD cost; io2 favors latency/IOPS and sc1 has a lower throughput ceiling for cold data.",
+    "st1 serves sequential throughput at up to its published per-volume limit; io2's IOPS is not always useful and sc1 does not share st1's ceiling.",
+    "io2 Block Express targets average sub-500-microsecond latency for supported I/O sizes. Neither io2 nor gp3 overrides instance bandwidth, volume size/IOPS ratios or workload constraints.",
+    "Current gp3 supports up to 80,000 IOPS per volume; io2 Block Express supports higher provisioned IOPS and the stated latency profile. Provisioned IOPS still obey size and instance limits.",
+    "Same-AZ supported io2 Multi-Attach exposes one shared block device; clients still need coordinated writes and gp3 cannot enable this feature.",
+    "Multi-Attach exposes a shared io1/io2 volume in one AZ. io2 supports I/O fencing; applications still coordinate write order and recovery, and aggregate provisioned performance is shared.",
+    "gp3 separates size from provisioned performance within its limits; gp2 ties baseline IOPS to capacity and HDD cannot supply this small-random-I/O profile."
+  ],
+  "saa-managed-applications": [
+    "Polly supplies managed synthesis; hosting the same engine on containers or an ASG still leaves engine patching and application operations with the team.",
+    "Outposts provides local AWS infrastructure. Existing suitable EC2 workloads can continue during temporary disconnection, but regional control-plane operations and dependencies are not guaranteed offline.",
+    "AWS Batch queues jobs and sizes managed compute to resource requests; Fargate runs tasks but is not itself the job-queue scheduler.",
+    "Batch manages pending jobs and scalable compute environments; Auto Scaling maintains fleet capacity but is not a complete job scheduler."
+  ],
+  "saa-content-delivery": [
+    "The viewer certificate must be in us-east-1; the origin location and viewer geography do not determine this ACM requirement.",
+    "CloudFront caches web assets near users and reduces origin requests; Transfer Family moves files, EventBridge routes events and Direct Connect links networks.",
+    "Repeated popular reads favor CloudFront cache hits; S3 has no user-provisioned bucket request-capacity setting and universal regional replication adds cost.",
+    "CloudFront supplies distributed object caches; Global Accelerator routes connections and Route53 returns DNS answers without storing asset bytes.",
+    "CloudFront serves cache hits near users and reduces S3 origin traffic; Global Accelerator does not accept an S3 bucket as its ordinary endpoint.",
+    "CloudFront caches copies while the S3 origin remains authoritative; it does not move the bucket's physical storage to each viewer."
+  ],
+  "saa-event-fanout": [
+    "The topic policy can trust a publishing role in another account; the publisher still needs its own IAM permission and no role in the owner account is required.",
+    "SNS can give Lambda, SQS and a Firehose subscription their own event delivery; one queue load-balances consumers instead of broadcasting.",
+    "One SNS topic separates publisher from subscriber endpoints; direct calls couple consumers and one SQS queue distributes rather than copies work.",
+    "Independent subscribers isolate video tasks and failures; sequential calls make later work depend on earlier success.",
+    "The Lambda resource policy grants S3 permission to invoke for a scoped source bucket; the execution role controls what running code can call afterward.",
+    "SNS plus a queue per consumer preserves independent buffering and scaling; one shared queue divides messages among consumers instead of broadcasting copies.",
+    "A queue per SNS subscriber isolates backlog and retries; a single queue shares work and synchronous calls propagate slow-consumer failures.",
+    "SNS delivers to subscribers while SQS retains work for polling/deletion; visibility and duplicate delivery still require idempotent consumers."
+  ],
+  "saa-object-recovery": [
+    "Object Lock compliance protects S3 object versions from premature deletion or shortened retention, including by root. Glacier Vault Lock applies to the separate vault service, not S3 storage-class objects.",
+    "Compliance retention protects object versions even against root deletion; versioning alone and lifecycle transition do not enforce WORM.",
+    "Compliance retention cannot be bypassed by root; governance can be bypassed with explicit permission and versioning alone does not prohibit deletion.",
+    "CRR requires versioning and role/destination authorization; SSE-KMS needs explicit replication configuration and a destination-Region KMS key.",
+    "S3 regional redundancy plus CRR covers an additional Region; EFS Standard and a single EBS volume do not independently survive regional loss.",
+    "IAM and lifecycle support relevant tag-based controls. Object Lock retention is configured per object version or through bucket defaults, not a native tag-filtered Object Lock rule.",
+    "An unversioned DeleteObject on a versioned bucket inserts a marker; permanent DeleteObjectVersion is a separate permission and failure case.",
+    "Unique nightly backup keys remain current versions. A noncurrent-only lifecycle rule would miss them; versioning and lifecycle each have separate current/noncurrent behavior."
+  ],
+  "saa-packet-filtering": [
+    "An ordered low-number NACL deny blocks a CIDR at the subnet boundary; security groups have allow rules only and IAM does not filter packets.",
+    "NACLs are stateless and evaluate each direction separately in numeric order. Security groups cannot express an explicit deny.",
+    "Network ACLs must allow both directions of each connection; a private ALB target does not need a public IP or NAT for its response to the ALB.",
+    "Restrict SSH to an approved bastion/VPN path; a public Elastic IP does not reduce exposure and denying all SSH does not preserve the required path.",
+    "Allow the application TLS port from the ALB security group; a whole VPC range or extra SSH port expands access beyond the stated need."
+  ],
+  "saa-stream-processing": [
+    "Managed Firehose buffers and converts delivery records; Data Streams requires consumers, DataSync moves files and Glue scheduling is not streaming ingestion.",
+    "A durable stream lets each consumer replay independently; one SQS queue divides work instead of giving every consumer the full sequence.",
+    "Firehose performs managed buffered delivery and supported format conversion. The producer endpoint must be for Firehose; a Data Streams endpoint is a different API, and Lambda transformation is optional.",
+    "On-demand removes manual shard planning within throughput/ramp limits; retention stores accepted records and does not automatically retry throttled producer writes.",
+    "Driver partition keys preserve per-shard order and independent consumers checkpoint/replay; one SQS queue does not deliver all records to both consumers."
+  ],
+  "saa-object-tiers": [
+    "Deep Archive standard retrieval is typically within 12 hours, while bulk can take 48 hours. Storage class does not enforce retention; Object Lock supplies that separate control.",
+    "Deep Archive fits rare access with a standard hours-long restore; Instant Retrieval buys millisecond access and Standard-IA still has retrieval charges.",
+    "Lifecycle can move objects into Intelligent-Tiering when age changes the pattern; access-tier automation handles unpredictable subsequent hot/cold behavior.",
+    "Intelligent-Tiering automatically moves eligible objects between access tiers. Objects below 128 KB are not auto-tiered; optional archive tiers introduce restore requirements.",
+    "Reproducible data with infrequent millisecond reads can accept One Zone-IA's single-AZ failure boundary; deeper archives require restores or different cost tradeoffs.",
+    "Intelligent-Tiering adapts monitored objects to observed access; fixed-age archive rules do not distinguish a still-hot object from a cold peer."
+  ],
+  "saa-compute-lifecycle": [
+    "Hibernation saves RAM to encrypted root EBS on supported instances; ordinary stop discards RAM and reboot continues compute billing.",
+    "Local random I/O with application replication fits storage-optimized instances; extra RAM or vCPUs is not a substitute for local storage IOPS.",
+    "Compute-optimized families fit sustained CPU with modest RAM; burst credits and extra local disks or memory address different bottlenecks.",
+    "Hibernation writes RAM to root EBS for restoration; disk snapshots do not capture RAM and a two-minute Spot notice may not save a large working set.",
+    "A CPU-dominated encoder matches compute-optimized ratios; RAM-heavy and local-I/O families solve different measured bottlenecks.",
+    "Memory-optimized families match a high RAM requirement; no family guarantees more memory at the same price in every comparison."
+  ],
+  "saa-identity": [
+    "Groups centralize permissions for existing IAM users; scripted per-user grants remain duplicated and universal administrator access breaks least privilege.",
+    "A CreateRole condition requires the approved boundary ARN; enforce complementary controls on removing boundaries/changing that policy to prevent later escalation.",
+    "A permissions boundary limits selected roles within one account without granting access; groups attach policies but do not establish a hard maximum.",
+    "Protect root with MFA and remove root access keys; assume tightly scoped MFA-protected roles for privileged tasks rather than distributing standing destructive credentials.",
+    "Protect root credentials and use temporary federated role access for routine work; creating a permanent administrator IAM user is not the preferred modern workforce design.",
+    "An instance role issues renewable temporary credentials through metadata/SDKs; moving static keys between files and environment variables does not remove their risk.",
+    "An applicable explicit deny wins over any allow; policy attachment order or group age does not determine permission.",
+    "Begin with required actions/resources and expand from evidence; copying broad administrator roles creates permissions unrelated to the job."
+  ],
+  "saa-function-capacity": [
+    "An S3-triggered short Lambda avoids idle worker capacity; EC2 polling and ECS-on-EC2 retain operational and idle costs.",
+    "A least-privilege execution role supplies temporary SDK credentials; storing or frequently rotating static keys retains the unnecessary credential risk.",
+    "More configured memory allocates more CPU and can shorten a CPU-bound run; reserved concurrency and timeout do not accelerate each invocation; benchmark total cost.",
+    "Short sporadic resize work fits event-triggered Lambda; idle instance fleets and scheduled polling buy capacity even with no uploads.",
+    "On-demand Lambda avoids idle invocation compute; an always-on container or minimum-one EC2 group keeps allocating capacity during idle gaps.",
+    "Increasing Lambda memory raises available CPU for a CPU-bound resize; provisioned concurrency addresses initialization and timeout alone does not speed processing."
+  ],
+  "saa-analytics-engines": [
+    "SPICE serves imported dashboard data without repeatedly querying the source; Direct Query runs source queries during interactions.",
+    "EMR supplies distributed Spark framework management; generic containers and batch scheduling do not automatically provide that managed framework.",
+    "Core nodes hold HDFS data while task nodes add compute; put interruption-sensitive data nodes on steadier capacity and exploit Spot for recomputable work.",
+    "EMR fits the specified managed EC2 cluster controls. Glue can run substantial Spark workloads, and Athena also supports Spark; workload size alone does not eliminate either.",
+    "Athena queries cataloged S3 files without managing a cluster and its on-demand SQL pricing follows scanned bytes; provisioned warehouses add capacity management.",
+    "QuickSight supplies managed BI dashboards and visual analytics; Lake Formation governs data permissions, DataBrew prepares data and Managed Grafana is an observability visualization service.",
+    "EMR manages distributed framework environments such as Spark/Hadoop; it is not a storage gateway, DynamoDB or Athena SQL billing abstraction."
+  ],
+  "saa-queue-delivery": [
+    "FIFO preserves order within a group and deduplicates sends within its deduplication window. A consumer can still receive a message again after a visibility timeout; durable idempotency prevents a second trade effect.",
+    "A redrive policy moves repeatedly received poison messages to a DLQ; shortening retention loses evidence and deduplication does not resolve consumer failure.",
+    "Raw visible-message count is not a utilization metric proportional to group size. Divide backlog by active workers and choose a target related to processing time and tolerated latency.",
+    "Standard SQS provides durable decoupling with at-least-once delivery. Visibility timeout and delete do not make processing exactly once; durable application idempotency handles redelivery.",
+    "Queue intake separately from payment attempts so accepted work survives downstream outage; longer synchronous timeouts keep the same failure coupling."
+  ],
+  "saa-load-balancing": [
+    "NLB handles transport protocols and per-AZ static addresses; ALB routes HTTP and Gateway Load Balancer connects virtual appliances.",
+    "NLB fits TCP and fixed IPs, with source preservation dependent on target/protocol settings; ALB cannot inspect arbitrary TCP as HTTP.",
+    "An ALB listener can dispatch Host headers to tenant target groups; NLB does not evaluate HTTP names and one shared target group does not isolate routing.",
+    "GWLB steers packet flows to GENEVE-capable inspection appliances; ALB inspects HTTP and NLB is not the transparent appliance insertion service.",
+    "Gateway Load Balancer carries traffic to compatible appliances using GENEVE; the application path can be transparent, but the appliances must support the encapsulation.",
+    "An NLB TCP listener can forward encrypted bytes without TLS termination; ALB and CloudFront operate on application-layer HTTP traffic.",
+    "NLB selects targets by transport flow; ALB evaluates request listener rules, including host/path, rather than hashing HTTP-independent transport only.",
+    "ALB HTTPS listener path rules route orders and inventory separately; NLB forwards connections without URL-path inspection.",
+    "NLB is optimized for transport-level flow balancing; exact performance/cost depends on workload and neither ALB nor GWLB is the generic lowest-latency TCP choice.",
+    "ALB excludes an individually unhealthy target when others are healthy; termination/replacement belongs to the ASG when its ELB health integration is enabled."
+  ],
+  "saa-key-value-model": [
+    "DynamoDB fits key lookups and managed low latency; relational joins and columnar warehouse scans target different access patterns.",
+    "On-demand removes provisioned-capacity billing, not every throughput boundary. More than twice the previous peak within 30 minutes can throttle unless sufficient capacity is prepared.",
+    "DynamoDB on-demand matches variable key lookups without relational operations; reserved fixed relational capacity mismatches uncertain demand.",
+    "On-demand provides request-based billing and automatic scaling within documented limits; a sudden arbitrary 50-fold jump is not guaranteed throttle-free.",
+    "On-demand supports request-based billing but not unbounded immediate capacity. Prepare sufficient warm throughput when an anticipated jump exceeds the documented prior-peak growth behavior."
+  ],
+  "saa-hybrid-storage": [
+    "DataSync transfers existing NFS files with verification and scheduling; File Gateway presents a continuing storage interface and offline shipping violates the WAN requirement.",
+    "S3 File Gateway preserves NFS/SMB access with local cache and S3 backing; Volume Gateway exposes block iSCSI and nightly copies do not provide a continuous file interface.",
+    "DataSync tracks changed files and verifies transfer integrity; Glue JDBC is not NFS copying and File Gateway targets a continuing mount interface.",
+    "File Gateway maintains the application's NFS interface with local cache and S3 persistence; periodic DataSync is a transfer workflow rather than an always-present storage interface.",
+    "S3 File Gateway presents NFS with on-premises cache; Tape Gateway speaks tape protocols, EBS is block storage and managed FSx does not deploy on-premises.",
+    "S3 File Gateway presents SMB/NFS with local caching. Cache hits avoid repeat download, while evicted or uncached content must be fetched again; S3 itself is not an SMB share.",
+    "Cached Volume Gateway exposes iSCSI with primary cloud data and local hot blocks; stored mode keeps the full primary local and File Gateway presents files.",
+    "S3 File Gateway preserves SMB while caching active files; DataSync moves files and Transfer Family does not offer an SMB endpoint.",
+    "S3 File Gateway maps NFS to S3 with cache; FSx File Gateway targets FSx Windows rather than S3 and DataSync is a transfer service."
+  ],
+  "saa-workflow-state": [
+    "Response-required synchronous calls can remain independently deployable via stable API contracts; direct database reads couple schemas and shared releases couple deployment.",
+    "A state machine tracks workflow position, retries and callbacks; a single function has duration limits and an event rule is not a sequential coordinator.",
+    "Step Functions Standard can persist a multi-day wait and per-state retries; a schedule triggers work and a queue does not model its complete state transition graph."
+  ],
+  "saa-container-platform": [
+    "ECS on EC2 retains custom AMI/kernel control; Fargate removes host administration and API Gateway is not a container scheduler.",
+    "GPU EC2 hosts under ECS support a warm inference service; Lambda provisioned concurrency changes startup latency but does not add GPU hardware.",
+    "EKS preserves Kubernetes APIs and manifests through a managed control plane; ECS task definitions and Beanstalk configuration use different abstractions.",
+    "EKS exposes Kubernetes APIs while managing control-plane availability; ECS, Beanstalk and Batch do not preserve that API contract.",
+    "Fargate removes EC2 host provisioning/patching from the customer; ECS EC2 and self-managed EKS nodes retain host management.",
+    "ECS schedules the task while Fargate operates its underlying capacity; EC2 launch type retains host ownership and EKS is a different orchestrator."
+  ],
+  "saa-key-value-recovery": [
+    "DynamoDB keys match shipment lookups; DAX can accelerate cached eventually consistent reads, while frequent writes and fresh-read requirements limit cache usefulness.",
+    "DAX accelerates supported eventually consistent reads but is not universally coherent. Bypassing DAX for writes and query-cache behavior require TTL and freshness planning.",
+    "DAX accelerates hot cacheable reads; on-demand changes capacity billing and global tables reduce geographic distance, not local cached-read latency."
+  ],
+  "saa-object-model": [
+    "S3 provides durable shared object storage for Athena/EMR; EBS is attached block storage and Athena does not natively query EFS over NFS.",
+    "S3 stores keyed objects, unlike EFS file paths and EBS disk blocks; applications use the appropriate API for the storage model.",
+    "S3 Standard stores across at least three AZs; versioning covers accidental changes and CRR adds a separate Region rather than enabling the base durability design.",
+    "Block storage can hold a file system or support raw-block applications. S3 is an object API, not a mountable shared POSIX file system, and EBS volumes are AZ-scoped."
+  ],
+  "saa-cache-database-fit": [
+    "Cluster mode provides shards; replicas and Multi-AZ automatic failover provide recovery, and TLS must also be configured. Memcached does not provide Redis replication/failover semantics.",
+    "CloudFront caches HTTP objects at edges; ElastiCache holds application/query results in memory near compute, with application-managed expiration/invalidation.",
+    "ElastiCache does not transparently intercept SQL. Application integration can preserve SQL text while caching results; freshness requires a deliberate TTL or invalidation policy.",
+    "Write-through updates cache on writes at added latency/storage cost; TTL expires entries and lazy loading fills only on reads.",
+    "PostgreSQL provides JSONB and extensible types without commercial engine licensing; JSON support alone does not mean MySQL has PostgreSQL's type system.",
+    "Cache-aside populates only on a read miss and leaves the database authoritative; write-through eagerly caches writes at extra cost.",
+    "An application ElastiCache layer can reuse catalog results without schema changes; replicas still execute every repeated query and monitoring only diagnoses cost.",
+    "LiveAnalytics supports this time-series model for existing customers but closed to new customers June 20, 2025. Timestamp values alone do not imply all DynamoDB items share one partition.",
+    "A TTL expires cached data; application logic refreshes it after a miss. Expiration alone does not execute a database query or refresh every entry."
+  ],
+  "saa-api-authorization": [
+    "API Gateway REST response caching and CloudFront edge caching reduce duplicate origin requests; credentials rotation and Multi-AZ failover do not cache responses.",
+    "User pools authenticate application users; identity pools exchange tokens for scoped temporary AWS credentials, with IAM resource restrictions for photos.",
+    "Cognito identity pools provide temporary player-scoped AWS credentials; Identity Center serves workforce SSO and Organizations governs accounts.",
+    "REST APIs support Lambda authorizers and models/request validation. Native JWT authorizers are an HTTP API feature; an API key identifies a usage-plan customer and is not authentication."
+  ],
+  "saa-operational-evidence": [
+    "X-Ray connects request segments across services; CloudTrail logs AWS API actions and Config records configuration, not end-to-end request timing.",
+    "X-Ray traces latency/error propagation across services; centralized text logs, vulnerability scans and automatic redundancy are different capabilities."
+  ],
+  "saa-global-access": [
+    "Global Accelerator fronts supported regional endpoints with two static anycast IPs and TCP/UDP routing; CloudFront is HTTP and DNS TTL delays differ.",
+    "Global Accelerator transports non-HTTP TCP/UDP traffic over AWS backbone paths; CloudFront caches HTTP and individual player Direct Connect circuits are impractical.",
+    "Global Accelerator supplies stable anycast IPs for UDP and healthy regional endpoints; DNS cannot change firmware IP literals and CloudFront does not proxy arbitrary UDP."
+  ],
+  "saa-object-access": [
+    "Requester Pays requires authenticated requests and explicit charge acceptance. It does not support anonymous public download; the bucket owner retains storage charges.",
+    "Requester Pays bills authenticated requesters who accept charges for eligible requests and transfer; it cannot retain anonymous public access.",
+    "A scoped bucket policy trusts the existing external role; source-account IAM must allow access and copying data does not remove authorization requirements.",
+    "Resource policy grants an existing account-B role without duplicate credentials; making the bucket public is neither scoped nor limited to authenticated users."
+  ],
+  "saa-data-cost": [
+    "Remove backups only beyond the actual recovery window and choose an archive tier meeting minute-scale access; Deep Archive cannot serve that deadline."
+  ],
+  "saa-dns-routing": [
+    "Failover DNS selects primary/secondary using health; cached answers can persist until TTL and weighted records do not let Auto Scaling change DNS automatically.",
+    "Failover expresses primary/secondary intent directly; weighted records can also use health checks, so manual-weight-change claims are not a general rule."
+  ],
+  "saa-migration-cutover": [
+    "SCT converts compatible schema and exposes manual conversion work; DMS loads and captures changed data until cutover, without transparently converting all application SQL."
+  ],
+  "saa-governance": [
+    "SCPs constrain member-account principals, not the management account; an explicit deny does not wait for Access Analyzer or need a matching allow."
+  ],
+  "saa-shared-files": [
+    "EFS Standard spans AZs as a shared file system; EBS replication remains inside one AZ and its block attachment model differs.",
+    "EFS supplies a shared Linux file system across AZs; gp3 Multi-Attach is unsupported and S3 is not mounted with an EFS client.",
+    "S3 suits object images while EFS provides concurrent file mounts; a generic EBS attachment is not a shared multi-AZ filesystem.",
+    "Elastic throughput follows demand for unpredictable I/O; Max I/O is a performance-mode concept, not a throughput provisioning choice.",
+    "Elastic throughput follows workload demand; Bursting uses stored-size/burst-credit relationships and Provisioned requests an explicit throughput amount."
+  ],
+  "saa-foundations": [
+    "An AZ has independent physical failure boundaries; separate accounts in one AZ do not create independent power/network infrastructure.",
+    "A Region includes multiple isolated AZs linked with low-latency networks; AZ and Region are distinct failure boundaries.",
+    "Customers manage guest OS patches, identities and access rules; AWS operates physical facilities and hypervisor infrastructure.",
+    "EC2 guest configuration belongs to the customer; physical disk replacement and host isolation infrastructure belong to AWS.",
+    "A Region contains isolated AZs, each with one or more data centers; neither term means an interchangeable single building.",
+    "Independent AZ power/cooling boundaries sit within a Region and communicate over low-latency links; multi-AZ does not require multiple Regions."
+  ],
+  "saa-packet-routing": [
+    "Public subnets route to an IGW while private application egress uses NAT; NAT does not accept unsolicited inbound connections for a web server.",
+    "Only the public load balancer needs internet-facing routing; private application and database tiers reduce direct exposure and a NAT is not public inbound publishing."
+  ],
+  "saa-object-transfer": [
+    "Batching reduces PUT count and tiny-file query overhead; encryption and accelerated transport do not consolidate separate object requests."
+  ]
+}

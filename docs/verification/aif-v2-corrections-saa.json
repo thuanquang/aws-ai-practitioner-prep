@@ -1,0 +1,192 @@
+{
+  "community-mock:3.3-010": {
+    "explanation": "RAG can provide current articles after the ingestion and index update path has made them searchable. Validate that update latency against the one-hour requirement. Nightly fine-tuning leaves a stale interval, per-article pre-training is unnecessary training work, and RLHF preference alignment does not itself supply current facts. Retrieval does not make an unpublished or unindexed article immediately available.",
+    "rationales": []
+  },
+  "community-mock:3.3-011": {
+    "explanation": "Prepare authorized examples and independent validation data in the selected model\u2019s supported format, stage the datasets and supported base model, run the customization, evaluate against the base model, and approve production deployment only after the criteria are met. Evaluation may itself need temporary inference resources. Custom serving can use eligible on-demand deployment or provisioned capacity depending on the model and Region; provisioned throughput is not universal.",
+    "rationales": [],
+    "options": [
+      "Submit the customization job and monitor training and validation loss metrics.",
+      "Curate and label prompt-completion examples and split them into training and validation sets.",
+      "After evaluation passes, configure a supported on-demand or provisioned serving option for the custom model and release production inference.",
+      "Evaluate the custom model against the base model on held-out prompts.",
+      "Upload the JSONL datasets to Amazon S3 and select a base model that supports fine-tuning."
+    ]
+  },
+  "community-mock:3.3-014": {
+    "explanation": "Distillation trains a student to reproduce useful teacher behavior on relevant inputs, aiming for a smaller or cheaper serving model while rechecking task quality. Continuing to train the large model does not create a small student, a context-window change does not distill behavior, and merely changing dataset numeric representation is not teacher-to-student learning. Quality, cost and latency improvements must be measured.",
+    "rationales": []
+  },
+  "community-mock:3.3-015": {
+    "explanation": "Reviewing representation and removing irrelevant sensitive signals can reduce some fairness and privacy risks. Audit historical labels and proxy features too: removing a protected attribute does not guarantee fairness. More unreviewed records can preserve harmful history; a larger learning rate or alphabetical ordering does not repair the underlying evidence. Evaluate post-training subgroup outcomes as well as curation.",
+    "rationales": []
+  },
+  "community-mock:3.3-016": {
+    "explanation": "Clear instructions and representative in-context examples permit a quick experiment without a training job. Continued pre-training, full fine-tuning and reward-model training require additional training work that conflicts with the constraint. Total cost depends on the actual workload rather than a universal ranking of prompting, retrieval and training; eligible fine-tuned models do not all require reserved inference capacity.",
+    "rationales": []
+  },
+  "community-mock:3.3-018": {
+    "explanation": "Pre-training a competitive general foundation model from scratch can require substantial data, computation and specialized expertise. Required scale depends on the model and target, so there is no universal trillion-token or weeks-of-training minimum. Existing pretrained capability can reduce this burden. Domain language can be learned, artifacts can be stored, and a self-trained model can be evaluated; those are not the stated barrier.",
+    "rationales": []
+  },
+  "community-mock:3.3-020": {
+    "explanation": "A separate validation split helps detect loss of generalization while training. Improving training loss together with worsening validation loss suggests overfitting. Training loss need not fall on every update, and it cannot alone establish generalization. Duplicating records is not independent evaluation; a malformed file prevents a valid training experiment rather than detecting overfitting.",
+    "rationales": []
+  },
+  "community-mock:3.3-022": {
+    "explanation": "Bedrock manages an account-controlled custom model and uses fine-tuning data for that customization rather than sharing it with other customers or using it to improve a shared base model. Service-side data isolation is different from output privacy: a fine-tuned model can reproduce memorized examples, so remove unsuitable confidential content and test leakage. Customer permissions, storage and encryption controls still matter.",
+    "rationales": []
+  },
+  "community-mock:3.3-024": {
+    "explanation": "Few-shot prompting demonstrates the desired format without a training job, satisfying the decisive constraint. Fine-tuning, continued pre-training and distillation all involve training. A count of 120 examples alone does not prove fine-tuning would fail or overfit; suitability depends on quality, task and model. The no-training requirement makes prompting the appropriate first experiment here.",
+    "rationales": []
+  },
+  "community-mock:3.3-025": {
+    "explanation": "Under the explicitly selected provisioned serving path, include the customization job\u2019s applicable training charges and provisioned inference capacity charges. Also consider data preparation, storage and evaluation. Do not infer a mandatory annual enablement or per-user license from these AWS capabilities. Other eligible custom models can use on-demand deployment, so provisioned capacity is not universal.",
+    "rationales": [],
+    "prompt": "An energy company is estimating the cost of fine-tuning a model in Amazon Bedrock and has selected a supported Provisioned Throughput serving path for production. Which TWO stated cost components should it include? (Select TWO.)"
+  },
+  "community-mock:3.3-026": {
+    "explanation": "Continued pre-training adapts a pretrained model using an additional unlabeled domain corpus and a pretraining-style objective. Instruction tuning instead demonstrates desired responses; prompt chaining composes inference steps, and reward modeling learns preference scores. Actual cost depends on model, data volume and training plan rather than a universal claim that this method always costs more than fine-tuning.",
+    "rationales": []
+  },
+  "community-mock:3.3-028": {
+    "explanation": "A denied-topic policy checks supported prompts/responses for configured unwanted subjects at inference without a training job. Monitoring is observation, top-k changes sampling and continued pre-training changes parameters rather than supplying this runtime policy layer. Detection can miss or overblock content, so test the policy and application response instead of treating it as an absolute guarantee.",
+    "rationales": []
+  },
+  "community-mock:3.3-029": {
+    "explanation": "A parameter-efficient adaptation such as LoRA can store small task-specific learned parameters while retaining a shared frozen base. This can reduce variant storage and training memory, but supported serving architecture and measured workload determine the savings. Suitable examples and evaluation remain necessary; PEFT does not guarantee superior accuracy or inherently eliminate all compute requirements. GPU use depends on the particular model and implementation.",
+    "rationales": []
+  },
+  "community-mock:3.3-030": {
+    "explanation": "A common development sequence pretrains representations, adapts instruction/task behavior, then aligns with preference feedback. A model must exist before it can be adapted. Real projects can repeat or combine stages and may use optional continued pre-training; this is a typical sequence rather than a claim that every model follows it or every later stage is always cheaper.",
+    "rationales": []
+  },
+  "community-mock:3.3-031": {
+    "explanation": "Bedrock Model Evaluation supports suitable automatic or human comparison workflows, including supplied inference responses where direct model support differs. Use the same representative held-out cases and criteria for base and custom candidates. Feature Store manages features, Flows orchestrates application steps and AI Service Cards document services; none replaces the requested quality evaluation.",
+    "rationales": []
+  },
+  "community-mock:3.3-033": {
+    "explanation": "For this specified workflow, collect approved candidates, clean/de-identify and deduplicate them, validate the selected model\u2019s record schema, then preserve independent training/validation splits and stage the files. JSONL means one JSON record per line; model-specific fields may use prompt/completion or conversation messages. There are other valid engineering workflows, so this order is not a universal claim that splitting must always follow formatting.",
+    "rationales": [],
+    "prompt": "A retailer has chosen an instruction-tuning model that supports training and validation datasets. Its documented preparation workflow cleans approved examples, validates the model-specific JSONL records, then splits and stages the records. Put these workflow steps in order.",
+    "options": [
+      "Convert and validate the approved records against the selected model\u2019s documented JSONL schema.",
+      "Collect candidate examples from internal systems and confirm approval to use the data.",
+      "Split the records into training and validation datasets and upload both to Amazon S3.",
+      "Clean the records by removing duplicates, sensitive personal data, and low-quality responses."
+    ]
+  },
+  "community-mock:3.3-035": {
+    "explanation": "Fine-tuning can improve persistent tone, terminology and format behavior after prompt experiments have proved insufficient. RAG supplies changing evidence and source provenance without updating weights. Neither a tuned format nor a citation guarantees correctness: validate schemas and claim support. Avoiding every training job favors inference-time methods rather than fine-tuning, and serving capacity depends on the supported model.",
+    "rationales": []
+  },
+  "community-mock:3.4-004": {
+    "explanation": "Perplexity measures how well a model predicts held-out text under a defined tokenization and evaluation setup. Lower values mean higher average probability for the observed sequence under compatible conditions. F1 and BLEU measure different task comparisons; toxicity concerns harmful output and can be scored without a reference answer, so it is not correct to say every alternative always requires labeled references.",
+    "rationales": []
+  },
+  "community-mock:3.4-009": {
+    "explanation": "The relevance of returned passages and whether the needed supporting evidence appears among them isolate retrieval performance. Generator likelihood, output length and politeness do not directly answer either retrieval question. Prompt changes cannot guarantee reliable grounded answers when the authorized evidence is absent; repair ingestion, search or document preparation as indicated by the failure.",
+    "rationales": []
+  },
+  "community-mock:3.4-012": {
+    "explanation": "Fraud-class F1 is zero under the usual zero-division convention when no true fraud is predicted. Overall or weighted scores can still look strong on an imbalanced dataset, so name the positive class and inspect its precision/recall. Perplexity and BLEU concern text, while inference cost is an operating measure.",
+    "rationales": [],
+    "options": [
+      "Perplexity",
+      "BLEU",
+      "F1 score for the fraudulent-claim class",
+      "Total inference cost"
+    ]
+  },
+  "community-mock:3.4-014": {
+    "explanation": "The documented summarization robustness metric measures how BERTScore changes under small meaning-preserving prompt perturbations such as spelling or case changes. A lower change score indicates greater robustness for this metric. Harmful language concerns toxicity, unperturbed reference agreement concerns quality, and concurrent-load response time concerns serving performance.",
+    "rationales": []
+  },
+  "community-mock:3.4-018": {
+    "explanation": "The stated randomized live split is an A/B experiment comparing outcomes between prompt variants. Shadow evaluation does not serve candidate answers, and the full-cutover option does not describe this parallel comparison. Blue/green deployment can use different traffic-shifting strategies in general, so do not define every blue/green rollout as instantaneous. Appropriate assignment and analysis are necessary before attributing differences causally.",
+    "rationales": [],
+    "prompt": "A travel company randomly assigns 10 percent of live users to a new booking-assistant prompt and the rest to the existing prompt, then compares completed bookings over two weeks. Which practice is the team using?"
+  },
+  "community-mock:3.4-019": {
+    "explanation": "Shadow deployment mirrors inputs and records candidate answers while serving users only the established model\u2019s answers. This avoids exposing users to the candidate\u2019s generated replies, but it still requires privacy controls and can introduce cost or operational risk. A/B and canary releases serve candidate responses to some users; a human evaluation job is not itself live-traffic mirroring.",
+    "rationales": []
+  },
+  "community-mock:3.4-020": {
+    "explanation": "For the specified existing A2I customer, custom A2I human loops can support application review, with application code deciding when to start a loop. Bedrock human evaluation supports offline rating/comparison of outputs. These are distinct review patterns; offline evaluation is not automatically a pre-action production gate. Feature Store and Service Cards do not supply review workflows, and Flows alone does not provide a review workforce. A2I is closed to new customers.",
+    "rationales": [],
+    "prompt": "A hospital network already using Amazon A2I is comparing two human-review patterns: application-level review of uncertain outputs and offline expert rating of model responses. Which TWO AWS capabilities support these respective review needs? (Select TWO.)"
+  },
+  "community-mock:3.4-029": {
+    "explanation": "With the same held-out corpus, compatible tokenization and evaluation basis, lower perplexity indicates the model assigns higher average probability to the observed tokens. This does not prove safer output or better business performance. Different tokenizations can make direct numeric comparisons misleading, which is why the stem specifies a common basis.",
+    "rationales": [],
+    "prompt": "Two language models use the same tokenizer and evaluation procedure on the same held-out text. Model A has perplexity 12 and Model B has perplexity 45. What does this comparison indicate?"
+  },
+  "community-mock:3.4-030": {
+    "explanation": "For the specified staged release plan, start with offline scores, inspect shadow outputs, conduct a limited live comparison and then expand after success criteria are met. Other validated release strategies are possible; this is a sensible risk-increasing sequence rather than a universal requirement that every release use A/B testing. Continue monitoring and preserve rollback.",
+    "rationales": []
+  },
+  "community-mock:3.4-036": {
+    "explanation": "F1 is the harmonic mean of precision and recall and penalizes a low value in either. Precision alone and recall alone each omit the other dimension; BERTScore compares generated text representations. Equal business costs for false positives and false negatives do not automatically make F1 the optimal decision criterion, so the stem asks for the specified precision/recall summary.",
+    "rationales": [],
+    "prompt": "A manufacturing team wants one classification metric that summarizes both precision and recall using their harmonic mean when evaluating defective-part reports. Which metric fits?"
+  },
+  "community-mock:4.1-005": {
+    "explanation": "For an existing Clarify customer, pre-training metrics inspect dataset representation and observed-label distributions before model outcomes exist. Model Monitor observes deployed behavior, Feature Store manages features and Guardrails checks generative content. Clarify is currently closed to new customers, so this capability question explicitly concerns an existing customer.",
+    "rationales": [],
+    "prompt": "An existing SageMaker Clarify customer wants to measure whether a dataset over-represents one demographic group before training a model. Which capability is designed for this?"
+  },
+  "community-mock:4.1-007": {
+    "explanation": "Sensitive-information filters help detect configured supported identifiers and block or mask them; content filters can block detected violence. Test misses, languages and formats rather than claiming complete PHI coverage. Provisioned capacity, importing a model and caching do not supply those checks. Current sensitive filtering has separate limitations for tool arguments/results and other non-evaluated fields.",
+    "rationales": [],
+    "prompt": "A healthcare startup wants to reduce exposure of configured personal identifiers in supported text responses and block detected violent content. It will validate identifier coverage and missed detections separately. Which TWO Bedrock Guardrails features directly support these goals? (Select TWO.)"
+  },
+  "community-mock:4.1-008": {
+    "explanation": "Contextual grounding checks assess support from supplied passages and relevance to the query under supported conditions and configured thresholds. The application must implement a fallback when checks fail or evidence is missing, and evaluate missed detections. Word, denied-topic and sensitive-information filters target different properties rather than proving factual support.",
+    "rationales": [],
+    "prompt": "An insurance company wants a Bedrock Guardrails check that targets unsupported or irrelevant responses from its document-grounded assistant, with an application refusal path when the check fails. Which capability is most directly relevant?"
+  },
+  "community-mock:4.1-009": {
+    "explanation": "For the existing A2I customer, a custom review workflow can collect human judgments. Application code tests the chosen confidence condition and calls StartHumanLoop; custom-task automatic activation conditions are not supplied for this case. Ground Truth creates training labels, monitoring detects changes and Audit Manager gathers compliance evidence. A2I is currently closed to new customers.",
+    "rationales": [],
+    "prompt": "A logistics company already uses Amazon A2I and wants its application to send uncertain document-classification predictions to human reviewers before acting. Which service supports this custom review workflow?"
+  },
+  "community-mock:4.1-012": {
+    "explanation": "For an existing Clarify customer, SHAP-based feature attribution explains contributions to a particular prediction under its method. Group imbalance and label-proportion metrics do not explain an individual output, while data-quality baselines measure input properties. Attribution does not by itself prove causality or that a legal notice is sufficient. Clarify is closed to new customers.",
+    "rationales": [],
+    "prompt": "An existing SageMaker Clarify customer needs feature contributions for an individual credit-scoring prediction as evidence for a qualified reviewer. Which capability provides this?"
+  },
+  "community-mock:4.1-013": {
+    "explanation": "Reviewing relevant terms and inspecting intended publication outputs addresses intellectual-property risk. Sampling changes may alter the output but cannot establish permission or originality; Region and serving capacity also do not establish those rights. These are risk-reduction practices rather than a universal legal determination or guarantee that every reviewed image is permissible.",
+    "rationales": []
+  },
+  "community-mock:4.1-021": {
+    "explanation": "For the existing Clarify customer, post-training predicted-positive-rate metrics compare the stated approval outcomes across groups. Pre-training imbalance does not measure model predictions, a PDP examines one feature\u2019s relationship and endpoint latency measures performance. A chosen disparity criterion is evidence, not universal legal certification. Clarify is currently closed to new customers.",
+    "rationales": [],
+    "prompt": "An existing SageMaker Clarify customer needs to measure whether a trained model has materially different predicted approval rates across two specified groups. Which measurement targets that criterion?"
+  },
+  "community-mock:4.1-025": {
+    "explanation": "Controllability needs useful observation and the authority to intervene. Invocation records should follow approved minimization, access and retention rules; a human pre-send gate controls the actual email action. Removing all evidence, granting unrestricted tools and disabling safeguards weaken those controls. Logging every raw sensitive value indefinitely would introduce separate privacy risks.",
+    "rationales": [],
+    "options": [
+      "Logging the approved invocation evidence needed for review, with appropriate data minimization, access controls and retention",
+      "Requiring human approval before any drafted email is sent",
+      "Removing all logging to reduce storage costs",
+      "Allowing the model unrestricted access to internal APIs",
+      "Disabling all guardrails to avoid blocking legitimate drafts"
+    ]
+  },
+  "community-mock:4.1-026": {
+    "explanation": "Automated Reasoning checks compare captured claims with an encoded formal policy and return findings in detect mode. The application decides whether to serve, revise, refuse or ask for clarification. Validation covers the represented variables and rules, not arbitrary world facts. Harmful-content, word and topic filters address different conditions and do not perform this formal policy comparison.",
+    "rationales": []
+  },
+  "community-mock:4.1-030": {
+    "explanation": "Configured content filters for insults can block detected harmful supported prompts/responses without retraining, subject to thresholds and missed detections. Masking specific identifiers belongs to sensitive-information filtering; it is not the general action of harmful-content filters. Token limits, provisioned capacity and prompt caching address other concerns.",
+    "rationales": []
+  },
+  "community-mock:4.1-032": {
+    "explanation": "Removing or redacting unsuitable personal strings before training reduces the chance of memorizing and later reproducing them. More epochs can increase memorization exposure, while streaming changes delivery and choosing a larger model does not establish privacy. Model size can affect memorization, so it is incorrect to claim size has no effect on what is learned. Evaluate leakage and control access as well.",
+    "rationales": []
+  }
+}

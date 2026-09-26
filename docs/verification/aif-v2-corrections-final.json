@@ -1,0 +1,27 @@
+{
+  "170": {
+    "prompt": "An order-review team wants a larger share of its flagged orders to be truly fraudulent while still meeting an agreed minimum fraud-recall requirement. Which metric directly measures that share among flagged orders?",
+    "explanation": "Precision is TP/(TP+FP), the fraction of flags that are true fraud. Recall measures detected actual fraud, accuracy mixes all outcomes and F1 balances precision/recall. Improving precision does not by itself guarantee fewer total false alarms or useful coverage: inspect alert volume, threshold behavior and the minimum recall requirement too."
+  },
+  "348": {
+    "explanation": "Memory and connectivity constrain feasible deployment. A compact task-specific model may fit a device more easily than a large FM, but model family alone is not a guarantee: compact FMs can also run locally when their weights, runtime, memory and compute fit. Compare the actual candidates. Image generation, multilingual chat and open-ended summarization are output capabilities rather than the stated resource/connectivity constraint."
+  },
+  "005": {
+    "explanation": "A refined prompt directly states the desired language and brevity, then output validation and evaluation check compliance. It improves alignment rather than guaranteeing every response. Temperature changes sampling variation and top-k limits the candidate-token count; raising either does not explicitly require a particular language or length. Model size changes capability/cost rather than expressing those instructions."
+  },
+  "459": {
+    "explanation": "For this vector RAG workflow, ingest and chunk documents, generate embeddings, store/index them, then retrieve relevant passages at query time for generation. Indexing precedes the first similarity query, but changed documents require an appropriate refresh/reindexing process; it is not necessarily performed only once. Query-time retrieval still needs authorization, relevance checks and verification of the final claims."
+  },
+  "241": {
+    "prompt": "A bank that already uses Amazon A2I wants staff to review selected predictions from a custom ML application. Its application evaluates configurable confidence/risk criteria and starts a human review when required. Which listed capability supplies that human-review workflow?",
+    "explanation": "For existing eligible customers, A2I supports human review of operational predictions. With custom tasks, the application evaluates its criteria and calls StartHumanLoop; every such invocation starts review. Custom-task activation thresholds are not automatically managed by A2I. The service is closed to new customers. Ground Truth labels training data, Inspector scans vulnerabilities and Audit Manager organizes compliance evidence."
+  },
+  "community-mock:1.2-017": {
+    "prompt": "An existing Amazon A2I customer screens uploaded images for visual moderation concerns and holds selected uploads for human review before publication. Which pair supports this screening and review workflow?",
+    "explanation": "Rekognition supplies moderation labels/confidence, and an eligible existing A2I workflow supports human review. The application defines how flags and review results affect publication. A2I is closed to new customers; evaluate current alternatives for a new deployment. The other pairs do not supply the required visual moderation/human-review functions."
+  },
+  "179": {
+    "prompt": "Several organizations want to train a shared model while reducing movement of raw training records into a central repository. They will evaluate update leakage, security and applicable obligations separately. Which learning approach addresses that data-location design?",
+    "explanation": "Federated learning coordinates training across data holders while raw records can remain local. Exchanged updates can still leak information and require security/privacy review; the technique does not automatically establish privacy or compliance. Transfer learning reuses a prior model, unsupervised learning lacks target labels and reinforcement learning uses rewards rather than defining this distributed data arrangement."
+  }
+}

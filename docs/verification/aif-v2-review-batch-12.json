@@ -1,0 +1,352 @@
+[
+  [
+    "222",
+    "responsibility",
+    "subgroup-and-oversight",
+    "hiring-fairness-transparency",
+    "Fairness concerns unjustified group disparities and transparency supports oversight; flexibility, tolerance and open-source licensing are not the named responsible-AI dimensions asked for."
+  ],
+  [
+    "225",
+    "responsibility",
+    "subgroup-and-oversight",
+    "dataset-diversity",
+    "Representing varied demographic preferences is diversity; data can be accurate yet unrepresentative and recency bias is an undesirable skew rather than inclusion."
+  ],
+  [
+    "231",
+    "explainability",
+    "tail-clarify-attributions",
+    "shap-feature-contribution",
+    "Shapley-style feature contributions explain model behavior under analysis assumptions; accuracy and confusion matrices summarize errors and a secure endpoint controls access."
+  ],
+  [
+    "252",
+    "responsibility",
+    "subgroup-and-oversight",
+    "lending-training-bias",
+    "Review representation and biased labels as part of fairness work; hidden logic and model complexity do not establish fairness, and a static test alone can miss population change."
+  ],
+  [
+    "255",
+    "explainability",
+    "local-global-pdp",
+    "interpretability-definition",
+    "Interpretability concerns understanding model behavior; training learns parameters, performance evaluates outcomes and interoperability concerns systems working together."
+  ],
+  [
+    "262",
+    "explainability",
+    "local-global-pdp",
+    "decision-factors-for-customers",
+    "Explain relevant influences in language customers understand; technical verbosity or high accuracy alone does not provide meaningful reasons, and replacing the whole model is not required for the stated explanation goal."
+  ],
+  [
+    "267",
+    "explainability",
+    "tail-clarify-attributions",
+    "clarify-stakeholder-explanations",
+    "Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+  ],
+  [
+    "279",
+    "explainability",
+    "tail-clarify-attributions",
+    "clarify-feature-influence",
+    "Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+  ],
+  [
+    "287",
+    "explainability",
+    "local-global-pdp",
+    "audit-documentation-boundary",
+    "Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence."
+  ],
+  [
+    "292",
+    "guardrails",
+    "tail-content-provenance",
+    "content-filter-versus-watermark",
+    "Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters."
+  ],
+  [
+    "053",
+    "capacity",
+    "capacity-hardware",
+    "trainium-efficiency-boundary",
+    "Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator."
+  ],
+  [
+    "160",
+    "guardrails",
+    "control-composition",
+    "hate-violence-categories",
+    "Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters."
+  ],
+  [
+    "192",
+    "guardrails",
+    "control-composition",
+    "hate-filter-not-topic-label",
+    "Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule."
+  ],
+  [
+    "037",
+    "responsibility",
+    "subgroup-and-oversight",
+    "balanced-augmentation",
+    "Validated augmentation can improve representation of underrepresented classes; more epochs repeat the same skew and monitoring alone detects rather than repairs training data."
+  ],
+  [
+    "054",
+    "guardrails",
+    "control-composition",
+    "age-appropriate-filtering",
+    "Guardrails provides configurable content policies for an application serving children; Agents orchestrates tasks, prompt management versions text and playgrounds test models. Human evaluation remains necessary."
+  ],
+  [
+    "123",
+    "responsibility",
+    "subgroup-and-oversight",
+    "repair-demonstrated-training-skew",
+    "When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector."
+  ],
+  [
+    "169",
+    "guardrails",
+    "control-composition",
+    "denied-political-topic",
+    "A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance."
+  ],
+  [
+    "249",
+    "guardrails",
+    "control-composition",
+    "input-output-filtering",
+    "Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters."
+  ],
+  [
+    "297",
+    "guardrails",
+    "control-composition",
+    "managed-configurable-safeguards",
+    "Guardrails provides reusable configured safeguards with less custom filtering code; evaluation measures behavior and Clarify explains predictions, neither itself enforcing every runtime policy."
+  ],
+  [
+    "311",
+    "generalization",
+    "diagnose-fit",
+    "overfit-generalization-gap",
+    "Strong training with weak held-out results suggests overfitting; underfitting generally performs poorly on both and extra epochs can worsen the gap. First check split validity and distribution mismatch."
+  ],
+  [
+    "039",
+    "explainability",
+    "tail-clarify-attributions",
+    "clarify-audit-evidence",
+    "Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+  ],
+  [
+    "060",
+    "guardrails",
+    "tail-content-provenance",
+    "image-moderation-limits",
+    "Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases."
+  ],
+  [
+    "171",
+    "retrieval-quality",
+    "retrieval-failure-tree",
+    "verifiable-citations",
+    "Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support."
+  ],
+  [
+    "389",
+    "responsibility",
+    "subgroup-and-oversight",
+    "intellectual-property-risk",
+    "Resemblance to protected artwork raises possible intellectual-property infringement concerns; it does not by itself diagnose drift or a statistical training-fit problem."
+  ],
+  [
+    "390",
+    "responsibility",
+    "tail-bias-diagnosis",
+    "reputational-harm",
+    "Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category."
+  ],
+  [
+    "391",
+    "agents",
+    "memory-and-safe-actions",
+    "a2i-human-review",
+    "A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+  ],
+  [
+    "392",
+    "responsibility",
+    "subgroup-and-oversight",
+    "harm-liability-risk",
+    "Inaccurate or biased outputs can harm end users and create legal exposure; faster training, hardware utilization and lower cost do not themselves express that risk."
+  ],
+  [
+    "454",
+    "responsibility",
+    "subgroup-and-oversight",
+    "rightsize-environmental-impact",
+    "Use sufficient model capacity and validate quality to avoid unnecessary compute; larger/more expensive models and constant execution are not inherently more responsible."
+  ],
+  [
+    "455",
+    "explainability",
+    "local-global-pdp",
+    "interpretability-performance-tradeoff",
+    "The stated evidence pits predictive performance against directly understandable rules; cost, data volume and training duration are not the compared requirements."
+  ],
+  [
+    "463",
+    "responsibility",
+    "tail-bias-diagnosis",
+    "fairness-lifecycle-sequence",
+    "Define fairness criteria, inspect training representation, evaluate trained outcomes, record evidence and then monitor deployment. Ordered key verified as 2,1,0,3,4; later evidence can trigger renewed earlier review."
+  ],
+  [
+    "464",
+    "sagemaker",
+    "tail-monitor-current-scope",
+    "responsible-capability-matching",
+    "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+  ],
+  [
+    "009",
+    "access",
+    "tail-encryption-boundaries",
+    "sse-s3-versus-kms",
+    "SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure."
+  ],
+  [
+    "013",
+    "access",
+    "identity-encryption-network",
+    "bedrock-private-endpoint",
+    "PrivateLink provides a supported Bedrock interface endpoint without an internet route; IAM and endpoint policy still govern permission. CloudFront distributes content and Macie discovers sensitive data."
+  ],
+  [
+    "026",
+    "governance",
+    "audit-evidence",
+    "unauthorized-api-audit",
+    "CloudTrail records supported API calls including relevant denied calls for investigation; it is not a reason to delay least privilege, and infrastructure scanning/compliance reports do not replace the activity log."
+  ],
+  [
+    "028",
+    "governance",
+    "tail-artifact-notifications",
+    "artifact-third-party-reports",
+    "Artifact offers published third-party compliance reports and notification configuration; Audit Manager organizes customer audit evidence and Data Exchange distributes datasets rather than this report workflow."
+  ],
+  [
+    "030",
+    "governance",
+    "audit-evidence",
+    "security-scope-training",
+    "Building and training from owned data adds data/model lifecycle responsibilities beyond consuming an application or an existing model; provider infrastructure responsibilities still remain with AWS."
+  ],
+  [
+    "061",
+    "governance",
+    "audit-evidence",
+    "invocation-content-logging",
+    "Bedrock model invocation logging records supported model inputs/outputs when configured; CloudTrail records API activity and EventBridge/Audit Manager are not invocation-content destinations by themselves."
+  ],
+  [
+    "066",
+    "access",
+    "identity-encryption-network",
+    "team-scoped-data-roles",
+    "Scope each trusted service role to its team's permitted objects and enforce team-to-role binding; a broad shared service role can defeat narrower caller roles, and a typed customer name is not authorization."
+  ],
+  [
+    "078",
+    "threats",
+    "tail-training-data-removal",
+    "retire-contaminated-tuning",
+    "Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls."
+  ],
+  [
+    "084",
+    "access",
+    "tail-encryption-boundaries",
+    "studio-private-s3-path",
+    "Use appropriate VPC-only Studio networking and an S3 endpoint to constrain the data path; IAM/endpoint policies still authorize access. Macie and Inspector do not configure network routing."
+  ],
+  [
+    "087",
+    "access",
+    "identity-encryption-network",
+    "customer-data-responsibility",
+    "Customers configure permitted data use, access and protection; AWS operates and patches the underlying managed Bedrock service infrastructure."
+  ],
+  [
+    "090",
+    "access",
+    "tail-encryption-boundaries",
+    "sagemaker-container-isolation",
+    "Network isolation blocks outbound calls from supported training/inference containers, including S3; SageMaker transfers required data separately with its execution role. IAM alone does not block internet routes."
+  ],
+  [
+    "104",
+    "access",
+    "identity-encryption-network",
+    "customization-artifact-kms",
+    "KMS manages customer-controlled encryption keys and permissions; Secrets Manager stores secrets, Macie detects sensitive data and Inspector scans vulnerabilities."
+  ],
+  [
+    "124",
+    "governance",
+    "tail-audit-retention",
+    "api-trail-storage-cost",
+    "CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost."
+  ],
+  [
+    "126",
+    "governance",
+    "audit-evidence",
+    "residency-processing-boundary",
+    "Data residency concerns permitted storage and processing locations; quality, enrichment and discoverability do not impose national boundaries. Check service routing as well as bucket location."
+  ],
+  [
+    "139",
+    "access",
+    "tail-macie-discovery",
+    "sensitive-s3-discovery",
+    "Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors."
+  ],
+  [
+    "145",
+    "governance",
+    "audit-evidence",
+    "config-versus-audit-manager",
+    "Config evaluates resource configurations against rules and Audit Manager collects evidence against controls; CloudTrail records actions but does not by itself evaluate compliance with every policy."
+  ],
+  [
+    "151",
+    "explainability",
+    "local-global-pdp",
+    "model-documentation-feature",
+    "Model Cards document model details; Registry tracks model artifacts/approval and Monitor watches deployed behavior rather than providing the standardized narrative documentation."
+  ],
+  [
+    "179",
+    "data-governance",
+    "tail-federated-privacy",
+    "federated-learning-boundary",
+    "Federated learning keeps training examples at participating sites and combines updates; updates can still leak information, so access, secure aggregation or privacy protections and legal review remain necessary."
+  ],
+  [
+    "185",
+    "access",
+    "tail-encryption-boundaries",
+    "regional-private-bedrock",
+    "Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises."
+  ]
+]

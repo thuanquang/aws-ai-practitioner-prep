@@ -12,6 +12,9 @@ import { explainCourse } from './explained-course';
 import { saaTutorials } from './saa/tutorials';
 import { aifFoundationTutorials } from './aif/tutorials-foundations';
 import { aifAppliedTutorials } from './aif/tutorials-applied';
+import { applyCurriculum } from './curriculum';
+import { saaCurriculum } from './saa/curriculum-v2';
+import { aifCurriculum } from './aif/curriculum-v2';
 
 const baseTracks: Record<CertificationId, CertificationTrack> = {
   aif: {
@@ -41,9 +44,14 @@ const baseTracks: Record<CertificationId, CertificationTrack> = {
   },
 };
 
-export const tracks: Record<CertificationId, CertificationTrack> = {
+export const legacyTracks: Record<CertificationId, CertificationTrack> = {
   aif: explainCourse(baseTracks.aif, { ...aifFoundationTutorials, ...aifAppliedTutorials }),
   saa: explainCourse(baseTracks.saa, saaTutorials),
+};
+
+export const tracks: Record<CertificationId, CertificationTrack> = {
+  aif: applyCurriculum(legacyTracks.aif, aifCurriculum),
+  saa: applyCurriculum(legacyTracks.saa, saaCurriculum),
 };
 
 /** Omitted track preserves all existing AIF bookmarks and API clients. */

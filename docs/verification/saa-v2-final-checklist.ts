@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+import { saaCurriculum as curriculum } from '../../src/lib/certification/saa/curriculum-v2';
+const required=curriculum.placements.filter(p=>p.status==='approved'||p.status==='corrected');
+fs.writeFileSync('docs/verification/saa-v2-day-checklist.json',JSON.stringify(curriculum.units.map(unit=>({id:unit.id,title:unit.title,sessionRole:unit.sessionRole,pacing:unit.pacing,editorialReviewed:unit.editorialReviewed,prerequisites:unit.prerequisites,sections:unit.tutorial.sections.map(section=>section.id),requiredQuestionIds:required.filter(p=>p.primaryDayId===unit.id).map(p=>p.id)})),null,2)+'\n');
+fs.writeFileSync('docs/verification/saa-v2-question-checklist.json',JSON.stringify(curriculum.placements.map(p=>({id:p.id,version:p.version,status:p.status,primaryDayId:p.primaryDayId,testedConcepts:p.testedConcepts,prerequisites:p.prerequisites,sections:p.sections,placementReviewed:p.placementReviewed,answerReviewed:p.answerReviewed,teachingReviewed:p.teachingReviewed,reason:p.rationale})),null,2)+'\n');
+console.log({days:curriculum.units.length,required:required.length,quarantined:curriculum.placements.filter(p=>p.status==='quarantined').length,originals:curriculum.originals.length});

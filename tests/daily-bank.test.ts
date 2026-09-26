@@ -1,24 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { tracks } from '../src/lib/certification/tracks';
+import { tracks, legacyTracks } from '../src/lib/certification/tracks';
 import { buildDailyCurriculum, dayDecisionKey } from '../src/lib/certification/daily';
 import { finishDailyBankBatch, nextDailyBankBatch } from '../src/lib/certification/daily-bank';
 import { completeDailySession, saveDailyStep } from '../src/lib/certification/daily-progress';
 
 for (const track of Object.values(tracks)) test(`${track.code}: every day includes all related bank entries and no unrelated entries`, () => {
+  const assigned: string[] = [];
   for (const day of buildDailyCurriculum(track).filter(day => day.kind === 'learn')) {
-    const expected = track.questions.filter(q => q.conceptId
-      ? day.lessonIds.includes(q.conceptId) : day.topicIds.includes(q.lesson)).map(q => q.id);
-    assert.deepEqual(day.bankQuestions, expected);
-    assert.ok(expected.length > 0);
-    assert.equal(new Set(expected).size, expected.length);
+    for (const id of day.bankQuestions ?? []) {
+      assert.notEqual(track.questionById[id].source, 'guided-lesson', 'guided checks are not bank coverage');
+      assert.equal(track.placementByQuestionId![id].primaryDayId, day.id);
+      assigned.push(id);
+    }
   }
+  assert.equal(new Set(assigned).size, assigned.length, 'an entire bank must not silently repeat across primary days');
+  assert.deepEqual([...assigned].sort(), track.state.bankQuestions('all').filter(q => q.source !== 'guided-lesson').map(q => q.id).sort(), 'every approved entry is required');
 });
 
 test('large daily banks survive batches, skipped questions, misses and reload without an early completion', () => {
-  const track = tracks.aif;
-  const day = buildDailyCurriculum(track).find(day => (day.bankQuestions?.length ?? 0) > 100)!;
-  assert.ok(day, 'exercise the pool beyond the run limit');
+  const track = legacyTracks.aif;
+  const day = { ...buildDailyCurriculum(track)[0], contentReady: true, bankQuestions: track.questions.filter(q => q.source !== 'guided-lesson').slice(0,125).map(q => q.id) };
   let progress = saveDailyStep(track.state.emptyProgress(), day.id, day.lessonIds.length + 4);
   progress.daily[day.id].decisions = Object.fromEntries(day.lessonIds.map(id => [dayDecisionKey(day, id), true]));
   progress.daily[day.id].quizPassed = [...day.questions];
@@ -49,7 +51,7 @@ test('large daily banks survive batches, skipped questions, misses and reload wi
 
 test('missed questions return after unattempted questions; other day progress is not credited', () => {
   const track = tracks.saa;
-  const day = buildDailyCurriculum(track)[1];
+  const day = buildDailyCurriculum(track).find(day => (day.bankQuestions?.length ?? 0) >= 2)!;
   let progress = saveDailyStep(track.state.emptyProgress(), day.id, 0);
   const ids = nextDailyBankBatch(day, progress);
   const run = track.state.makePracticeRunForIds(progress, ids);

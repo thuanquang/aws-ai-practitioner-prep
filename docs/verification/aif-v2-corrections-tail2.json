@@ -1,0 +1,335 @@
+{
+  "community-mock:2.2-031": {
+    "prompt": "A hospital is an existing Amazon Augmented AI customer and remains eligible to use it. Its generative AI assistant drafts patient discharge instructions, and its application must send every draft to a clinician before release. Which listed capability supports the custom human-review workflow?",
+    "explanation": "A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "This alternative does not meet the stated requirement. A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "This alternative does not meet the stated requirement. A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "A2I can implement a configured/custom human review workflow; Feature Store, Autopilot and Service Cards do not route draft decisions to clinicians. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+    ]
+  },
+  "community-mock:2.1-018": {
+    "prompt": "A software team already uses Amazon Q Developer IDE plugins and is planning its migration before their announced April 30, 2027 end of support. Which listed service currently supplies its inline code suggestions and development chat?",
+    "explanation": "Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task.",
+    "rationales": [
+      "Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task.",
+      "This alternative does not meet the stated requirement. Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task.",
+      "This alternative does not meet the stated requirement. Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task.",
+      "This alternative does not meet the stated requirement. Q Developer provides IDE code assistance in existing environments; its IDE plugins have announced April2027 end of support, with Kiro the current migration direction. Enterprise search is a different task."
+    ]
+  },
+  "community-mock:2.1-020": {
+    "prompt": "An existing Amazon Bedrock Agents Classic customer wants to extend its eligible deployment to look up and change bookings using configured, authorized internal APIs. Which listed capability supplies that orchestration?",
+    "options": [
+      "Amazon Bedrock Guardrails",
+      "Amazon Bedrock Agents Classic",
+      "Amazon Bedrock Model Evaluation",
+      "Amazon Bedrock Knowledge Bases"
+    ],
+    "explanation": "Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility.",
+      "Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility.",
+      "This alternative does not meet the stated requirement. Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility.",
+      "This alternative does not meet the stated requirement. Existing Agents Classic customers can orchestrate authorized booking API calls; retrieval, filtering and evaluation do not themselves execute the workflow. Scope the scenario to existing eligibility."
+    ]
+  },
+  "community-mock:2.1-023": {
+    "prompt": "A financial application requires a durable, Redis-compatible in-memory database with vector similarity search for low-latency personalization. It will benchmark the required sub-millisecond target. Which service fits this specified data model?",
+    "explanation": "MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong.",
+    "rationales": [
+      "MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong.",
+      "This alternative does not meet the stated requirement. MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong.",
+      "This alternative does not meet the stated requirement. MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong.",
+      "This alternative does not meet the stated requirement. MemoryDB offers durable in-memory vector search; benchmark the required latency. Neptune Analytics is also memory-optimized, so the original blanket disk-versus-memory explanation is wrong."
+    ]
+  },
+  "community-mock:2.2-003": {
+    "prompt": "A retailer expects seasonal Bedrock chat traffic. Load tests and approved quotas confirm that the expected peak fits the selected on-demand model capacity. It wants usage billing without owning a model-server fleet or buying year-round peak capacity. Which option fits?",
+    "options": [
+      "Deploy an open-source model on Amazon EC2 GPU instances and scale the fleet manually",
+      "Buy Amazon Bedrock Provisioned Throughput sized for the peak and keep it all year",
+      "Use supported on-demand Bedrock inference with usage billing, quota monitoring and retries for throttled requests",
+      "Queue all chat requests and process them once per day with batch inference"
+    ],
+    "explanation": "On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption.",
+      "This alternative does not meet the stated requirement. On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption.",
+      "On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption.",
+      "This alternative does not meet the stated requirement. On-demand avoids a reserved fleet but does not remove quotas, throttling or load testing. Correct the scenario to validate expected peak capacity rather than promise arbitrary10x absorption."
+    ]
+  },
+  "community-mock:2.2-025": {
+    "options": [
+      "Average revenue per user for accounts that use the assistant",
+      "Total AI workflow cost per successfully completed case, including model calls, retrieval, retries and review, compared with the equivalent manual case cost",
+      "The number of GPUs in the AWS Region hosting the model",
+      "The size of the vector index in gigabytes",
+      "The number of tokens in the longest system prompt"
+    ],
+    "explanation": "Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator.",
+    "rationales": [
+      "Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator.",
+      "Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator.",
+      "This alternative does not meet the stated requirement. Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator.",
+      "This alternative does not meet the stated requirement. Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator.",
+      "This alternative does not meet the stated requirement. Revenue and cost per completed workflow assess business value; one model invocation may not replace one manual case, so include retrieval, retries, tool calls and review in the denominator."
+    ]
+  },
+  "community-mock:2.2-030": {
+    "prompt": "An existing Amazon Q Business customer wants to extend its eligible enterprise assistant across its wiki, S3 and ticketing system with correctly configured document permissions and limited application development. Which listed service supplies this managed assistant?",
+    "explanation": "Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment.",
+    "rationales": [
+      "Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment.",
+      "This alternative does not meet the stated requirement. Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment.",
+      "This alternative does not meet the stated requirement. Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment.",
+      "This alternative does not meet the stated requirement. Q Business supplies managed permissions-aware enterprise retrieval for eligible existing customers; it closed to new customers July2026. The corrected case explicitly describes an existing deployment."
+    ]
+  },
+  "community-mock:2.3-005": {
+    "prompt": "A Bedrock summarization application receives capacity throttling. Policy permits processing in all Regions of a supported inference profile, and the model target can be changed through configuration. Which feature can add capacity headroom without purchasing reserved capacity?",
+    "explanation": "An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change.",
+      "This alternative does not meet the stated requirement. An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change.",
+      "This alternative does not meet the stated requirement. An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change.",
+      "An allowed inference profile can route across supported Regions to increase capacity headroom; it requires configuring the target profile and validating residency/IAM rather than literally no application change."
+    ]
+  },
+  "community-mock:2.3-012": {
+    "prompt": "An existing Amazon Bedrock Agents Classic customer wants its eligible assistant to invoke configured booking, seat-change and refund APIs with authorization and approval controls. Which capability orchestrates these actions?",
+    "options": [
+      "Amazon Bedrock Knowledge Bases",
+      "Amazon Bedrock Agents Classic",
+      "Amazon Bedrock batch inference",
+      "Amazon Bedrock Marketplace"
+    ],
+    "explanation": "Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund.",
+      "Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund.",
+      "This alternative does not meet the stated requirement. Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund.",
+      "This alternative does not meet the stated requirement. Existing eligible Agents Classic deployments map action groups to APIs/functions; Knowledge Bases alone retrieves evidence and cannot issue an authorized refund."
+    ]
+  },
+  "community-mock:2.3-019": {
+    "prompt": "An existing Amazon Q Business customer wants its eligible managed assistant to answer HR/wiki/SharePoint questions with correctly synchronized document permissions instead of building its own retrieval application. Which listed service fits?",
+    "explanation": "Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope.",
+      "This alternative does not meet the stated requirement. Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope.",
+      "This alternative does not meet the stated requirement. Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope.",
+      "Existing Q Business customers can use enterprise connectors and configured access controls; current new-customer direction is Amazon Quick, so the original generic adoption stem needs eligibility scope."
+    ]
+  },
+  "community-mock:2.3-020": {
+    "prompt": "A team maintains an existing Amazon Q Developer setup while planning migration of its IDE plugins before April 30, 2027. Which listed service supplies its code suggestions, security analysis and AWS development chat?",
+    "explanation": "Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products.",
+      "This alternative does not meet the stated requirement. Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products.",
+      "Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products.",
+      "This alternative does not meet the stated requirement. Q Developer supports code/AWS assistance in its eligible interfaces; IDE plugin support ends April2027. Q Business enterprise knowledge and JumpStart models are different products."
+    ]
+  },
+  "community-mock:2.3-021": {
+    "options": [
+      "QuickSight generative BI capabilities within Amazon Quick (historically Amazon Q in QuickSight)",
+      "Amazon Q in Connect",
+      "Amazon Bedrock Knowledge Bases",
+      "SageMaker Canvas"
+    ],
+    "explanation": "QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks.",
+    "rationales": [
+      "QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks.",
+      "This alternative does not meet the stated requirement. QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks.",
+      "This alternative does not meet the stated requirement. QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks.",
+      "This alternative does not meet the stated requirement. QuickSight generative BI capabilities answer analytical questions within BI dashboards; contact-center assistance and model training address different users/tasks."
+    ]
+  },
+  "community-mock:2.3-026": {
+    "prompt": "A team asks which AWS accelerator was designed specifically for inference and powers the Inf-family EC2 instances it is evaluating. Which option names that accelerator? Other supported chips can also run inference.",
+    "explanation": "Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability.",
+      "This alternative does not meet the stated requirement. Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability.",
+      "Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability.",
+      "This alternative does not meet the stated requirement. Inferentia targets efficient supported inference. Trainium generations can also run inference, so the corrected stem asks specifically for the Inf-family accelerator instead of implying exclusive capability."
+    ]
+  },
+  "community-mock:2.3-031": {
+    "prompt": "An interactive generative AI feature has steady traffic around the clock. Finance modeling confirms that supported committed capacity costs less than its on-demand usage for the same model and workload. Which decision fits the measured baseline?",
+    "explanation": "The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover.",
+      "This alternative does not meet the stated requirement. The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover.",
+      "This alternative does not meet the stated requirement. The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover.",
+      "The supplied finance comparison justifies committed baseline capacity if interactive requirements and model support hold; actual routing/fallback must be designed rather than assuming automatic spillover."
+    ]
+  },
+  "community-mock:2.1-014": {
+    "explanation": "Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention.",
+      "This alternative does not meet the stated requirement. Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention.",
+      "Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention.",
+      "This alternative does not meet the stated requirement. Self-attention relates positions in the available sequence; recurrent state moves sequentially, while convolution/pooling describe different operations. Causal masks constrain decoder attention."
+    ]
+  },
+  "community-mock:2.1-022": {
+    "explanation": "S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work.",
+      "S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work.",
+      "This alternative does not meet the stated requirement. S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work.",
+      "This alternative does not meet the stated requirement. S3 Vectors targets cost-efficient durable vector storage with similarity APIs; compare actual storage/query costs rather than paying for provisioned peak clusters or memory for infrequent work."
+    ]
+  },
+  "community-mock:2.1-028": {
+    "explanation": "Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic.",
+    "rationales": [
+      "Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic.",
+      "This alternative does not meet the stated requirement. Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic.",
+      "Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic.",
+      "This alternative does not meet the stated requirement. Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic.",
+      "This alternative does not meet the stated requirement. Models can produce unsupported statements and lack post-training facts unless supplied or updated; verified citations and retraining on each conversation are not automatic."
+    ]
+  },
+  "community-mock:2.2-001": {
+    "explanation": "A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain.",
+    "rationales": [
+      "A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain.",
+      "This alternative does not meet the stated requirement. A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain.",
+      "This alternative does not meet the stated requirement. A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain.",
+      "This alternative does not meet the stated requirement. A pretrained managed API avoids building the base model and serving fleet; evaluation, data preparation for the application and bias/safety work still remain."
+    ]
+  },
+  "community-mock:2.2-010": {
+    "explanation": "Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements.",
+    "rationales": [
+      "Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements.",
+      "This alternative does not meet the stated requirement. Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements.",
+      "This alternative does not meet the stated requirement. Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements.",
+      "This alternative does not meet the stated requirement. Complex neural behavior is difficult to translate into reliable individual reasons; numeric input and label output are possible, so those are not the limiting requirements."
+    ]
+  },
+  "community-mock:2.2-014": {
+    "explanation": "Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service.",
+    "rationales": [
+      "Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service.",
+      "This alternative does not meet the stated requirement. Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service.",
+      "This alternative does not meet the stated requirement. Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service.",
+      "This alternative does not meet the stated requirement. Sampling can yield different wording from the same input; that observation does not prove retraining, context expiration or routing to another service."
+    ]
+  },
+  "community-mock:2.2-017": {
+    "explanation": "Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here.",
+      "Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here.",
+      "This alternative does not meet the stated requirement. Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here.",
+      "This alternative does not meet the stated requirement. Choose the smaller candidate only after it meets measured quality/latency targets; large models and ensembles add cost without a required benefit here."
+    ]
+  },
+  "community-mock:2.2-022": {
+    "explanation": "Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ.",
+      "Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ.",
+      "This alternative does not meet the stated requirement. Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ.",
+      "This alternative does not meet the stated requirement. Conversion rate counts completed purchases per visitor; to attribute change to the assistant use a valid controlled comparison, since self-selected users can differ."
+    ]
+  },
+  "community-mock:2.2-023": {
+    "explanation": "Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase.",
+    "rationales": [
+      "Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase.",
+      "This alternative does not meet the stated requirement. Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase.",
+      "This alternative does not meet the stated requirement. Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase.",
+      "This alternative does not meet the stated requirement. Lifetime value estimates value over the customer relationship; disclose revenue/margin and horizon assumptions, and do not infer causation merely from a post-launch increase."
+    ]
+  },
+  "community-mock:2.2-035": {
+    "explanation": "Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums.",
+      "Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums.",
+      "This alternative does not meet the stated requirement. Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums.",
+      "This alternative does not meet the stated requirement. Managed model access avoids a new training/hosting program for the stated small team; cost/time depend on scope rather than universal million-dollar minimums."
+    ]
+  },
+  "community-mock:2.2-036": {
+    "explanation": "Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization.",
+      "Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization.",
+      "This alternative does not meet the stated requirement. Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization.",
+      "This alternative does not meet the stated requirement. Supported provisioned capacity can meet a known throughput need; purchase options need not all carry the same commitment, and cost superiority requires modeling actual utilization."
+    ]
+  },
+  "community-mock:2.2-040": {
+    "explanation": "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production.",
+    "rationales": [
+      "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production.",
+      "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production.",
+      "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production.",
+      "Assess fit, evaluate candidates, pilot with metrics, deploy/monitor. Ordered key1,3,2,0; safety controls also apply during the pilot and are not postponed until production."
+    ]
+  },
+  "community-mock:2.3-001": {
+    "explanation": "Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option.",
+      "This alternative does not meet the stated requirement. Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option.",
+      "Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option.",
+      "This alternative does not meet the stated requirement. Bedrock provides managed access across supported providers; self-hosted EC2/EKS and configured SageMaker endpoints impose additional hosting choices. Billing varies by modality/option."
+    ]
+  },
+  "community-mock:2.3-007": {
+    "explanation": "Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight.",
+    "rationales": [
+      "Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight.",
+      "This alternative does not meet the stated requirement. Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight.",
+      "This alternative does not meet the stated requirement. Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight.",
+      "This alternative does not meet the stated requirement. Eligible batch inference suits a prepared dataset without interactive deadlines; validate job completion and model support rather than promise every million-request job finishes overnight."
+    ]
+  },
+  "community-mock:2.3-009": {
+    "explanation": "A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count.",
+      "This alternative does not meet the stated requirement. A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count.",
+      "This alternative does not meet the stated requirement. A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count.",
+      "A teacher can train a smaller student for the target task; recheck quality and do not promise lossless transfer. Capacity purchase and RAG do not reduce parameter count."
+    ]
+  },
+  "community-mock:2.3-025": {
+    "explanation": "Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference.",
+      "Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference.",
+      "This alternative does not meet the stated requirement. Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference.",
+      "This alternative does not meet the stated requirement. Trainium is purpose-built for supported ML training; generic CPU/storage choices do not target that accelerator role and Inferentia is designed for inference."
+    ]
+  },
+  "community-mock:2.3-029": {
+    "explanation": "For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens.",
+      "This alternative does not meet the stated requirement. For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens.",
+      "This alternative does not meet the stated requirement. For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens.",
+      "For the stated token-priced text model, input/output usage and model rates drive inference cost; IAM user count and unrelated S3 storage do not meter model tokens."
+    ]
+  },
+  "community-mock:2.3-033": {
+    "explanation": "Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper.",
+    "rationales": [
+      "This alternative does not meet the stated requirement. Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper.",
+      "This alternative does not meet the stated requirement. Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper.",
+      "Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper.",
+      "This alternative does not meet the stated requirement. Ready managed models avoid a base-model training project for this small team; the application still owns permissions/evaluation and managed pricing is not universally cheaper."
+    ]
+  }
+}

@@ -29,17 +29,18 @@ for (const track of Object.values(tracks)) {
   });
 }
 
-test('Day 2 teaches private access before moving recovery into its own session', () => {
+test('SAA teaches identity prerequisites before object permissions and separates recovery and tier decisions', () => {
   const days = buildDailyCurriculum(tracks.saa);
-  assert.deepEqual(days[1].lessonIds, ['s3-model', 's3-access']);
-  assert.deepEqual(days[2].lessonIds, ['s3-recovery']);
-  assert.equal(days[1].id, 's3-1');
-  assert.ok(days.some(day => day.id === 's3-2' && day.lessonIds.includes('s3-tiers')));
+  const position = (id: string) => days.findIndex(day => day.id === id);
+  for (const id of ['saa-identity','saa-object-access','saa-object-recovery','saa-object-tiers']) assert.ok(position(id) >= 0, id);
+  assert.ok(position('saa-identity') < position('saa-object-access'));
+  assert.ok(position('saa-object-access') < position('saa-object-recovery'));
+  assert.ok(position('saa-object-recovery') < position('saa-object-tiers'));
 });
 
 test('guided questions save independently and do not change the full exam bank', () => {
   for (const track of Object.values(tracks)) {
-    assert.equal(track.learningQuestions?.filter(question => !question.retryFor).length, track.courseLessons.length * 3);
+    assert.equal(track.learningQuestions?.filter(question => question.id.startsWith(`${track.id}-${track.curriculum!.version}-`)).length, track.courseLessons.length * 3);
     const ids = new Set(track.learningQuestions!.map(question => question.id));
     assert.equal(ids.size, track.learningQuestions!.length);
     assert.ok(track.state.bankQuestions('guided-lesson').every(question => ids.has(question.id)));

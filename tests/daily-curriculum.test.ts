@@ -7,7 +7,7 @@ for (const track of Object.values(tracks)) {
   test(`${track.code} daily course covers every lesson in coherent sessions`, () => {
     const days = buildDailyCurriculum(track);
     const ordinary = days.filter(day => day.kind === 'learn');
-    assert.ok(ordinary.length > track.chapters.length);
+    assert.equal(ordinary.length, track.curriculum!.units.length);
     assert.equal(new Set(days.map(day => day.id)).size, days.length);
     assert.deepEqual(Object.keys(track.dailyQuestions).sort(), ordinary.map(day => day.id).sort());
     assert.equal(new Set(track.questions.map(question => question.id)).size, track.questions.length);
@@ -16,11 +16,13 @@ for (const track of Object.values(tracks)) {
       track.courseLessons.map(lesson => lesson.id).sort(),
     );
     for (const day of ordinary) {
-      assert.ok(day.minutes >= 60 && day.minutes <= 90, day.id);
+      assert.equal(day.minutes, 75, `${day.id}: total daily workload`);
+      assert.ok(day.pacing, `${day.id}: an explicit activity budget is required`);
+      assert.equal(Object.values(day.pacing!).reduce((sum, minutes) => sum + minutes, 0), 75);
       assert.ok(day.lessonIds.length >= 1 && day.lessonIds.length <= 3, day.id);
       assert.ok(day.objective.length >= 20, day.id);
       assert.ok(day.example.length >= 30, day.id);
-      assert.ok(day.topicIds.length > 0 && day.topicIds.every(id => track.lessons.some(lesson => lesson.id === id)), day.id);
+      assert.ok(day.topicIds.length > 0 && day.topicIds.every(id => track.curriculum!.units.some(unit => unit.concepts.includes(id))), day.id);
       assert.ok(day.questions.length >= 2, day.id);
       assert.equal(day.questions.length, day.lessonIds.length + 1, `${day.id}: one end check per taught lesson plus design`);
       assert.equal(day.warmupQuestions?.length, 2, `${day.id}: two starting questions`);
@@ -44,7 +46,8 @@ for (const track of Object.values(tracks)) {
       const run = track.state.makePracticeRunForIds(progress, day.questions);
       assert.ok(track.state.progressSchema.safeParse({ ...progress, active: run }).success, `${day.id}: new checks cannot be saved`);
     }
-    assert.equal(days.filter(day => day.kind === 'mock').length, 1);
+    assert.equal(days.filter(day => day.kind === 'mock').length, 2);
+    assert.deepEqual(days.filter(day => day.kind === 'mock').map(day => day.mockId), ['mock-a', 'mock-b']);
     assert.equal(days.find(day => day.kind === 'mock')?.minutes, track.minutes);
     assert.equal(days.at(-1)?.kind, 'ongoing');
   });

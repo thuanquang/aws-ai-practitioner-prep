@@ -15,9 +15,9 @@ import s from "./CertificationStudio.module.css";
 import LessonTeaching from './LessonTeaching';
 import { learningOptionOrder } from '@/lib/certification/learning-options';
 
-export function nextCourseLesson(progress: Progress, chapter?: CourseChapter, lessons: TrackCourseLesson[] = []) {
+export function nextCourseLesson(progress: Progress, chapter?: CourseChapter, lessons: TrackCourseLesson[] = [], revision = 'explained-v1') {
   const pool = chapter ? chapter.lessons : lessons;
-  return (pool.find(l => progress.course[`${l.id}:explained-v1`] === undefined && progress.course[l.id] === undefined) ?? pool[0]).id;
+  return (pool.find(l => progress.course[`${l.id}:${revision}`] === undefined && (revision !== 'explained-v1' || progress.course[l.id] === undefined)) ?? pool[0]).id;
 }
 
 export default function CertificationCourse({ progress, update, lessonId, onLesson, onPractice }: {
@@ -37,16 +37,17 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
   const previous = courseLessons[position - 1];
   const next = courseLessons[position + 1];
   const lastInChapter = chapter.lessons[chapter.lessons.length - 1].id === lesson.id;
-  const progressKey = (id: string) => `${id}:explained-v1`;
+  const progressKey = (id: string) => `${id}:${track.curriculum?.version ?? 'explained-v1'}`;
   const answer = progress.course[progressKey(lesson.id)];
   const answered = answer !== undefined;
   // Stable across re-renders, varied across lessons, and independent of track globals.
   const order = learningOptionOrder(`lesson-${lesson.id}`, lesson.check.options.length);
-  const done = courseLessons.filter(l => progress.course[progressKey(l.id)] !== undefined || progress.course[l.id] !== undefined);
+  const hasCurrentCheck = (id:string) => progress.course[progressKey(id)] !== undefined || (!track.curriculum && progress.course[id] !== undefined);
+  const done = courseLessons.filter(l => hasCurrentCheck(l.id));
   const right = done.filter(l => progress.course[progressKey(l.id)] !== undefined ? progress.course[progressKey(l.id)] === l.check.answer : progress.course[l.id] === l.previousCheckAnswer).length;
   const readTotal = chapters.reduce((n, c) => n + chapterMinutes(c), 0);
   const coreLeft = chapters.filter(c => c.relevance === "core")
-    .reduce((n, c) => n + c.lessons.filter(l => progress.course[progressKey(l.id)] === undefined && progress.course[l.id] === undefined).length, 0);
+    .reduce((n, c) => n + c.lessons.filter(l => !hasCurrentCheck(l.id)).length, 0);
   const choose = (option: number) => {
     if (answered) return;
     update(p => ({ ...p, course: { ...p.course, [progressKey(lesson.id)]: option } }));
@@ -78,18 +79,18 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
         <div className={s.courseSummary}>
           <h2>Your lesson library</h2>
           <p>{courseLessons.length} explained lessons with worked examples. About {formatMinutes(readTotal)} of reading, plus time to practice. Use Today for the guided learning sequence; explore any topic here.</p>
-          <progress aria-label="Lessons completed" value={done.length} max={courseLessons.length} />
+          <progress aria-label="Library checks attempted" value={done.length} max={courseLessons.length} />
           <small>
-            {done.length}/{courseLessons.length} lessons · {done.length ? `${right} ${right === 1 ? "check" : "checks"} right` : `${coreLeft} are exam core`}
+            {done.length}/{courseLessons.length} library checks attempted · {done.length ? `${right} ${right === 1 ? "check" : "checks"} right` : `${coreLeft} are exam core`}
           </small>
           <a href={track.courseVideo} target="_blank" rel="noreferrer">
             Original video · optional <ArrowSquareOut size={13} />
           </a>
         </div>
         {chapters.map((c, i) => {
-          const finished = c.lessons.filter(l => progress.course[progressKey(l.id)] !== undefined || progress.course[l.id] !== undefined).length;
+          const finished = c.lessons.filter(l => hasCurrentCheck(l.id)).length;
           return (
-            <button key={c.id} aria-current={c === chapter ? "step" : undefined} onClick={() => onLesson(nextCourseLesson(progress, c))}>
+    <button key={c.id} aria-current={c === chapter ? "step" : undefined} onClick={() => onLesson(nextCourseLesson(progress, c, [], track.curriculum?.version))}>
               <span className={s.dayNumber} data-done={finished === c.lessons.length || undefined}>
                 {finished === c.lessons.length ? <Check size={14} /> : i + 1}
               </span>
@@ -187,7 +188,7 @@ export default function CertificationCourse({ progress, update, lessonId, onLess
             </button>
           ) : (
             <span className={s.muted}>
-              {done.length === courseLessons.length ? "Course complete." : `${courseLessons.length - done.length} lessons still unchecked.`}
+              {done.length === courseLessons.length ? "All library checks attempted. Today tracks the full learning requirements." : `${courseLessons.length - done.length} library checks still unattempted.`}
             </span>
           )}
         </div>

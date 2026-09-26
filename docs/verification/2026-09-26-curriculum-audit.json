@@ -1,0 +1,1247 @@
+{
+  "aif": {
+    "questions": 1188,
+    "bank": 960,
+    "lessons": 76,
+    "days": [
+      {
+        "number": 1,
+        "id": "intro-1",
+        "title": "Exam orientation",
+        "lessons": [
+          "intro-exam",
+          "intro-changes"
+        ],
+        "topics": [
+          "cloud",
+          "ml"
+        ],
+        "bank": 161,
+        "guided": 6,
+        "words": 1262,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 2,
+        "id": "fundamentals-1",
+        "title": "AI & ML fundamentals · 1 of 3",
+        "lessons": [
+          "fund-ai-types",
+          "fund-when-ai",
+          "fund-nlp"
+        ],
+        "topics": [
+          "ml"
+        ],
+        "bank": 158,
+        "guided": 9,
+        "words": 1715,
+        "overlapPrevious": 158
+      },
+      {
+        "number": 3,
+        "id": "fundamentals-2",
+        "title": "AI & ML fundamentals · 2 of 3",
+        "lessons": [
+          "fund-tasks",
+          "fund-learning",
+          "fund-neural"
+        ],
+        "topics": [
+          "ml",
+          "lifecycle"
+        ],
+        "bank": 181,
+        "guided": 9,
+        "words": 1655,
+        "overlapPrevious": 158
+      },
+      {
+        "number": 4,
+        "id": "fundamentals-3",
+        "title": "AI & ML fundamentals · 3 of 3",
+        "lessons": [
+          "fund-activation",
+          "fund-terms",
+          "fund-responsible"
+        ],
+        "topics": [
+          "ml",
+          "responsible"
+        ],
+        "bank": 254,
+        "guided": 9,
+        "words": 1729,
+        "overlapPrevious": 158
+      },
+      {
+        "number": 5,
+        "id": "data-1",
+        "title": "Data and ML · 1 of 2",
+        "lessons": [
+          "data-terms",
+          "data-roles",
+          "data-types"
+        ],
+        "topics": [
+          "lifecycle"
+        ],
+        "bank": 23,
+        "guided": 9,
+        "words": 1715,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 6,
+        "id": "data-2",
+        "title": "Data and ML · 2 of 2",
+        "lessons": [
+          "data-splits"
+        ],
+        "topics": [
+          "lifecycle",
+          "metrics"
+        ],
+        "bank": 61,
+        "guided": 3,
+        "words": 580,
+        "overlapPrevious": 23
+      },
+      {
+        "number": 7,
+        "id": "genai-1",
+        "title": "Generative AI primer · 1 of 3",
+        "lessons": [
+          "genai-fm",
+          "genai-transformer",
+          "genai-tokens"
+        ],
+        "topics": [
+          "fm",
+          "cost"
+        ],
+        "bank": 131,
+        "guided": 9,
+        "words": 1747,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 8,
+        "id": "genai-2",
+        "title": "Generative AI primer · 2 of 3",
+        "lessons": [
+          "genai-embeddings",
+          "genai-customize",
+          "genai-lifecycle"
+        ],
+        "topics": [
+          "fm",
+          "customize"
+        ],
+        "bank": 236,
+        "guided": 9,
+        "words": 1690,
+        "overlapPrevious": 97
+      },
+      {
+        "number": 9,
+        "id": "genai-3",
+        "title": "Generative AI primer · 3 of 3",
+        "lessons": [
+          "genai-sources",
+          "genai-choose"
+        ],
+        "topics": [
+          "fm",
+          "customize"
+        ],
+        "bank": 236,
+        "guided": 6,
+        "words": 1142,
+        "overlapPrevious": 236
+      },
+      {
+        "number": 10,
+        "id": "bedrock-1",
+        "title": "Amazon Bedrock · 1 of 5",
+        "lessons": [
+          "br-what",
+          "br-pricing",
+          "br-params"
+        ],
+        "topics": [
+          "fm",
+          "cost"
+        ],
+        "bank": 131,
+        "guided": 9,
+        "words": 1771,
+        "overlapPrevious": 97
+      },
+      {
+        "number": 11,
+        "id": "bedrock-2",
+        "title": "Amazon Bedrock · 2 of 5",
+        "lessons": [
+          "br-prompting",
+          "br-prompt-practice",
+          "br-kb"
+        ],
+        "topics": [
+          "prompt",
+          "rag"
+        ],
+        "bank": 145,
+        "guided": 9,
+        "words": 1739,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 12,
+        "id": "bedrock-3",
+        "title": "Amazon Bedrock · 3 of 5",
+        "lessons": [
+          "br-agents",
+          "br-context",
+          "br-multiagent"
+        ],
+        "topics": [
+          "agents",
+          "prompt"
+        ],
+        "bank": 86,
+        "guided": 9,
+        "words": 1715,
+        "overlapPrevious": 83
+      },
+      {
+        "number": 13,
+        "id": "bedrock-4",
+        "title": "Amazon Bedrock · 4 of 5",
+        "lessons": [
+          "br-flows",
+          "br-custom",
+          "br-images"
+        ],
+        "topics": [
+          "agents",
+          "customize"
+        ],
+        "bank": 142,
+        "guided": 9,
+        "words": 1731,
+        "overlapPrevious": 3
+      },
+      {
+        "number": 14,
+        "id": "bedrock-5",
+        "title": "Amazon Bedrock · 5 of 5",
+        "lessons": [
+          "br-guardrails",
+          "br-logging",
+          "br-eval"
+        ],
+        "topics": [
+          "guardrails",
+          "evaluate"
+        ],
+        "bank": 35,
+        "guided": 9,
+        "words": 1774,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 15,
+        "id": "vectors-1",
+        "title": "Vector datastores for GenAI",
+        "lessons": [
+          "vec-how",
+          "vec-choose"
+        ],
+        "topics": [
+          "rag"
+        ],
+        "bank": 62,
+        "guided": 6,
+        "words": 1209,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 16,
+        "id": "partyrock-1",
+        "title": "PartyRock",
+        "lessons": [
+          "pr-what"
+        ],
+        "topics": [
+          "prompt",
+          "fm"
+        ],
+        "bank": 180,
+        "guided": 3,
+        "words": 640,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 17,
+        "id": "sagemaker-1",
+        "title": "SageMaker AI · 1 of 3",
+        "lessons": [
+          "sm-lifecycle",
+          "sm-data",
+          "sm-nocode"
+        ],
+        "topics": [
+          "lifecycle",
+          "ml"
+        ],
+        "bank": 181,
+        "guided": 9,
+        "words": 1845,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 18,
+        "id": "sagemaker-2",
+        "title": "SageMaker AI · 2 of 3",
+        "lessons": [
+          "sm-train",
+          "sm-inference",
+          "sm-govern"
+        ],
+        "topics": [
+          "lifecycle",
+          "inference"
+        ],
+        "bank": 32,
+        "guided": 9,
+        "words": 1816,
+        "overlapPrevious": 23
+      },
+      {
+        "number": 19,
+        "id": "sagemaker-3",
+        "title": "SageMaker AI · 3 of 3",
+        "lessons": [
+          "sm-mlops"
+        ],
+        "topics": [
+          "inference",
+          "governance"
+        ],
+        "bank": 89,
+        "guided": 3,
+        "words": 604,
+        "overlapPrevious": 9
+      },
+      {
+        "number": 20,
+        "id": "metrics-1",
+        "title": "Evaluation metrics · 1 of 2",
+        "lessons": [
+          "met-confusion",
+          "met-other",
+          "met-genai"
+        ],
+        "topics": [
+          "metrics"
+        ],
+        "bank": 38,
+        "guided": 9,
+        "words": 1806,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 21,
+        "id": "metrics-2",
+        "title": "Evaluation metrics · 2 of 2",
+        "lessons": [
+          "met-apps",
+          "met-business"
+        ],
+        "topics": [
+          "evaluate",
+          "metrics"
+        ],
+        "bank": 46,
+        "guided": 6,
+        "words": 1240,
+        "overlapPrevious": 38
+      },
+      {
+        "number": 22,
+        "id": "devtools-1",
+        "title": "AI developer tools",
+        "lessons": [
+          "dev-q"
+        ],
+        "topics": [
+          "agents",
+          "prompt"
+        ],
+        "bank": 86,
+        "guided": 3,
+        "words": 620,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 23,
+        "id": "aiservices-1",
+        "title": "Managed AI services · 1 of 2",
+        "lessons": [
+          "ai-language",
+          "ai-speech",
+          "ai-vision"
+        ],
+        "topics": [
+          "services"
+        ],
+        "bank": 50,
+        "guided": 9,
+        "words": 1785,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 24,
+        "id": "aiservices-2",
+        "title": "Managed AI services · 2 of 2",
+        "lessons": [
+          "ai-predict",
+          "ai-search",
+          "ai-picker"
+        ],
+        "topics": [
+          "services",
+          "inference"
+        ],
+        "bank": 59,
+        "guided": 9,
+        "words": 1867,
+        "overlapPrevious": 50
+      },
+      {
+        "number": 25,
+        "id": "responsible-1",
+        "title": "Responsible AI · 1 of 2",
+        "lessons": [
+          "rai-data",
+          "rai-bias",
+          "rai-legal"
+        ],
+        "topics": [
+          "responsible"
+        ],
+        "bank": 96,
+        "guided": 9,
+        "words": 1894,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 26,
+        "id": "responsible-2",
+        "title": "Responsible AI · 2 of 2",
+        "lessons": [
+          "rai-explain"
+        ],
+        "topics": [
+          "responsible",
+          "evaluate"
+        ],
+        "bank": 104,
+        "guided": 3,
+        "words": 656,
+        "overlapPrevious": 96
+      },
+      {
+        "number": 27,
+        "id": "security-1",
+        "title": "GenAI security & governance · 1 of 3",
+        "lessons": [
+          "sec-standards",
+          "sec-matrix",
+          "sec-injection"
+        ],
+        "topics": [
+          "security"
+        ],
+        "bank": 50,
+        "guided": 9,
+        "words": 1894,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 28,
+        "id": "security-2",
+        "title": "GenAI security & governance · 2 of 3",
+        "lessons": [
+          "sec-services",
+          "sec-data",
+          "sec-hallucination"
+        ],
+        "topics": [
+          "security",
+          "guardrails"
+        ],
+        "bank": 77,
+        "guided": 9,
+        "words": 1914,
+        "overlapPrevious": 50
+      },
+      {
+        "number": 29,
+        "id": "security-3",
+        "title": "GenAI security & governance · 3 of 3",
+        "lessons": [
+          "sec-governance"
+        ],
+        "topics": [
+          "governance"
+        ],
+        "bank": 80,
+        "guided": 3,
+        "words": 619,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 30,
+        "id": "athena-1",
+        "title": "Athena",
+        "lessons": [
+          "ath-what"
+        ],
+        "topics": [
+          "services"
+        ],
+        "bank": 50,
+        "guided": 3,
+        "words": 658,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 31,
+        "id": "glue-1",
+        "title": "AWS Glue",
+        "lessons": [
+          "glue-catalog",
+          "glue-etl"
+        ],
+        "topics": [
+          "lifecycle",
+          "governance"
+        ],
+        "bank": 103,
+        "guided": 6,
+        "words": 1257,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 32,
+        "id": "opensearch-1",
+        "title": "OpenSearch",
+        "lessons": [
+          "os-what"
+        ],
+        "topics": [
+          "rag"
+        ],
+        "bank": 62,
+        "guided": 3,
+        "words": 631,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 33,
+        "id": "lakeformation-1",
+        "title": "Lake Formation",
+        "lessons": [
+          "lf-what"
+        ],
+        "topics": [
+          "governance"
+        ],
+        "bank": 80,
+        "guided": 3,
+        "words": 673,
+        "overlapPrevious": 0
+      }
+    ],
+    "unassigned": [],
+    "repeated": 957,
+    "assignments": 3505
+  },
+  "saa": {
+    "questions": 979,
+    "bank": 781,
+    "lessons": 65,
+    "days": [
+      {
+        "number": 1,
+        "id": "intro-1",
+        "title": "Introduction + setup",
+        "lessons": [
+          "exam-blueprint",
+          "cloud-foundations",
+          "setup-lab"
+        ],
+        "topics": [
+          "cloud",
+          "architecture"
+        ],
+        "bank": 47,
+        "guided": 9,
+        "words": 1797,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 2,
+        "id": "s3-1",
+        "title": "Store files and control access",
+        "lessons": [
+          "s3-model",
+          "s3-access"
+        ],
+        "topics": [
+          "s3"
+        ],
+        "bank": 29,
+        "guided": 9,
+        "words": 1352,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 3,
+        "id": "s3-recovery",
+        "title": "Recover and protect stored files",
+        "lessons": [
+          "s3-recovery"
+        ],
+        "topics": [
+          "s3"
+        ],
+        "bank": 29,
+        "guided": 3,
+        "words": 634,
+        "overlapPrevious": 29
+      },
+      {
+        "number": 4,
+        "id": "s3-2",
+        "title": "Choose storage and transfer options",
+        "lessons": [
+          "s3-tiers",
+          "s3-performance"
+        ],
+        "topics": [
+          "s3"
+        ],
+        "bank": 29,
+        "guided": 6,
+        "words": 1211,
+        "overlapPrevious": 29
+      },
+      {
+        "number": 5,
+        "id": "api-1",
+        "title": "AWS API and credentials",
+        "lessons": [
+          "api-auth"
+        ],
+        "topics": [
+          "iam",
+          "messaging"
+        ],
+        "bank": 84,
+        "guided": 3,
+        "words": 668,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 6,
+        "id": "vpc-1",
+        "title": "VPC and connectivity · 1 of 2",
+        "lessons": [
+          "vpc-routing",
+          "vpc-filters",
+          "vpc-endpoints"
+        ],
+        "topics": [
+          "vpc"
+        ],
+        "bank": 25,
+        "guided": 9,
+        "words": 1966,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 7,
+        "id": "vpc-2",
+        "title": "VPC and connectivity · 2 of 2",
+        "lessons": [
+          "hybrid-network",
+          "hybrid-dns",
+          "vpc-lab"
+        ],
+        "topics": [
+          "connectivity",
+          "vpc"
+        ],
+        "bank": 30,
+        "guided": 9,
+        "words": 1904,
+        "overlapPrevious": 25
+      },
+      {
+        "number": 8,
+        "id": "iam-1",
+        "title": "IAM and account governance",
+        "lessons": [
+          "iam-policy",
+          "iam-federation"
+        ],
+        "topics": [
+          "iam",
+          "organizations"
+        ],
+        "bank": 62,
+        "guided": 6,
+        "words": 1300,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 9,
+        "id": "ec2-1",
+        "title": "EC2 and AMIs",
+        "lessons": [
+          "ec2-sizing",
+          "ec2-state"
+        ],
+        "topics": [
+          "ec2"
+        ],
+        "bank": 48,
+        "guided": 6,
+        "words": 1245,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 10,
+        "id": "scaling-1",
+        "title": "ASG and Elastic Load Balancing",
+        "lessons": [
+          "asg-policy",
+          "elb-choice"
+        ],
+        "topics": [
+          "scaling",
+          "availability"
+        ],
+        "bank": 90,
+        "guided": 6,
+        "words": 1218,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 11,
+        "id": "edge-1",
+        "title": "Route 53, Global Accelerator and CloudFront",
+        "lessons": [
+          "dns-routing",
+          "edge-services"
+        ],
+        "topics": [
+          "edge"
+        ],
+        "bank": 25,
+        "guided": 6,
+        "words": 1275,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 12,
+        "id": "storage-1",
+        "title": "EBS, EFS, FSx and AWS Backup",
+        "lessons": [
+          "ebs-options",
+          "file-services",
+          "backup-recovery"
+        ],
+        "topics": [
+          "storage",
+          "availability"
+        ],
+        "bank": 74,
+        "guided": 9,
+        "words": 1906,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 13,
+        "id": "migration-1",
+        "title": "Snow, Transfer Family, Migration Hub, DataSync and DMS",
+        "lessons": [
+          "data-movement",
+          "database-migration"
+        ],
+        "topics": [
+          "migration"
+        ],
+        "bank": 23,
+        "guided": 6,
+        "words": 1250,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 14,
+        "id": "app-services-1",
+        "title": "Auto Scaling, Amplify, AppFlow, AppSync and Batch",
+        "lessons": [
+          "application-services",
+          "batch-compute"
+        ],
+        "topics": [
+          "serverless",
+          "analytics"
+        ],
+        "bank": 52,
+        "guided": 6,
+        "words": 1255,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 15,
+        "id": "specialized-1",
+        "title": "OpenSearch, Device Farm and historical media/ledger services",
+        "lessons": [
+          "specialized-services"
+        ],
+        "topics": [
+          "analytics"
+        ],
+        "bank": 48,
+        "guided": 3,
+        "words": 610,
+        "overlapPrevious": 48
+      },
+      {
+        "number": 16,
+        "id": "messaging-1",
+        "title": "SNS, SQS and Amazon MQ",
+        "lessons": [
+          "sns-fanout",
+          "sqs-delivery",
+          "mq-compatibility"
+        ],
+        "topics": [
+          "messaging"
+        ],
+        "bank": 24,
+        "guided": 9,
+        "words": 1849,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 17,
+        "id": "events-1",
+        "title": "Service Catalog, CloudWatch and EventBridge",
+        "lessons": [
+          "operational-signals"
+        ],
+        "topics": [
+          "events",
+          "observability"
+        ],
+        "bank": 27,
+        "guided": 3,
+        "words": 627,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 18,
+        "id": "serverless-1",
+        "title": "Lambda and Step Functions",
+        "lessons": [
+          "lambda-capacity",
+          "workflow-state"
+        ],
+        "topics": [
+          "serverless",
+          "events"
+        ],
+        "bank": 7,
+        "guided": 6,
+        "words": 1236,
+        "overlapPrevious": 3
+      },
+      {
+        "number": 19,
+        "id": "operations-1",
+        "title": "Compute Optimizer and Elastic Beanstalk",
+        "lessons": [
+          "rightsizing"
+        ],
+        "topics": [
+          "ec2",
+          "cost"
+        ],
+        "bank": 175,
+        "guided": 3,
+        "words": 587,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 20,
+        "id": "streams-1",
+        "title": "Kinesis",
+        "lessons": [
+          "stream-services"
+        ],
+        "topics": [
+          "events",
+          "analytics"
+        ],
+        "bank": 51,
+        "guided": 3,
+        "words": 650,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 21,
+        "id": "cache-1",
+        "title": "ElastiCache and MemoryDB",
+        "lessons": [
+          "cache-patterns"
+        ],
+        "topics": [
+          "caching",
+          "databases"
+        ],
+        "bank": 50,
+        "guided": 3,
+        "words": 653,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 22,
+        "id": "audit-1",
+        "title": "CloudTrail",
+        "lessons": [
+          "audit-services"
+        ],
+        "topics": [
+          "observability"
+        ],
+        "bank": 24,
+        "guided": 3,
+        "words": 585,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 23,
+        "id": "analytics-1",
+        "title": "Redshift, Athena, ML services, Data Exchange, Glue and Lake Formation",
+        "lessons": [
+          "analytics-engines",
+          "data-catalog",
+          "ml-recognition"
+        ],
+        "topics": [
+          "analytics"
+        ],
+        "bank": 48,
+        "guided": 9,
+        "words": 1881,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 24,
+        "id": "databases-1",
+        "title": "API Gateway, RDS, Aurora and purpose-built databases · 1 of 3",
+        "lessons": [
+          "api-frontdoor",
+          "rds-resilience",
+          "aurora-design"
+        ],
+        "topics": [
+          "databases"
+        ],
+        "bank": 48,
+        "guided": 9,
+        "words": 1914,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 25,
+        "id": "databases-2",
+        "title": "API Gateway, RDS, Aurora and purpose-built databases · 2 of 3",
+        "lessons": [
+          "rds-proxy",
+          "dynamodb-model",
+          "dynamodb-behavior"
+        ],
+        "topics": [
+          "databases",
+          "dynamodb"
+        ],
+        "bank": 55,
+        "guided": 9,
+        "words": 1932,
+        "overlapPrevious": 48
+      },
+      {
+        "number": 26,
+        "id": "databases-3",
+        "title": "API Gateway, RDS, Aurora and purpose-built databases · 3 of 3",
+        "lessons": [
+          "dax-cache",
+          "database-fit"
+        ],
+        "topics": [
+          "databases",
+          "dynamodb"
+        ],
+        "bank": 55,
+        "guided": 6,
+        "words": 1274,
+        "overlapPrevious": 55
+      },
+      {
+        "number": 27,
+        "id": "containers-1",
+        "title": "ECR, ECS and EKS",
+        "lessons": [
+          "container-platform"
+        ],
+        "topics": [
+          "containers",
+          "scaling",
+          "iam"
+        ],
+        "bank": 104,
+        "guided": 3,
+        "words": 624,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 28,
+        "id": "security-1",
+        "title": "KMS, audit, ACM, Cognito and security services · 1 of 2",
+        "lessons": [
+          "kms-permissions",
+          "certificates-identity",
+          "security-detection"
+        ],
+        "topics": [
+          "encryption"
+        ],
+        "bank": 42,
+        "guided": 9,
+        "words": 1862,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 29,
+        "id": "security-2",
+        "title": "KMS, audit, ACM, Cognito and security services · 2 of 2",
+        "lessons": [
+          "secrets-rotation"
+        ],
+        "topics": [
+          "security",
+          "encryption"
+        ],
+        "bank": 106,
+        "guided": 3,
+        "words": 664,
+        "overlapPrevious": 42
+      },
+      {
+        "number": 30,
+        "id": "closing-services-1",
+        "title": "AI tools, MSK, Shield, WAF, HSM and health",
+        "lessons": [
+          "kafka-choice",
+          "edge-protection"
+        ],
+        "topics": [
+          "security",
+          "analytics"
+        ],
+        "bank": 112,
+        "guided": 6,
+        "words": 1259,
+        "overlapPrevious": 64
+      },
+      {
+        "number": 31,
+        "id": "hybrid-storage-1",
+        "title": "Storage Gateway",
+        "lessons": [
+          "gateway-patterns"
+        ],
+        "topics": [
+          "migration"
+        ],
+        "bank": 23,
+        "guided": 3,
+        "words": 651,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 32,
+        "id": "cost-1",
+        "title": "EC2 pricing models + current-exam architecture review · 1 of 2",
+        "lessons": [
+          "compute-pricing",
+          "cost-storage-data",
+          "network-cost"
+        ],
+        "topics": [
+          "cost"
+        ],
+        "bank": 127,
+        "guided": 9,
+        "words": 1992,
+        "overlapPrevious": 0
+      },
+      {
+        "number": 33,
+        "id": "cost-2",
+        "title": "EC2 pricing models + current-exam architecture review · 2 of 2",
+        "lessons": [
+          "recovery-objectives",
+          "architecture-capstone"
+        ],
+        "topics": [
+          "cost",
+          "dr",
+          "architecture"
+        ],
+        "bank": 153,
+        "guided": 6,
+        "words": 1278,
+        "overlapPrevious": 127
+      }
+    ],
+    "unassigned": [],
+    "repeated": 686,
+    "assignments": 1926,
+    "s3": [
+      {
+        "id": "saa-original-1-013",
+        "prompt": "A financial archive must prevent deletion or shortening of object retention for seven years, including by the root user. Which S3 control satisfies the requirement?"
+      },
+      {
+        "id": "saa-original-1-014",
+        "prompt": "An internal bucket must never become public through a mistaken ACL or bucket policy. Existing application role access must continue. Which preventive control should be applied?"
+      },
+      {
+        "id": "saa-original-1-038",
+        "prompt": "A bucket receives objects from several AWS accounts. The owner wants centralized policy control and ownership without maintaining per-object ACLs. What should it enable?"
+      },
+      {
+        "id": "saa-original-2-015",
+        "prompt": "A user overwrites an important S3 object with a corrupt file. Future overwrites must remain allowed, but the team needs to retrieve earlier contents directly from the same bucket. Which feature most directly meets this requirement?"
+      },
+      {
+        "id": "saa-original-2-016",
+        "prompt": "New documents using S3-managed server-side encryption must be copied automatically to a bucket in another Region for recovery. Which TWO steps are part of an S3 cross-Region replication setup?"
+      },
+      {
+        "id": "saa-original-3-005",
+        "prompt": "A client uploads very large files over an unreliable connection. Repeatedly restarting an entire upload wastes time. Which S3 approach improves transfer efficiency?"
+      },
+      {
+        "id": "saa-original-3-006",
+        "prompt": "A data pipeline downloads large S3 objects to many compute workers. The network path has spare capacity but one serial connection is a bottleneck. Which TWO tactics can improve throughput?"
+      },
+      {
+        "id": "saa-cloud-d2-004",
+        "prompt": "Long-lived archival objects are accessed less than once per quarter. The application can wait for a standard restore, typically within 12 hours, and wants very low storage cost. Which class is the best fit among these options?"
+      },
+      {
+        "id": "saa-cloud-d4-004",
+        "prompt": "Which S3 feature transitions eligible objects to specified storage classes when configured object-age criteria are met?"
+      },
+      {
+        "id": "saa-guide-04-001",
+        "prompt": "A company needs to store frequently accessed data with the lowest latency and highest throughput. Cost is not the primary concern. Which S3 storage class should be used?"
+      },
+      {
+        "id": "saa-guide-04-002",
+        "prompt": "A company stores infrequently accessed data in S3 Standard-IA. They need to access this data immediately when required. What is the retrieval time?"
+      },
+      {
+        "id": "saa-guide-04-003",
+        "prompt": "A company needs to store compliance data that must be retained for 7 years and accessed once or twice per year. Cost optimization is critical. Which storage solution is MOST cost-effective?"
+      },
+      {
+        "id": "saa-guide-04-004",
+        "prompt": "A web application serves static content (images, CSS, JS) to global users. The content is stored in S3. What is the BEST way to improve performance and reduce latency?"
+      },
+      {
+        "id": "saa-guide-04-005",
+        "prompt": "A company needs block storage for an EC2 instance running a database that requires consistent high IOPS. Which storage option should be used?"
+      },
+      {
+        "id": "saa-guide-04-006",
+        "prompt": "An application requires shared file storage accessible from multiple EC2 instances across multiple Availability Zones using NFS protocol. Which service should be used?"
+      },
+      {
+        "id": "saa-guide-04-007",
+        "prompt": "A company wants to automatically move S3 objects to cheaper storage classes based on access patterns. They don't want to manage this manually. What should they use?"
+      },
+      {
+        "id": "saa-guide-04-008",
+        "prompt": "A company needs to ensure S3 objects are encrypted at rest. They want AWS to manage the encryption keys. Which encryption method should be used?"
+      },
+      {
+        "id": "saa-guide-04-009",
+        "prompt": "A company needs to replicate S3 objects from us-east-1 to eu-west-1 for disaster recovery. What feature should be enabled?"
+      },
+      {
+        "id": "saa-guide-04-010",
+        "prompt": "An application generates temporary data that needs high-performance storage. The data can be lost if the instance stops. Which storage should be used?"
+      },
+      {
+        "id": "saa-guide-04-011",
+        "prompt": "A company wants to ensure deleted S3 objects can be recovered for 30 days. What should be enabled?"
+      },
+      {
+        "id": "saa-guide-04-012",
+        "prompt": "A Windows application running on EC2 needs shared file storage accessible via SMB protocol. Which service should be used?"
+      },
+      {
+        "id": "saa-guide-04-013",
+        "prompt": "A company needs to store petabytes of data for machine learning training with the fastest possible throughput. Which storage service is MOST appropriate?"
+      },
+      {
+        "id": "saa-guide-04-014",
+        "prompt": "A company wants to move infrequently accessed EBS snapshots to cheaper storage automatically. What feature should be used?"
+      },
+      {
+        "id": "saa-guide-04-015",
+        "prompt": "An application writes data to S3 frequently. The company wants to be notified immediately when objects are created. What should be configured?"
+      },
+      {
+        "id": "saa-guide-04-016",
+        "prompt": "A company needs to ensure S3 objects are never deleted or overwritten for regulatory compliance. Which feature should be used?"
+      },
+      {
+        "id": "saa-guide-04-017",
+        "prompt": "An application needs to upload large files (100 GB+) to S3 with optimal performance. What should be used?"
+      },
+      {
+        "id": "saa-guide-04-018",
+        "prompt": "A company wants to access S3 from EC2 instances without using internet gateway or NAT. What should be configured?"
+      },
+      {
+        "id": "saa-guide-04-019",
+        "prompt": "A database backup is stored in S3. The company wants to ensure the backup can be restored quickly if needed. What feature should be enabled?"
+      },
+      {
+        "id": "saa-guide-04-020",
+        "prompt": "A company has data in S3 Standard storage. Objects accessed within 30 days should remain in Standard, but older objects should move to S3 Glacier. How can this be automated?"
+      }
+    ]
+  }
+}

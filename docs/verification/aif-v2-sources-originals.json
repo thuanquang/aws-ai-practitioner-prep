@@ -1,0 +1,6 @@
+{
+"aif-v2-agent-policy-boundary":"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+"aif-v2-agent-protocol-boundary":"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html",
+"aif-v2-agent-delegated-identity":"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
+"aif-v2-cost-per-completed-task":"https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+}

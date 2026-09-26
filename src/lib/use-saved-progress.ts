@@ -9,7 +9,7 @@ function equal(a: unknown, b: unknown): boolean {
 
 /** One save policy for both tracks: load first, serialize writes, compare-and-set,
  * retain unsaved drafts, flush before navigation, never overwrite a stale copy. */
-export function useSavedProgress<T>(endpoint: string, empty: () => T, parse: (value: unknown) => T) {
+export function useSavedProgress<T>(endpoint: string, empty: () => T, parse: (value: unknown) => T, serialize: (value:T)=>unknown = value=>value) {
   const [progress, setProgress] = useState<T>(empty);
   const [loaded, setLoaded] = useState(false);
   const [restoreCount, setRestoreCount] = useState(0);
@@ -21,12 +21,14 @@ export function useSavedProgress<T>(endpoint: string, empty: () => T, parse: (va
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const parser = useRef(parse);
   parser.current = parse;
+  const serializer = useRef(serialize);
+  serializer.current = serialize;
   const emptyRef = useRef(empty);
 
   const backup = useCallback(() => {
     const s = state.current;
     if (!s.key) return;
-    try { sessionStorage.setItem(s.key, JSON.stringify({ revision: s.revision, progress: s.data })); } catch { /* The unsaved warning remains active. */ }
+    try { sessionStorage.setItem(s.key, JSON.stringify({ revision: s.revision, progress: serializer.current(s.data) })); } catch { /* The unsaved warning remains active. */ }
   }, []);
 
   const load = useCallback(async (discard = false) => {
@@ -71,7 +73,7 @@ export function useSavedProgress<T>(endpoint: string, empty: () => T, parse: (va
         try {
           const response = await fetch(endpoint, {
             method: "PUT", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ revision, progress: data }),
+            body: JSON.stringify({ revision, progress: serializer.current(data) }),
           });
           if (response.status === 409) {
             // A dropped response may hide a successful commit. Recognize that
@@ -79,7 +81,7 @@ export function useSavedProgress<T>(endpoint: string, empty: () => T, parse: (va
             const check = await fetch(endpoint, { cache: "no-store" });
             if (!check.ok) throw new Error();
             const remote = await check.json();
-            if (equal(remote.progress, data)) {
+            if (equal(parser.current(remote.progress), data)) {
               s.revision = remote.revision;
             } else {
               s.conflict = true; setConflict(true); setStatus("Changed in another tab"); backup(); return false;

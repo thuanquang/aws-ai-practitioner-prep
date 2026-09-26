@@ -1,0 +1,870 @@
+{
+  "101": {
+    "prompt": "A company already uses Amazon SageMaker Clarify and remains eligible to use it. For its supported loan-approval model, it needs bias metrics and feature-attribution explanations. Which listed feature provides this analysis?",
+    "explanation": "Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify supplies supported bias metrics and feature-attribution explanations; Wrangler prepares data and cards document evidence rather than compute prediction attributions. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+    ]
+  },
+  "110": {
+    "explanation": "Aurora PostgreSQL with a supported vector extension stores embeddings and searches similarity beside relational data; Athena and EMR are analytical engines rather than this transactional vector database.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Aurora PostgreSQL with a supported vector extension stores embeddings and searches similarity beside relational data; Athena and EMR are analytical engines rather than this transactional vector database.",
+      "This alternative does not satisfy the stated decision. Aurora PostgreSQL with a supported vector extension stores embeddings and searches similarity beside relational data; Athena and EMR are analytical engines rather than this transactional vector database.",
+      "Aurora PostgreSQL with a supported vector extension stores embeddings and searches similarity beside relational data; Athena and EMR are analytical engines rather than this transactional vector database.",
+      "This alternative does not satisfy the stated decision. Aurora PostgreSQL with a supported vector extension stores embeddings and searches similarity beside relational data; Athena and EMR are analytical engines rather than this transactional vector database."
+    ]
+  },
+  "113": {
+    "explanation": "Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct.",
+      "Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct.",
+      "This alternative does not satisfy the stated decision. Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct.",
+      "This alternative does not satisfy the stated decision. Logistic regression uses explicit coefficients in a linear log-odds score; employees can inspect them, but manual changes create a new model that must be revalidated rather than presumed correct."
+    ]
+  },
+  "114": {
+    "explanation": "Specific use-case outcomes establish business alignment; generic benchmarks, architectural size and compute requirements inform the assessment but cannot replace task success.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Specific use-case outcomes establish business alignment; generic benchmarks, architectural size and compute requirements inform the assessment but cannot replace task success.",
+      "Specific use-case outcomes establish business alignment; generic benchmarks, architectural size and compute requirements inform the assessment but cannot replace task success.",
+      "This alternative does not satisfy the stated decision. Specific use-case outcomes establish business alignment; generic benchmarks, architectural size and compute requirements inform the assessment but cannot replace task success.",
+      "This alternative does not satisfy the stated decision. Specific use-case outcomes establish business alignment; generic benchmarks, architectural size and compute requirements inform the assessment but cannot replace task success."
+    ]
+  },
+  "123": {
+    "prompt": "A bank confirms that its fine-tuned model learned biased decisions from underrepresented and misleading training examples. Compared with full pretraining, which intervention directly repairs this identified training problem, subject to held-out fairness and quality evaluation?",
+    "explanation": "When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector.",
+      "When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector.",
+      "This alternative does not satisfy the stated decision. When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector.",
+      "This alternative does not satisfy the stated decision. When investigation confirms biased/underrepresented training examples, curate representative data and evaluate retraining; RAG does not repair learned decision bias and guardrails is not a lending fairness detector."
+    ]
+  },
+  "124": {
+    "prompt": "A company needs a CloudTrail trail to retain supported Bedrock API records in S3. Retention controls are already configured for five years. Eligible log objects are at least 128 KB and their access frequency is unpredictable; among the listed storage classes, it wants automatic access-tier movement while keeping immediate access tiers enabled. Which TWO choices fit?",
+    "explanation": "CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost.",
+      "CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost.",
+      "CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost.",
+      "This alternative does not satisfy the stated decision. CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost.",
+      "This alternative does not satisfy the stated decision. CloudTrail supplies API records. Intelligent-Tiering only earns the cost answer under stated eligible-object/access assumptions; neither the class nor a trail alone establishes five-year retention or universal minimum cost."
+    ]
+  },
+  "132": {
+    "prompt": "A company starts from an existing foundation model and continues its pretraining objective on additional unlabeled domain text. What is this strategy called?",
+    "explanation": "Continued pretraining adapts an existing model with additional corpus training; periodic retraining alone could be batch learning, so the revised stem explicitly identifies unlabeled text and the pretraining objective.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model with additional corpus training; periodic retraining alone could be batch learning, so the revised stem explicitly identifies unlabeled text and the pretraining objective.",
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model with additional corpus training; periodic retraining alone could be batch learning, so the revised stem explicitly identifies unlabeled text and the pretraining objective.",
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model with additional corpus training; periodic retraining alone could be batch learning, so the revised stem explicitly identifies unlabeled text and the pretraining objective.",
+      "Continued pretraining adapts an existing model with additional corpus training; periodic retraining alone could be batch learning, so the revised stem explicitly identifies unlabeled text and the pretraining objective."
+    ]
+  },
+  "136": {
+    "explanation": "Lower temperature can reduce sampling variation that contributes to some unsupported output; it does not repair missing knowledge. No FM is guaranteed never to hallucinate and Agents do not supervise its training.",
+    "rationales": [
+      "Lower temperature can reduce sampling variation that contributes to some unsupported output; it does not repair missing knowledge. No FM is guaranteed never to hallucinate and Agents do not supervise its training.",
+      "This alternative does not satisfy the stated decision. Lower temperature can reduce sampling variation that contributes to some unsupported output; it does not repair missing knowledge. No FM is guaranteed never to hallucinate and Agents do not supervise its training.",
+      "This alternative does not satisfy the stated decision. Lower temperature can reduce sampling variation that contributes to some unsupported output; it does not repair missing knowledge. No FM is guaranteed never to hallucinate and Agents do not supervise its training.",
+      "This alternative does not satisfy the stated decision. Lower temperature can reduce sampling variation that contributes to some unsupported output; it does not repair missing knowledge. No FM is guaranteed never to hallucinate and Agents do not supervise its training."
+    ]
+  },
+  "139": {
+    "prompt": "An email archive in S3 contains supported document formats. A team wants managed sensitive-data discovery with minimal custom detection code, a scoped 100% recurring discovery job for eligible new objects, and notifications on findings. Which service fits?",
+    "explanation": "Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors.",
+      "Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors.",
+      "This alternative does not satisfy the stated decision. Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors.",
+      "This alternative does not satisfy the stated decision. Macie supports managed identifiers and scoped discovery jobs for eligible S3 objects; automated discovery samples rather than examining every upload. Configure job coverage and finding notifications, then inspect skips/errors."
+    ]
+  },
+  "140": {
+    "options": [
+      "It samples from the smallest possible set of tokens",
+      "It always produces deterministic output",
+      "It samples from the smallest ranked set of likely tokens whose cumulative probability reaches or exceeds the threshold p",
+      "It works only with specific model architectures"
+    ],
+    "explanation": "Top-p retains the smallest ranked token set reaching a cumulative probability threshold; the total may exceed p and sampling is not necessarily deterministic.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Top-p retains the smallest ranked token set reaching a cumulative probability threshold; the total may exceed p and sampling is not necessarily deterministic.",
+      "This alternative does not satisfy the stated decision. Top-p retains the smallest ranked token set reaching a cumulative probability threshold; the total may exceed p and sampling is not necessarily deterministic.",
+      "Top-p retains the smallest ranked token set reaching a cumulative probability threshold; the total may exceed p and sampling is not necessarily deterministic.",
+      "This alternative does not satisfy the stated decision. Top-p retains the smallest ranked token set reaching a cumulative probability threshold; the total may exceed p and sampling is not necessarily deterministic."
+    ]
+  },
+  "143": {
+    "explanation": "Keep frequently changing FAQ evidence synchronized and retrieve it at answer time; repeated fine-tuning or pretraining adds training work and stale weights, while the entire FAQ may exceed context.",
+    "rationales": [
+      "Keep frequently changing FAQ evidence synchronized and retrieve it at answer time; repeated fine-tuning or pretraining adds training work and stale weights, while the entire FAQ may exceed context.",
+      "This alternative does not satisfy the stated decision. Keep frequently changing FAQ evidence synchronized and retrieve it at answer time; repeated fine-tuning or pretraining adds training work and stale weights, while the entire FAQ may exceed context.",
+      "This alternative does not satisfy the stated decision. Keep frequently changing FAQ evidence synchronized and retrieve it at answer time; repeated fine-tuning or pretraining adds training work and stale weights, while the entire FAQ may exceed context.",
+      "This alternative does not satisfy the stated decision. Keep frequently changing FAQ evidence synchronized and retrieve it at answer time; repeated fine-tuning or pretraining adds training work and stale weights, while the entire FAQ may exceed context."
+    ]
+  },
+  "146": {
+    "prompt": "A Bedrock application has unclear task instructions. Before paying for model training, the team wants to test a change that leaves the existing model weights unchanged and has low setup cost. Which first intervention fits?",
+    "explanation": "Clarify instructions and evaluate prompts before paying for model training or distillation; this is a low-training-cost first intervention, not a guarantee of globally cheapest correct output.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Clarify instructions and evaluate prompts before paying for model training or distillation; this is a low-training-cost first intervention, not a guarantee of globally cheapest correct output.",
+      "Clarify instructions and evaluate prompts before paying for model training or distillation; this is a low-training-cost first intervention, not a guarantee of globally cheapest correct output.",
+      "This alternative does not satisfy the stated decision. Clarify instructions and evaluate prompts before paying for model training or distillation; this is a low-training-cost first intervention, not a guarantee of globally cheapest correct output.",
+      "This alternative does not satisfy the stated decision. Clarify instructions and evaluate prompts before paying for model training or distillation; this is a low-training-cost first intervention, not a guarantee of globally cheapest correct output."
+    ]
+  },
+  "149": {
+    "prompt": "A company has already produced evaluation and explanation evidence for its models. It wants a standardized model-level document recording intended use, results and limitations for stakeholders. Which feature fits?",
+    "explanation": "Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation.",
+      "This alternative does not satisfy the stated decision. Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation.",
+      "Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation.",
+      "This alternative does not satisfy the stated decision. Model Cards document model-level purpose, evidence and limitations; they do not compute per-output explanations. Correct the stem to require standardized transparency documentation."
+    ]
+  },
+  "156": {
+    "prompt": "An airline already uses Amazon Bedrock Agents Classic and is eligible to continue using it. It wants to extend its text assistant with schedule retrieval and authorized booking/payment actions with little custom orchestration. Which solution fits?",
+    "explanation": "An agent can retrieve schedules and invoke authorized booking/payment tools; a knowledge base alone cannot commit a reservation and model training alone does not build the action workflow.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. An agent can retrieve schedules and invoke authorized booking/payment tools; a knowledge base alone cannot commit a reservation and model training alone does not build the action workflow.",
+      "This alternative does not satisfy the stated decision. An agent can retrieve schedules and invoke authorized booking/payment tools; a knowledge base alone cannot commit a reservation and model training alone does not build the action workflow.",
+      "An agent can retrieve schedules and invoke authorized booking/payment tools; a knowledge base alone cannot commit a reservation and model training alone does not build the action workflow.",
+      "This alternative does not satisfy the stated decision. An agent can retrieve schedules and invoke authorized booking/payment tools; a knowledge base alone cannot commit a reservation and model training alone does not build the action workflow."
+    ]
+  },
+  "160": {
+    "explanation": "Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters.",
+      "Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters.",
+      "This alternative does not satisfy the stated decision. Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters.",
+      "Hate and violence are content-filter categories; politics can be a denied topic but is not the same configured content category, and gambling is not one of these two named filters."
+    ]
+  },
+  "164": {
+    "explanation": "Retrieval can supply current synchronized inventory; training on historical snapshots does not expose the latest stock, and live transactional facts may require an authorized lookup tool.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Retrieval can supply current synchronized inventory; training on historical snapshots does not expose the latest stock, and live transactional facts may require an authorized lookup tool.",
+      "Retrieval can supply current synchronized inventory; training on historical snapshots does not expose the latest stock, and live transactional facts may require an authorized lookup tool.",
+      "This alternative does not satisfy the stated decision. Retrieval can supply current synchronized inventory; training on historical snapshots does not expose the latest stock, and live transactional facts may require an authorized lookup tool.",
+      "This alternative does not satisfy the stated decision. Retrieval can supply current synchronized inventory; training on historical snapshots does not expose the latest stock, and live transactional facts may require an authorized lookup tool."
+    ]
+  },
+  "169": {
+    "prompt": "A newsletter application has a policy that generated content must not discuss political campaigning or advocacy at all. Which Bedrock Guardrails feature can define and block that topic, subject to evaluation of its detection behavior?",
+    "explanation": "A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance.",
+      "This alternative does not satisfy the stated decision. A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance.",
+      "A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance.",
+      "This alternative does not satisfy the stated decision. A denied topic can exclude political advocacy or discussion defined by policy; it is not a political-neutrality judge. The corrected requirement explicitly excludes the topic rather than demanding viewpoint balance."
+    ]
+  },
+  "171": {
+    "explanation": "Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support.",
+      "This alternative does not satisfy the stated decision. Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support.",
+      "Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support.",
+      "This alternative does not satisfy the stated decision. Links to supporting manual sections let customers verify the claim; a model's confidence, brand tone or avatar does not establish factual support."
+    ]
+  },
+  "176": {
+    "prompt": "An existing Amazon Bedrock Agents Classic customer wants to demonstrate the desired agent response pattern with several curated examples without retraining its model. Which approach fits?",
+    "explanation": "Advanced agent prompt templates accept curated few-shot examples; knowledge bases retrieve facts and guardrails filter policies rather than demonstrating the agent response pattern.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Advanced agent prompt templates accept curated few-shot examples; knowledge bases retrieve facts and guardrails filter policies rather than demonstrating the agent response pattern.",
+      "Advanced agent prompt templates accept curated few-shot examples; knowledge bases retrieve facts and guardrails filter policies rather than demonstrating the agent response pattern.",
+      "This alternative does not satisfy the stated decision. Advanced agent prompt templates accept curated few-shot examples; knowledge bases retrieve facts and guardrails filter policies rather than demonstrating the agent response pattern.",
+      "This alternative does not satisfy the stated decision. Advanced agent prompt templates accept curated few-shot examples; knowledge bases retrieve facts and guardrails filter policies rather than demonstrating the agent response pattern."
+    ]
+  },
+  "185": {
+    "prompt": "A company will customize a supported Bedrock model in an approved AWS Region and has validated that its selected configuration processes the data there. It also needs API traffic from its VPC to avoid the public internet. Which TWO listed choices fit without deploying local infrastructure?",
+    "options": [
+      "Host the model on premises with AWS Outposts",
+      "Use AWS PrivateLink with a VPC",
+      "Host the Amazon Bedrock API on premises",
+      "Use the supported Amazon Bedrock API/configuration in the approved Region and restrict routing that could process data elsewhere"
+    ],
+    "explanation": "Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises.",
+      "Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises.",
+      "This alternative does not satisfy the stated decision. Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises.",
+      "Use supported private endpoints and permitted in-Region Bedrock customization/inference with routing restrictions; PrivateLink alone does not prevent cross-Region processing and the managed Bedrock API is not hosted on premises."
+    ]
+  },
+  "186": {
+    "prompt": "A bank needs AWS provider compliance reports and agreements as evidence for its own assessment of an AI workload. It understands that these reports do not certify the bank application. Which service supplies that provider evidence?",
+    "explanation": "Artifact supplies AWS compliance reports and agreements; it does not prove the bank's own application meets all rules. Correct the stem to obtaining provider evidence for the bank's assessment.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Artifact supplies AWS compliance reports and agreements; it does not prove the bank's own application meets all rules. Correct the stem to obtaining provider evidence for the bank's assessment.",
+      "This alternative does not satisfy the stated decision. Artifact supplies AWS compliance reports and agreements; it does not prove the bank's own application meets all rules. Correct the stem to obtaining provider evidence for the bank's assessment.",
+      "Artifact supplies AWS compliance reports and agreements; it does not prove the bank's own application meets all rules. Correct the stem to obtaining provider evidence for the bank's assessment.",
+      "This alternative does not satisfy the stated decision. Artifact supplies AWS compliance reports and agreements; it does not prove the bank's own application meets all rules. Correct the stem to obtaining provider evidence for the bank's assessment."
+    ]
+  },
+  "187": {
+    "explanation": "Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight.",
+      "Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight.",
+      "This alternative does not satisfy the stated decision. Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight.",
+      "This alternative does not satisfy the stated decision. Bedrock Guardrails supplies configurable content and safety checks; Inspector scans vulnerabilities and Trusted Advisor checks infrastructure practices. No filter establishes medical correctness or removes human oversight."
+    ]
+  },
+  "188": {
+    "explanation": "ROUGE measures reference-summary overlap; BLEU is commonly translation-oriented, MSE numeric error and classification F1 is not the intended summarization measure.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. ROUGE measures reference-summary overlap; BLEU is commonly translation-oriented, MSE numeric error and classification F1 is not the intended summarization measure.",
+      "This alternative does not satisfy the stated decision. ROUGE measures reference-summary overlap; BLEU is commonly translation-oriented, MSE numeric error and classification F1 is not the intended summarization measure.",
+      "ROUGE measures reference-summary overlap; BLEU is commonly translation-oriented, MSE numeric error and classification F1 is not the intended summarization measure.",
+      "This alternative does not satisfy the stated decision. ROUGE measures reference-summary overlap; BLEU is commonly translation-oriented, MSE numeric error and classification F1 is not the intended summarization measure."
+    ]
+  },
+  "191": {
+    "explanation": "Prompt injection is adversarial input that attempts to redirect the application; hallucination is unsupported generation and concept drift is a changed data/outcome relationship.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Prompt injection is adversarial input that attempts to redirect the application; hallucination is unsupported generation and concept drift is a changed data/outcome relationship.",
+      "Prompt injection is adversarial input that attempts to redirect the application; hallucination is unsupported generation and concept drift is a changed data/outcome relationship.",
+      "This alternative does not satisfy the stated decision. Prompt injection is adversarial input that attempts to redirect the application; hallucination is unsupported generation and concept drift is a changed data/outcome relationship.",
+      "This alternative does not satisfy the stated decision. Prompt injection is adversarial input that attempts to redirect the application; hallucination is unsupported generation and concept drift is a changed data/outcome relationship."
+    ]
+  },
+  "192": {
+    "options": [
+      "Restrict user conversations to a set of predefined topics",
+      "Configure Amazon Bedrock Guardrails with the hate content filter and appropriate thresholds, then evaluate missed detections and false positives",
+      "Let users interact based on their personal preferences",
+      "Offer a range of responses for users to choose from"
+    ],
+    "explanation": "Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule.",
+      "Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule.",
+      "This alternative does not satisfy the stated decision. Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule.",
+      "This alternative does not satisfy the stated decision. Discriminatory hateful language calls for content filtering such as hate, while denied topics restrict a chosen subject. Correct the answer to name the hate filter instead of treating all discrimination as a topic rule."
+    ]
+  },
+  "195": {
+    "options": [
+      "It works only with certain model architectures",
+      "It always returns the same output for a given prompt",
+      "It limits sampling to exactly one token each step",
+      "It samples from the smallest ranked candidate set whose cumulative probability reaches or exceeds p"
+    ],
+    "explanation": "Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output.",
+      "This alternative does not satisfy the stated decision. Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output.",
+      "This alternative does not satisfy the stated decision. Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output.",
+      "Top-p keeps the smallest ranked candidate set whose cumulative mass reaches or exceeds p; it need not equal p exactly or contain one token, and it does not ensure repeated identical output."
+    ]
+  },
+  "196": {
+    "prompt": "Which TWO capabilities specifically make Aurora PostgreSQL with pgvector useful for combining embedding-based similarity retrieval with existing relational customer attributes?",
+    "explanation": "PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination.",
+      "PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination.",
+      "This alternative does not satisfy the stated decision. PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination.",
+      "PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination.",
+      "This alternative does not satisfy the stated decision. PostgreSQL vector capabilities add similarity queries and allow embeddings to sit alongside relational attributes; SQL itself is useful but the requested differentiators are vector search and structured-data combination."
+    ]
+  },
+  "200": {
+    "explanation": "A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability.",
+      "This alternative does not satisfy the stated decision. A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability.",
+      "A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability.",
+      "This alternative does not satisfy the stated decision. A supported temperature of zero reduces sampling randomness compared with one; textual demands for determinism do not configure decoding, and backend behavior can still prevent absolute repeatability."
+    ]
+  },
+  "207": {
+    "prompt": "An existing SageMaker Model Monitor customer hosts a supported classifier on a SageMaker endpoint, captures inference data and outcomes, and wants ongoing checks for data/model-quality and bias drift. Which feature supplies this monitoring?",
+    "explanation": "Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context.",
+      "This alternative does not satisfy the stated decision. Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context.",
+      "Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context.",
+      "This alternative does not satisfy the stated decision. Existing Model Monitor customers can monitor supported data/model-quality and bias drift with captured inputs/outcomes; plain model cards document and Feature Store supplies inputs. The revised stem identifies a supported deployed predictor and existing-customer context."
+    ]
+  },
+  "213": {
+    "prompt": "Before fine-tuning a loan-question model, a bank prohibits customer PII in the training examples and wants to minimize learned exposure at its source. Which action directly implements that training-data requirement? Other runtime privacy controls and evaluations remain necessary.",
+    "explanation": "Remove prohibited PII before training to reduce learned exposure; encrypting storage does not prevent an authorized training job learning plaintext. No single step guarantees that output will never disclose private data.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Remove prohibited PII before training to reduce learned exposure; encrypting storage does not prevent an authorized training job learning plaintext. No single step guarantees that output will never disclose private data.",
+      "This alternative does not satisfy the stated decision. Remove prohibited PII before training to reduce learned exposure; encrypting storage does not prevent an authorized training job learning plaintext. No single step guarantees that output will never disclose private data.",
+      "Remove prohibited PII before training to reduce learned exposure; encrypting storage does not prevent an authorized training job learning plaintext. No single step guarantees that output will never disclose private data.",
+      "This alternative does not satisfy the stated decision. Remove prohibited PII before training to reduce learned exposure; encrypting storage does not prevent an authorized training job learning plaintext. No single step guarantees that output will never disclose private data."
+    ]
+  },
+  "218": {
+    "options": [
+      "Analyze usage in AWS Cost Explorer",
+      "Use a private curated SageMaker JumpStart hub with appropriate IAM controls, and restrict access to the public hub for the affected users",
+      "Download compliance reports from AWS Artifact",
+      "Review recommendations in AWS Trusted Advisor"
+    ],
+    "explanation": "Private curated JumpStart hubs and IAM can restrict approved model discovery/use, including removing public-hub access; Cost Explorer and Artifact reports do not enforce model permissions.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Private curated JumpStart hubs and IAM can restrict approved model discovery/use, including removing public-hub access; Cost Explorer and Artifact reports do not enforce model permissions.",
+      "Private curated JumpStart hubs and IAM can restrict approved model discovery/use, including removing public-hub access; Cost Explorer and Artifact reports do not enforce model permissions.",
+      "This alternative does not satisfy the stated decision. Private curated JumpStart hubs and IAM can restrict approved model discovery/use, including removing public-hub access; Cost Explorer and Artifact reports do not enforce model permissions.",
+      "This alternative does not satisfy the stated decision. Private curated JumpStart hubs and IAM can restrict approved model discovery/use, including removing public-hub access; Cost Explorer and Artifact reports do not enforce model permissions."
+    ]
+  },
+  "219": {
+    "explanation": "BLEU compares candidate translations with references using n-gram overlap and is useful for relative evaluation; neither BLEU nor ROUGE yields an absolute human-quality certificate.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. BLEU compares candidate translations with references using n-gram overlap and is useful for relative evaluation; neither BLEU nor ROUGE yields an absolute human-quality certificate.",
+      "BLEU compares candidate translations with references using n-gram overlap and is useful for relative evaluation; neither BLEU nor ROUGE yields an absolute human-quality certificate.",
+      "This alternative does not satisfy the stated decision. BLEU compares candidate translations with references using n-gram overlap and is useful for relative evaluation; neither BLEU nor ROUGE yields an absolute human-quality certificate.",
+      "This alternative does not satisfy the stated decision. BLEU compares candidate translations with references using n-gram overlap and is useful for relative evaluation; neither BLEU nor ROUGE yields an absolute human-quality certificate."
+    ]
+  },
+  "226": {
+    "explanation": "Retrieve relevant policy passages from the large document collection; temperature cannot introduce missing policy facts, and model tokenization is not an arbitrary token-size knob.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Retrieve relevant policy passages from the large document collection; temperature cannot introduce missing policy facts, and model tokenization is not an arbitrary token-size knob.",
+      "Retrieve relevant policy passages from the large document collection; temperature cannot introduce missing policy facts, and model tokenization is not an arbitrary token-size knob.",
+      "This alternative does not satisfy the stated decision. Retrieve relevant policy passages from the large document collection; temperature cannot introduce missing policy facts, and model tokenization is not an arbitrary token-size knob.",
+      "This alternative does not satisfy the stated decision. Retrieve relevant policy passages from the large document collection; temperature cannot introduce missing policy facts, and model tokenization is not an arbitrary token-size knob."
+    ]
+  },
+  "227": {
+    "prompt": "An education company compares generated messages with reference examples containing the desired shorthand and spelling. It wants a limited surface-form metric emphasizing exact n-gram precision; human reviewers separately assess whether the style is appropriate. Which metric fits that specified comparison?",
+    "explanation": "BLEU can measure exact phrase/spelling overlap with references, but does not independently judge whether teenage style is appropriate. The corrected requirement explicitly asks for that limited surface-overlap measure.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. BLEU can measure exact phrase/spelling overlap with references, but does not independently judge whether teenage style is appropriate. The corrected requirement explicitly asks for that limited surface-overlap measure.",
+      "BLEU can measure exact phrase/spelling overlap with references, but does not independently judge whether teenage style is appropriate. The corrected requirement explicitly asks for that limited surface-overlap measure.",
+      "This alternative does not satisfy the stated decision. BLEU can measure exact phrase/spelling overlap with references, but does not independently judge whether teenage style is appropriate. The corrected requirement explicitly asks for that limited surface-overlap measure.",
+      "This alternative does not satisfy the stated decision. BLEU can measure exact phrase/spelling overlap with references, but does not independently judge whether teenage style is appropriate. The corrected requirement explicitly asks for that limited surface-overlap measure."
+    ]
+  },
+  "229": {
+    "prompt": "A bank wants an additional check that flags generated answers unsupported by supplied approved sources before release. Which listed feature can provide configured contextual grounding checks, while the bank still validates critical claims?",
+    "options": [
+      "Use AWS Config to query compliance metadata using natural language",
+      "Use AWS Audit Manager to prepare IT audit and compliance reports",
+      "Configure Amazon Bedrock Guardrails contextual grounding checks against the approved source content and query",
+      "Use Amazon Inspector to scan workloads for vulnerabilities"
+    ],
+    "explanation": "Configured contextual grounding checks can flag unsupported claims against supplied evidence; a generic guardrail does not guarantee truth, and Config/Audit Manager/Inspector serve different evidence or security tasks.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Configured contextual grounding checks can flag unsupported claims against supplied evidence; a generic guardrail does not guarantee truth, and Config/Audit Manager/Inspector serve different evidence or security tasks.",
+      "This alternative does not satisfy the stated decision. Configured contextual grounding checks can flag unsupported claims against supplied evidence; a generic guardrail does not guarantee truth, and Config/Audit Manager/Inspector serve different evidence or security tasks.",
+      "Configured contextual grounding checks can flag unsupported claims against supplied evidence; a generic guardrail does not guarantee truth, and Config/Audit Manager/Inspector serve different evidence or security tasks.",
+      "This alternative does not satisfy the stated decision. Configured contextual grounding checks can flag unsupported claims against supplied evidence; a generic guardrail does not guarantee truth, and Config/Audit Manager/Inspector serve different evidence or security tasks."
+    ]
+  },
+  "234": {
+    "prompt": "A bank supplies a Bedrock model with public account-opening documents and several representative question-and-correct-answer demonstrations in the prompt. Which prompting technique is identified by those multiple demonstrations?",
+    "explanation": "Few-shot is justified only when several demonstration question/answer pairs are supplied. Public source documents alone do not distinguish zero-, one- and few-shot, so the stem needs explicit examples.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Few-shot is justified only when several demonstration question/answer pairs are supplied. Public source documents alone do not distinguish zero-, one- and few-shot, so the stem needs explicit examples.",
+      "This alternative does not satisfy the stated decision. Few-shot is justified only when several demonstration question/answer pairs are supplied. Public source documents alone do not distinguish zero-, one- and few-shot, so the stem needs explicit examples.",
+      "Few-shot is justified only when several demonstration question/answer pairs are supplied. Public source documents alone do not distinguish zero-, one- and few-shot, so the stem needs explicit examples.",
+      "This alternative does not satisfy the stated decision. Few-shot is justified only when several demonstration question/answer pairs are supplied. Public source documents alone do not distinguish zero-, one- and few-shot, so the stem needs explicit examples."
+    ]
+  },
+  "235": {
+    "prompt": "A healthcare application accesses Bedrock from its VPC and requires the API connection to stay off the public internet. AWS-managed service processing is permitted under its policy. Which feature creates that private service path?",
+    "explanation": "PrivateLink keeps the service connection off the public internet; it does not mean data never leaves customer VPC resources for AWS-managed processing. Correct that boundary in the stem.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. PrivateLink keeps the service connection off the public internet; it does not mean data never leaves customer VPC resources for AWS-managed processing. Correct that boundary in the stem.",
+      "PrivateLink keeps the service connection off the public internet; it does not mean data never leaves customer VPC resources for AWS-managed processing. Correct that boundary in the stem.",
+      "This alternative does not satisfy the stated decision. PrivateLink keeps the service connection off the public internet; it does not mean data never leaves customer VPC resources for AWS-managed processing. Correct that boundary in the stem.",
+      "This alternative does not satisfy the stated decision. PrivateLink keeps the service connection off the public internet; it does not mean data never leaves customer VPC resources for AWS-managed processing. Correct that boundary in the stem."
+    ]
+  },
+  "237": {
+    "prompt": "A company is extending its own Bedrock application rather than adopting a ready-made enterprise assistant. It wants answers grounded in frequently updated employee policy documents, with a tested ingestion/synchronization path. Which approach fits?",
+    "explanation": "A custom Bedrock retrieval workflow can reflect updated policies after source synchronization; weights remain unchanged. A ready-made enterprise assistant is also viable absent the added custom-workflow constraint.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A custom Bedrock retrieval workflow can reflect updated policies after source synchronization; weights remain unchanged. A ready-made enterprise assistant is also viable absent the added custom-workflow constraint.",
+      "A custom Bedrock retrieval workflow can reflect updated policies after source synchronization; weights remain unchanged. A ready-made enterprise assistant is also viable absent the added custom-workflow constraint.",
+      "This alternative does not satisfy the stated decision. A custom Bedrock retrieval workflow can reflect updated policies after source synchronization; weights remain unchanged. A ready-made enterprise assistant is also viable absent the added custom-workflow constraint.",
+      "This alternative does not satisfy the stated decision. A custom Bedrock retrieval workflow can reflect updated policies after source synchronization; weights remain unchanged. A ready-made enterprise assistant is also viable absent the added custom-workflow constraint."
+    ]
+  },
+  "246": {
+    "explanation": "Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls.",
+      "Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls.",
+      "This alternative does not satisfy the stated decision. Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls.",
+      "Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls.",
+      "This alternative does not satisfy the stated decision. Top-k and top-p control which token candidates may be sampled. Model size, hardware and training corpus size are not inference sampling controls."
+    ]
+  },
+  "247": {
+    "prompt": "For an image diffusion model that exposes a denoising step-count parameter, which setting controls how many iterative denoising updates are performed, trading runtime against convergence and detail?",
+    "explanation": "Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations.",
+      "Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations.",
+      "This alternative does not satisfy the stated decision. Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations.",
+      "This alternative does not satisfy the stated decision. Denoising steps controls iteration count for supported diffusion models, trading execution time against convergence/detail; it is not a universal abstractness dial. The corrected stem explicitly asks for iterations."
+    ]
+  },
+  "249": {
+    "explanation": "Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters.",
+      "Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters.",
+      "This alternative does not satisfy the stated decision. Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters.",
+      "This alternative does not satisfy the stated decision. Guardrails applies configured input/output content policies; a knowledge base retrieves and agent orchestration does not itself provide those filters."
+    ]
+  },
+  "257": {
+    "explanation": "A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model.",
+      "A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model.",
+      "This alternative does not satisfy the stated decision. A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model.",
+      "This alternative does not satisfy the stated decision. A supported negative prompt identifies content to discourage in generated images; it is a guidance mechanism, not a guaranteed exclusion or a need to replace the model."
+    ]
+  },
+  "260": {
+    "prompt": "A company has an existing foundation model and an unlabeled corpus of authorized internal domain documents. It wants to continue the model pretraining objective on that text rather than classify records or copy a teacher model. Which technique fits?",
+    "explanation": "Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation.",
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation.",
+      "Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation.",
+      "This alternative does not satisfy the stated decision. Continued pretraining adapts an existing model on domain text; classification/regression are prediction tasks and distillation transfers from a teacher. The revised stem names unlabeled corpus adaptation."
+    ]
+  },
+  "267": {
+    "prompt": "An existing Amazon SageMaker Clarify customer wants to evaluate a supported ML model and provide feature-attribution explanations to stakeholders. Which listed service or feature performs that analysis?",
+    "explanation": "Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "Clarify analyzes supported bias and feature contributions; a BI tool, text-analysis API or infrastructure advisor does not provide that model-specific attribution workflow. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+    ]
+  },
+  "279": {
+    "prompt": "An existing Amazon SageMaker Clarify customer has a supported social-media classifier and wants to analyze how its input features influence predictions. Which listed feature provides feature-attribution explanations?",
+    "explanation": "Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify explains feature influence; Ground Truth supplies labels, Feature Store stores inputs and Canvas offers no-code modeling rather than this dedicated attribution function. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+    ]
+  },
+  "283": {
+    "options": [
+      "An ordinary Amazon S3 general-purpose object bucket, without S3 Vectors or another vector index",
+      "Amazon OpenSearch Service",
+      "Amazon DynamoDB",
+      "Amazon Redshift"
+    ],
+    "explanation": "OpenSearch supplies vector indexing, but modern S3 Vectors also does. The S3 distractor must explicitly mean an ordinary object bucket without a vector index to preserve a single answer.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector indexing, but modern S3 Vectors also does. The S3 distractor must explicitly mean an ordinary object bucket without a vector index to preserve a single answer.",
+      "OpenSearch supplies vector indexing, but modern S3 Vectors also does. The S3 distractor must explicitly mean an ordinary object bucket without a vector index to preserve a single answer.",
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector indexing, but modern S3 Vectors also does. The S3 distractor must explicitly mean an ordinary object bucket without a vector index to preserve a single answer.",
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector indexing, but modern S3 Vectors also does. The S3 distractor must explicitly mean an ordinary object bucket without a vector index to preserve a single answer."
+    ]
+  },
+  "285": {
+    "options": [
+      "Amazon DynamoDB",
+      "Amazon ElastiCache for Memcached, without a separate vector-search engine",
+      "Amazon OpenSearch Service",
+      "Amazon Redshift"
+    ],
+    "explanation": "OpenSearch supplies vector retrieval, but current ElastiCache for Valkey also supports vector search. Narrow the distractor to Memcached; do not teach that all ElastiCache configurations lack vector capabilities.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector retrieval, but current ElastiCache for Valkey also supports vector search. Narrow the distractor to Memcached; do not teach that all ElastiCache configurations lack vector capabilities.",
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector retrieval, but current ElastiCache for Valkey also supports vector search. Narrow the distractor to Memcached; do not teach that all ElastiCache configurations lack vector capabilities.",
+      "OpenSearch supplies vector retrieval, but current ElastiCache for Valkey also supports vector search. Narrow the distractor to Memcached; do not teach that all ElastiCache configurations lack vector capabilities.",
+      "This alternative does not satisfy the stated decision. OpenSearch supplies vector retrieval, but current ElastiCache for Valkey also supports vector search. Narrow the distractor to Memcached; do not teach that all ElastiCache configurations lack vector capabilities."
+    ]
+  },
+  "287": {
+    "prompt": "A lender has already evaluated its model and generated explanation evidence. It must record intended use, development choices, results and limitations in a standard document for audit. Which listed feature fits that documentation task?",
+    "explanation": "Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence.",
+      "Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence.",
+      "This alternative does not satisfy the stated decision. Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence.",
+      "This alternative does not satisfy the stated decision. Model Cards capture the process, evaluation and explanation evidence for audit; cards do not compute explanations or guarantee regulatory compliance. Correct the requirement to focus on recording already-produced evidence."
+    ]
+  },
+  "292": {
+    "prompt": "Which TWO listed capabilities serve these different responsible-AI purposes: applying configured content policies, and detecting supported AI-generated image provenance?",
+    "explanation": "Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters.",
+    "rationales": [
+      "Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters.",
+      "This alternative does not satisfy the stated decision. Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters.",
+      "This alternative does not satisfy the stated decision. Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters.",
+      "Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters.",
+      "This alternative does not satisfy the stated decision. Guardrails filters supported content; watermark detection identifies supported generated-image provenance, not harmfulness. Correct the stem to distinguish these two roles rather than calling both content filters."
+    ]
+  },
+  "296": {
+    "prompt": "Which TWO OpenSearch capabilities directly implement embedding-based vector similarity retrieval, rather than keyword search or other unrelated query modes?",
+    "explanation": "k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities.",
+      "k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities.",
+      "This alternative does not satisfy the stated decision. k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities.",
+      "k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities.",
+      "This alternative does not satisfy the stated decision. k-NN and embedding indexes implement vector similarity. BM25 is also valuable in AI hybrid retrieval, so the corrected stem asks specifically for embedding-based mechanisms rather than all relevant AI capabilities."
+    ]
+  },
+  "299": {
+    "prompt": "A Bedrock chatbot needs an additional managed check for malicious user instructions that try to override developer instructions. Tool authorization and validation already run outside the model. Which option adds the relevant safeguard with little custom classifier development?",
+    "options": [
+      "Fine-tune the FM to avoid harmful responses",
+      "Enable the Bedrock Guardrails prompt-attack filter with correctly scoped input content and test it; retain independent authorization and untrusted-tool-result controls",
+      "Switch to a different foundation model",
+      "Add more few-shot examples to the prompt"
+    ],
+    "explanation": "Use the specific prompt-attack detection capability with properly scoped input plus application authorization. Generic content/denied-topic filters alone do not establish prompt-injection protection; tool results remain a separate untrusted boundary.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Use the specific prompt-attack detection capability with properly scoped input plus application authorization. Generic content/denied-topic filters alone do not establish prompt-injection protection; tool results remain a separate untrusted boundary.",
+      "Use the specific prompt-attack detection capability with properly scoped input plus application authorization. Generic content/denied-topic filters alone do not establish prompt-injection protection; tool results remain a separate untrusted boundary.",
+      "This alternative does not satisfy the stated decision. Use the specific prompt-attack detection capability with properly scoped input plus application authorization. Generic content/denied-topic filters alone do not establish prompt-injection protection; tool results remain a separate untrusted boundary.",
+      "This alternative does not satisfy the stated decision. Use the specific prompt-attack detection capability with properly scoped input plus application authorization. Generic content/denied-topic filters alone do not establish prompt-injection protection; tool results remain a separate untrusted boundary."
+    ]
+  },
+  "301": {
+    "prompt": "An existing Amazon Bedrock Agents Classic customer wants an assistant to retrieve evidence, call configured external APIs and evaluate responses within a controlled workflow. Which listed feature provides this orchestration?",
+    "options": [
+      "Prompt Management",
+      "Knowledge Bases",
+      "Amazon Bedrock Agents Classic, with configured knowledge sources and authorized action groups",
+      "Amazon Bedrock Model Evaluation"
+    ],
+    "explanation": "Agents combine retrieval, model reasoning and configured external actions; prompt management stores prompts, knowledge bases retrieve and evaluation measures behavior rather than executing APIs.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Agents combine retrieval, model reasoning and configured external actions; prompt management stores prompts, knowledge bases retrieve and evaluation measures behavior rather than executing APIs.",
+      "This alternative does not satisfy the stated decision. Agents combine retrieval, model reasoning and configured external actions; prompt management stores prompts, knowledge bases retrieve and evaluation measures behavior rather than executing APIs.",
+      "Agents combine retrieval, model reasoning and configured external actions; prompt management stores prompts, knowledge bases retrieve and evaluation measures behavior rather than executing APIs.",
+      "This alternative does not satisfy the stated decision. Agents combine retrieval, model reasoning and configured external actions; prompt management stores prompts, knowledge bases retrieve and evaluation measures behavior rather than executing APIs."
+    ]
+  },
+  "305": {
+    "prompt": "An organization obtains independent ISO/IEC 42001 certification for its defined AI management-system scope. What does this certification concern?",
+    "options": [
+      "All members of the company are ISO certified.",
+      "All AI systems that the company uses are ISO certified.",
+      "All AI application team members are ISO certified.",
+      "The organization AI management system within the stated certification scope, rather than every employee or individual model output"
+    ],
+    "explanation": "AI management-system certification applies to a defined organizational management-system scope, not every employee or every AI output. Correct the imprecise development-framework wording.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. AI management-system certification applies to a defined organizational management-system scope, not every employee or every AI output. Correct the imprecise development-framework wording.",
+      "This alternative does not satisfy the stated decision. AI management-system certification applies to a defined organizational management-system scope, not every employee or every AI output. Correct the imprecise development-framework wording.",
+      "This alternative does not satisfy the stated decision. AI management-system certification applies to a defined organizational management-system scope, not every employee or every AI output. Correct the imprecise development-framework wording.",
+      "AI management-system certification applies to a defined organizational management-system scope, not every employee or every AI output. Correct the imprecise development-framework wording."
+    ]
+  },
+  "387": {
+    "options": [
+      "Amazon DynamoDB",
+      "Amazon Neptune Analytics with supported graph and vector-search capabilities",
+      "Amazon Redshift",
+      "Amazon ElastiCache"
+    ],
+    "explanation": "Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features.",
+      "Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features.",
+      "This alternative does not satisfy the stated decision. Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features.",
+      "This alternative does not satisfy the stated decision. Neptune Analytics supports graph queries and vector similarity; the precise supported product/configuration matters, since not every Neptune deployment has identical vector features."
+    ]
+  },
+  "390": {
+    "prompt": "A bank chatbot gives incorrect financial guidance, leading to complaints and negative press coverage. Which reputational consequence is illustrated?",
+    "explanation": "Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category.",
+      "Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category.",
+      "This alternative does not satisfy the stated decision. Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category.",
+      "This alternative does not satisfy the stated decision. Complaints and negative press demonstrate trust/reputation loss; that is not itself a legal claim. The corrected stem asks for reputational risk instead of calling loss of trust a legal-risk category."
+    ]
+  },
+  "391": {
+    "prompt": "A healthcare organization already uses Amazon Augmented AI and remains eligible to use it. Its application identifies uncertain lab predictions and must send those cases to medical professionals before releasing results. Which listed capability supplies a custom human-review loop?",
+    "explanation": "A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "This alternative does not satisfy the stated decision. A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "This alternative does not satisfy the stated decision. A2I can route supported/custom workflow predictions to human reviewers under configured conditions; Clarify explains, Model Monitor detects deviations and Guardrails filters content. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+    ]
+  },
+  "394": {
+    "options": [
+      "Increase the model's temperature parameter",
+      "Retrieve approved reference passages and validate substantive answer claims against them before release, escalating unsupported or uncertain medical content",
+      "Fine-tune the model on more general medical data",
+      "Use a larger foundation model"
+    ],
+    "explanation": "Retrieve approved sources and validate each substantive claim against them before delivery; RAG retrieval alone does not verify every statement, and greater model size or temperature does not supply current approved evidence.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Retrieve approved sources and validate each substantive claim against them before delivery; RAG retrieval alone does not verify every statement, and greater model size or temperature does not supply current approved evidence.",
+      "Retrieve approved sources and validate each substantive claim against them before delivery; RAG retrieval alone does not verify every statement, and greater model size or temperature does not supply current approved evidence.",
+      "This alternative does not satisfy the stated decision. Retrieve approved sources and validate each substantive claim against them before delivery; RAG retrieval alone does not verify every statement, and greater model size or temperature does not supply current approved evidence.",
+      "This alternative does not satisfy the stated decision. Retrieve approved sources and validate each substantive claim against them before delivery; RAG retrieval alone does not verify every statement, and greater model size or temperature does not supply current approved evidence."
+    ]
+  },
+  "395": {
+    "options": [
+      "Output validation against source documents",
+      "Increasing the model's training data volume",
+      "Use a calibrated evidence-based uncertainty score to flag cases for validation or human review, rather than trusting the model own confidence claim",
+      "Reducing the number of model parameters",
+      "Adding more GPU compute during inference"
+    ],
+    "explanation": "Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth.",
+    "rationales": [
+      "Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth.",
+      "This alternative does not satisfy the stated decision. Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth.",
+      "Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth.",
+      "This alternative does not satisfy the stated decision. Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth.",
+      "This alternative does not satisfy the stated decision. Source validation and a calibrated evidence-based uncertainty/escalation rule can detect unsupported output; raw self-reported confidence is unreliable, while GPUs and parameter reduction do not directly validate truth."
+    ]
+  },
+  "396": {
+    "explanation": "Lineage records origins and transformation steps; normalization rescales, balancing changes representation and augmentation creates variants rather than supplying provenance.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Lineage records origins and transformation steps; normalization rescales, balancing changes representation and augmentation creates variants rather than supplying provenance.",
+      "Lineage records origins and transformation steps; normalization rescales, balancing changes representation and augmentation creates variants rather than supplying provenance.",
+      "This alternative does not satisfy the stated decision. Lineage records origins and transformation steps; normalization rescales, balancing changes representation and augmentation creates variants rather than supplying provenance.",
+      "This alternative does not satisfy the stated decision. Lineage records origins and transformation steps; normalization rescales, balancing changes representation and augmentation creates variants rather than supplying provenance."
+    ]
+  },
+  "453": {
+    "prompt": "A company stores training datasets in S3 and wants an audit record of supported object-access API calls such as GetObject. Which service can record these when the appropriate S3 data events and selectors are enabled?",
+    "explanation": "Configured CloudTrail S3 object data events record supported dataset object-access API calls; default management events do not capture every GetObject and a cache read is not an S3 API call.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Configured CloudTrail S3 object data events record supported dataset object-access API calls; default management events do not capture every GetObject and a cache read is not an S3 API call.",
+      "Configured CloudTrail S3 object data events record supported dataset object-access API calls; default management events do not capture every GetObject and a cache read is not an S3 API call.",
+      "This alternative does not satisfy the stated decision. Configured CloudTrail S3 object data events record supported dataset object-access API calls; default management events do not capture every GetObject and a cache read is not an S3 API call.",
+      "This alternative does not satisfy the stated decision. Configured CloudTrail S3 object data events record supported dataset object-access API calls; default management events do not capture every GetObject and a cache read is not an S3 API call."
+    ]
+  },
+  "461": {
+    "options": [
+      "A. Run the fine-tuning job, which adjusts the model weights on the provided examples",
+      "B. Select a base foundation model that supports customization for the target task",
+      "C. After evaluation approval, configure a supported inference deployment/capacity option for the selected custom model and release it to production",
+      "D. Prepare and upload a labeled training dataset to Amazon S3 in the required format",
+      "E. Evaluate the tuned model against a held-out validation set to confirm it improved"
+    ],
+    "explanation": "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput.",
+    "rationales": [
+      "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput.",
+      "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput.",
+      "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput.",
+      "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput.",
+      "Choose a compatible base, prepare data, train, evaluate and then release to production. The corrected deployment step uses supported serving capacity rather than claiming all custom models require provisioned throughput."
+    ]
+  },
+  "464": {
+    "prompt": "Match each capability to its purpose in an existing SageMaker environment whose account remains eligible for Clarify, Model Monitor and A2I. This asks about those existing-customer capabilities, not new-customer availability.",
+    "options": [
+      "1. Sends application-selected uncertain predictions into custom human-review loops for a human decision",
+      "2. Detects bias in data and models and explains predictions using feature attributions such as SHAP values",
+      "3. Documents a model's intended use, evaluation results, and risk rating in one place for governance",
+      "4. Watches a deployed endpoint and alerts on data quality issues and feature-attribution drift over time"
+    ],
+    "explanation": "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+    "rationales": [
+      "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers.",
+      "Clarify maps to bias/attribution, existing-customer Model Monitor to drift, A2I to configured human routing and Model Cards to documentation. Ordered key verified as 1,3,0,2. A2I is closed to new customers, so this uses an existing eligible account. For custom tasks the application selects cases and calls StartHumanLoop; every such invocation starts review. Clarify is also restricted to existing eligible customers."
+    ]
+  },
+  "465": {
+    "prompt": "A team has an isolated dataset with all user access initially denied. Its approved rollout plan first identifies sensitivity, then configures required encryption, then authorizes use of the protected dataset, followed by ongoing monitoring and an evidence audit. Arrange the listed activities for this explicit rollout plan; this is not a universal rule that IAM must follow encryption.",
+    "explanation": "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan.",
+    "rationales": [
+      "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan.",
+      "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan.",
+      "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan.",
+      "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan.",
+      "A universal order between encryption and IAM is not intrinsic. The corrected scenario defines an isolated dataset rollout with classify, encrypt, authorized release, monitoring and audit; ordered key remains 2,1,0,3,4 under that explicit plan."
+    ]
+  },
+  "039": {
+    "prompt": "A bank already uses Amazon SageMaker Clarify and remains eligible to use it. For a supported lending model, it needs bias and feature-attribution reports as part of its transparency evidence. Which listed solution generates that analysis? The reports alone do not establish regulatory compliance.",
+    "explanation": "Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account.",
+      "This alternative does not satisfy the stated decision. Clarify supplies bias metrics and explanation evidence for supported models; Inspector scans workloads and Macie discovers sensitive S3 content, not prediction reasoning or encryption. Clarify is closed to new customers; this scenario concerns an existing eligible account."
+    ]
+  },
+  "041": {
+    "prompt": "During FM training, both training and validation loss are still decreasing, the target quality has not been reached, and there is no sign of overfitting. With all other settings fixed, which change can allow further learning while the team continues monitoring validation?",
+    "explanation": "More epochs help only when learning has not converged and validation continues improving; the corrected stem supplies that evidence. Temperature is inference sampling and extra training can worsen overfitting.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. More epochs help only when learning has not converged and validation continues improving; the corrected stem supplies that evidence. Temperature is inference sampling and extra training can worsen overfitting.",
+      "This alternative does not satisfy the stated decision. More epochs help only when learning has not converged and validation continues improving; the corrected stem supplies that evidence. Temperature is inference sampling and extra training can worsen overfitting.",
+      "More epochs help only when learning has not converged and validation continues improving; the corrected stem supplies that evidence. Temperature is inference sampling and extra training can worsen overfitting.",
+      "This alternative does not satisfy the stated decision. More epochs help only when learning has not converged and validation continues improving; the corrected stem supplies that evidence. Temperature is inference sampling and extra training can worsen overfitting."
+    ]
+  },
+  "003": {
+    "prompt": "A lab classifies genetic samples into 20 categories. Stakeholders specifically require a readable sequence of if/then feature tests and the branch path leading to each class. Which model naturally supplies that representation?",
+    "explanation": "Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path.",
+      "Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path.",
+      "This alternative does not satisfy the stated decision. Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path.",
+      "This alternative does not satisfy the stated decision. Decision trees expose successive branch tests and a readable path per classification. Logistic regression is also interpretable, so the revised requirement explicitly asks for an if/then branching path."
+    ]
+  },
+  "047": {
+    "prompt": "A media team wants an initial bias evaluation with little dataset preparation. A relevant benchmark already includes labeled moderation cases and the affected demographic groups, while its own logs lack verified outcomes. Which data source fits this initial comparison?",
+    "explanation": "A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes.",
+      "This alternative does not satisfy the stated decision. A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes.",
+      "A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes.",
+      "This alternative does not satisfy the stated decision. A relevant labeled bias benchmark reduces initial dataset construction work; arbitrary benchmarks need not represent this moderation population, and logs alone may lack ground-truth subgroup outcomes."
+    ]
+  },
+  "057": {
+    "prompt": "A theft-detection model has disproportionate false alarms for one ethnic group. Investigation establishes that the training sample severely underrepresented that group, while measurements and labels were consistently collected. Which identified data problem should the team address?",
+    "explanation": "Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias.",
+      "Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias.",
+      "This alternative does not satisfy the stated decision. Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias.",
+      "This alternative does not satisfy the stated decision. Disparate flags alone do not identify a cause. The corrected stem establishes underrepresentation in the training sample, supporting sampling bias rather than measurement or observer bias."
+    ]
+  },
+  "067": {
+    "prompt": "A hospital wants configured PII detection and blocking/masking for a Bedrock assistant, with staff alerts when the safeguard intervenes. It will separately test missed detections and enforce record access. Which combination fits?",
+    "options": [
+      "Use Amazon Macie to scan the model's output for sensitive data and set up alerts for potential exposure",
+      "Configure Bedrock Guardrails sensitive-information filters and CloudWatch alarms on the relevant sensitive-information intervention metrics, connected to a notification channel",
+      "Configure AWS CloudTrail to monitor the model's responses and create alerts for any detected personal data",
+      "Use Amazon SageMaker Model Monitor to detect data drift and alert when model quality degrades"
+    ],
+    "explanation": "Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis.",
+      "Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis.",
+      "This alternative does not satisfy the stated decision. Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis.",
+      "This alternative does not satisfy the stated decision. Sensitive-information guardrails can block/mask detected PII and emit intervention metrics for configured CloudWatch alarms. Detection is imperfect; Macie scans S3 and CloudTrail is not response-content PII analysis."
+    ]
+  },
+  "071": {
+    "prompt": "An insurer is investigating unequal model error rates across demographic groups. Which TWO actions most directly measure and address this fairness issue in the data/model, rather than general tuning or speed?",
+    "explanation": "Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation.",
+    "rationales": [
+      "Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation.",
+      "This alternative does not satisfy the stated decision. Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation.",
+      "Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation.",
+      "This alternative does not satisfy the stated decision. Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation.",
+      "This alternative does not satisfy the stated decision. Fairness metrics and correcting biased training examples directly address group disparities. Avoiding overfitting is also responsible in general, so the revised stem narrows the objective to disparity investigation."
+    ]
+  },
+  "094": {
+    "prompt": "A bank wants to reduce unjustified demographic disparities in a loan model. Its initial audit finds underrepresented groups and questionable historical labels. Which action most directly addresses that evidence while retaining evaluation of subgroup outcomes?",
+    "options": [
+      "Reduce the size of the training dataset",
+      "Make sure the model's predictions match historical results",
+      "Build a separate model for each demographic group",
+      "Measure group representation and label quality, improve the training data/process where justified, and evaluate subgroup outcomes before release"
+    ],
+    "explanation": "Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias.",
+      "This alternative does not satisfy the stated decision. Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias.",
+      "This alternative does not satisfy the stated decision. Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias.",
+      "Measure group representation and label quality, adjust training when justified, and evaluate subgroup outcomes. Class balance alone does not produce an unbiased lender and matching historical decisions may perpetuate bias."
+    ]
+  },
+  "053": {
+    "prompt": "A team is selecting hardware for an LLM training benchmark. Which EC2 family uses AWS Trainium, a purpose-built ML accelerator intended to improve training efficiency? The team will measure actual energy and quality rather than assume a universally lowest carbon footprint.",
+    "explanation": "Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator.",
+      "Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator.",
+      "This alternative does not satisfy the stated decision. Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator.",
+      "This alternative does not satisfy the stated decision. Trn instances use AWS Trainium designed for ML training; actual carbon impact depends on job, utilization, location and power, so no instance family is universally least-impact. The revised question asks for the purpose-built accelerator."
+    ]
+  },
+  "060": {
+    "prompt": "An image-answer chatbot needs runtime screening for supported inappropriate-image categories, with thresholds and human review for uncertain cases. Which option most directly reduces exposure before an image is returned?",
+    "explanation": "Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases.",
+      "This alternative does not satisfy the stated decision. Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases.",
+      "Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases.",
+      "This alternative does not satisfy the stated decision. Content moderation APIs screen supported image categories with configured thresholds; no detector guarantees never missing inappropriate content, so the revised goal is risk reduction and review of uncertain cases."
+    ]
+  },
+  "009": {
+    "prompt": "A Bedrock application role already has the required S3 GetObject permission but cannot read objects encrypted with SSE-KMS using a customer managed key. Investigation shows that the role lacks authorized kms:Decrypt use of that key. What resolves this specific failure?",
+    "explanation": "SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure.",
+      "This alternative does not satisfy the stated decision. SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure.",
+      "SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure.",
+      "This alternative does not satisfy the stated decision. SSE-S3 has no customer KMS decrypt permission. Correct the stem to customer-managed SSE-KMS and establish that S3 read permission already exists; the missing independent KMS authorization then explains failure."
+    ]
+  },
+  "078": {
+    "prompt": "A team discovers prohibited confidential records in the dataset used to fine-tune a custom model. It wants to remove those identified records from its tuning process and retire the resulting contaminated artifact, then reevaluate privacy before release. Which action directly addresses that training-data problem?",
+    "explanation": "Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls.",
+      "This alternative does not satisfy the stated decision. Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls.",
+      "Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls.",
+      "This alternative does not satisfy the stated decision. Retire the contaminated custom model and rebuild from a clean authorized tuning dataset; output masking or encrypting artifacts does not remove learned influence. No retraining step proves zero leakage without evaluation and controls."
+    ]
+  },
+  "091": {
+    "explanation": "SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record.",
+      "This alternative does not satisfy the stated decision. SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record.",
+      "SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record.",
+      "This alternative does not satisfy the stated decision. SageMaker Model Cards standardize customer-model purpose, evidence and limits; AI Service Cards describe AWS managed services, and artifact storage or code alone is not the documentation record."
+    ]
+  },
+  "community-mock:1.1-010": {
+    "explanation": "A known large dataset with no waiting user fits scheduled batch inference; training changes the model and a persistent interactive endpoint solves a different deadline.",
+    "rationales": [
+      "This alternative does not satisfy the stated decision. A known large dataset with no waiting user fits scheduled batch inference; training changes the model and a persistent interactive endpoint solves a different deadline.",
+      "A known large dataset with no waiting user fits scheduled batch inference; training changes the model and a persistent interactive endpoint solves a different deadline.",
+      "This alternative does not satisfy the stated decision. A known large dataset with no waiting user fits scheduled batch inference; training changes the model and a persistent interactive endpoint solves a different deadline.",
+      "This alternative does not satisfy the stated decision. A known large dataset with no waiting user fits scheduled batch inference; training changes the model and a persistent interactive endpoint solves a different deadline."
+    ]
+  },
+  "community-mock:1.1-015": {
+    "explanation": "Computing distance/duration constructs a feature; tuning configures learning and labeling supplies target outcomes. Availability at prediction time must be checked to prevent leakage.",
+    "rationales": [
+      "Computing distance/duration constructs a feature; tuning configures learning and labeling supplies target outcomes. Availability at prediction time must be checked to prevent leakage.",
+      "This alternative does not satisfy the stated decision. Computing distance/duration constructs a feature; tuning configures learning and labeling supplies target outcomes. Availability at prediction time must be checked to prevent leakage.",
+      "This alternative does not satisfy the stated decision. Computing distance/duration constructs a feature; tuning configures learning and labeling supplies target outcomes. Availability at prediction time must be checked to prevent leakage.",
+      "This alternative does not satisfy the stated decision. Computing distance/duration constructs a feature; tuning configures learning and labeling supplies target outcomes. Availability at prediction time must be checked to prevent leakage."
+    ]
+  }
+}

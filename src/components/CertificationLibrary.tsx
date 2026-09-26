@@ -26,17 +26,21 @@ export default function CertificationLibrary({
   onPractice: (q: ExamQuestion) => void;
   onBookmark: (id: string) => void;
 }) {
-  const { id, domains, questionSources, sources, state: { bankQuestions } } = useCertification();
+  const track = useCertification();
+  const { id, domains, questionSources, sources, state: { bankQuestions } } = track;
+  const eligibleIds = new Set(bankQuestions('all').map(question => question.id));
+  const inventory = track.questions.filter(question => source === 'all' || question.source === source);
   const [search, setSearch] = useState(""),
     [status, setStatus] = useState("all"),
     [domain, setDomain] = useState("all"),
     [page, setPage] = useState(0);
-  const all = bankQuestions(source).filter((q) => {
+  const all = inventory.filter((q) => {
     const r = progress.records[q.id];
     return (
       (domain === "all" || q.domain === Number(domain)) &&
-      q.prompt.toLowerCase().includes(search.toLowerCase()) &&
-      (status === "all" ||
+      `${q.prompt} ${r?.note ?? ''}`.toLowerCase().includes(search.toLowerCase()) &&
+      ((status === "all" && eligibleIds.has(q.id)) ||
+        (status === 'archived' && !eligibleIds.has(q.id)) ||
         (status === "unseen" && !r?.attempts) ||
         (status === "missed" && r?.attempts && !r.lastCorrect) ||
         (status === "saved" && r?.bookmarked) ||
@@ -55,15 +59,16 @@ export default function CertificationLibrary({
           onChange={(e) => onSource(e.target.value)}
         >
           <option value="all">
-            All questions ({bankQuestions("all").length})
+            All sources
           </option>
-          {Object.entries(questionSources).filter(([id]) => bankQuestions(id).length > 0).map(([id, s]) => (
+          {Object.entries(questionSources).filter(([id]) => track.questions.some(question => question.source === id)).map(([id, s]) => (
             <option value={id} key={id}>
-              {s.name} ({bankQuestions(id).length})
+              {s.name}
             </option>
           ))}
         </select>
       </div>
+      <p>Approved questions are available for practice. Saved questions and notes also include historical versions. Open “Historical or excluded” to see preserved material and its review status.</p>
       {id === "saa" && (
         <aside className={s.morePractice}>
           <div>
@@ -100,11 +105,12 @@ export default function CertificationLibrary({
           }}
         >
           {[
-            ["all", "All questions"],
+            ["all", "Current practice questions"],
+            ["archived", "Historical or excluded"],
             ["unseen", "Not tried"],
             ["missed", "Missed"],
             ["saved", "Saved"],
-            ["mastered", "Mastered"],
+            ["mastered", "Repeated success"],
             ["notes", "With notes"],
           ].map(([v, t]) => (
             <option key={v} value={v}>
@@ -132,6 +138,8 @@ export default function CertificationLibrary({
         {all.length ? (
           all.slice(current * 15, current * 15 + 15).map((q) => {
             const r = progress.records[q.id];
+            const eligible = eligibleIds.has(q.id);
+            const placement = track.placementByQuestionId?.[q.id] ?? track.curriculum?.placements.find(item => item.id === q.id);
             return (
               <article className={s.libraryRow} key={q.id}>
                 <button
@@ -149,19 +157,25 @@ export default function CertificationLibrary({
                 </button>
                 <div>
                   <span className={s.meta}>
-                    {questionSources[q.source].name} · {q.kind}
+                    {questionSources[q.source]?.name ?? q.source} · {q.kind}{!eligible ? ' · preserved historical or excluded item' : ''}
                   </span>
                   <button
                     className={s.questionLink}
+                    disabled={!eligible}
                     onClick={() => onPractice(q)}
                   >
                     <RichText inline>{q.prompt}</RichText>
                   </button>
+                  {!eligible && <details><summary>Review disposition and original content</summary><p>{placement ? `${placement.status}: ${placement.rationale}` : 'Preserved for your history.'}</p>
+                    {placement?.status === 'corrected' && eligibleIds.has(`${placement.id}@${placement.version}`) && <button className={s.textButton} onClick={() => onPractice(track.questionById[`${placement.id}@${placement.version}`])}>Practice the corrected version</button>}
+                    <ol>{q.options.map((option, index) => <li key={index}><RichText inline>{option}</RichText></li>)}</ol>
+                    <p>Original explanation, retained for historical context. Use the disposition above for corrections.</p><RichText>{q.explanation}</RichText>
+                  </details>}
                   {r?.note && <RichText className={s.notePreview}>{r.note}</RichText>}
                 </div>
                 <span className={s.libraryStatus}>
                   {r?.streak >= 2
-                    ? "Mastered"
+                    ? "Repeated success"
                     : !r?.attempts
                       ? "Not tried"
                       : r.lastCorrect
@@ -174,6 +188,7 @@ export default function CertificationLibrary({
                 <button
                   className={s.icon}
                   aria-label="Practice question"
+                  disabled={!eligible}
                   onClick={() => onPractice(q)}
                 >
                   <ArrowRight size={18} />

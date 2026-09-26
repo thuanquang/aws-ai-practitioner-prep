@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { expandProgress } from './progress-storage';
+import { evidenceSchema, recallSchema, mockReviewSchema, recordQuestionEvidence, recordRecallResult } from "./assessment";
 import { domains as defaultDomains } from "./content";
 import { questions as defaultQuestions, isCorrect, type ExamQuestion } from "./questions";
 
@@ -8,9 +10,12 @@ export function createCertificationState(
   domains: readonly { id: number; weight: number; mock: number }[],
   planDays = 14,
   learningQuestions: ExamQuestion[] = [],
+  options: { eligibleQuestionIds?: string[] } = {},
 ) {
   // Guided checks can be bookmarked and revisited without changing timed mocks.
   const allQuestions = [...questions, ...learningQuestions];
+  const eligibleIds = options.eligibleQuestionIds ? new Set(options.eligibleQuestionIds) : null;
+  const isEligible = (id: string) => !eligibleIds || eligibleIds.has(id) || learningIds.has(id);
   const learningIds = new Set(learningQuestions.map(question => question.id));
   const questionById: Record<string, ExamQuestion> = Object.fromEntries(allQuestions.map(q => [q.id, q]));
   const questionId = z.string().refine((id) => Boolean(questionById[id]));
@@ -27,15 +32,30 @@ export function createCertificationState(
       startedAt: z.number().min(0),
       endsAt: z.number().nullable(),
       finishedAt: z.number().nullable(),
+      deadlineEnforced: z.boolean().optional(),
+      answerTimes: z.record(questionId, z.number().nonnegative()).optional(),
       optionOrder: z.record(questionId, numbers),
       seenBefore: z.number().int().min(0).max(100),
+      repeatedFromMocks: z.number().int().min(0).max(100).optional(),
+      mockId: z.string().max(80).optional(),
+      assessmentKind: z.enum(["mixed", "recall", "repair"]).optional(),
+      aidedIds: z.array(questionId).optional(),
+      questionSnapshots: z.record(questionId, z.object({
+        id: z.string(), domain: z.number(), prompt: z.string(), options: z.array(z.string()),
+        correct: numbers, explanation: z.string(), lesson: z.string(),
+        kind: z.enum(["single", "multiple", "ordering", "matching"]), source: z.string(),
+        conceptId: z.string().optional(), pairs: z.array(z.string()).optional(), shuffleOptions: z.boolean().optional(),
+        sourceId: z.string().optional(), sourceUrl: z.string().optional(), rationales: z.array(z.string()).optional(),
+        difficulty: z.string().optional(), task: z.string().optional(), hint: z.string().optional(),
+        retryId: z.string().optional(), retryFor: z.string().optional(),
+      })).optional(),
     })
     .superRefine((run, ctx) => {
       if (new Set(run.ids).size !== run.ids.length || run.index >= run.ids.length)
         ctx.addIssue({ code: "custom", message: "Invalid questions" });
       for (const id of run.ids) {
         const order = run.optionOrder[id];
-        const len = questionById[id].options.length;
+        const len = (run.questionSnapshots?.[id] ?? questionById[id]).options.length;
         if (
           !order ||
           order.length !== len ||
@@ -51,7 +71,7 @@ export function createCertificationState(
       )
         ctx.addIssue({ code: "custom", message: "Unknown session question" });
       for (const [id, answer] of Object.entries(run.answers))
-        if (answer.some((n) => n >= questionById[id].options.length))
+        if (answer.some((n) => n >= (run.questionSnapshots?.[id] ?? questionById[id]).options.length))
           ctx.addIssue({ code: "custom", message: "Invalid answer" });
     });
   const chatMessageSchema = z.object({
@@ -84,6 +104,7 @@ export function createCertificationState(
     step: z.number().int().min(0).max(100),
     runId: z.string().uuid().nullable().default(null),
     warmupAnswers: z.record(questionId, numbers),
+    warmupRecallId: questionId.nullable().optional(),
     decisions: z.record(z.string().max(80), z.boolean()),
     quizAttempts: z.record(questionId, z.number().int().min(0).max(1000)),
     quizPassed: z.array(questionId).max(100),
@@ -91,17 +112,24 @@ export function createCertificationState(
     bankAttempted: z.array(questionId).max(allQuestions.length).optional(),
     bankLastRunId: z.string().uuid().optional(),
     completedAt: z.number().nonnegative().nullable(),
+    contentVersion: z.string().optional(),
+    historicalCompletedAt: z.number().nonnegative().nullable().optional(),
+    reasoningNote: z.string().max(4000).optional(),
   });
-  const progressSchema = z.object({
+  const progressSchema = z.preprocess(expandProgress, z.object({
+    curriculumVersion: z.string().optional(),
+    evidence: z.record(z.string(), evidenceSchema).optional(),
+    recall: z.record(z.string(), recallSchema).optional(),
+    mockReviews: z.record(z.string(), mockReviewSchema).optional(),
     active: runSchema.nullable(),
-    history: z.array(runSchema).max(60),
+    history: z.array(runSchema),
     chats: z.record(questionId, z.array(chatMessageSchema).max(16)),
     records: z.record(questionId, recordSchema),
     days: z.array(z.number().int().min(1).max(planDays)).max(planDays),
-    course: z.record(z.string().max(40), z.number().int().min(0).max(6)).default({}),
+    course: z.record(z.string().max(160), z.number().int().min(0).max(6)).default({}),
     daily: z.record(z.string().max(80), dailyRecordSchema).default({}),
     startedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  });
+  }));
   type Run = z.infer<typeof runSchema>;
   type Progress = z.infer<typeof progressSchema>;
   const emptyProgress = (): Progress => ({
@@ -141,12 +169,16 @@ export function createCertificationState(
     at = Date.now(),
   ): Progress {
     const records = { ...p.records };
+    let updated = p;
     for (const id of ids) {
       const answer = run.answers[id];
       if (!answer?.some((n) => n >= 0)) continue;
       const old = records[id] ?? emptyRecord();
       if (old.lastRunId === run.id) continue;
-      const ok = isCorrect(questionById[id], answer);
+      const question = run.questionSnapshots?.[id] ?? questionById[id];
+      const ok = isCorrect(question, answer);
+      updated = recordQuestionEvidence(updated, id, ok, {at, aided: run.aidedIds?.includes(id), runId:run.id});
+      updated = recordRecallResult(updated, id, ok, {at, aided:run.aidedIds?.includes(id), conceptId:question.conceptId});
       records[id] = {
         ...old,
         attempts: old.attempts + 1,
@@ -157,13 +189,13 @@ export function createCertificationState(
         lastRunId: run.id,
       };
     }
-    return { ...p, records };
+    return { ...updated, records };
   }
   function bankQuestions(source: string) {
     return allQuestions.filter(
       (q) =>
-        source === "all" ||
-        q.source === source,
+        isEligible(q.id) && ((source === "all" && q.source !== 'guided-lesson') ||
+        q.source === source),
     );
   }
   function selectQuestions(p: Progress, source: string, filter: string) {
@@ -207,9 +239,11 @@ export function createCertificationState(
   ): Run {
     const pool = bankQuestions(source).filter(question => mode !== 'mock' || !learningIds.has(question.id));
     const seen = attemptedIds(p);
+    const usedInMocks = new Set(p.history.filter(run => run.mode === 'mock').flatMap(run => run.ids));
     const priority = (ids: string[]) => [
-      ...shuffle(ids.filter((id) => !seen.has(id))),
-      ...shuffle(ids.filter((id) => seen.has(id))),
+      ...shuffle(ids.filter((id) => (mode !== 'mock' || !usedInMocks.has(id)) && !seen.has(id))),
+      ...shuffle(ids.filter((id) => (mode !== 'mock' || !usedInMocks.has(id)) && seen.has(id))),
+      ...(mode === 'mock' ? shuffle(ids.filter(id => usedInMocks.has(id))) : []),
     ];
     let ids: string[];
     if (mode === "mock") {
@@ -285,6 +319,8 @@ export function createCertificationState(
       startedAt: Date.now(),
       endsAt: mode === "mock" ? Date.now() + minutes * 60_000 : null,
       finishedAt: null,
+      deadlineEnforced: mode === 'mock' ? true : undefined,
+      answerTimes: {},
       optionOrder: Object.fromEntries(
         ids.map((id) => [
           id,
@@ -294,6 +330,8 @@ export function createCertificationState(
         ]),
       ),
       seenBefore: ids.filter((id) => seen.has(id)).length,
+      repeatedFromMocks: mode === 'mock' ? ids.filter(id => usedInMocks.has(id)).length : 0,
+      questionSnapshots: Object.fromEntries(ids.map(id => [id, structuredClone(questionById[id])])),
     };
   }
   function score(r: Run, domain?: number) {
@@ -301,7 +339,7 @@ export function createCertificationState(
       (id) => !domain || questionById[id].domain === domain,
     );
     const correct = ids.filter((id) =>
-      isCorrect(questionById[id], r.answers[id]),
+      isCorrect(r.questionSnapshots?.[id] ?? questionById[id], r.answers[id]),
     ).length;
     return {
       correct,
@@ -313,6 +351,7 @@ export function createCertificationState(
   function makePracticeRunForIds(p: Progress, ids: string[]): Run {
     if (!ids.length || ids.length > 100 || new Set(ids).size !== ids.length || ids.some(id => !questionById[id]))
       throw new Error('Invalid daily practice questions');
+    if (ids.some(id => !isEligible(id))) throw new Error('Question is not approved or eligible for new practice');
     const seen = attemptedIds(p);
     return {
       id: crypto.randomUUID(), mode: 'practice', ids, answers: {}, checked: [], flags: [], index: 0,
@@ -321,6 +360,7 @@ export function createCertificationState(
         ? questionById[id].options.map((_, index) => index)
         : shuffle(questionById[id].options.map((_, index) => index))])),
       seenBefore: ids.filter(id => seen.has(id)).length,
+      questionSnapshots: Object.fromEntries(ids.map(id => [id, structuredClone(questionById[id])])),
     };
   }
 

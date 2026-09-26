@@ -32,6 +32,11 @@ import type { DailySession } from "@/lib/certification/daily";
 import { dailyPracticeQuestions, saveDailyRun, saveDailyStep } from "@/lib/certification/daily-progress";
 import { buildDailyCurriculum } from "@/lib/certification/daily";
 import { finishDailyBankBatch, nextDailyBankBatch } from "@/lib/certification/daily-bank";
+import { answerRunQuestion, finishRun, finishMockReviewBatch, mockReviewComplete, nextMockReviewBatch } from '@/lib/certification/assessment';
+import { migrateCurriculumProgress, transferResumedBankCredit } from '@/lib/certification/curriculum-progress';
+import QuestionTeaching from './QuestionTeaching';
+import { assessmentForReview, completeAssessmentReview, prepareAssessmentReview } from '@/lib/certification/assessment-review';
+import { compactProgress, expandProgress } from '@/lib/certification/progress-storage';
 
 type View = "day" | "practice" | "course" | "plan" | "learn" | "resources" | "results" | "library";
 const duration = (seconds: number) =>
@@ -51,7 +56,10 @@ function Studio() {
   const CHECKED = track.checked;
   const { attemptedIds, emptyProgress, makeRun, makePracticeRunForIds, progressSchema, score, emptyRecord,
     recordResponses, selectQuestions, bankQuestions } = track.state;
-  const saved = useSavedProgress<Progress>(trackEndpoint(track, "progress"), emptyProgress, value => progressSchema.parse(value));
+  const saved = useSavedProgress<Progress>(trackEndpoint(track, "progress"), emptyProgress, value => {
+    const parsed = progressSchema.parse(expandProgress(value));
+    return track.curriculum ? migrateCurriculumProgress(parsed, buildDailyCurriculum(track), questionById, track.curriculum.version) : parsed;
+  }, compactProgress);
   const { progress, update, loaded } = saved;
   const clientId = saved.workspace;
   const loadError = saved.status.includes("Couldn’t load");
@@ -87,20 +95,22 @@ function Studio() {
   );
   const run = progress.active;
   const activeDayRun = dayRun ?? Object.entries(progress.daily).find(([, record]) => record.runId === run?.id)?.[0] ?? null;
-  const isBankRun = Boolean(activeDayRun && !['full-mock', 'mock-review', 'ongoing-practice'].includes(activeDayRun));
+  const activeDay = buildDailyCurriculum(track).find(day => day.id === activeDayRun);
+  const isBankRun = activeDay?.kind === 'learn';
+  const independentRun = run?.mode === 'mock' || run?.assessmentKind === 'mixed';
   const review = progress.history.find((r) => r.id === reviewId) ?? null;
   const reviewIds =
     review?.ids.filter(
       (id) =>
         reviewFilter === "all" ||
         (reviewFilter === "wrong" &&
-          !isCorrect(questionById[id], review.answers[id])) ||
+          !isCorrect(review.questionSnapshots?.[id] ?? questionById[id], review.answers[id])) ||
         (reviewFilter === "flagged" && review.flags.includes(id)),
     ) ?? [];
   const displayedRun = view === "results" ? review : run;
   const displayedId =
     view === "results" ? reviewIds[reviewIndex] : run?.ids[run.index];
-  const question = displayedId ? questionById[displayedId] : null;
+  const question = displayedId ? displayedRun?.questionSnapshots?.[displayedId] ?? questionById[displayedId] : null;
   const revealed = Boolean(
     question &&
     displayedRun &&
@@ -127,16 +137,26 @@ function Studio() {
     update((p) => (p.active ? { ...p, active: fn(p.active) } : p));
   function finish() {
     if (!run) return;
-    const completed = { ...run, finishedAt: Date.now() };
+    const completed = finishRun(run);
     const learningDay = buildDailyCurriculum(track).find(day => day.id === activeDayRun && day.kind === 'learn');
     update((p) => {
-      const base = {
+      let base: Progress = {
         ...recordResponses(p, completed, completed.ids),
         active: null,
-        history: [completed, ...p.history.filter((r) => r.id !== completed.id)].slice(0, 60),
+        history: [completed, ...p.history.filter((r) => r.id !== completed.id)],
       };
-      if (!activeDayRun || activeDayRun === "ongoing-practice") return base;
+      if (completed.mode === 'mock' || completed.assessmentKind === 'mixed') base = prepareAssessmentReview(base, completed, track);
+      if (!activeDayRun) return base;
+      if (activeDayRun === 'ongoing-practice') return saveDailyRun(base, activeDayRun, null);
       if (learningDay) return finishDailyBankBatch(base, learningDay, completed, questionById);
+      if (activeDay?.kind === 'review') {
+        const mock = assessmentForReview(activeDay, p);
+        if (mock) {
+          const repaired = finishMockReviewBatch(prepareAssessmentReview(base, mock, track), mock.id, completed, questionById);
+          return completeAssessmentReview(repaired, activeDay, mock);
+        }
+      }
+      if (!activeDay) base = transferResumedBankCredit(base, buildDailyCurriculum(track), completed, questionById);
       const withDay = saveDailyStep(base, activeDayRun, 1);
       return { ...withDay, daily: { ...withDay.daily, [activeDayRun]: { ...withDay.daily[activeDayRun], completedAt: Date.now(), runId: null } } };
     });
@@ -144,7 +164,8 @@ function Studio() {
     setReviewIndex(0);
     setReviewFilter("all");
     setView(activeDayRun ? "day" : "results");
-    setReturnDayId(learningDay?.id ?? null);
+    setReturnDayId(activeDay?.kind === 'mixed' ? 'checkpoint-repair'
+      : activeDay?.kind === 'mock' ? buildDailyCurriculum(track).find(day => day.kind === 'review' && day.mockId === activeDay.id)?.id ?? null : activeDay?.id ?? null);
     setDayRun(null);
     setFinishConfirm(false);
   }
@@ -157,7 +178,7 @@ function Studio() {
   useEffect(() => {
     if (!loaded) return;
     setDay(roadmap.find(d => !progress.days.includes(d.day))?.day ?? roadmap.length);
-    setCourseId(nextCourseLesson(progress, undefined, courseLessons));
+    setCourseId(nextCourseLesson(progress, undefined, courseLessons, track.curriculum?.version));
   }, [saved.restoreCount]);
   useEffect(() => {
     const tick = setInterval(() => setNow(Date.now()), 1000);
@@ -200,10 +221,7 @@ function Studio() {
   }, [info, finishConfirm]);
   const setAnswer = (answer: number[]) => {
     if (!question || revealed) return;
-    updateRun((r) => ({
-      ...r,
-      answers: { ...r.answers, [question.id]: answer },
-    }));
+    updateRun((r) => answerRunQuestion(r, question.id, answer));
   };
   function start() {
     if (mode === "mock" && !mockAvailable) return;
@@ -223,20 +241,34 @@ function Studio() {
     setView("practice");
     setReviewId(null);
   }
-  function startDayMock() {
+  function startDayMock(day: DailySession) {
+    if (run) { setView('day'); return; }
+    if (!domains.every(d => bankQuestions('all').filter(q => q.source !== 'guided-lesson' && q.domain === d.id).length >= d.mock)) return;
     const next = makeRun(progress, "mock", "all", 65, track.minutes, "all", "weighted");
-    update((p) => ({ ...saveDailyRun(p, 'full-mock', next.id), active: next }));
-    setDayRun("full-mock");
+    next.mockId = day.id;
+    update((p) => ({ ...saveDailyRun(p, day.id, next.id), active: next }));
+    setDayRun(day.id);
     setView("day");
     setReviewId(null);
   }
   function startDayPractice(day: DailySession) {
     if (run) { setView('day'); return; }
+    const mock = assessmentForReview(day, progress);
+    const prepared = mock ? prepareAssessmentReview(progress, mock, track) : progress;
+    if (day.kind === 'review' && !mock) return;
+    if (mock && mockReviewComplete(prepared, mock.id)) {
+      update(current => completeAssessmentReview(prepareAssessmentReview(current, mock, track), day, mock));
+      return;
+    }
     const ids = day.kind === 'learn' ? nextDailyBankBatch(day, progress)
-      : dailyPracticeQuestions(buildDailyCurriculum(track), progress, questions, questionById, day.kind === 'review' ? 'review' : 'ongoing');
+      : mock ? nextMockReviewBatch(prepared, mock.id)
+      : day.kind === 'mixed' ? makeRun(progress, 'practice', 'all', 15, track.minutes, 'all', 'equal').ids
+      : dailyPracticeQuestions(buildDailyCurriculum(track), progress, [...bankQuestions('all'), ...buildDailyCurriculum(track).flatMap(day => day.questions.map(id => questionById[id]))], questionById, day.kind === 'review' ? 'review' : 'ongoing');
     if (!ids.length) return;
     const next = makePracticeRunForIds(progress, ids);
-    update((p) => ({ ...saveDailyRun(p, day.id, next.id), active: next }));
+    if (day.kind === 'mixed') next.assessmentKind = 'mixed';
+    if (day.kind === 'review') next.assessmentKind = 'repair';
+    update((p) => ({ ...saveDailyRun(mock ? prepareAssessmentReview(p, mock, track) : p, day.id, next.id), active: next }));
     setDayRun(day.id);
     setView("day");
     setReviewId(null);
@@ -246,17 +278,8 @@ function Studio() {
       setView("practice");
       return;
     }
-    const next = makeRun(
-      progress,
-      "practice",
-      String(q.domain),
-      1,
-      track.minutes,
-      q.source,
-    );
-    next.ids = [q.id];
-    next.optionOrder = { [q.id]: q.options.map((_, i) => i) };
-    next.seenBefore = seen.has(q.id) ? 1 : 0;
+    if (!bankQuestions('all').some(question => question.id === q.id)) return;
+    const next = makePracticeRunForIds(progress, [q.id]);
     update((p) => ({ ...p, active: next }));
     setView("practice");
     setReviewId(null);
@@ -322,14 +345,14 @@ function Studio() {
   const optionOrder =
     question && displayedRun ? displayedRun.optionOrder[question.id] : [];
   const mockAvailable = domains.every(d => bankQuestions(bank).filter(q => q.source !== 'guided-lesson' && q.domain === d.id).length >= d.mock);
-  const navDisabled = Boolean(run?.mode === "mock");
+  const navDisabled = Boolean(independentRun);
   return (
     <main className={s.shell}>
       <div ref={frameRef} className={s.frame} data-conflict={saved.conflict || undefined}>
         <header className={s.header}>
           <strong className="brand"><Certificate size={20} weight="duotone" />{track.shortTitle} Prep</strong>
           <div className={s.headerActions}>
-            <select aria-label="Certification" className={s.trackSelect} value={track.id} disabled={saved.conflict}
+            <select aria-label="Certification" className={s.trackSelect} value={track.id} disabled={!loaded || saved.conflict}
               onChange={async e => {
                 const target = tracks[e.target.value as CertificationId];
                 if (!loaded || await saved.flush()) window.location.assign(target.path);
@@ -360,7 +383,7 @@ function Studio() {
               <button
                 key={v}
                 disabled={
-                  (Boolean(run) && v === "library") ||
+                  !loaded || (Boolean(run) && v === "library") ||
                   (navDisabled && v !== "practice" && v !== "day")
                 }
                 aria-current={view === v ? "page" : undefined}
@@ -611,6 +634,7 @@ function Studio() {
                     <span className={s.meta}>
                       Raw practice score, not an AWS scaled score.{" "}
                       {review!.seenBefore} previously attempted.
+                      {' '}{review!.repeatedFromMocks ?? 0} repeated from earlier mocks. Submission, completed repairs and readiness evidence are separate.
                     </span>
                   </div>
                   <button
@@ -682,8 +706,8 @@ function Studio() {
                     <div className={s.questionScroll}>
                       <div className={s.qMeta}>
                         <div>
-                          <span>{domains[question.domain - 1].name}</span>
-                          <div className={s.sourceLine}>
+                          <span>{independentRun && !revealed ? 'Mixed scenario · topic hidden' : domains[question.domain - 1].name}</span>
+                          {(!independentRun || revealed) && <div className={s.sourceLine}>
                             <a
                               href={question.sourceUrl ?? questionSources[question.source].url}
                               target="_blank"
@@ -699,7 +723,7 @@ function Studio() {
                             >
                               {questionSources[question.source].license}
                             </a>
-                          </div>
+                          </div>}
                         </div>
                         <div className={s.questionTools}>
                           <button
@@ -901,7 +925,7 @@ function Studio() {
                             <ArrowLeft size={17} />
                             Back
                           </button>
-                          {run!.mode === "practice" && !revealed ? (
+                          {run!.mode === "practice" && !independentRun && !revealed ? (
                             <button
                               className={`${s.primary} ${s.advance}`}
                               disabled={!completeAnswer}
@@ -940,7 +964,7 @@ function Studio() {
                 )}
               </div>
               <aside className={s.insightColumn}>
-                {question && (revealed || run?.mode === "practice") ? (
+                {question && (revealed || (run?.mode === "practice" && !independentRun)) ? (
                   <>
                     <div className={s.panelTabs}>
                       {(["explain", "lesson", "tutor", "notes"] as const).map(
@@ -948,7 +972,7 @@ function Studio() {
                           <button
                             key={t}
                             aria-pressed={panel === t}
-                            onClick={() => setPanel(t)}
+                            onClick={() => { setPanel(t); if (!revealed && (t === 'tutor' || t === 'lesson')) updateRun(r => ({...r, aidedIds: [...new Set([...(r.aidedIds ?? []), question.id])]})); }}
                           >
                             {t === "explain"
                               ? revealed
@@ -975,7 +999,7 @@ function Studio() {
                             <p>Need a nudge? Ask your AI coach for a hint.</p>
                             <button
                               className={s.secondary}
-                              onClick={() => setPanel("tutor")}
+                              onClick={() => { setPanel('tutor'); updateRun(r => ({...r, aidedIds: [...new Set([...(r.aidedIds ?? []), question.id])]})); }}
                             >
                               Get a hint
                               <ArrowRight size={16} />
@@ -995,6 +1019,7 @@ function Studio() {
                                 : "Let’s clear this up"}
                             </h2>
                             <RichText>{question.explanation}</RichText>
+                            <QuestionTeaching track={track} questionId={question.id} />
                             {Boolean(question.rationales?.some(Boolean)) && (
                               <details className={s.rationaleDetails}>
                                 <summary>
@@ -1035,7 +1060,7 @@ function Studio() {
                           </>
                         )
                       ) : panel === "lesson" ? (
-                        renderLesson(lesson)
+                        track.placementByQuestionId?.[question.id] ? <QuestionTeaching track={track} questionId={question.id} /> : renderLesson(lesson)
                       ) : panel === "notes" ? (
                         <>
                           <h2>Your takeaway</h2>
@@ -1224,16 +1249,18 @@ function Studio() {
               <div className={s.topicLinks}>
                 {roadmap[day - 1].course.map((id) => {
                   const chapter = chapters.find((c) => c.id === id);
+                  const archivedLesson = Object.values(courseLessonById).find(lesson=>lesson.chapter.id===id);
                   return (
                     <button
                       key={id}
                       className={s.secondary}
+                      disabled={!chapter && !archivedLesson && !courseLessonById[id]}
                       onClick={() => {
-                        setCourseId(chapter ? nextCourseLesson(progress, chapter) : id);
+                        setCourseId(chapter ? nextCourseLesson(progress, chapter, [], track.curriculum?.version) : archivedLesson?.id ?? id);
                         setView("course");
                       }}
                     >
-                      Video: {chapter?.title ?? courseLessonById[id].title}
+                      {chapter?.title ?? archivedLesson?.chapter.title ?? courseLessonById[id]?.title ?? 'Historical lesson reference'}
                       <ArrowRight size={15} />
                     </button>
                   );

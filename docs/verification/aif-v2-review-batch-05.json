@@ -1,0 +1,268 @@
+[
+  [
+    "381",
+    "agent-tooling",
+    "agentcore-roles",
+    "strands-sdk",
+    "Strands is an open-source agent framework/SDK with tool and multi-agent support, not itself a managed AWS service. Correct that noun in the stem; Personalize, Comprehend and Lex do not supply the requested Python agent framework."
+  ],
+  [
+    "383",
+    "agents",
+    "br-agents-1",
+    "tool-use",
+    "Calling external airline APIs is tool usage. Memory retains past information, fine-tuning changes parameters and prompt caching reuses supported repeated input processing."
+  ],
+  [
+    "437",
+    "capacity",
+    "capacity-hardware",
+    "conversation-token-cost",
+    "Repeated full histories add input tokens on each request, increasing usage-based cost; call count, wall time and concurrent users alone do not specify token-based charges."
+  ],
+  [
+    "438",
+    "capacity",
+    "output-limit-effects",
+    "output-token-ceiling",
+    "Lowering a ceiling only reduces work if the response would otherwise exceed it. Revise the premise to responses reaching the original limit and shorter outputs remaining useful; then fewer generated tokens can reduce output cost and time."
+  ],
+  [
+    "439",
+    "platforms",
+    "managed-deployment-boundaries",
+    "managed-model-access",
+    "Bedrock gives managed pretrained-model access that lowers setup barriers; the customer need not pretrain or operate its own GPU cluster and access is not restricted to enterprises."
+  ],
+  [
+    "440",
+    "access",
+    "shared-responsibility",
+    "infrastructure-protection",
+    "AWS infrastructure supplies security/data-protection controls and provider compliance evidence; it cannot guarantee minimum global latency, perfect AI output or elimination of customer governance obligations."
+  ],
+  [
+    "441",
+    "metrics",
+    "met-business-2",
+    "revenue-per-user",
+    "Average revenue per user is a business revenue measure; parameters, training epochs and latency are model/operational attributes. A comparison is still needed before claiming the assistant caused a change."
+  ],
+  [
+    "442",
+    "metrics",
+    "met-business-2",
+    "handle-time",
+    "Reduction in time spent per case measures operational efficiency; ROUGE, BERTScore and perplexity evaluate aspects of text/model output. Quality must remain adequate to interpret saved time as value."
+  ],
+  [
+    "443",
+    "customization",
+    "genai-lifecycle-2",
+    "data-selection",
+    "Selecting and preparing sources before training is data selection/curation. Deployment, evaluation and feedback occupy different lifecycle roles."
+  ],
+  [
+    "450",
+    "metrics",
+    "metric-vocabulary",
+    "roi",
+    "ROI compares financial benefit with investment; accuracy, parameter count and data volume do not themselves measure net financial value."
+  ],
+  [
+    "459",
+    "retrieval",
+    "root-ingestion-and-search",
+    "rag-ordering",
+    "Ingest/chunk precedes embedding; embeddings must exist before indexing; retrieval supplies evidence before the grounded answer. Verified original ordering [2,0,3,1]."
+  ],
+  [
+    "460",
+    "platforms",
+    "platform-role-map",
+    "platform-matching",
+    "Verified pairs: Bedrock to managed FM APIs; JumpStart to pretrained deployment/solution hub; Q Business to existing enterprise assistance; PartyRock to no-code playground. Each product has a different starting responsibility."
+  ],
+  [
+    "005",
+    "prompting",
+    "prompt-contract",
+    "output-instructions",
+    "A prompt can specify language and brevity directly. Model size and sampling controls do not encode the requested response contract, and higher temperature/top-k may add variation rather than the desired form."
+  ],
+  [
+    "008",
+    "sagemaker",
+    "labeling-quality",
+    "human-validated-labeling",
+    "Ground Truth Plus supports managed labeling and human review. Revise the stem to explicitly require expert review; synthetic generation and automatic labels alone do not establish reliable defect targets."
+  ],
+  [
+    "019",
+    "customization",
+    "customization-data",
+    "supervised-finetuning-format",
+    "Supervised examples need documented input/desired-output fields, but exact schemas depend on model/use case. Revise the overgeneralized prompt/completion option; capacity purchase and an arbitrary text/CSV file do not supply a valid supervised dataset."
+  ],
+  [
+    "021",
+    "retrieval",
+    "store-selection",
+    "nearest-neighbor-search",
+    "High-dimensional nearest-neighbor search supplies vector retrieval. BM25 is lexical relevance, geospatial indexing handles locations and replication supports resilience, not semantic vector comparison."
+  ],
+  [
+    "024",
+    "prompting",
+    "reasoning-techniques",
+    "brand-tone",
+    "Explicit iterative prompt instructions/examples can control brand style. A short limit truncates, batch changes scheduling and temperature changes variation without specifying the brand contract."
+  ],
+  [
+    "025",
+    "prompting",
+    "prompt-contract",
+    "few-shot-classification",
+    "Relevant labeled demonstrations show the desired positive/negative pattern. Unrelated examples confuse the target; a long theoretical explanation or uncontextualized passage does not demonstrate it."
+  ],
+  [
+    "029",
+    "threats",
+    "adversarial-evaluation",
+    "defensive-instructions",
+    "System instructions can add a defensive layer against manipulation, unlike wider sampling or shorter output. Revise the stem/explanation so they are not represented as sufficient authorization or guaranteed prevention."
+  ],
+  [
+    "038",
+    "retrieval",
+    "br-kb-2",
+    "private-context-rag",
+    "A knowledge base retrieves permitted document evidence without retraining; lowering randomness or changing model size cannot add absent internal facts. Fine-tuning changes weights rather than providing per-request citable retrieval."
+  ],
+  [
+    "046",
+    "retrieval",
+    "br-kb-2",
+    "selective-retrieval",
+    "Retrieving relevant passages avoids sending all manuals every time and does not require weight training. Revise lowest-cost absolutes to the stated growing-corpus and selective-context requirement; total costs depend on workload."
+  ],
+  [
+    "064",
+    "customization",
+    "customization-data",
+    "domain-adaptation",
+    "The original prompt tweaks alone do not prove tuning superior to RAG. Revised scenario confirms needed evidence is already retrieved but specialized behavior remains weak and suitable labeled examples exist, supporting a measured tuning trial."
+  ],
+  [
+    "069",
+    "prompting",
+    "reasoning-techniques",
+    "audience-instructions",
+    "The app already provides age range, so an audience instruction is the smallest intervention. Separate tuned models, a retrieval pipeline and a second rewriting call add work before a prompt trial is justified."
+  ],
+  [
+    "076",
+    "capacity",
+    "output-limit-effects",
+    "prompt-token-reduction",
+    "Fewer examples reduce token work only if quality remains acceptable. Revised stem supplies validation that fewer examples preserve quality; fine-tuning/capacity purchases require additional cost evidence and a larger model adds work."
+  ],
+  [
+    "079",
+    "generative-evaluation",
+    "metric-boundaries",
+    "bleu",
+    "BLEU was designed for machine-translation overlap comparison; BERTScore is semantic similarity, ROUGE often summarizes overlap and WER evaluates transcription edits. None alone establishes translation safety."
+  ],
+  [
+    "081",
+    "customization",
+    "customization-data",
+    "continued-pretraining",
+    "Further pretraining on relevant new domain data can adapt representations/knowledge. Labeled-task tuning and distillation have different signals, and evaluation remains required."
+  ],
+  [
+    "086",
+    "threats",
+    "adversarial-evaluation",
+    "prompt-extraction",
+    "Prompt-template extraction specifically targets hidden instructions. Injection and jailbreak are broader manipulation categories; persona switching describes a possible method rather than the exact disclosure goal."
+  ],
+  [
+    "088",
+    "generative-evaluation",
+    "automated-evaluation-and-token-f1",
+    "automatic-toxicity-evaluation",
+    "Supported automatic toxicity metrics offer repeatable low-effort screening compared with coordinating human/crowd review or exposing live users. They need calibration and do not replace nuanced human safety review."
+  ],
+  [
+    "095",
+    "threats",
+    "adversarial-evaluation",
+    "adversarial-testing",
+    "Adversarial prompting probes weaknesses rather than being a protective prompt by itself. Revise the stem to a test-and-remediate workflow; shot count and intermediate reasoning instructions do not define attack probing."
+  ],
+  [
+    "096",
+    "generative-evaluation",
+    "automated-evaluation-and-token-f1",
+    "token-f1",
+    "Generic QA accuracy does not uniquely select F1. Revised task explicitly combines token overlap precision and recall against references; latency measures responsiveness and perplexity sequence prediction, not that balanced overlap."
+  ],
+  [
+    "098",
+    "retrieval",
+    "br-kb-2",
+    "grounded-policy-retrieval",
+    "RAG supplies relevant current policy evidence without pretraining or sending the whole corpus. Revise the universal lowest-cost claim to the selective/current grounding requirement; actual cost remains workload-dependent."
+  ],
+  [
+    "102",
+    "generative-evaluation",
+    "automated-evaluation-and-token-f1",
+    "bedrock-summary-evaluation",
+    "AWS documents BERTScore for Bedrock summary comparison. AUC ranks classification scores, MSE evaluates numeric errors and perplexity does not compare summary meaning to a reference."
+  ],
+  [
+    "106",
+    "generative-evaluation",
+    "metric-boundaries",
+    "rouge-reference-overlap",
+    "Among listed choices ROUGE compares reference overlap. Perplexity measures sequence likelihood, semantic robustness concerns response stability under perturbation and latency is speed; overlap alone does not prove meaning preserved."
+  ],
+  [
+    "107",
+    "foundation-models",
+    "br-images-2",
+    "negative-prompts",
+    "Negative prompts describe specific unwanted elements on supporting models. Revise the vague unrelated-images premise to recurring identified exclusions; open-ended wording or merely naming zero-shot does not state those exclusions."
+  ],
+  [
+    "108",
+    "prompting",
+    "reasoning-techniques",
+    "specific-prompt-contract",
+    "Category-specific required features, format and length express the task constraints directly. A generic instruction, dumping every attribute or maximizing creativity leaves more repair work and weaker focus."
+  ],
+  [
+    "119",
+    "agents",
+    "br-agents-1",
+    "agent-plus-retrieval",
+    "Structured claim lookup requires authorized tools as well as document retrieval. Revise the selected option to state those tools explicitly; a knowledge base alone need not query current structured claims, and a fraud classifier or new ML training is not the missing component."
+  ],
+  [
+    "128",
+    "prompting",
+    "reasoning-techniques",
+    "chain-of-thought",
+    "Requesting an intermediate reasoning explanation names chain-of-thought prompting. Few-shot refers to demonstrations; tree-of-thought explores branches and zero-shot counts examples, so categories may overlap but the requested procedure is reasoning steps."
+  ],
+  [
+    "131",
+    "prompting",
+    "reasoning-techniques",
+    "reasoning-procedure",
+    "Several techniques can help complex problems, so revise the stem to identify a single sequential reasoning explanation rather than broad best-quality claims. Chaining uses multiple calls; least-to-most decomposes subproblems and directional stimulus supplies hints."
+  ]
+]

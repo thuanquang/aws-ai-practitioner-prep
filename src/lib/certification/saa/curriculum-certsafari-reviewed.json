@@ -1,0 +1,1572 @@
+[
+  {
+    "id": "saa-certsafari-f30fc9dd5c2c",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-storage",
+    "testedConcepts": [
+      "managed-sftp"
+    ],
+    "prerequisites": [
+      "saa-shared-files",
+      "saa-hybrid-connectivity",
+      "saa-object-tiers"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-storage",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Partners require an SFTP server endpoint with S3 backing and no AWS client.",
+    "distractorDistinctions": "DataSync copies storage; Storage Gateway supplies storage interfaces; API Gateway speaks HTTP APIs.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+        "note": "Checked 2026-09-26: Partners require an SFTP server endpoint with S3 backing and no AWS client."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-8070d1d8de9f",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-block-storage",
+    "testedConcepts": [
+      "sequential-ebs"
+    ],
+    "prerequisites": [
+      "saa-compute-lifecycle"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-block-storage",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Large sequential I/O favors throughput-optimized st1 rather than expensive random-IOPS provision.",
+    "distractorDistinctions": "sc1 prioritizes cold cost with lower throughput; gp3 and io2 target SSD latency/IOPS. Measure actual throughput before changing.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+        "note": "Checked 2026-09-26: Large sequential I/O favors throughput-optimized st1 rather than expensive random-IOPS provision."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-44dade660879",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-foundations",
+    "testedConcepts": [
+      "availability-budget"
+    ],
+    "prerequisites": [],
+    "sections": [
+      {
+        "lessonId": "saa-foundations",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Convert the unavailable fraction to downtime: 8760 × 0.0005 = 4.38 hours in a 365-day year.",
+    "distractorDistinctions": "Durability concerns data survival. Multiple Regions do not automatically satisfy an application availability target.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html",
+        "note": "Checked 2026-09-26: Convert the unavailable fraction to downtime: 8760 × 0.0005 = 4.38 hours in a 365-day year."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-36004cfd5f63",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "oidc-workload-federation"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "An external pipeline exchanges a trusted OIDC token for scoped temporary role credentials.",
+    "distractorDistinctions": "A rotated or encrypted long-term key remains a persistent credential; administrator permission does not change credential lifetime.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+        "note": "Checked 2026-09-26: An external pipeline exchanges a trusted OIDC token for scoped temporary role credentials."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-cf9771af1828",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "mfa-policy-context"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A correctly scoped explicit deny on absent/false MFA context protects IAM-user requests in member accounts. Correction: Original guaranteed MFA for every principal using a condition absent from federated contexts and ignored SCP exceptions.",
+    "distractorDistinctions": "Config detects after a change; key rotation is not a second factor. Federation and service-linked roles need different treatment.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+        "note": "Checked 2026-09-26: A correctly scoped explicit deny on absent/false MFA context protects IAM-user requests in member accounts."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "An organization uses IAM users with temporary console or STS session credentials for a sensitive administrative action in member accounts. The policy must also deny long-term-key requests with absent MFA context. Federated identities and service-linked roles are outside this policy scope. Which central permission ceiling prevents account administrators from bypassing the requirement?",
+      "options": [
+        "An OU service control policy with an explicit deny for the action when BoolIfExists on aws:MultiFactorAuthPresent is false.",
+        "Send an email reminder to every account owner asking them to enable MFA on their root user and IAM users within thirty days of account creation.",
+        "Enable AWS Config rules that flag principals without MFA in a dashboard, relying on account administrators to notice and manually enable it themselves.",
+        "Require every IAM user to rotate access keys every ninety days, since frequent key rotation achieves the same security outcome as multi-factor authentication."
+      ],
+      "explanation": "The explicit deny covers false and absent MFA context for this specified IAM-user scope. An SCP limits member-account permissions but does not grant them. Federated authentication needs appropriate IdP/session-attribute controls; SCPs do not restrict service-linked roles or the management account.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-9b510fa0c875",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "saml-role-federation"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A SAML provider and trusting role enable the existing workforce identity to access one account.",
+    "distractorDistinctions": "Identity Center is useful for centralized multi-account assignments but is not mandatory for direct SAML federation.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html",
+        "note": "Checked 2026-09-26: A SAML provider and trusting role enable the existing workforce identity to access one account."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-81449c4d7a80",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-storage",
+    "testedConcepts": [
+      "virtual-tape"
+    ],
+    "prerequisites": [
+      "saa-shared-files",
+      "saa-hybrid-connectivity",
+      "saa-object-tiers"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-storage",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Tape Gateway exposes an iSCSI virtual tape library to compatible backup software.",
+    "distractorDistinctions": "Volume Gateway exposes disks; File Gateway exposes files. None of those other interfaces is a tape library.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html",
+        "note": "Checked 2026-09-26: Tape Gateway exposes an iSCSI virtual tape library to compatible backup software."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-f9fda117c397",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-data-keys",
+    "testedConcepts": [
+      "disabled-kms-key"
+    ],
+    "prerequisites": [
+      "saa-identity",
+      "saa-object-recovery"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-data-keys",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Disabling a key prevents KMS cryptographic operations using it without deleting its material. Correction: Remove immediate universal S3 access/recovery assumptions caused by propagation and caching.",
+    "distractorDistinctions": "Deletion and disabling differ; encryption does not silently switch to a different key provider. Caches/propagation preclude an instant blanket revocation claim.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/enabling-keys.html",
+        "note": "Checked 2026-09-26: Disabling a key prevents KMS cryptographic operations using it without deleting its material."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "An application must call KMS Decrypt for an S3 object encrypted under a customer-managed key. After the disabled key state has propagated, what happens to that required KMS operation, and what changes after the key is re-enabled?",
+      "explanation": "KMS rejects cryptographic use while the key is disabled. Re-enabling permits operations again after propagation when other permissions still allow them. Disabling retains the key material; deleting it differs. This question concerns the required KMS operation and does not promise immediate revocation of all cached access.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-a9f30722d9b3",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-connectivity",
+    "testedConcepts": [
+      "transit-hub"
+    ],
+    "prerequisites": [
+      "saa-private-services",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-connectivity",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Transit Gateway replaces pairwise connectivity with attachments and explicit hub routing tables.",
+    "distractorDistinctions": "Peering is nontransitive; a Direct Connect gateway is not a general inter-VPC router. Routes and isolation remain explicit.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+        "note": "Checked 2026-09-26: Transit Gateway replaces pairwise connectivity with attachments and explicit hub routing tables."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-6e1a7a84ccc3",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-hybrid-connectivity",
+    "testedConcepts": [
+      "private-vpn-over-dx"
+    ],
+    "prerequisites": [
+      "saa-private-services",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-connectivity",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Managed private IP VPN uses a transit VIF, Direct Connect gateway and Transit Gateway; an internet VPN supplies an independent path. Correction: Keyed private VIF was not the managed private-IP VPN configuration.",
+    "distractorDistinctions": "S3 at-rest encryption does not encrypt packets; CloudFront and Global Accelerator are not VPN failover links.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html",
+        "note": "Checked 2026-09-26: Managed private IP VPN uses a transit VIF, Direct Connect gateway and Transit Gateway; an internet VPN supplies an independent path."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "options": [
+        "Rely on the physical isolation of the dedicated Direct Connect line as sufficient protection, and configure BGP route propagation to automatically reroute through Amazon CloudFront during an outage",
+        "Enable Amazon S3 server-side encryption on all objects transferred over the Direct Connect connection, and provision a second identical Direct Connect connection in the same location",
+        "Terminate TLS at the on-premises router before traffic enters the Direct Connect connection, and configure AWS Global Accelerator as the automatic failover path for the link",
+        "Use a Direct Connect transit VIF and Direct Connect gateway with private IP Site-to-Site VPN on Transit Gateway, plus a separate internet-based Site-to-Site VPN backup."
+      ],
+      "explanation": "Managed private IP VPN over Direct Connect uses a transit VIF and Transit Gateway. An independent internet VPN supplies an encrypted alternate path. Configure routing and test failover and capacity; neither TLS termination nor S3 at-rest encryption replaces this network design.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-e36964edb5aa",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "external-id"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A vendor-generated customer-specific ExternalId prevents another customer inducing the vendor to assume the wrong customer role. Correction: Replace invalid account-ID reuse premise with the actual confused-deputy attack.",
+    "distractorDistinctions": "Trusting the vendor account alone does not identify the vendor customer. ExternalId is a confused-deputy condition, not account-ID-reuse protection or a secret.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html",
+        "note": "Checked 2026-09-26: A vendor-generated customer-specific ExternalId prevents another customer inducing the vendor to assume the wrong customer role."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "A monitoring SaaS vendor uses its AWS role to assume a separate monitoring role in each customer account. A malicious vendor customer knows another customer role ARN and tries to trick the vendor into using it. What should the target role trust policy require, in addition to trusting the vendor account?",
+      "explanation": "Require the unique ExternalId assigned by the vendor to this customer engagement. The vendor supplies that value when assuming the role, preventing another customer from directing the vendor into this customer role. ExternalId addresses confused deputy; it is not account-ID reuse protection.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-6b6057fb0fcc",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-application-protection",
+    "testedConcepts": [
+      "waf-sql-injection"
+    ],
+    "prerequisites": [
+      "saa-load-balancing",
+      "saa-operational-evidence"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-application-protection",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A WAF web ACL inspects HTTP request content at an ALB and blocks matching SQL injection attempts.",
+    "distractorDistinctions": "NACLs filter addresses and ports, Macie finds sensitive S3 data, and GuardDuty detects threats; none substitutes for this request-content control.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-sqli-match.html",
+        "note": "Checked 2026-09-26: A WAF web ACL inspects HTTP request content at an ALB and blocks matching SQL injection attempts."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-3ce21f0c3d8f",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-api-authorization",
+    "testedConcepts": [
+      "cognito-token-credentials"
+    ],
+    "prerequisites": [
+      "saa-function-capacity",
+      "saa-identity",
+      "saa-object-access"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-api-authorization",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A user pool authenticates customers; an identity pool exchanges trusted tokens for scoped AWS credentials.",
+    "distractorDistinctions": "User-pool tokens are not IAM credentials. Identity Center is workforce access rather than the consumer sign-up mechanism.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+        "note": "Checked 2026-09-26: A user pool authenticates customers; an identity pool exchanges trusted tokens for scoped AWS credentials."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-15365b0f972f",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-aurora-connections",
+    "testedConcepts": [
+      "aurora-storage"
+    ],
+    "prerequisites": [
+      "saa-relational-resilience"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-aurora-connections",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Aurora separates compute from a distributed cluster volume that grows as data is stored.",
+    "distractorDistinctions": "Aurora remains relational and multi-AZ. RDS storage can autoscale too; growth and maximum size depend on engine/version.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html",
+        "note": "Checked 2026-09-26: Aurora separates compute from a distributed cluster volume that grows as data is stored."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-0ce30dd66d2f",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-container-platform",
+    "testedConcepts": [
+      "fargate-responsibility"
+    ],
+    "prerequisites": [
+      "saa-compute-lifecycle",
+      "saa-load-balancing",
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-container-platform",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "ECS with Fargate removes customer management of the worker fleet and orchestration control plane.",
+    "distractorDistinctions": "EC2 workers still impose host responsibilities; Batch schedules jobs rather than replacing a persistent application service.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "note": "Checked 2026-09-26: ECS with Fargate removes customer management of the worker fleet and orchestration control plane."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-60c6f5ae7e5e",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-load-balancing",
+    "testedConcepts": [
+      "acm-renewal"
+    ],
+    "prerequisites": [
+      "saa-packet-filtering",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-load-balancing",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "An in-use ACM-issued public certificate with maintained DNS validation is eligible for managed renewal.",
+    "distractorDistinctions": "Imported certificates are not renewed by ACM; private/self-signed certificates do not establish normal public browser trust.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+        "note": "Checked 2026-09-26: An in-use ACM-issued public certificate with maintained DNS validation is eligible for managed renewal."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-5f8f2ee61bdd",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-key-value-model",
+    "testedConcepts": [
+      "dynamodb-fit"
+    ],
+    "prerequisites": [
+      "saa-object-model",
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-key-value-model",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Flexible item attributes and serverless key/document access fit DynamoDB when access patterns and capacity are designed accordingly.",
+    "distractorDistinctions": "A cache is not the catalog authority; relational engines support rich structures but impose different query/schema/scaling decisions.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+        "note": "Checked 2026-09-26: Flexible item attributes and serverless key/document access fit DynamoDB when access patterns and capacity are designed accordingly."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-0cfa18232f74",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-packet-routing",
+    "testedConcepts": [
+      "subnet-allocation"
+    ],
+    "prerequisites": [
+      "saa-foundations"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-packet-routing",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A /20 contains sixteen /24 ranges; subnets are AZ-local and separate routing boundaries can be allocated for each tier.",
+    "distractorDistinctions": "One subnet cannot span three AZs. Spending all address space on two or three large subnets leaves poor tier isolation and expansion room.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+        "note": "Checked 2026-09-26: A /20 contains sixteen /24 ranges; subnets are AZ-local and separate routing boundaries can be allocated for each tier."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-721496ec8fcd",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-recovery-targets",
+    "testedConcepts": [
+      "warm-standby"
+    ],
+    "prerequisites": [
+      "saa-aurora-connections",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-recovery-targets",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Warm standby runs every required tier at reduced capacity before failover.",
+    "distractorDistinctions": "Pilot light retains core data components but needs more app startup; backup/restore provisions after failure; active-active serves concurrently.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "note": "Checked 2026-09-26: Warm standby runs every required tier at reduced capacity before failover."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-f2c094d97822",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-governance",
+    "testedConcepts": [
+      "landing-zone"
+    ],
+    "prerequisites": [
+      "saa-federation",
+      "saa-operational-evidence"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-governance",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Control Tower provisions and governs a multi-account landing zone with baseline controls and logging.",
+    "distractorDistinctions": "CloudWatch observes workloads, Systems Manager operates hosts, and Trusted Advisor recommends changes; they do not provision this account baseline.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+        "note": "Checked 2026-09-26: Control Tower provisions and governs a multi-account landing zone with baseline controls and logging."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-25aa611a0900",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-api-authorization",
+    "testedConcepts": [
+      "rest-api-usage"
+    ],
+    "prerequisites": [
+      "saa-function-capacity",
+      "saa-identity",
+      "saa-object-access"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-api-authorization",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "API Gateway REST APIs combine stages, mapping and usage plans for clients.",
+    "distractorDistinctions": "ALB routes requests but lacks this combination of API management features; API keys identify metered clients and are not authentication.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+        "note": "Checked 2026-09-26: API Gateway REST APIs combine stages, mapping and usage plans for clients."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-899c644497b6",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-connectivity",
+    "testedConcepts": [
+      "transit-hub"
+    ],
+    "prerequisites": [
+      "saa-private-services",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-connectivity",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A hub reduces peering relationships; a transit VIF and Direct Connect gateway connect the dedicated link to Transit Gateway.",
+    "distractorDistinctions": "A hub VPC does not make peering transitive; TGW attachments and processing still cost money, so fewer connections is not a universal lower-bill guarantee.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html",
+        "note": "Checked 2026-09-26: A hub reduces peering relationships; a transit VIF and Direct Connect gateway connect the dedicated link to Transit Gateway."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-6fa3c5ea62bd",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-fleet-scaling",
+    "testedConcepts": [
+      "external-session-state"
+    ],
+    "prerequisites": [
+      "saa-compute-lifecycle",
+      "saa-load-balancing"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-fleet-scaling",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Put session state outside disposable workers so another worker can continue after termination.",
+    "distractorDistinctions": "Sticky sessions and local disks retain a dependency on the lost host; an external cache itself needs suitable persistence/replication for the loss target.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_mitigate_interaction_failure_stateless.html",
+        "note": "Checked 2026-09-26: Put session state outside disposable workers so another worker can continue after termination."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-61a8d251c29c",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-migration-cutover",
+    "testedConcepts": [
+      "heterogeneous-migration"
+    ],
+    "prerequisites": [
+      "saa-relational-resilience",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-migration-cutover",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Convert compatible schema/code with SCT, resolve assessment exceptions, then move data and changes with DMS.",
+    "distractorDistinctions": "RDS Proxy does not translate SQL dialects; snapshots and read replicas do not convert Oracle into PostgreSQL.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "note": "Checked 2026-09-26: Convert compatible schema/code with SCT, resolve assessment exceptions, then move data and changes with DMS."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-11ee04d38ad3",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-migration-cutover",
+    "testedConcepts": [
+      "heterogeneous-migration"
+    ],
+    "prerequisites": [
+      "saa-relational-resilience",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-migration-cutover",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Different engines need schema conversion before replicated data is validated and cut over.",
+    "distractorDistinctions": "MGN rehosts a server; native snapshots are engine-specific; data replication does not guarantee converted stored procedures.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "note": "Checked 2026-09-26: Different engines need schema conversion before replicated data is validated and cut over."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-3003b16c44ab",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-migration-cutover",
+    "testedConcepts": [
+      "heterogeneous-migration"
+    ],
+    "prerequisites": [
+      "saa-relational-resilience",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-migration-cutover",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "SCT handles schema compatibility; DMS full load plus change replication reduces the cutover window.",
+    "distractorDistinctions": "mysqldump is not an Oracle-to-PostgreSQL converter; DataSync file copies cannot populate Aurora database storage.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/SchemaConversionTool/latest/userguide/CHAP_Welcome.html",
+        "note": "Checked 2026-09-26: SCT handles schema compatibility; DMS full load plus change replication reduces the cutover window."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-8f6633ee465b",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-container-platform",
+    "testedConcepts": [
+      "containerize-monolith"
+    ],
+    "prerequisites": [
+      "saa-compute-lifecycle",
+      "saa-load-balancing",
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-container-platform",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Package the application and its runtime into an image, run it as an ECS service, then separate services incrementally.",
+    "distractorDistinctions": "ECS task definitions reference images, not raw WAR files. A complete rewrite or Lambda conversion is more change than requested.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+        "note": "Checked 2026-09-26: Package the application and its runtime into an image, run it as an ECS service, then separate services incrementally."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-369c09944c63",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-data-keys",
+    "testedConcepts": [
+      "kms-key-ownership"
+    ],
+    "prerequisites": [
+      "saa-identity",
+      "saa-object-recovery"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-data-keys",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "AWS-managed KMS keys trade customer policy/rotation control for AWS administration.",
+    "distractorDistinctions": "Imported material and asymmetric/customer-managed keys carry different lifecycle responsibilities; automatic rotation does not make every key AWS-managed.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+        "note": "Checked 2026-09-26: AWS-managed KMS keys trade customer policy/rotation control for AWS administration."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-249e05dea4e4",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-load-balancing",
+    "testedConcepts": [
+      "path-target-groups"
+    ],
+    "prerequisites": [
+      "saa-packet-filtering",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-load-balancing",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "ALB path conditions forward to separate target groups, each with its own readiness checks.",
+    "distractorDistinctions": "A single shared target group loses service separation; NLB does not use HTTP paths; client ports change the interface.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "note": "Checked 2026-09-26: ALB path conditions forward to separate target groups, each with its own readiness checks."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-7cccf82024bb",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-recovery-targets",
+    "testedConcepts": [
+      "recovery-quota"
+    ],
+    "prerequisites": [
+      "saa-aurora-connections",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-recovery-targets",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Request sufficient destination-Region quotas before a drill; additionally validate available capacity.",
+    "distractorDistinctions": "Quota permission is not a capacity reservation; Spot has its own quotas and interruption risk. A blocked scale-out cannot assume immediate approval.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "note": "Checked 2026-09-26: Request sufficient destination-Region quotas before a drill; additionally validate available capacity."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-b5fa17f4b35a",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "scp-guardrails"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "An OU SCP limits member-account IAM permissions regardless of administrator grants. Correction: Qualify original every-principal assertion with documented SCP exceptions.",
+    "distractorDistinctions": "Config remediation occurs after the change. IAM attachments controlled by account admins are not organization-enforced ceilings; SCP exceptions remain.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "note": "Checked 2026-09-26: An OU SCP limits member-account IAM permissions regardless of administrator grants."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "explanation": "An OU-level SCP constrains member-account IAM users and roles, including administrators and member root, so account-level grants cannot override its deny. It does not constrain the management account or service-linked roles. Scope the specified actions and test required logging operations.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-b5c8040d3a3a",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-storage",
+    "testedConcepts": [
+      "datasync-file-copy"
+    ],
+    "prerequisites": [
+      "saa-shared-files",
+      "saa-hybrid-connectivity",
+      "saa-object-tiers"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-storage",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "DataSync automates an NFS-to-S3 transfer with integrity checks over the existing network.",
+    "distractorDistinctions": "Transfer Family exposes partner endpoints; acceleration does not perform filesystem discovery/validation; online copying remains bandwidth-bound.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+        "note": "Checked 2026-09-26: DataSync automates an NFS-to-S3 transfer with integrity checks over the existing network."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-a92895dcedcd",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-hybrid-storage",
+    "testedConcepts": [
+      "offline-transfer-eligibility"
+    ],
+    "prerequisites": [
+      "saa-shared-files",
+      "saa-hybrid-connectivity",
+      "saa-object-tiers"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-storage",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "An eligible existing Snowball customer can use physical shipment when online transfer misses the deadline. Correction: Historical source omitted current eligibility and asserted lowest cost without pricing or a shipment deadline.",
+    "distractorDistinctions": "DataSync cannot defeat the link-rate lower bound. Device eligibility, availability, shipment and ingestion time must be stated; no blanket cheapest-service claim.",
+    "sources": [
+      {
+        "url": "https://aws.amazon.com/snowball/faqs/",
+        "note": "Checked 2026-09-26: An eligible existing Snowball customer can use physical shipment when online transfer misses the deadline."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "An existing AWS Snowball Edge customer has confirmed device availability and a shipping/ingestion schedule within its deadline for a 400 TB archive. Its 100 Mbps internet link cannot complete the transfer in time. Which listed method avoids that link bottleneck?",
+      "explanation": "For this explicitly eligible existing customer, loading and shipping confirmed Snowball devices avoids sending 400 TB through the constrained internet link. Snowball Edge is not generally available to new customers from November 7, 2025. New customers must evaluate available physical transfer/partner options or sufficient online bandwidth.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-09c28cc7b76c",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-connectivity",
+    "testedConcepts": [
+      "dedicated-connectivity"
+    ],
+    "prerequisites": [
+      "saa-private-services",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-connectivity",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Direct Connect supplies a dedicated network path rather than an internet-routed VPN.",
+    "distractorDistinctions": "Transit Gateway routes networks and Resolver resolves names; neither changes the underlying transport. Dedicated does not imply encryption.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html",
+        "note": "Checked 2026-09-26: Direct Connect supplies a dedicated network path rather than an internet-routed VPN."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-3ab6970f9d23",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-hybrid-connectivity",
+    "testedConcepts": [
+      "hybrid-failover"
+    ],
+    "prerequisites": [
+      "saa-private-services",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-hybrid-connectivity",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Use dedicated primary connectivity plus independently routed IPsec VPN backup and test route failover.",
+    "distractorDistinctions": "A dedicated circuit does not include free internet failover; a second tunnel through the same failed equipment is not full path diversity.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/private-ip-dx.html",
+        "note": "Checked 2026-09-26: Use dedicated primary connectivity plus independently routed IPsec VPN backup and test route failover."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-cf6a57011380",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-load-balancing",
+    "testedConcepts": [
+      "path-target-groups"
+    ],
+    "prerequisites": [
+      "saa-packet-filtering",
+      "saa-data-keys"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-load-balancing",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "HTTP path matching belongs to ALB listener rules and target groups.",
+    "distractorDistinctions": "NLB chooses transport-layer targets; GWLB steers traffic through appliances and does not replace HTTP application routing.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+        "note": "Checked 2026-09-26: HTTP path matching belongs to ALB listener rules and target groups."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-e29d8a0312ad",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-api-authorization",
+    "testedConcepts": [
+      "rest-api-usage"
+    ],
+    "prerequisites": [
+      "saa-function-capacity",
+      "saa-identity",
+      "saa-object-access"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-api-authorization",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Usage plans associate client API keys with stage-specific throttling and quotas in API Gateway REST APIs.",
+    "distractorDistinctions": "DNS and dedicated circuits do not provide API metering; quotas are best-effort rather than a security/cost enforcement boundary.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
+        "note": "Checked 2026-09-26: Usage plans associate client API keys with stage-specific throttling and quotas in API Gateway REST APIs."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-29446f201199",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-data-keys",
+    "testedConcepts": [
+      "kms-multiregion"
+    ],
+    "prerequisites": [
+      "saa-identity",
+      "saa-object-recovery"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-data-keys",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Related multi-Region keys share material and key ID for compatible cryptographic operations.",
+    "distractorDistinctions": "Aliases are names, grants are permissions and custom stores choose backing. Replica keys still have regional policies/grants and management.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+        "note": "Checked 2026-09-26: Related multi-Region keys share material and key ID for compatible cryptographic operations."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-70184a1ef1b6",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "organizational-units"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Group member accounts into OUs and apply distinct inherited permission ceilings.",
+    "distractorDistinctions": "Account names do not attach policy; a root-level deny restricts descendants rather than selecting an environment automatically.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "note": "Checked 2026-09-26: Group member accounts into OUs and apply distinct inherited permission ceilings."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-06646f297853",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-federation",
+    "testedConcepts": [
+      "workforce-sso"
+    ],
+    "prerequisites": [
+      "saa-identity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-federation",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Identity Center connects workforce identities to account role assignments and supported application assignments. Correction: Distinguish AWS-account permission sets from separate application assignments.",
+    "distractorDistinctions": "It supports external IdPs and needs no per-person IAM user. Permission sets govern AWS accounts; app assignments are a separate mechanism.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html",
+        "note": "Checked 2026-09-26: Identity Center connects workforce identities to account role assignments and supported application assignments."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "options": [
+        "IAM Identity Center requires every employee to also have a native IAM user created in the management account before single sign-on can be enabled.",
+        "IAM Identity Center only supports authentication against AWS-managed Simple AD and cannot federate with an external identity provider such as Microsoft Entra ID.",
+        "IAM Identity Center can federate with Microsoft Entra ID, use permission sets for AWS account roles, and separately assign users/groups to supported SaaS applications.",
+        "IAM Identity Center can grant access to multiple AWS accounts but cannot extend single sign-on to third-party SaaS applications like Salesforce."
+      ],
+      "explanation": "Identity Center centralizes external workforce identity integration. Permission sets provision AWS account access; application assignments connect users or groups to supported SaaS applications. Neither requires a native IAM user for every employee.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-c32e652dffed",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-compute-lifecycle",
+    "testedConcepts": [
+      "single-thread-performance"
+    ],
+    "prerequisites": [
+      "saa-foundations"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-compute-lifecycle",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A CPU-bound single-thread job needs better measured per-core performance, not simply more cores. Correction: Original equated more vCPUs with faster serial execution.",
+    "distractorDistinctions": "Network interfaces do not speed CPU work; horizontal copies cannot divide a serial task without changing its design.",
+    "sources": [
+      {
+        "url": "https://aws.amazon.com/blogs/media/optimizing-computing-performance-with-aws-thinkbox-deadline-part-1/",
+        "note": "Checked 2026-09-26: A CPU-bound single-thread job needs better measured per-core performance, not simply more cores."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "A single-threaded nightly job is measured to be CPU-bound on one core, with sufficient memory and no disk or network bottleneck. The team can change its EC2 instance but cannot parallelize the code yet. Which option can reduce runtime?",
+      "options": [
+        "Move to a compatible instance with demonstrably faster single-core performance, then benchmark the unchanged job.",
+        "Vertical scaling: attach an additional Elastic Network Interface to the existing instance so the job can process data over two network paths at once.",
+        "Horizontal scaling: split the job into an Auto Scaling group that scales out based on the number of messages in an SQS queue.",
+        "Horizontal scaling: add more EC2 instances of the same size behind an Application Load Balancer to distribute the nightly job across the fleet."
+      ],
+      "explanation": "A serial CPU-bound job cannot use extra cores automatically. Benchmark a compatible processor with faster per-core performance. A larger instance with unchanged core speed may do nothing; horizontal scaling needs divisible work, and another network interface cannot relieve this measured CPU bottleneck.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-744de37050de",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-shared-files",
+    "testedConcepts": [
+      "nfs-shared-files"
+    ],
+    "prerequisites": [
+      "saa-block-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-shared-files",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Regional EFS supplies shared POSIX/NFS storage across AZ-local clients.",
+    "distractorDistinctions": "EBS Multi-Attach is constrained to supported volumes in one AZ and does not provide a shared filesystem; S3 is object storage.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html",
+        "note": "Checked 2026-09-26: Regional EFS supplies shared POSIX/NFS storage across AZ-local clients."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-0a102ee63c69",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-recovery-targets",
+    "testedConcepts": [
+      "warm-standby"
+    ],
+    "prerequisites": [
+      "saa-aurora-connections",
+      "saa-hybrid-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-recovery-targets",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A small functioning stack avoids building all tiers at failover; measured drills determine whether the target is achieved. Correction: Original explanation promised comfortably meeting ten minutes without measured recovery.",
+    "distractorDistinctions": "Snapshots alone need restore/provision time; active-active costs more; pilot-light startup may exceed the tested target.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+        "note": "Checked 2026-09-26: A small functioning stack avoids building all tiers at failover; measured drills determine whether the target is achieved."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "explanation": "Warm standby removes full stack provisioning from the critical recovery path while retaining lower idle capacity than active-active. It is the closest fit among the options; drills must establish scaling, DNS, quotas and database-lag behavior against the ten-minute objective. The architecture label alone cannot guarantee that deadline.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-41ebc7fac57c",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-managed-applications",
+    "testedConcepts": [
+      "multi-resource-scaling"
+    ],
+    "prerequisites": [
+      "saa-container-platform",
+      "saa-key-value-model",
+      "saa-fleet-scaling"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-managed-applications",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "A scaling plan coordinates resource-specific target tracking across multiple supported services.",
+    "distractorDistinctions": "EC2 Auto Scaling alone does not scale tables/tasks; Compute Optimizer recommends rather than applying every scaling action. Current AWS best-practices documentation still describes multi-service plans.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/autoscaling/plans/userguide/best-practices-for-scaling-plans.html",
+        "note": "Checked 2026-09-26: A scaling plan coordinates resource-specific target tracking across multiple supported services."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-75b65a91dd5c",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-shared-files",
+    "testedConcepts": [
+      "nfs-shared-files"
+    ],
+    "prerequisites": [
+      "saa-block-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-shared-files",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Elastic managed NFS mounts fit shared Linux uploads when applications follow NFS close-to-open consistency. Correction: Clarify shared-file visibility instead of promising unqualified immediate client-cache coherence.",
+    "distractorDistinctions": "S3 has no native NFS mount endpoint; FSx Windows uses SMB; multi-attached EBS blocks do not become cross-AZ NFS.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html",
+        "note": "Checked 2026-09-26: Elastic managed NFS mounts fit shared Linux uploads when applications follow NFS close-to-open consistency."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "prompt": "A company runs a fleet of Linux EC2 web servers behind a load balancer, and the servers need a shared directory that every instance can mount concurrently over NFS so clients can open completed uploads from a shared filesystem, using NFS close-to-open consistency. The team wants a fully managed storage service and does not want to provision or manage storage capacity manually. Which storage service should the team select?",
+      "explanation": "EFS provides elastic managed NFS storage for concurrent Linux clients. Completed writes/close and later opens follow NFS consistency; independent client caches are not a universal immediate-visibility guarantee. S3, EBS and Windows SMB are different access interfaces.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-9b77cd8943c7",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-data-cost",
+    "testedConcepts": [
+      "reserved-database"
+    ],
+    "prerequisites": [
+      "saa-aurora-connections"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-data-cost",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Stable eligible database instance usage can use a Reserved DB Instance billing commitment without changing its instance class.",
+    "distractorDistinctions": "Serverless or downsizing changes capacity behavior; read replicas are topology rather than a discount on the existing primary.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithReservedDBInstances.html",
+        "note": "Checked 2026-09-26: Stable eligible database instance usage can use a Reserved DB Instance billing commitment without changing its instance class."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-250a9ef1c353",
+    "version": "v2",
+    "status": "corrected",
+    "primaryDayId": "saa-dns-routing",
+    "testedConcepts": [
+      "dns-active-passive"
+    ],
+    "prerequisites": [
+      "saa-load-balancing",
+      "saa-hybrid-connectivity"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-dns-routing",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Failover records identify primary and secondary destinations with health appropriate to each destination. Correction: Original associated both records with primary health.",
+    "distractorDistinctions": "Latency and geography answer different questions. Weighted 100/0 plus manual operations does not meet automatic failover. DNS caches delay observation.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-configuring.html",
+        "note": "Checked 2026-09-26: Failover records identify primary and secondary destinations with health appropriate to each destination."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true,
+    "correction": {
+      "options": [
+        "Configure failover records: primary points to us-east-1 with its health check; secondary points to us-west-2 with health appropriate to the standby endpoint.",
+        "Configure latency-based routing records for both Regions so Route 53 always sends each user to whichever Region currently returns the lowest measured network latency for that user.",
+        "Configure weighted routing records with a 100/0 traffic split between the two Regions, and adjust the weights manually whenever the operations team observes a primary Region outage.",
+        "Configure geolocation routing records that map United States-based users to us-east-1 and all other users to us-west-2, based on the resolver's inferred geographic location, regardless of either endpoint's current health."
+      ],
+      "explanation": "Failover routing prioritizes the healthy primary and uses the standby when primary health fails. Check the standby itself, not the primary again for both records. DNS caching means a change does not instantly move existing connections.",
+      "rationales": []
+    }
+  },
+  {
+    "id": "saa-certsafari-9c6e9e0cd18b",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-relational-resilience",
+    "testedConcepts": [
+      "rds-pitr"
+    ],
+    "prerequisites": [
+      "saa-block-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-relational-resilience",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Automated backups with retention preserve snapshot/log history for restoring a new instance before logical deletion.",
+    "distractorDistinctions": "Replicas copy the deletion; daily manual snapshots omit intervening changes. Recovery stops at the latest restorable time, not an imaginary instantaneous present.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+        "note": "Checked 2026-09-26: Automated backups with retention preserve snapshot/log history for restoring a new instance before logical deletion."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-5134448a353d",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-relational-resilience",
+    "testedConcepts": [
+      "rds-pitr"
+    ],
+    "prerequisites": [
+      "saa-block-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-relational-resilience",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Snapshots plus transaction logs support selection of a historical restore point inside retention.",
+    "distractorDistinctions": "Replication reproduces corruption; infrequent snapshots give coarser recovery points; neither replaces continuous backup configuration.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+        "note": "Checked 2026-09-26: Snapshots plus transaction logs support selection of a historical restore point inside retention."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  },
+  {
+    "id": "saa-certsafari-1fc8548efee3",
+    "version": "v1",
+    "status": "approved",
+    "primaryDayId": "saa-relational-resilience",
+    "testedConcepts": [
+      "read-replica-offload"
+    ],
+    "prerequisites": [
+      "saa-block-storage"
+    ],
+    "sections": [
+      {
+        "lessonId": "saa-relational-resilience",
+        "sectionId": "certsafari-decisions"
+      }
+    ],
+    "rationale": "Direct the reporting connection to a read replica so analytical reads use separate compute.",
+    "distractorDistinctions": "A conventional Multi-AZ DB-instance standby serves failover, not reads; more primary capacity retains competing work; caching requires different query behavior.",
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "note": "Checked 2026-09-26: Direct the reporting connection to a read replica so analytical reads use separate compute."
+      }
+    ],
+    "placementReviewed": true,
+    "answerReviewed": true,
+    "teachingReviewed": true
+  }
+]

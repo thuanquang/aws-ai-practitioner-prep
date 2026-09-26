@@ -1,6 +1,7 @@
 import type { CertificationTrack } from './types';
+import type { DailyPacing } from './curriculum-types';
 
-export type DailyKind = 'learn' | 'mock' | 'review' | 'ongoing';
+export type DailyKind = 'learn' | 'mixed' | 'mock' | 'review' | 'ongoing';
 export type DailySession = {
   id: string;
   kind: DailyKind;
@@ -16,6 +17,14 @@ export type DailySession = {
   resources: string[];
   legacyDay?: number;
   revision?: string;
+  concepts?: string[];
+  prerequisites?: string[];
+  prerequisiteSummary?: string;
+  teachingMinutes?: number;
+  contentReady?: boolean;
+  mockId?: string;
+  pacing?: DailyPacing;
+  sessionRole?: 'teaching' | 'application';
 };
 
 export function dayDecisionKey(day: DailySession, lessonId: string) {
@@ -30,6 +39,7 @@ function groups<T>(items: T[], size: number): T[][] {
 
 /** Stable day IDs permit curriculum copy and ordering to change without losing progress. */
 export function buildDailyCurriculum(track: CertificationTrack): DailySession[] {
+  if (track.curriculumDays) return track.curriculumDays;
   const learning = track.chapters.flatMap(chapter => {
     const plan = track.roadmap.find(day => day.course.includes(chapter.id));
     const splitS3 = track.id === 'saa' && chapter.id === 's3';
