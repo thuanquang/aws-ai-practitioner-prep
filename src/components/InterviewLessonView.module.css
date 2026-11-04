@@ -1,0 +1,43 @@
+.lesson { display: grid; gap: 18px; padding-top: 6px; min-width: 0; }
+.lesson h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+.lesson :global(.rich-text) { min-width: 0; }
+.lesson :global(.rich-text) p { margin: 0 0 .7em; }
+.lesson :global(.rich-text) p:last-child { margin-bottom: 0; }
+.kicker { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+
+.problem { border-radius: var(--radius-control); background: var(--accent-soft); padding: 14px 16px; }
+.problem .kicker { color: var(--accent-strong); }
+.section { min-width: 0; }
+.section, .example, .recap, .checks { line-height: 1.6; }
+
+.example { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); padding: 14px 16px; min-width: 0; }
+.example ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.result { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.result strong { display: block; margin-bottom: 4px; }
+
+.review { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.review > section { border-radius: var(--radius-control); padding: 12px 14px; min-width: 0; }
+.review > section:only-child { grid-column: 1 / -1; }
+.spot { background: var(--bad-soft); }
+.spot .kicker { color: var(--bad); }
+.verify { background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+.verify .kicker { color: var(--good); }
+
+.misconception, .sources { border: 1px solid var(--line); border-radius: var(--radius-control); padding: 10px 14px; background: var(--surface); }
+.misconception summary, .sources summary { cursor: pointer; font-weight: 700; }
+.misconception[open] summary, .sources[open] summary { margin-bottom: 8px; }
+.sources ul { margin: 0; padding-left: 1.2em; }
+.sources a { color: var(--accent-strong); }
+
+.recap ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+.checks ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.checks li { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.checks details summary { cursor: pointer; color: var(--accent-strong); font-weight: 700; }
+.checks details[open] summary { margin-bottom: 6px; }
+.checkKind { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.hint { margin: 0 0 10px; color: var(--ink-soft); }
+
+@media (max-width: 700px) {
+  .review { grid-template-columns: minmax(0, 1fr); }
+}

@@ -354,11 +354,12 @@ function Studio() {
           <div className={s.headerActions}>
             <select aria-label="Certification" className={s.trackSelect} value={track.id} disabled={!loaded || saved.conflict}
               onChange={async e => {
-                const target = tracks[e.target.value as CertificationId];
-                if (!loaded || await saved.flush()) window.location.assign(target.path);
+                const path = e.target.value === "interview" ? "/interview" : tracks[e.target.value as CertificationId].path;
+                if (!loaded || await saved.flush()) window.location.assign(path);
               }}>
               <option value="aif">AI Practitioner · AIF-C01</option>
               <option value="saa">Solutions Architect · SAA-C03</option>
+              <option value="interview">Interview · OPSWAT</option>
             </select>
             <SaveIndicator status={saved.status} conflict={saved.conflict}
               retry={() => loaded ? void saved.flush() : void saved.load()}

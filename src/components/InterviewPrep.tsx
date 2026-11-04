@@ -1,0 +1,287 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Briefcase, CaretDown, Moon, Sun } from "@phosphor-icons/react";
+import RichText from "./RichText";
+import InterviewLessonView from "./InterviewLessonView";
+import s from "./InterviewPrep.module.css";
+import { interviewDrills, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewResources, type InterviewItem } from "@/lib/interview/opswat";
+import { interviewLessons, TASK_MINUTES } from "@/lib/interview/lessons";
+
+const ENDPOINT = "/api/interview/progress";
+const known = new Set(interviewItemIds);
+const itemById = Object.fromEntries(interviewItems.map(item => [item.id, item]));
+const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview" };
+const minutesOf = (item: InterviewItem) => item.kind === "lesson" ? interviewLessons[item.id]?.minutes ?? 0 : item.minutes ?? TASK_MINUTES;
+const duration = (minutes: number) => minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+
+export default function InterviewPrep() {
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState("Loading…");
+  const [theme, setTheme] = useState("light");
+  const revision = useRef(0);
+  const pending = useRef<Set<string> | null>(null);
+  const saving = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  async function load() {
+    setStatus("Loading…");
+    try {
+      const response = await fetch(ENDPOINT, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const ids: unknown = data.progress?.checked;
+      revision.current = data.revision ?? 0;
+      setChecked(new Set(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string" && known.has(id)) : []));
+      setLoaded(true);
+      setStatus("Saved");
+    } catch {
+      setStatus("Unavailable. Retry");
+    }
+  }
+
+  async function save(): Promise<boolean> {
+    clearTimeout(timer.current);
+    const next = pending.current;
+    if (saving.current || !next) return !next;
+    saving.current = true;
+    pending.current = null;
+    setStatus("Saving…");
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ revision: revision.current, progress: { checked: [...next].sort() } }),
+      });
+      if (response.status === 409) {
+        saving.current = false;
+        await load();
+        setStatus("Loaded changes from another tab");
+        return false;
+      }
+      if (!response.ok) throw new Error();
+      revision.current = (await response.json()).revision;
+    } catch {
+      pending.current ??= next;
+      saving.current = false;
+      setStatus("Not saved. Retry");
+      return false;
+    }
+    saving.current = false;
+    if (pending.current) return save();
+    setStatus("Saved");
+    return true;
+  }
+
+  function toggle(id: string) {
+    const next = new Set(checked);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    setChecked(next);
+    pending.current = next;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => void save(), 400);
+  }
+
+  function setLessonOpen(id: string, value: boolean) {
+    setOpen(previous => {
+      const next = new Set(previous);
+      if (value) next.add(id); else next.delete(id);
+      return next;
+    });
+  }
+
+  function goTo(id: string) {
+    setLessonOpen(id, true);
+    requestAnimationFrame(() => document.getElementById(`item-${id}`)?.scrollIntoView({ block: "start" }));
+  }
+
+  useEffect(() => {
+    void load();
+    const preference = localStorage.getItem("sa-rehearsal-theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setTheme(preference);
+    document.documentElement.dataset.theme = preference;
+    // A last toggle before closing the tab still reaches the server.
+    const flush = () => {
+      if (!pending.current || saving.current) return;
+      void fetch(ENDPOINT, {
+        method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ revision: revision.current, progress: { checked: [...pending.current].sort() } }),
+      });
+    };
+    addEventListener("pagehide", flush);
+    return () => removeEventListener("pagehide", flush);
+  }, []);
+
+  const total = interviewItemIds.length;
+  const done = interviewItemIds.filter(id => checked.has(id)).length;
+  const remaining = interviewItems.filter(item => !checked.has(item.id)).reduce((sum, item) => sum + minutesOf(item), 0);
+  const nextDay = interviewPlan.find(day => day.itemIds.some(id => !checked.has(id)));
+
+  return (
+    <main className={s.shell}>
+      <div className={s.frame}>
+        <header className={s.header}>
+          <strong className="brand"><Briefcase size={20} weight="duotone" />Interview Prep</strong>
+          <div className={s.headerActions}>
+            <select aria-label="Certification" className={s.trackSelect} value="interview"
+              onChange={async e => {
+                const target = paths[e.target.value];
+                if (await save()) window.location.assign(target);
+              }}>
+              <option value="aif">AI Practitioner · AIF-C01</option>
+              <option value="saa">Solutions Architect · SAA-C03</option>
+              <option value="interview">Interview · OPSWAT</option>
+            </select>
+            <div className="save-indicator" role="status">
+              <button disabled={!status.includes("Retry")} onClick={() => void (loaded ? save() : load())}>{status}</button>
+            </div>
+            <button className={s.icon} aria-label="Change theme"
+              onClick={() => {
+                const t = theme === "light" ? "dark" : "light";
+                setTheme(t);
+                document.documentElement.dataset.theme = t;
+                localStorage.setItem("sa-rehearsal-theme", t);
+              }}>
+              {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
+            </button>
+          </div>
+        </header>
+
+        <div className={s.scroll}>
+          <div className={s.page}>
+            <section className={s.intro}>
+              <span className={s.eyebrow}>Associate SE / SDET · C++ endpoint SDK · agentic team</span>
+              <h1>OPSWAT interview prep</h1>
+              <p>You won&apos;t write most of your code by hand, so the bar isn&apos;t memorizing syntax. Every lesson trains three skills. When you can do all three, you can steer an agent and defend its output in an interview.</p>
+              <div className={s.gates}>
+                <div><b className={s.explain}>Explain</b><span>Say what it is and why it matters, in two sentences, without notes.</span></div>
+                <div><b className={s.spot}>Spot</b><span>Catch it when an agent gets it wrong in a diff.</span></div>
+                <div><b className={s.verify}>Verify</b><span>Prove it with a test, a sanitizer, a tool or a measurement.</span></div>
+              </div>
+              <p className={s.howto}>How to use it: follow the day plan. Open each lesson, step through its diagram, then answer the three checks before revealing the answers. Tick a lesson only when you got all three right without peeking.</p>
+            </section>
+
+            <div className={s.layout}>
+              <nav className={s.index} aria-label="Modules">
+                <div className={s.total}>
+                  <span className={s.eyebrow}>Overall</span>
+                  <strong>{done} <small>/ {total}</small></strong>
+                  <div className={s.track}><i style={{ width: `${(done / total) * 100}%` }} /></div>
+                  <span className={s.remaining}>About {duration(remaining)} of study left</span>
+                </div>
+                <ol>
+                  <li><a href="#plan"><span>Day plan</span>{nextDay && <span className={s.count}>Day {nextDay.day}</span>}</a></li>
+                  {interviewModules.map(module => {
+                    const count = module.items.filter(item => checked.has(item.id)).length;
+                    return <li key={module.id}>
+                      <a href={`#${module.id}`} data-done={count === module.items.length || undefined}>
+                        <span>{module.title}</span><span className={s.count}>{count}/{module.items.length}</span>
+                      </a>
+                    </li>;
+                  })}
+                  <li><a href="#drills"><span>Daily drills</span></a></li>
+                  <li><a href="#resources"><span>Resources</span></a></li>
+                </ol>
+              </nav>
+
+              <div className={s.modules}>
+                <section id="plan" className={s.module}>
+                  <div className={s.moduleHead}>
+                    <span className={s.label}>Schedule</span>
+                    <h2>Day plan</h2>
+                    <p>Each day lists its exact lessons and tasks, with time estimates from the lessons themselves. Days run about 2–3 hours. If your interview is sooner, do days in order and skip what the format questions rule out.</p>
+                  </div>
+                  <ol className={s.days}>
+                    {interviewPlan.map(day => {
+                      const items = day.itemIds.map(id => itemById[id]);
+                      const finished = items.filter(item => checked.has(item.id)).length;
+                      const minutes = items.reduce((sum, item) => sum + minutesOf(item), 0);
+                      return (
+                        <li key={day.day} className={s.dayCard} data-done={finished === items.length || undefined} data-next={day === nextDay || undefined}>
+                          <div className={s.dayHead}>
+                            <strong>Day {day.day}</strong>
+                            <span>{duration(minutes)} · {finished}/{items.length}</span>
+                          </div>
+                          <p>{day.focus}</p>
+                          <ul>
+                            {items.map(item => (
+                              <li key={item.id} data-checked={checked.has(item.id) || undefined}>
+                                <button type="button" onClick={() => goTo(item.id)}><RichText inline>{item.title}</RichText></button>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+
+                {interviewModules.map(module => (
+                  <section key={module.id} id={module.id} className={s.module}>
+                    <div className={s.moduleHead}>
+                      <span className={s.label}>{module.label}</span>
+                      <h2>{module.title}</h2>
+                      <p>{module.summary}</p>
+                    </div>
+                    {module.note && <p className={s.note}>{module.note}</p>}
+                    <ul className={s.items}>
+                      {module.items.map(item => {
+                        const lesson = item.kind === "lesson" ? interviewLessons[item.id] : undefined;
+                        const isOpen = open.has(item.id);
+                        return (
+                          <li key={item.id} id={`item-${item.id}`} className={s.item} data-checked={checked.has(item.id) || undefined}>
+                            <input type="checkbox" id={`interview-${item.id}`} checked={checked.has(item.id)}
+                              disabled={!loaded} onChange={() => toggle(item.id)} />
+                            <div className={s.itemBody}>
+                              <label htmlFor={`interview-${item.id}`} className={s.itemTitle}><RichText inline>{item.title}</RichText></label>
+                              {item.detail && <p className={s.detail}><RichText inline>{item.detail}</RichText></p>}
+                              {(item.explain || item.spot || item.verify) && <dl className={s.tags}>
+                                {item.explain && <div><dt className={s.explain}>Explain</dt><dd><RichText inline>{item.explain}</RichText></dd></div>}
+                                {item.spot && <div><dt className={s.spot}>Spot</dt><dd><RichText inline>{item.spot}</RichText></dd></div>}
+                                {item.verify && <div><dt className={s.verify}>Verify</dt><dd><RichText inline>{item.verify}</RichText></dd></div>}
+                              </dl>}
+                              {lesson && <button type="button" className={s.openLesson} aria-expanded={isOpen}
+                                onClick={() => setLessonOpen(item.id, !isOpen)}>
+                                <CaretDown size={14} weight="bold" />{isOpen ? "Close lesson" : "Open lesson"} · {duration(lesson.minutes)}
+                              </button>}
+                              {lesson && isOpen && <InterviewLessonView lesson={lesson} visual={item.visual} />}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+
+                <section id="drills" className={s.module}>
+                  <div className={s.moduleHead}>
+                    <span className={s.label}>Daily drills</span>
+                    <h2>How to study with an agent</h2>
+                    <p>Use AI to test you, not only to explain things. Recall under pressure is what the interview measures.</p>
+                  </div>
+                  <ul className={s.items}>
+                    {interviewDrills.map(drill => (
+                      <li key={drill.title} className={`${s.item} ${s.plain}`}>
+                        <div className={s.itemBody}><span className={s.itemTitle}>{drill.title}</span><p className={s.detail}>{drill.detail}</p></div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section id="resources" className={s.module}>
+                  <div className={s.moduleHead}><span className={s.label}>Links</span><h2>Resources</h2></div>
+                  <div className={s.resources}>
+                    {interviewResources.map(link => (
+                      <a key={link.url} href={link.url} target="_blank" rel="noreferrer noopener"><b>{link.title}</b><span>{link.detail}</span></a>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
