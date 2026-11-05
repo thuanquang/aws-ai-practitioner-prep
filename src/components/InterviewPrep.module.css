@@ -130,3 +130,18 @@
   .header strong { display: none; }
   .index ol { grid-template-columns: minmax(0, 1fr); }
 }
+
+.flags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+.flags span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--bad); background: var(--bad-soft); border-radius: 999px; padding: 2px 8px; }
+
+.feedback { display: grid; gap: 8px; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.feedbackLabel { font-weight: 700; }
+.feedbackButtons { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedbackButtons button { border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); border-radius: var(--radius-small); padding: 6px 12px; cursor: pointer; font-weight: 600; }
+.feedbackButtons button[aria-pressed="true"] { border-color: var(--bad); background: var(--bad-soft); }
+.feedbackButtons button:disabled { opacity: .5; cursor: progress; }
+.feedbackNote { display: grid; gap: 4px; color: var(--ink-soft); font-size: 13px; }
+.feedbackNote textarea, .feedbackSummary textarea { width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-small); padding: 8px 10px; resize: vertical; }
+
+.feedbackSummary { display: grid; gap: 6px; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 12.5px; color: var(--ink-soft); }
+.feedbackSummary button { justify-self: start; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: var(--radius-small); padding: 5px 10px; cursor: pointer; font-weight: 700; }

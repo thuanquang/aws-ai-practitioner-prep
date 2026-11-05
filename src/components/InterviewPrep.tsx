@@ -4,7 +4,7 @@ import { Briefcase, CaretDown, Moon, Sun } from "@phosphor-icons/react";
 import RichText from "./RichText";
 import InterviewLessonView from "./InterviewLessonView";
 import s from "./InterviewPrep.module.css";
-import { interviewDrills, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewResources, DAY_LIMIT_MINUTES, DAY_SLACK_MINUTES, WARMUP_MINUTES, type PlanDay } from "@/lib/interview/opswat";
+import { interviewDrills, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewResources, DAY_LIMIT_MINUTES, DAY_SLACK_MINUTES, FEEDBACK_NOTE_LIMIT, WARMUP_MINUTES, lessonFeedbackSchema, type LessonFeedback, type PlanDay } from "@/lib/interview/opswat";
 import { interviewLessons, interviewPractice, itemMinutes } from "@/lib/interview/lessons";
 
 const ENDPOINT = "/api/interview/progress";
@@ -12,6 +12,16 @@ const known = new Set(interviewItemIds);
 const itemById = Object.fromEntries(interviewItems.map(item => [item.id, item]));
 const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview" };
 const duration = (minutes: number) => minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+type Feedback = Record<string, LessonFeedback>;
+type Progress = { checked: Set<string>; feedback: Feedback };
+const serialize = (progress: Progress) => ({ checked: [...progress.checked].sort(), feedback: progress.feedback });
+/** Keeps only well-formed marks on lessons that still exist. */
+const cleanFeedback = (raw: unknown): Feedback => Object.fromEntries(Object.entries(raw && typeof raw === "object" ? raw : {})
+  .filter(([id]) => id in interviewLessons)
+  .flatMap(([id, value]) => {
+    const parsed = lessonFeedbackSchema.safeParse(value);
+    return parsed.success ? [[id, parsed.data] as const] : [];
+  }));
 const warmup = (day: PlanDay) => day.day > 1 ? WARMUP_MINUTES : 0;
 const dayMinutes = (day: PlanDay) => day.itemIds.reduce((sum, id) => sum + itemMinutes(itemById[id]), 0) + warmup(day);
 const phases = [
@@ -26,12 +36,16 @@ const phases = [
 
 export default function InterviewPrep() {
   const [checked, setChecked] = useState<Set<string>>(new Set());
+  const [feedback, setFeedback] = useState<Feedback>({});
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState("Loading…");
   const [theme, setTheme] = useState("light");
   const revision = useRef(0);
-  const pending = useRef<Set<string> | null>(null);
+  /** The newest progress on screen, and the snapshot still waiting to be saved. */
+  const latest = useRef<Progress>({ checked: new Set(), feedback: {} });
+  const pending = useRef<Progress | null>(null);
   const saving = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -43,7 +57,13 @@ export default function InterviewPrep() {
       const data = await response.json();
       const ids: unknown = data.progress?.checked;
       revision.current = data.revision ?? 0;
-      setChecked(new Set(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string" && known.has(id)) : []));
+      const next: Progress = {
+        checked: new Set(Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string" && known.has(id)) : []),
+        feedback: cleanFeedback(data.progress?.feedback),
+      };
+      latest.current = next;
+      setChecked(next.checked);
+      setFeedback(next.feedback);
       setLoaded(true);
       setStatus("Saved");
     } catch {
@@ -61,7 +81,7 @@ export default function InterviewPrep() {
     try {
       const response = await fetch(ENDPOINT, {
         method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ revision: revision.current, progress: { checked: [...next].sort() } }),
+        body: JSON.stringify({ revision: revision.current, progress: serialize(next) }),
       });
       if (response.status === 409) {
         saving.current = false;
@@ -83,13 +103,46 @@ export default function InterviewPrep() {
     return true;
   }
 
-  function toggle(id: string) {
-    const next = new Set(checked);
-    if (next.has(id)) next.delete(id); else next.add(id);
-    setChecked(next);
+  function queue(next: Progress) {
+    latest.current = next;
     pending.current = next;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => void save(), 400);
+  }
+
+  function toggle(id: string) {
+    const next = new Set(latest.current.checked);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    setChecked(next);
+    queue({ ...latest.current, checked: next });
+  }
+
+  function updateFeedback(id: string, patch: LessonFeedback) {
+    const merged = { ...latest.current.feedback[id], ...patch };
+    const next = { ...latest.current.feedback };
+    // A note only means something next to a mark, so clearing both marks clears the note too.
+    if (merged.longer || merged.lost) {
+      next[id] = { ...(merged.longer && { longer: true }), ...(merged.lost && { lost: true }), ...(merged.note && { note: merged.note }) };
+    } else delete next[id];
+    setFeedback(next);
+    queue({ ...latest.current, feedback: next });
+  }
+
+  const marked = Object.entries(feedback).filter(([id]) => itemById[id]);
+  const feedbackText = () => ["My interview prep lesson feedback:", ...marked.map(([id, mark]) => {
+    const what = [mark.longer && "took longer", mark.lost && "lost me"].filter(Boolean).join(", ");
+    const note = mark.note?.trim() ? `. Note: ${mark.note.trim()}` : "";
+    return `- ${itemById[id].title.replaceAll("`", "")} (${id}, planned ${interviewLessons[id].minutes} min): ${what}${note}`;
+  })].join("\n");
+
+  async function copyFeedback() {
+    try {
+      await navigator.clipboard.writeText(feedbackText());
+      setCopyState("copied");
+      setTimeout(() => setCopyState("idle"), 2000);
+    } catch {
+      setCopyState("manual");
+    }
   }
 
   function setLessonOpen(id: string, value: boolean) {
@@ -116,7 +169,7 @@ export default function InterviewPrep() {
       if (!pending.current || saving.current) return;
       void fetch(ENDPOINT, {
         method: "PUT", keepalive: true, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ revision: revision.current, progress: { checked: [...pending.current].sort() } }),
+        body: JSON.stringify({ revision: revision.current, progress: serialize(pending.current) }),
       });
     };
     addEventListener("pagehide", flush);
@@ -179,6 +232,12 @@ export default function InterviewPrep() {
                   <strong>{done} <small>/ {total}</small></strong>
                   <div className={s.track}><i style={{ width: `${(done / total) * 100}%` }} /></div>
                   <span className={s.remaining}>About {duration(remaining)} of study left</span>
+                  {marked.length > 0 && <div className={s.feedbackSummary}>
+                    <span>{marked.length} {marked.length === 1 ? "lesson" : "lessons"} marked as hard or slow. Send the list to Claude to fix them.</span>
+                    <button type="button" onClick={() => void copyFeedback()}>{copyState === "copied" ? "Copied" : "Copy for Claude"}</button>
+                    {copyState === "manual" && <textarea readOnly rows={4} value={feedbackText()} aria-label="Lesson feedback to copy"
+                      onFocus={event => event.currentTarget.select()} />}
+                  </div>}
                 </div>
                 <ol>
                   <li><a href="#plan"><span>Day plan</span>{nextDay && <span className={s.count}>Day {nextDay.day}</span>}</a></li>
@@ -255,6 +314,10 @@ export default function InterviewPrep() {
                               disabled={!loaded} onChange={() => toggle(item.id)} />
                             <div className={s.itemBody}>
                               <label htmlFor={`interview-${item.id}`} className={s.itemTitle}><RichText inline>{item.title}</RichText></label>
+                              {feedback[item.id] && <span className={s.flags}>
+                                {feedback[item.id].longer && <span>Took longer</span>}
+                                {feedback[item.id].lost && <span>Lost me</span>}
+                              </span>}
                               {item.detail && <p className={s.detail}><RichText inline>{item.detail}</RichText></p>}
                               {(item.explain || item.spot || item.verify) && <dl className={s.tags}>
                                 {item.explain && <div><dt className={s.explain}>Explain</dt><dd><RichText inline>{item.explain}</RichText></dd></div>}
@@ -266,6 +329,8 @@ export default function InterviewPrep() {
                                 <CaretDown size={14} weight="bold" />{isOpen ? "Close lesson" : "Open lesson"} · {duration(lesson.minutes)}
                               </button>}
                               {lesson && isOpen && <InterviewLessonView lesson={lesson} visual={item.visual} practice={interviewPractice[item.id]} />}
+                              {lesson && isOpen && <LessonFeedbackControls minutes={lesson.minutes} value={feedback[item.id] ?? {}}
+                                disabled={!loaded} onChange={patch => updateFeedback(item.id, patch)} />}
                             </div>
                           </li>
                         );
@@ -303,5 +368,27 @@ export default function InterviewPrep() {
         </div>
       </div>
     </main>
+  );
+}
+
+/** Two marks and a note at the end of a lesson, so slow or confusing lessons can be found and fixed later. */
+function LessonFeedbackControls({ minutes, value, disabled, onChange }: {
+  minutes: number; value: LessonFeedback; disabled: boolean; onChange: (patch: LessonFeedback) => void;
+}) {
+  return (
+    <div className={s.feedback} role="group" aria-label="How this lesson went">
+      <span className={s.feedbackLabel}>How did this lesson go? Mark it if it didn&apos;t fit, so it can be fixed.</span>
+      <div className={s.feedbackButtons}>
+        <button type="button" aria-pressed={Boolean(value.longer)} disabled={disabled}
+          onClick={() => onChange({ longer: !value.longer })}>Took longer than {minutes} min</button>
+        <button type="button" aria-pressed={Boolean(value.lost)} disabled={disabled}
+          onClick={() => onChange({ lost: !value.lost })}>Lost me somewhere</button>
+      </div>
+      {(value.longer || value.lost) && <label className={s.feedbackNote}>
+        <span>Optional: where did it lose you, or how long did it really take?</span>
+        <textarea rows={2} maxLength={FEEDBACK_NOTE_LIMIT} value={value.note ?? ""} disabled={disabled}
+          onChange={event => onChange({ note: event.target.value })} />
+      </label>}
+    </div>
   );
 }

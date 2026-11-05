@@ -253,7 +253,20 @@ export const interviewResources: { url: string; title: string; detail: string }[
 export const interviewItems = interviewModules.flatMap(module => module.items);
 export const interviewItemIds = interviewItems.map(item => item.id);
 
+const progressId = z.string().regex(/^[a-z0-9-]{1,64}$/u);
+
+/** How a lesson went, marked by the learner so its time estimate or explanation can be fixed. */
+export const lessonFeedbackSchema = z.strictObject({
+  longer: z.boolean().optional(),
+  lost: z.boolean().optional(),
+  note: z.string().max(280).optional(),
+});
+export type LessonFeedback = z.infer<typeof lessonFeedbackSchema>;
+export const FEEDBACK_NOTE_LIMIT = 280;
+
 export const interviewProgressSchema = z.object({
-  checked: z.array(z.string().regex(/^[a-z0-9-]{1,64}$/u)).max(400),
+  checked: z.array(progressId).max(400),
+  feedback: z.record(progressId, lessonFeedbackSchema)
+    .refine(entries => Object.keys(entries).length <= 100, 'Too many lessons').optional(),
 });
 export type InterviewProgress = z.infer<typeof interviewProgressSchema>;

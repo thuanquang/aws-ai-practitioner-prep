@@ -129,6 +129,16 @@ test('the interview-ready core comes first, covers every area, and ends with a m
   }
 });
 
+test('lesson feedback marks are optional, small and well-formed', () => {
+  const ok = (progress: unknown) => interviewProgressSchema.safeParse(progress).success;
+  assert.ok(ok({ checked: ['memory-ub'] }), 'progress saved before marks existed still loads');
+  assert.ok(ok({ checked: [], feedback: { 'memory-ub': { lost: true, note: 'Lost me at the -O2 assembly.' }, 'coding-hashing': { longer: true } } }));
+  assert.ok(!ok({ checked: [], feedback: { 'memory-ub': { lost: true, note: 'x'.repeat(281) } } }), 'notes stay short');
+  assert.ok(!ok({ checked: [], feedback: { 'memory-ub': { lost: 'yes' } } }), 'marks are booleans');
+  assert.ok(!ok({ checked: [], feedback: { 'memory-ub': { lost: true, extra: 1 } } }), 'no unknown fields');
+  assert.ok(!ok({ checked: [], feedback: { 'Not An Id': { lost: true } } }), 'keys are item ids');
+});
+
 test('checklist saves reject other origins and malformed progress before touching the database', async () => {
   const put = (body: unknown, origin = 'http://localhost') => PUT(new Request('http://localhost/api/interview/progress', {
     method: 'PUT', headers: { 'Content-Type': 'application/json', origin }, body: JSON.stringify(body),

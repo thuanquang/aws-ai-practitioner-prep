@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 // In-memory checklist service, so the browser flow never touches saved progress.
 async function savedChecklist(page: Page) {
-  const saved = { progress: null as null | { checked: string[] }, revision: 0, puts: 0 };
+  const saved = { progress: null as null | { checked: string[]; feedback?: Record<string, unknown> }, revision: 0, puts: 0 };
   await page.route('**/api/interview/progress', async route => {
     if (route.request().method() === 'PUT') {
       const body = route.request().postDataJSON();
@@ -64,6 +64,31 @@ test('the plan and an open coding solution fit a phone screen without sideways s
     .filter(el => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest('pre, [role="region"][tabindex], table'))
     .map(el => `${el.tagName}.${el.className}: ${(el.textContent ?? '').slice(0, 40)}`).slice(0, 5));
   expect(overflow).toEqual([]);
+});
+
+test('marking a lesson as confusing saves it, tags it and copies it for Claude', async ({ page }) => {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const saved = await savedChecklist(page);
+  await page.goto('/interview');
+  await expect(page.getByRole('status')).toHaveText('Saved');
+  await page.locator('#plan').getByRole('button', { name: 'Stack vs heap, object lifetime and scope' }).click();
+  const item = page.locator('#item-memory-lifetime');
+  const marks = item.getByRole('group', { name: 'How this lesson went' });
+  await marks.getByRole('button', { name: 'Lost me somewhere' }).click();
+  await marks.getByRole('textbox').fill('The stack frame part');
+  await expect.poll(() => JSON.stringify(saved.progress?.feedback)).toBe(JSON.stringify({ 'memory-lifetime': { lost: true, note: 'The stack frame part' } }));
+  expect(saved.progress?.checked).toEqual([]);
+  await expect(item.getByText('Lost me', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Copy for Claude' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain('memory-lifetime');
+  expect(copied).toContain('lost me. Note: The stack frame part');
+
+  // Clearing the mark removes the note with it.
+  await marks.getByRole('button', { name: 'Lost me somewhere' }).click();
+  await expect.poll(() => JSON.stringify(saved.progress?.feedback)).toBe('{}');
 });
 
 test('the certification selector links to interview prep and back', async ({ page }) => {
