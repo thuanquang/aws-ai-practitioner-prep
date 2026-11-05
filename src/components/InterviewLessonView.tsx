@@ -2,13 +2,14 @@
 import RichText from "./RichText";
 import InterviewVisual from "./InterviewVisual";
 import s from "./InterviewLessonView.module.css";
-import type { InterviewLesson } from "@/lib/interview/lesson-types";
+import type { InterviewLesson, PracticeProblem } from "@/lib/interview/lesson-types";
 import type { VisualId } from "@/lib/interview/opswat";
 
 const checkLabels = { quick: "Quick check", scenario: "Scenario", transfer: "Transfer" } as const;
+const levelLabels = { "warm-up": "Warm-up", easy: "Easy", medium: "Medium" } as const;
 
 /** Problem first, then mechanism, example, review skills and checks, per docs/lesson-authoring.md. */
-export default function InterviewLessonView({ lesson, visual }: { lesson: InterviewLesson; visual?: VisualId }) {
+export default function InterviewLessonView({ lesson, visual, practice = [] }: { lesson: InterviewLesson; visual?: VisualId; practice?: PracticeProblem[] }) {
   return (
     <div className={s.lesson}>
       <section className={s.problem} aria-label="The problem">
@@ -32,6 +33,31 @@ export default function InterviewLessonView({ lesson, visual }: { lesson: Interv
         <ol>{lesson.example.steps.map((step, index) => <li key={index}><RichText>{step}</RichText></li>)}</ol>
         <div className={s.result}><strong>What happens and why</strong><RichText>{lesson.example.result}</RichText></div>
       </section>
+
+      {practice.length > 0 && <section className={s.practice} aria-label="Practice on your own">
+        <h3>Practice on your own, by hand</h3>
+        <p className={s.hint}>The lesson time covers the first two problems. Give each one 20 minutes in a plain editor. Open the hint after 10 minutes stuck and the solution after 20. If you needed the solution, type it again from memory the next day. Do the rest whenever a day has time left.</p>
+        <ol>
+          {practice.map(problem => (
+            <li key={problem.title}>
+              <div className={s.practiceHead}>
+                <a href={problem.url} target="_blank" rel="noreferrer noopener">{problem.title}</a>
+                <span className={s.level} data-level={problem.level}>{levelLabels[problem.level]}</span>
+              </div>
+              <RichText>{problem.prompt}</RichText>
+              <details>
+                <summary>Hint</summary>
+                <RichText>{problem.hint}</RichText>
+              </details>
+              <details>
+                <summary>Full solution</summary>
+                <RichText>{problem.solution}</RichText>
+                <p className={s.complexity}><b>Cost:</b> <RichText inline>{problem.complexity}</RichText></p>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>}
 
       {(lesson.agentMistake || lesson.verify) && <div className={s.review}>
         {lesson.agentMistake && <section className={s.spot}>

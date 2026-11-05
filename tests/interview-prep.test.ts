@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewProgressSchema } from '../src/lib/interview/opswat';
-import { interviewLessons } from '../src/lib/interview/lessons';
+import { DAY_LIMIT_MINUTES, DAY_SLACK_MINUTES, WARMUP_MINUTES, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewProgressSchema } from '../src/lib/interview/opswat';
+import { interviewLessons, interviewPractice, itemMinutes } from '../src/lib/interview/lessons';
 import { VISUAL_WIDTH, visuals } from '../src/lib/interview/visuals';
 import { PUT } from '../src/app/api/interview/progress/route';
 import { interviewWorkspaceId, workspaceId } from '../src/lib/workspace';
@@ -29,6 +29,22 @@ test('lessons follow the teaching contract', () => {
     for (const check of lesson.checks) assert.ok(check.question.trim() && check.answer.trim().length > 40, `${id} check answer`);
     assert.ok(lesson.sources.length >= 1 && lesson.sources.length <= 3, `${id} sources`);
     for (const source of lesson.sources) assert.match(source.url, /^https:\/\//u, `${id} source url`);
+  }
+});
+
+test('every coding pattern lesson has warm-up-first practice with full solutions', () => {
+  const patterns = ['coding-hashing', 'coding-pointers', 'coding-stack', 'coding-lists', 'coding-trees', 'coding-search'];
+  for (const id of Object.keys(interviewPractice)) assert.ok(interviewLessons[id] && id.startsWith('coding-'), `${id} practice belongs to a coding lesson`);
+  for (const id of patterns) {
+    const problems = interviewPractice[id] ?? [];
+    assert.ok(problems.length >= 3, `${id} has at least three practice problems`);
+    assert.equal(problems[0].level, 'warm-up', `${id} starts with a warm-up`);
+    for (const p of problems) {
+      assert.match(p.url, /^https:\/\//u, `${id} ${p.title} url`);
+      assert.ok(p.prompt.trim() && p.hint.trim(), `${id} ${p.title} prompt and hint`);
+      assert.match(p.solution, /```cpp\n[\s\S]+```/u, `${id} ${p.title} has a C++ solution`);
+      assert.match(p.complexity, /O\(/u, `${id} ${p.title} complexity`);
+    }
   }
 });
 
@@ -68,6 +84,48 @@ test('the day plan schedules every item exactly once, in module order within eac
   for (const module of interviewModules) {
     const order = module.items.map(item => planned.indexOf(item.id));
     assert.deepEqual(order, [...order].sort((a, b) => a - b), `${module.id} order`);
+  }
+});
+
+test('no lesson is scheduled before a lesson it builds on', () => {
+  // Found by reading the lessons in plan order: each pair is [needed first, lesson that uses it].
+  const prerequisites = [
+    ['foundations-syntax', 'coding-basics'], ['coding-basics', 'coding-containers'], ['coding-containers', 'coding-hashing'],
+    ['memory-lifetime', 'memory-references'], ['memory-raii', 'language-virtual'],
+    ['language-virtual', 'testing-gtest'], ['language-virtual', 'testing-mocks'],
+    ['language-stl', 'concurrency-mutex'], ['concurrency-mutex', 'testing-flaky'],
+    ['memory-references', 'memory-move'], ['coding-basics', 'language-stl'],
+    ['stories-method', 'stories-lumist'], ['stories-method', 'stories-deep-dive'], ['concurrency-mutex', 'stories-method'],
+    ['memory-lifetime', 'coding-containers'],
+    ['testing-flaky', 'stories-flaky'], ['memory-11152', 'stories-deep-dive'], ['agentic-harness', 'stories-deep-dive'],
+  ];
+  const position = (id: string) => interviewPlan.flatMap(day => day.itemIds).indexOf(id);
+  for (const [first, then] of prerequisites) {
+    assert.ok(position(first) >= 0 && position(first) < position(then), `${first} comes before ${then}`);
+  }
+});
+
+test('every study day fits in two hours with room to run long, warm-up included', () => {
+  const byId = new Map(interviewItems.map(item => [item.id, item]));
+  interviewPlan.forEach((day, n) => {
+    assert.equal(day.day, n + 1, 'days are numbered in order');
+    const minutes = day.itemIds.reduce((sum, id) => sum + itemMinutes(byId.get(id)!), 0) + (n ? WARMUP_MINUTES : 0);
+    assert.ok(minutes <= DAY_LIMIT_MINUTES - DAY_SLACK_MINUTES, `day ${day.day} takes ${minutes} min`);
+  });
+});
+
+test('the interview-ready core comes first, covers every area, and ends with a mock interview', () => {
+  const phases = interviewPlan.map(day => day.phase);
+  const core = interviewPlan.filter(day => day.phase === 'core');
+  assert.deepEqual(phases, [...core.map(() => 'core'), ...phases.slice(core.length).map(() => 'depth')]);
+  assert.equal(core.at(-1)!.itemIds.at(-1), 'stories-mock');
+  assert.deepEqual(interviewPlan.at(-1)!.itemIds, ['stories-mock-2']);
+
+  const coreIds = new Set(core.flatMap(day => day.itemIds));
+  for (const module of interviewModules) assert.ok(module.items.some(item => coreIds.has(item.id)), `${module.id} has nothing in the core`);
+  // The short answers and the CV are ready before any technical story.
+  for (const id of ['stories-cv', 'stories-intro', 'stories-no-cpp', 'stories-why']) {
+    assert.ok(interviewPlan.findIndex(day => day.itemIds.includes(id)) < 3, `${id} is in the first three days`);
   }
 });
 

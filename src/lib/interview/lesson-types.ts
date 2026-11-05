@@ -26,3 +26,23 @@ export type InterviewLesson = {
 };
 
 export type InterviewLessonSet = Record<string, InterviewLesson>;
+
+/**
+ * A problem to solve alone after a coding lesson. The prompt is restated in our own words
+ * (never copied from the problem site); hint and solution stay hidden until asked for.
+ */
+export type PracticeProblem = {
+  title: string;
+  /** The problem on its site, for the official statement and judge. */
+  url: string;
+  level: 'warm-up' | 'easy' | 'medium';
+  /** The problem restated in our own words (never copied from the site), with one small input and output. */
+  prompt: string;
+  /** A nudge toward the pattern, without giving the solution away. */
+  hint: string;
+  /** The plan in words, a complete C++ solution in a fenced block, and a walk-through of one input. */
+  solution: string;
+  /** Time and extra memory, with a one-clause reason, e.g. "O(n) time: one pass; O(n) memory: the set". */
+  complexity: string;
+};
+export type PracticeSet = Record<string, PracticeProblem[]>;

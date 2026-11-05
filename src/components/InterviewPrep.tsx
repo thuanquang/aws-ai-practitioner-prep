@@ -4,15 +4,25 @@ import { Briefcase, CaretDown, Moon, Sun } from "@phosphor-icons/react";
 import RichText from "./RichText";
 import InterviewLessonView from "./InterviewLessonView";
 import s from "./InterviewPrep.module.css";
-import { interviewDrills, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewResources, type InterviewItem } from "@/lib/interview/opswat";
-import { interviewLessons, TASK_MINUTES } from "@/lib/interview/lessons";
+import { interviewDrills, interviewItemIds, interviewItems, interviewModules, interviewPlan, interviewResources, DAY_LIMIT_MINUTES, DAY_SLACK_MINUTES, WARMUP_MINUTES, type PlanDay } from "@/lib/interview/opswat";
+import { interviewLessons, interviewPractice, itemMinutes } from "@/lib/interview/lessons";
 
 const ENDPOINT = "/api/interview/progress";
 const known = new Set(interviewItemIds);
 const itemById = Object.fromEntries(interviewItems.map(item => [item.id, item]));
 const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview" };
-const minutesOf = (item: InterviewItem) => item.kind === "lesson" ? interviewLessons[item.id]?.minutes ?? 0 : item.minutes ?? TASK_MINUTES;
 const duration = (minutes: number) => minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+const warmup = (day: PlanDay) => day.day > 1 ? WARMUP_MINUTES : 0;
+const dayMinutes = (day: PlanDay) => day.itemIds.reduce((sum, id) => sum + itemMinutes(itemById[id]), 0) + warmup(day);
+const phases = [
+  { id: "core" as const, title: "Interview-ready core",
+    summary: "Every interview area at intern depth, ending with a mock interview. If this is all you finish, you can still interview honestly." },
+  { id: "depth" as const, title: "Depth",
+    summary: "Stronger answers to follow-up questions: ABI, concurrency, the OS, more coding patterns, and a harder second mock." },
+].map(phase => {
+  const days = interviewPlan.filter(day => day.phase === phase.id);
+  return { ...phase, days, minutes: days.reduce((sum, day) => sum + dayMinutes(day), 0) };
+});
 
 export default function InterviewPrep() {
   const [checked, setChecked] = useState<Set<string>>(new Set());
@@ -115,7 +125,7 @@ export default function InterviewPrep() {
 
   const total = interviewItemIds.length;
   const done = interviewItemIds.filter(id => checked.has(id)).length;
-  const remaining = interviewItems.filter(item => !checked.has(item.id)).reduce((sum, item) => sum + minutesOf(item), 0);
+  const remaining = interviewItems.filter(item => !checked.has(item.id)).reduce((sum, item) => sum + itemMinutes(item), 0);
   const nextDay = interviewPlan.find(day => day.itemIds.some(id => !checked.has(id)));
 
   return (
@@ -159,7 +169,7 @@ export default function InterviewPrep() {
                 <div><b className={s.spot}>Spot</b><span>Catch it when an agent gets it wrong in a diff.</span></div>
                 <div><b className={s.verify}>Verify</b><span>Prove it with a test, a sanitizer, a tool or a measurement.</span></div>
               </div>
-              <p className={s.howto}>How to use it: follow the day plan. Open each lesson, step through its diagram, then answer the three checks before revealing the answers. Tick a lesson only when you got all three right without peeking.</p>
+              <p className={s.howto}>How to use it: follow the day plan. Start each day by answering the previous day&apos;s checks again from memory. Open each lesson, step through its diagram, then answer the three checks before revealing the answers. Tick a lesson only when you got all three right without peeking.</p>
             </section>
 
             <div className={s.layout}>
@@ -190,31 +200,41 @@ export default function InterviewPrep() {
                   <div className={s.moduleHead}>
                     <span className={s.label}>Schedule</span>
                     <h2>Day plan</h2>
-                    <p>Each day lists its exact lessons and tasks, with time estimates from the lessons themselves. Days run about 2–3 hours. If your interview is sooner, do days in order and skip what the format questions rule out.</p>
+                    <p>Built for where you are starting: some C# from university but not deep, new to pointers, threads and most of C++, about 2 hours a day, and no interview date yet. The goal is C++. Lessons mention C# only as an optional hook, explain the C# part when they do, and every exercise is in C++. The plan puts the most important material first. Each day is planned at {duration(DAY_LIMIT_MINUTES - DAY_SLACK_MINUTES)} or less, including a {WARMUP_MINUTES}-minute warm-up, so a lesson that runs long still fits in your 2 hours. These are study days, not calendar days: skip a day when you need to and carry on from where you stopped.</p>
                   </div>
-                  <ol className={s.days}>
-                    {interviewPlan.map(day => {
-                      const items = day.itemIds.map(id => itemById[id]);
-                      const finished = items.filter(item => checked.has(item.id)).length;
-                      const minutes = items.reduce((sum, item) => sum + minutesOf(item), 0);
-                      return (
-                        <li key={day.day} className={s.dayCard} data-done={finished === items.length || undefined} data-next={day === nextDay || undefined}>
-                          <div className={s.dayHead}>
-                            <strong>Day {day.day}</strong>
-                            <span>{duration(minutes)} · {finished}/{items.length}</span>
-                          </div>
-                          <p>{day.focus}</p>
-                          <ul>
-                            {items.map(item => (
-                              <li key={item.id} data-checked={checked.has(item.id) || undefined}>
-                                <button type="button" onClick={() => goTo(item.id)}><RichText inline>{item.title}</RichText></button>
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      );
-                    })}
-                  </ol>
+                  <p className={s.note}><b>If you get a date:</b> count the study days left. If the core won&apos;t fit, keep going in order, but two days before the interview switch to the story tasks you haven&apos;t done and run the mock interview, wherever you are. The day before, only warm up and say your stories out loud.</p>
+                  {phases.map(phase => (
+                    <div key={phase.id} className={s.phase}>
+                      <div className={s.phaseHead}>
+                        <h3>{phase.title} · days {phase.days[0].day}–{phase.days.at(-1)!.day}</h3>
+                        <span>About {duration(phase.minutes)}</span>
+                      </div>
+                      <p>{phase.summary}</p>
+                      <ol className={s.days}>
+                        {phase.days.map(day => {
+                          const items = day.itemIds.map(id => itemById[id]);
+                          const finished = items.filter(item => checked.has(item.id)).length;
+                          return (
+                            <li key={day.day} className={s.dayCard} data-done={finished === items.length || undefined} data-next={day === nextDay || undefined}>
+                              <div className={s.dayHead}>
+                                <strong>Day {day.day}</strong>
+                                <span>{duration(dayMinutes(day))} · {finished}/{items.length}</span>
+                              </div>
+                              <p>{day.focus}</p>
+                              {warmup(day) > 0 && <p className={s.warmup}>Warm-up, {WARMUP_MINUTES} min: answer day {day.day - 1}&apos;s checks again from memory.</p>}
+                              <ul>
+                                {items.map(item => (
+                                  <li key={item.id} data-checked={checked.has(item.id) || undefined}>
+                                    <button type="button" onClick={() => goTo(item.id)}><RichText inline>{item.title}</RichText></button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                  ))}
                 </section>
 
                 {interviewModules.map(module => (
@@ -245,7 +265,7 @@ export default function InterviewPrep() {
                                 onClick={() => setLessonOpen(item.id, !isOpen)}>
                                 <CaretDown size={14} weight="bold" />{isOpen ? "Close lesson" : "Open lesson"} · {duration(lesson.minutes)}
                               </button>}
-                              {lesson && isOpen && <InterviewLessonView lesson={lesson} visual={item.visual} />}
+                              {lesson && isOpen && <InterviewLessonView lesson={lesson} visual={item.visual} practice={interviewPractice[item.id]} />}
                             </div>
                           </li>
                         );

@@ -37,6 +37,35 @@ test('interview prep opens a lesson, steps its diagram and saves a tick', async 
   await expect(page.getByRole('status')).toHaveText('Saved');
 });
 
+test('a coding lesson offers practice with the hint and solution hidden until asked', async ({ page }) => {
+  await savedChecklist(page);
+  await page.goto('/interview');
+  await expect(page.getByRole('heading', { name: /Interview-ready core · days 1–\d+/ })).toBeVisible();
+  await page.locator('#plan').getByRole('button', { name: /Pattern: arrays, strings and hash maps/ }).click();
+  const item = page.locator('#item-coding-hashing');
+  const practice = item.getByRole('region', { name: 'Practice on your own' });
+  await expect(practice.getByRole('heading', { name: 'Practice on your own, by hand' })).toBeVisible();
+  const first = practice.locator('li').first();
+  await expect(first.getByText('Warm-up', { exact: true })).toBeVisible();
+  await expect(first.locator('pre code').first()).toBeHidden();
+  await first.getByText('Full solution').click();
+  await expect(first.locator('pre code').first()).toBeVisible();
+});
+
+test('the plan and an open coding solution fit a phone screen without sideways scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await savedChecklist(page);
+  await page.goto('/interview');
+  await page.locator('#plan').getByRole('button', { name: /Pattern: arrays, strings and hash maps/ }).click();
+  const first = page.locator('#item-coding-hashing').getByRole('region', { name: 'Practice on your own' }).locator('li').first();
+  await first.getByText('Full solution').click();
+  await expect(first.locator('pre code').first()).toBeVisible();
+  const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')]
+    .filter(el => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest('pre, [role="region"][tabindex], table'))
+    .map(el => `${el.tagName}.${el.className}: ${(el.textContent ?? '').slice(0, 40)}`).slice(0, 5));
+  expect(overflow).toEqual([]);
+});
+
 test('the certification selector links to interview prep and back', async ({ page }) => {
   await savedChecklist(page);
   await page.goto('/interview');

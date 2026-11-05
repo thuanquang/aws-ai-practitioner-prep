@@ -12,6 +12,9 @@
 
 .example { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); padding: 14px 16px; min-width: 0; }
 .example ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+/* Grid items keep their content's width by default, so a wide code block would push the page sideways on a phone. */
+.example li, .recap li, .practice li { min-width: 0; }
+.lesson, .practice li, .checks li { grid-template-columns: minmax(0, 1fr); }
 .result { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
 .result strong { display: block; margin-bottom: 4px; }
 
@@ -41,3 +44,15 @@
 @media (max-width: 700px) {
   .review { grid-template-columns: minmax(0, 1fr); }
 }
+
+.practice { line-height: 1.6; min-width: 0; }
+.practice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.practice li { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.practiceHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.practiceHead a { font-weight: 800; color: var(--accent-strong); }
+.level { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.level[data-level="warm-up"] { color: var(--good); }
+.level[data-level="medium"] { color: var(--bad); }
+.practice details summary { cursor: pointer; color: var(--accent-strong); font-weight: 700; }
+.practice details[open] summary { margin-bottom: 6px; }
+.complexity { margin: 8px 0 0; color: var(--ink-soft); }
