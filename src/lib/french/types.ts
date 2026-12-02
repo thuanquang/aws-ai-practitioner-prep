@@ -1,0 +1,77 @@
+/**
+ * The French A0 → B1 track. The app is a hub: most work happens on free external sites,
+ * and in-app lessons fill the gaps those sites leave. See docs/plans/2026-12-02-french-b1-design.md.
+ */
+
+export type Skill = 'vocabulary' | 'pronunciation' | 'grammar' | 'listening' | 'reading' | 'speaking' | 'writing' | 'exam' | 'tools';
+
+/** A free (or already owned) external resource. Tasks point at it by id and may add a deeper link. */
+export type FrenchResource = {
+  id: string;
+  title: string;
+  url: string;
+  skill: Skill;
+  /** CEFR levels it serves in this plan. */
+  levels: ('A1' | 'A2' | 'B1')[];
+  /** What is free, and any limit that matters, in one sentence. */
+  cost: string;
+  /** Why it is in the plan and how to use it, 1–2 sentences. */
+  detail: string;
+};
+
+export type TaskKind = 'anki' | 'course' | 'sounds' | 'listen' | 'speak' | 'write' | 'lesson' | 'checkpoint' | 'mock' | 'admin';
+
+export type FrenchTask = {
+  /** Unique across the whole plan, e.g. "d03-course". A lesson task's id is the lesson id. */
+  id: string;
+  kind: TaskKind;
+  /** Short imperative, Markdown inline. */
+  title: string;
+  minutes: number;
+  /** Registry id of the external resource, when the task happens elsewhere. */
+  resource?: string;
+  /** A deeper link than the resource's entry page: the exact module, unit, episode or video. */
+  url?: string;
+  /** What exactly to do and when to stop, Markdown. */
+  detail?: string;
+  /** In-app lesson for kind "lesson". */
+  lessonId?: string;
+  /** Can-do checkpoint for kind "checkpoint". */
+  checkpointId?: string;
+  /** Mock exam for kind "mock". */
+  mockId?: string;
+};
+
+export type PhaseId = 'trial' | 'a1' | 'a2' | 'b1';
+
+/** One study day, or one study week that will be refined into days later. */
+export type PlanUnit = {
+  /** "d01"…"d56" for days, "w09"…"w26" for weeks. */
+  id: string;
+  kind: 'day' | 'week';
+  phase: PhaseId;
+  /** First study day this unit covers (1-based), and how many study days it spans (1 or 7). */
+  startDay: number;
+  length: 1 | 7;
+  /** One sentence: what this unit is for. */
+  focus: string;
+  tasks: FrenchTask[];
+};
+
+export type Phase = {
+  id: PhaseId;
+  title: string;
+  level: 'A1' | 'A2' | 'B1';
+  /** Planned study minutes per study day in this phase. */
+  dailyMinutes: number;
+  summary: string;
+};
+
+export type CanDoRating = 'no' | 'help' | 'yes';
+export type CanDoStatement = { id: string; skill: Skill; text: string };
+export type Checkpoint = { id: string; title: string; day: number; summary: string; statements: CanDoStatement[] };
+
+export type MockDocument = { title: string; url: string };
+export type MockExam = { id: string; title: string; level: 'A1' | 'A2' | 'B1'; summary: string; documents: MockDocument[] };
+
+export type DelfSession = { exam: string; registrationOpens: string; registrationCloses: string; center: string };

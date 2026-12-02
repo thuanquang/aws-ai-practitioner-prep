@@ -10,7 +10,7 @@ import { interviewLessons, interviewPractice, itemMinutes } from "@/lib/intervie
 const ENDPOINT = "/api/interview/progress";
 const known = new Set(interviewItemIds);
 const itemById = Object.fromEntries(interviewItems.map(item => [item.id, item]));
-const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview" };
+const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview", french: "/french" };
 const duration = (minutes: number) => minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
 type Feedback = Record<string, LessonFeedback>;
 type Progress = { checked: Set<string>; feedback: Feedback };
@@ -195,6 +195,7 @@ export default function InterviewPrep() {
               <option value="aif">AI Practitioner · AIF-C01</option>
               <option value="saa">Solutions Architect · SAA-C03</option>
               <option value="interview">Interview · OPSWAT</option>
+              <option value="french">French · A0→B1</option>
             </select>
             <div className="save-indicator" role="status">
               <button disabled={!status.includes("Retry")} onClick={() => void (loaded ? save() : load())}>{status}</button>
