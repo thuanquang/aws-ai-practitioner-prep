@@ -19,6 +19,19 @@ The Certification selector switches between `/certification` and `/certification
 
 Today, the lesson library and the downloadable guide share explanations. Historical questions and the previous calendar plan remain accessible as archives. Follow [Lesson authoring](docs/lesson-authoring.md) for future content. The [execution checklist](docs/verification/2026-09-26-redesign-execution.md) and [complete curriculum ledger](docs/verification/2026-09-26-redesign-completion.json) record exact session counts, bank dispositions, official-objective coverage and release checks. Run `npm run verify:curriculum`; unresolved review or preparation gaps fail the check.
 
+## French, from zero to B1
+
+`/french` is a progress hub for learning French from scratch to CEFR B1, aimed at the DELF B1 exam and at working in a French-speaking tech team. Pick it from the same selector.
+
+- **Plan:** 182 study days. A 14-day trial at 90 minutes a day, then 2 hours a day. Days 1–56 (A1) are planned day by day; weeks 9–26 (A2, then B1) week by week. A day counts once all its tasks are ticked; a week earns its share of seven days.
+- **Pace:** set a start date, and the panel compares study days done with calendar days, projects a finish date and names the Ho Chi Minh City DELF B1 session that fits.
+- **Hub first:** most tasks link to the exact module, unit, episode or playlist on free sites (TV5MONDE, Lawless French, Français Interactif, RFI, Easy French and others). Ten in-app lessons fill the gaps: French sounds, core grammar, cognates and a work self-introduction, in English with Vietnamese notes.
+- **Evidence:** can-do checkpoints on days 14, 56, 119 and 182, and official DELF sample papers on day 55 (A1), in week 17 (A2) and in weeks 20, 24 and 26 (B1). A mock passes at 50/100 with at least 5/25 in every skill.
+- **Learning loop:** a finished day stays on screen to log and mark; lessons open inside their day; every correction from the coach or a partner becomes an Anki card; A2 and B1 weeks show what a typical study day looks like.
+- **Coach:** writing correction, role-plays and questions, using the same optional `OPENAI_API_KEY`. Copyable prompts cover spoken practice in ChatGPT or Gemini voice mode.
+
+French progress is stored separately from the AWS and interview tracks. The [design](docs/plans/2026-12-02-french-b1-design.md) records the decisions and sources. Links and DELF dates were checked in December 2026.
+
 ## Project and deployment
 
 Private repository: [thuanquang/aws-ai-practitioner-prep](https://github.com/thuanquang/aws-ai-practitioner-prep).

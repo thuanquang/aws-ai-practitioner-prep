@@ -1,0 +1,100 @@
+# French A0 → B1 track: design
+
+Date: 2026-12-02. Status: approved ("i trust u. go").
+
+## Why and for whom
+
+The learner is a Vietnamese native speaker with IELTS 7.5 English. They teach English and have a software engineering degree, and they know no French. Capgemini Vietnam hires French speakers for some tracks and trains the engineering part, so French is the way in. The exact French bar is unknown, so the finish line covers both cases: be ready to pass DELF B1 and to hold a spoken, workplace-flavored interview at B1.
+
+The app is a **progress bar and learning hub**. It sends the learner to the best free external resource for each step, and teaches in-app only where free resources are weak.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Finish line | DELF B1 format (four skills, official samples) weighted toward speaking, listening and tech-workplace French |
+| Time | Days 1–14 at 90 min (trial), then 120 min per day. 182 study days, about 357 hours |
+| Pacing | Numbered study days, plus a pace indicator from a start date the learner sets. No calendar deadline |
+| Money | Free resources only, plus LinkedIn Learning (already owned). No paid tutors |
+| Content | Hub with gap lessons: external links for most work, in-app lessons where free resources are weak |
+| Tracking | Day checklist, hours log, can-do checkpoints, mock exam scores |
+| AI | In-app French coach (writing correction, role-plays, questions) plus copyable prompts for voice practice in ChatGPT or Gemini |
+| Explanations | English, contrasting French with English, with short Vietnamese notes where Vietnamese helps |
+| Build | New `/french` track; AWS and OPSWAT code untouched except the track selector |
+| Plan depth | Days 1–56 written day by day; weeks 9–26 written at week level and refined into days later |
+
+## Research corrections to the starting plan (Gemini)
+
+Verified on 2026-12-02:
+
+- FUN MOOC "Vivre en France" A1/A2/B1 and "Travailler en France" are archived (404, enrollment closed end of 2023). Not used.
+- InnerFrench ended in September 2026. The episode archive is still useful as a B1 stretch.
+- TV5MONDE has no DELF section. DELF prep uses France Éducation International's official sample papers.
+- Kwiziq free tier is 10 quizzes a month; Easy French transcripts are for paying members; Refold's French deck is paid. Each is used only where its free part is enough.
+
+## Curriculum
+
+| Phase | Study days | Minutes/day | Hours by end | Spine | Listening |
+|---|---|---|---|---|---|
+| Trial | 1–14 | 90 | 21 | Lawless French pronunciation, in-app sound lessons, TV5MONDE *Première classe* module 1 | RFI *Les voisins du 12 bis* (French–English) |
+| A1 | 15–56 | 120 | 105 | *Première classe* modules 2–7, Lawless *French for Beginners* units 1–15 | Easy French A1, French Comprehensible Input A1, Alice Ayel |
+| A2 | 57–119 (weeks 9–17) | 120 | 231 | *Français Interactif* (UT Austin) chapters 6–13, Lawless units 16–30, TV5MONDE A2 and *La grammaire en A2* | French Comprehensible Input A2, Easy French A2–B1 |
+| B1 | 120–182 (weeks 18–26) | 120 | 357 | TV5MONDE B1 and *Mieux se comprendre*, LinkedIn Learning in French, official DELF B1 samples | RFI *Journal en français facile*, InnerFrench archive |
+
+A 120-minute day: 20 min Anki (5000-word deck plus the Tatoeba sentence deck), about 40 min main course, about 35 min listening and shadowing, about 25 min output alternating speaking and writing. A trial day: 20 min Anki, 30 min sounds, 40 min main course. Speaking with people (Tandem, HelloTalk free tiers) starts in week 6; the coach is available from day 1.
+
+Milestones:
+
+- Day 14: go/no-go. Trial can-do check, plus the two questions for Chi (which stacks French hires land in, which French level gets someone hired).
+- Can-do checkpoints at the end of A1 (day 56), A2 (day 119) and B1 (day 182). Statements are our own paraphrase of the Council of Europe self-assessment grid, plus workplace statements.
+- Mocks: official DELF A1 sample on day 55 (speaking on day 56), so the end of A1 has objective evidence and not only a self-rating; official DELF A2 sample at the end of A2, official DELF B1 sample 1 in week 20, sample 2 in week 24, and a retake of the weaker skills in week 26. Pass rule: 50/100 overall and at least 5/25 per skill.
+- Learning loop (added after a learning-experience review): a finished day stays in Today with a prompt to log and mark it, instead of swapping to the next day under the cursor; lessons open inside their task; every correction from the coach or a partner becomes an Anki card (your sentence on the front, the fix on the back); A2/B1 listening tasks end with a spoken retelling; planning weeks show a typical study day computed from their tasks; returning learners get a one-line intro so Today is near the top on a phone.
+- Optional real exam: HCMC DELF B1 on 18 Jul 2027 (registration 21 Jun – 2 Jul, 2,400,000 VND), with 16 May 2027 as a stretch. The page shows all 2027 HCMC sessions and highlights the first one after the projected finish.
+
+In-app gap lessons (written now, all scheduled in days 1–56): French vowels for a Vietnamese and English speaker; nasal vowels; the French r and silent endings; rhythm, liaison and intonation versus tones; gender and articles; verbs as a system (with tu/vous compared to Vietnamese pronouns); negation and questions; cognates and false friends with tech vocabulary; introducing yourself at work; the passé composé versus the English present perfect. A2/B1 gap lessons (tech French for standups and bugs, imparfait versus passé composé, y/en, the subjunctive, DELF B1 writing and speaking strategy) are written when those weeks are refined into days.
+
+## The page (`/french`)
+
+Header: brand, the shared track selector (gains "French · A0→B1" on all three existing pages), save indicator, theme toggle.
+
+Sections, linked from a sticky index that also shows progress:
+
+1. **Today.** The next unfinished day or week, expanded: tasks with checkboxes, minutes, the exact external link and a one-line instruction. Shortcut to tick the whole day. A time log form prefilled with the unit's planned minutes. "Start day 1 today" sets the start date when none is set.
+2. **Progress panel (in the index).** Study days done out of 182; hours logged out of about 357, against hours planned by now; pace ("3 days behind a 6-month finish") and projected finish date; the DELF session that fits.
+3. **Plan.** Four collapsible phases listing every unit with its done count. Any unit can be opened and ticked. Units carry the same "took longer" and "lost me" marks as OPSWAT lessons, plus a "Copy for Claude" export, which is the input for refining later weeks.
+4. **Lessons.** The in-app gap lessons, using the existing lesson view (problem, sections, worked example, misconception, recap, three checks, sources).
+5. **Checkpoints.** Four can-do lists, each statement rated "Not yet / With help / Yes".
+6. **Mock exams.** Each mock lists its official documents (candidate paper, marking key, audio, grids) and takes four scores out of 25. Shows total, per-skill minimum and pass/fail, and keeps history.
+7. **Coach.** Three modes: correct my writing, role-play (scenario list by level), ask about French. Level defaults to the current phase. Chats are not saved. Below it, copyable prompts for voice practice in ChatGPT or Gemini.
+8. **Resources.** Grouped by skill, each with what is free. A "not used, and why" list records the rejected resources.
+
+## Architecture
+
+- `src/lib/french/types.ts`: resources, tasks, units (a unit is a day or a week, with `startDay` and `length`), phases, checkpoints, mocks.
+- `src/lib/french/resources.ts`: the resource registry. Tasks reference resources by id and may carry a deeper URL.
+- `src/lib/french/plan-trial-a1.ts`, `plan-a2-b1.ts`, `plan.ts`: units and phases; `plan.ts` assembles and exposes helpers.
+- `src/lib/french/assessment.ts`: can-do checkpoints, mocks, DELF sessions.
+- `src/lib/french/progress.ts`: the zod schema and pure functions for study days done, hours, pace, projected finish, mock results.
+- `src/lib/french/coach.ts`: coach modes, scenarios, the instruction builder and the copyable prompts.
+- `src/lib/french/lessons/`: gap lessons, typed as the existing `InterviewLesson` and shown with the existing `InterviewLessonView`.
+- `src/app/api/french/progress/route.ts`: GET/PUT on a new `frenchWorkspaceId` row in `ai_cert_progress`, same compare-and-set as the other tracks. No schema migration.
+- `src/app/api/french/coach/route.ts`: POST, same-origin, validated, rate limited, `getOpenAIClient()`; without a key it returns 503 and the page points to the copyable prompts.
+- `src/components/FrenchCourse.tsx` with focused children (`FrenchCoach`, `FrenchCheckpoints`, `FrenchMocks`, `FeedbackMarks`); styles reuse `InterviewPrep.module.css` plus `FrenchCourse.module.css`. Saving uses the existing `useSavedProgress` hook and `SaveIndicator`.
+
+Saved progress: `{ startDate?, checked[], log[{ id, date, minutes, note? }], cando{ statementId: no|help|yes }, mocks[{ id, mockId, date, listening, reading, writing, speaking }], feedback{ id: { longer?, lost?, note? } } }`. Unknown ids are dropped on load so content edits never break old progress.
+
+## Errors
+
+- Load or save failures use the existing hook: drafts kept in session storage, retry, conflict detection across tabs.
+- The coach returns 400 for invalid input, 403 for another origin, 413 for oversized input, 429 when rate limited and 503 when OpenAI is unavailable or unconfigured. The page shows the message and keeps the typed text.
+- External links open in a new tab. A dead link is a content fix, found by the link check below.
+
+## Testing
+
+- Unit (`tests/french-course.test.ts`): unique ids; day numbers contiguous from 1 to 182; every unit's task minutes equal its phase budget times its length; every task's resource exists and every URL is https; every gap lesson follows the lesson contract and is scheduled exactly once; pace, hours and projected-finish math; mock pass rule; schema accepts valid progress and rejects bad ids, scores and oversize notes; the PUT route rejects other origins and malformed bodies; the coach route rejects bad input before calling OpenAI and builds level-appropriate instructions.
+- Browser (`tests/browser/french.spec.ts`), with the progress API mocked: Today shows day 1, ticking saves, start date and time log save and update the progress panel, a gap lesson opens, a mock score shows pass/fail, the selector lists all four tracks, the page fits a 375-px screen.
+- `npm test`, `npm run typecheck`, `npm run build`, `npm run test:browser`.
+
+## Later (not in this change)
+
+Refining weeks 9–26 into days, with their gap lessons, when the learner reaches week 8 and shares their marks. Audio inside lessons. Saving coach chats.

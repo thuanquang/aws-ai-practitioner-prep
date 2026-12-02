@@ -96,6 +96,6 @@ test('the certification selector links to interview prep and back', async ({ pag
   await page.goto('/interview');
   await expect(page.getByLabel('Certification', { exact: true })).toHaveValue('interview');
   await expect(page.getByLabel('Certification', { exact: true }).locator('option')).toHaveText([
-    'AI Practitioner · AIF-C01', 'Solutions Architect · SAA-C03', 'Interview · OPSWAT',
+    'AI Practitioner · AIF-C01', 'Solutions Architect · SAA-C03', 'Interview · OPSWAT', 'French · A0→B1',
   ]);
 });

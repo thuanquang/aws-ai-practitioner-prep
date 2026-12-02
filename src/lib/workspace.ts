@@ -5,3 +5,6 @@ export function workspaceId(track: "aif" | "saa" = "aif"): string {
 
 /** Interview checklist shares the progress table under its own row. */
 export const interviewWorkspaceId = "41aa0b10-4ffb-4854-a9f5-c6a798b496a6";
+
+/** French A0 → B1 track, also its own row. */
+export const frenchWorkspaceId = "8d3f6b2e-5c41-4e7a-9a0d-2f6c1e9b7a53";
