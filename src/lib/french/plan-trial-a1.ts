@@ -515,45 +515,73 @@ const channelInfo: Record<Channel, { resource: string; name: string; how: string
   alice: { resource: 'alice-ayel', name: 'Alice Ayel, *Marie et Médor à Paris*', how: 'A story in simple French. Guess what happened on the first pass, then check with subtitles.' },
 };
 
-const listenCycle = (day: number): 'fci' | 'parlez' | 'easy' | 'alice' => day <= 28 ? (day % 2 ? 'fci' : 'parlez') : day <= 42 ? (day % 2 ? 'easy' : 'fci') : (day % 2 ? 'alice' : 'easy');
-const played = { fci: 0, easy: 0, alice: 0, parlez: 1 }; // Parlez-vous Paris episode 1 is on day 14.
+type Listen = Channel | 'parlez' | 'voisins';
+/**
+ * Which series fills each day's listening slot. The trial uses French Comprehensible Input, which is
+ * built for people who know no French (drawings, gestures, slow repetition). The RFI stories run at
+ * natural speed with real plots, so they wait until day 15, after two weeks of Première classe.
+ */
+export const listenCycle = (day: number): Listen =>
+  day <= 13 ? 'fci' : day === 14 ? 'parlez'
+    : day <= 28 ? (day % 2 ? 'voisins' : 'parlez')
+      : day <= 42 ? (day % 2 ? 'easy' : day === 42 ? 'fci' : 'voisins')
+        : (day % 2 ? 'alice' : 'easy');
+const played: Record<Listen, number> = { fci: 0, easy: 0, alice: 0, parlez: 0, voisins: 0 };
 
 function videoTask(id: string, day: number, minutes: number, channel: Channel): FrenchTask {
   const list = { fci, easy, alice }[channel];
   const [video, length, title] = list[played[channel]++];
   const info = channelInfo[channel];
   const twice = length * 2 + 3 <= minutes;
-  return task(id, 'listen', minutes, `${info.name}: *${title}* (${length} min)`,
-    twice ? 'Watched twice, and three sentences you could reuse written in your notes.' : 'Watched once in full and the first part again, with three reusable sentences in your notes.', {
-      resource: info.resource, url: `${YT}${video}&list=${playlistOf[channel]}`,
-      detail: info.how,
-      scope: twice
+  const rewatch = minutes - length - 3;
+  // In the trial the goal is the gist from the pictures, not sentences to reuse.
+  const trial = day <= 14;
+  const done = trial
+    ? `${twice ? 'Watched twice' : 'Watched once in full'}, and you can say in English what it was about, plus two French words you recognised.`
+    : twice ? 'Watched twice, and three sentences you could reuse written in your notes.' : 'Watched once in full and the first part again, with three reusable sentences in your notes.';
+  return task(id, 'listen', minutes, `${info.name}: *${title}* (${length} min)`, done, {
+    resource: info.resource, url: `${YT}${video}&list=${playlistOf[channel]}`,
+    detail: day === 1
+      ? 'Made for people who know no French at all: the teacher draws, points and repeats everything slowly. Following the story from the pictures is the whole goal today; you are not expected to understand the words.'
+      : info.how,
+    scope: trial
+      ? twice
+        ? `This one video, twice (about ${length * 2} minutes): first with no subtitles, following the drawings; then with French subtitles on. Do not pause to look words up.`
+        : `This one video once (${length} minutes), with no subtitles, following the drawings. No second pass today.`
+      : twice
         ? `This one video, twice (about ${length * 2} minutes), then pause on three sentences you could say about yourself and repeat each aloud.`
-        : `This one video once in full (${length} minutes), then only the first ${Math.max(minutes - length - 3, 3)} minutes again with French subtitles.`,
-      skip: 'Autoplay: stop when this video ends. The next one is another day\'s.',
-    });
+        : rewatch >= 3
+          ? `This one video once in full (${length} minutes), then only the first ${rewatch} minutes again with French subtitles.`
+          : `This one video once in full (${length} minutes). No second pass today.`,
+    skip: 'Autoplay: stop when this video ends. The next one is another day\'s.',
+  });
 }
 
 function listenTask(day: number, minutes: number): FrenchTask {
   const id = `${dayId(day)}-listen`;
-  if (day <= 13) {
-    const [title, slug, length] = voisins[day - 1];
-    return task(id, 'listen', minutes, `RFI *Les voisins du 12 bis*, episode ${day}: ${title} (${length} min)`,
+  const kind = listenCycle(day);
+  if (kind === 'voisins') {
+    const n = ++played.voisins;
+    const [title, slug, length] = voisins[n - 1];
+    return task(id, 'listen', minutes, `RFI *Les voisins du 12 bis*, episode ${n}: ${title} (${length} min)`,
       'Heard twice, and either both exercises done or three French words you caught written down.', {
         resource: 'rfi-voisins', url: voisinsUrl(slug),
-        detail: 'A story in French with English explanations between the scenes. There is no transcript on the page, so the second listen is the one that counts.',
+        detail: n === 1
+          ? 'Your first story at natural speed: French scenes with English narration between them. You will miss most of the French, and that is expected; the English carries the plot. There is no transcript, so the second listen is the one that counts.'
+          : 'A story in French with English explanations between the scenes. There is no transcript on the page, so the second listen is the one that counts.',
         scope: `This episode, twice. ${rfiExercises}`,
         skip: 'Looking for a transcript (there isn\'t one), and the other RFI series in the sidebar.',
       });
   }
-  const kind = day === 14 ? 'parlez' : listenCycle(day);
   if (kind === 'parlez') {
-    const [title, slug] = parlez[day === 14 ? 0 : played.parlez++];
-    const number = day === 14 ? 1 : played.parlez;
-    return task(id, 'listen', minutes, `RFI *Parlez-vous Paris?* in Vietnamese, episode ${number}: *${title}* (10 min)`,
+    const n = ++played.parlez;
+    const [title, slug] = parlez[n - 1];
+    return task(id, 'listen', minutes, `RFI *Parlez-vous Paris?* in Vietnamese, episode ${n}: *${title}* (10 min)`,
       'Heard once with full attention, and the French phrases the host repeats written down.', {
         resource: 'rfi-parlez-vi', url: parlezUrl(slug),
-        detail: day === 14 ? 'The same idea as *Les voisins du 12 bis*, explained in Vietnamese. If Vietnamese explanations help you more, this series takes the listening slot every other day until day 28.' : 'French scenes explained in Vietnamese.',
+        detail: n === 1
+          ? 'Short French scenes explained in Vietnamese, with the key phrases repeated. Until day 28 it takes every other listening day, alternating with RFI\'s French–English story *Les voisins du 12 bis*.'
+          : 'French scenes explained in Vietnamese.',
         scope: `This episode once (about 10 minutes); then replay only the French lines and say each one aloud. ${rfiExercises}`,
         skip: 'The other 7 episodes: one per listening day is the plan (15 exist; days 14–28 use 8).',
       });
