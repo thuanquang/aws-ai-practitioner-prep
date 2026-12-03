@@ -1,8 +1,10 @@
 import type { FrenchTask, PhaseId, PlanUnit, TaskKind } from './types';
+import type { ConceptId } from './syllabus';
 
 /**
  * Weeks 9–26 (study days 57–182): A2, then B1, at 2 hours a study day. Written week by week;
- * each week is 840 minutes. Links were opened on 2026-12-02.
+ * each week is 840 minutes. Links were opened on 2026-12-02 and measured on 2026-12-03.
+ * Like the daily plan, every task states its scope, what to skip, and a done-when check.
  */
 
 const TV5 = 'https://apprendre.tv5monde.com/fr/exercices';
@@ -12,112 +14,219 @@ const LAW = 'https://www.lawlessfrench.com/learn-french/checklist';
 const YT = 'https://www.youtube.com/playlist?list=';
 const FEI = 'https://www.france-education-international.fr';
 
-const task = (id: string, kind: TaskKind, minutes: number, title: string, extra: Partial<FrenchTask> = {}): FrenchTask =>
-  ({ id, kind, minutes, title, ...extra });
+type Extra = Omit<Partial<FrenchTask>, 'id' | 'kind' | 'minutes' | 'title' | 'doneWhen'>;
+const task = (id: string, kind: TaskKind, minutes: number, title: string, doneWhen: string, extra: Extra = {}): FrenchTask =>
+  ({ id, kind, minutes, title, doneWhen, ...extra });
 const link = (label: string, url: string) => `[${label}](${url})`;
 const tex = (label: string, slug: string) => link(label, `${TEX}/${slug}/`);
+const list = (items: string[]) => items.map(item => `- ${item}`).join('\n');
 
-// Français Interactif chapters 6–13: the A2 spine. Each chapter page links its vocabulary, videos, Tex grammar and a self-test.
-type Chapter = { n: number; title: string; english: string; grammar: [string, string][] };
+// ─── Français Interactif chapters 6–13: the A2 spine ─────────────────────────────────────────────────
+// Each chapter page has vocabulary lists with audio, an introduction video, about three
+// "vocabulaire en contexte" clips, interview videos by four speakers, grammar points in
+// Tex's French Grammar, and a Testez-vous self-test.
+type Chapter = { n: number; title: string; english: string; grammar: [string, string][]; theme: ConceptId; teaches: ConceptId[]; uses: ConceptId[] };
 const chapters: Chapter[] = [
-  { n: 6, title: 'La ville', english: 'the city', grammar: [['-re verbs', 'vre1'], ['à and de with the article', 'pre2'], ['ce, cette, ces', 'det7'], ['passé composé with avoir', 'tap2'], ['passé composé with être', 'tap3']] },
-  { n: 7, title: 'Les fêtes', english: 'celebrations', grammar: [['ouvrir-type verbs', 'vir2'], ['direct object pronouns', 'pro5'], ['indirect object pronouns', 'pro8'], ['imparfait: forms', 'tap5'], ['imparfait: states and habits', 'tap6']] },
-  { n: 8, title: 'La maison', english: 'home', grammar: [['passé composé of pronominal verbs', 'tap4'], ['the pronoun y', 'pro6'], ['the pronoun en', 'pro7'], ['the imperative', 'tai1'], ['venir', 'virr8']] },
-  { n: 9, title: 'Médias', english: 'media', grammar: [['qui and que', 'pror1'], ['ne … jamais, rien, personne', 'neg3'], ['dire, lire, écrire', 'virr11'], ['vouloir, pouvoir, devoir', 'vm1'], ['passé composé vs imparfait in a story', 'tap8']] },
-  { n: 10, title: 'Mode, forme et santé', english: 'clothes, fitness and health', grammar: [['mettre', 'vre3'], ['interrogative pronouns', 'int5'], ['il faut, il est important de', 'vim1'], ['moi, toi, lui (stressed pronouns)', 'pro4']] },
-  { n: 11, title: 'Les études', english: 'studies', grammar: [['savoir vs connaître', 'virr10'], ['suivre, vivre', 'vre4'], ['il y a meaning "ago"', 'adv5'], ['the subjunctive: regular forms', 'tas1'], ['the subjunctive: irregular forms', 'tas2'], ['the subjunctive after il faut que', 'tas3a']] },
-  { n: 12, title: 'La vie professionnelle', english: 'working life', grammar: [['the subjunctive of doubt', 'tas3b'], ['depuis, pendant, pour', 'prep1'], ['adverbs', 'adv2'], ['bon/meilleur, bien/mieux', 'adj8'], ['the simple future', 'taf2'], ['irregular futures', 'taf3']] },
-  { n: 13, title: 'L\'amour et l\'argent', english: 'love and money', grammar: [['the future: when to use it', 'taf4'], ['the subjunctive of will and emotion', 'tas4'], ['the conditional', 'tac1'], ['si clauses', 'tac3']] },
+  { n: 6, title: 'La ville', english: 'the city', theme: 'city', grammar: [['-re verbs', 'vre1'], ['à and de with the article', 'pre2'], ['ce, cette, ces', 'det7'], ['passé composé with avoir', 'tap2'], ['passé composé with être', 'tap3']],
+    teaches: ['re-verbs', 'a-preposition', 'demonstratives', 'passe-compose', 'passe-compose-etre'], uses: ['passe-compose', 'demonstratives'] },
+  { n: 7, title: 'Les fêtes', english: 'celebrations', theme: 'celebrations', grammar: [['ouvrir-type verbs', 'vir2'], ['direct object pronouns', 'pro5'], ['indirect object pronouns', 'pro8'], ['imparfait: forms', 'tap5'], ['imparfait: states and habits', 'tap6']],
+    teaches: ['irregular-verbs-a2', 'object-pronouns', 'imparfait'], uses: ['passe-compose'] },
+  { n: 8, title: 'La maison', english: 'home', theme: 'home', grammar: [['passé composé of pronominal verbs', 'tap4'], ['the pronoun y', 'pro6'], ['the pronoun en', 'pro7'], ['the imperative', 'tai1'], ['venir', 'virr8']],
+    teaches: ['pronominal-verbs', 'y-en', 'imperative', 'venir'], uses: ['passe-compose-etre', 'pronominal-verbs', 'partitive'] },
+  { n: 9, title: 'Médias', english: 'media', theme: 'media', grammar: [['qui and que', 'pror1'], ['ne … jamais, rien, personne', 'neg3'], ['dire, lire, écrire', 'virr11'], ['vouloir, pouvoir, devoir', 'vm1'], ['passé composé vs imparfait in a story', 'tap8']],
+    teaches: ['relative-pronouns', 'negation', 'irregular-verbs-a2', 'modals', 'pc-vs-imparfait'], uses: ['passe-compose', 'imparfait'] },
+  { n: 10, title: 'Mode, forme et santé', english: 'clothes, fitness and health', theme: 'body-health', grammar: [['mettre', 'vre3'], ['interrogative pronouns', 'int5'], ['il faut, il est important de', 'vim1'], ['moi, toi, lui (stressed pronouns)', 'pro4']],
+    teaches: ['irregular-verbs-a2', 'questions-basic', 'il-faut', 'stressed-pronouns'], uses: ['il-faut', 'stressed-pronouns'] },
+  { n: 11, title: 'Les études', english: 'studies', theme: 'studies', grammar: [['savoir vs connaître', 'virr10'], ['suivre, vivre', 'vre4'], ['il y a meaning "ago"', 'adv5'], ['the subjunctive: regular forms', 'tas1'], ['the subjunctive: irregular forms', 'tas2'], ['the subjunctive after il faut que', 'tas3a']],
+    teaches: ['savoir-connaitre', 'irregular-verbs-a2', 'il-y-a', 'subjunctive'], uses: ['il-faut', 'passe-compose'] },
+  { n: 12, title: 'La vie professionnelle', english: 'working life', theme: 'work-life', grammar: [['the subjunctive of doubt', 'tas3b'], ['depuis, pendant, pour', 'prep1'], ['adverbs', 'adv2'], ['bon/meilleur, bien/mieux', 'adj8'], ['the simple future', 'taf2'], ['irregular futures', 'taf3']],
+    teaches: ['subjunctive-triggers', 'depuis-pendant', 'comparatives', 'futur-simple'], uses: ['subjunctive'] },
+  { n: 13, title: 'L\'amour et l\'argent', english: 'love and money', theme: 'money', grammar: [['the future: when to use it', 'taf4'], ['the subjunctive of will and emotion', 'tas4'], ['the conditional', 'tac1'], ['si clauses', 'tac3']],
+    teaches: ['futur-simple', 'subjunctive-triggers', 'conditional', 'si-clauses'], uses: ['futur-simple', 'subjunctive'] },
 ];
 const chapterUrl = (n: number) => `${FI}/toc/${String(n).padStart(2, '0')}/`;
 
 function chapterTasks(week: string, chapter: Chapter, minutes: [number, number] | number): FrenchTask[] {
-  const { n, title, english, grammar } = chapter;
+  const { n, title, english, grammar, theme, teaches, uses } = chapter;
   const url = chapterUrl(n);
-  const grammarLinks = grammar.map(([label, slug]) => tex(label, slug)).join(' · ');
+  const grammarLinks = grammar.map(([label, slug]) => tex(label, slug));
   const selfTest = link(`Testez-vous, chapter ${n}`, `${FI}/tv/${String(n).padStart(2, '0')}/`);
-  if (typeof minutes === 'number') return [task(`${week}-course`, 'course', minutes, `Français Interactif, chapter ${n}: *${title}* (${english})`, {
-    resource: 'francais-interactif', url,
-    detail: `A lighter pass: learn the vocabulary list with its audio, watch two interview videos, then read the grammar: ${grammarLinks}. Finish with ${selfTest}.`,
-  })];
+  if (typeof minutes === 'number') return [task(`${week}-course`, 'course', minutes, `Français Interactif, chapter ${n}: *${title}* (${english}), a lighter pass`,
+    `Every grammar point read with its first exercise done, ${grammar.length} sentences of your own (one per point), and the self-test taken.`, {
+      resource: 'francais-interactif', url,
+      detail: 'Mock week, so this chapter gets a lighter pass: enough to meet each point once before B1 takes them further.',
+      scope: list([
+        'The vocabulary lists: play the audio once and add the 10 most useful words to Anki.',
+        'Any two interview videos.',
+        `Each grammar point, the explanation and its first exercise only: ${grammarLinks.join(' · ')}.`,
+        `${selfTest}, once.`,
+      ]),
+      skip: 'The other interviews, the *vocabulaire en contexte* clips, and the later exercises on each grammar page: B1 weeks 20–22 come back to these points.',
+      teaches: [theme, ...teaches], uses,
+    })];
   return [
-    task(`${week}-course-1`, 'course', minutes[0], `Français Interactif, chapter ${n}: *${title}*, vocabulary and videos`, {
-      resource: 'francais-interactif', url,
-      detail: `On the chapter page, play the vocabulary audio and say each word, then watch the introduction, the *vocabulaire en contexte* clips and at least four interviews. Pause after each answer and repeat one sentence. Add the 20 most useful words to Anki, nouns with their article.`,
-    }),
-    task(`${week}-course-2`, 'course', minutes[1], `Français Interactif, chapter ${n}: grammar and self-test`, {
-      resource: 'francais-interactif', url,
-      detail: `Read each grammar point in Tex's French Grammar, do its dialogue and self-check exercises: ${grammarLinks}. Then take ${selfTest}. Write down the two points you got wrong most and ask the coach about them.`,
-    }),
+    task(`${week}-course-1`, 'course', minutes[0], `Français Interactif, chapter ${n}: *${title}* (${english}), vocabulary and videos`,
+      '20 words in Anki with their article, and one sentence from each interview repeated aloud in your own version.', {
+        resource: 'francais-interactif', url,
+        detail: 'Pause after each interview answer and repeat one sentence.',
+        scope: list([
+          'Every vocabulary list on the chapter page, with its audio, said aloud once.',
+          'The introduction video and the three *vocabulaire en contexte* clips.',
+          'Four interviews, one per speaker, with the transcript on the second listen.',
+          'The 20 words you would actually use, into Anki, nouns with their article.',
+        ]),
+        skip: 'The other interviews, the phonetics page (Lawless covers sounds), and every word beyond your 20.',
+        teaches: [theme],
+      }),
+    task(`${week}-course-2`, 'course', minutes[1], `Français Interactif, chapter ${n}: grammar and self-test`,
+      'Every grammar point\'s exercises done, the self-test taken, and your two weakest points written down for the coach.', {
+        resource: 'francais-interactif', url,
+        detail: 'Ask the coach about the two points you got wrong most.',
+        scope: list([
+          ...grammarLinks.map(item => `${item}: the explanation, the dialogue and its self-check exercises.`),
+          `${selfTest}: once, without notes.`,
+        ]),
+        skip: 'The cross-links to other chapters of Tex\'s French Grammar.',
+        teaches, uses,
+      }),
   ];
 }
 
-// Lawless French for Beginners, units 16–30: the A2 half of the path.
-const lawlessUnits: Record<number, string> = {
-  16: 'adverbs and devoir', 17: 'question words, and savoir vs connaître', 18: 'ce, cette, ces and regular -re verbs',
-  19: 'prepositions, and dormir, partir, sortir', 20: 'the passé composé and its two auxiliaries', 21: 'et, mais, ou, and the imparfait',
-  22: 'passé composé or imparfait?', 23: 'direct object pronouns, and dire, écrire, lire', 24: 'indirect object pronouns and the imperative',
-  25: 'the pronoun y and the simple future', 26: 'the pronoun en and the conditional', 27: 'subordinating conjunctions and the plus-que-parfait',
-  28: 'à or de before an infinitive', 29: 'stressed pronouns and the present participle', 30: 'comparing with adverbs',
+// ─── Lawless French for Beginners, units 16–30 ───────────────────────────────────────────────────────
+type LawlessUnit = { label: string; teaches: ConceptId[]; uses?: ConceptId[]; skip?: string };
+const lawlessUnits: Record<number, LawlessUnit> = {
+  16: { label: 'school and office words, the letter J, adverbs, devoir', teaches: ['studies', 'office', 'modals'] },
+  17: { label: 'transport, the letter Q, question words, savoir vs connaître', teaches: ['transport', 'questions-basic', 'savoir-connaitre'], uses: ['est-ce-que'] },
+  18: { label: 'directions, L and LL, ce/cette/ces, regular -re verbs', teaches: ['neighborhood', 'demonstratives', 're-verbs'] },
+  19: { label: 'personality, M and N, prepositions, dormir/partir/sortir', teaches: ['feelings', 'prepositions-place', 'irregular-verbs-a2'] },
+  20: { label: 'professions, R, the passé composé and its two auxiliaries', teaches: ['jobs', 'passe-compose', 'passe-compose-etre'], uses: ['passe-compose'],
+    skip: 'On the passé composé page, the part on si clauses: it comes back in B1 week 22.' },
+  21: { label: 'ordinal numbers, S and T, et/mais/ou, the imparfait', teaches: ['numbers-70-up', 'connectors', 'imparfait'],
+    skip: 'On the imparfait page, the use after si: B1 week 22.' },
+  22: { label: 'fractions, V and W, passé composé or imparfait?', teaches: ['pc-vs-imparfait'], uses: ['passe-compose', 'imparfait'] },
+  23: { label: 'sports and hobbies, Y, direct object pronouns, dire/écrire/lire', teaches: ['hobbies', 'object-pronouns', 'irregular-verbs-a2'] },
+  24: { label: 'shopping and shops, Z, indirect object pronouns, the imperative', teaches: ['city', 'object-pronouns', 'imperative'], uses: ['object-pronouns'] },
+  25: { label: 'weights, silent letters, the pronoun y, the simple future', teaches: ['y-en', 'futur-simple'] },
+  26: { label: 'at the restaurant, liaisons, the pronoun en, the conditional', teaches: ['cafe', 'y-en', 'conditional'], uses: ['partitive'] },
+  27: { label: 'nationalities, enchaînement, subordinating conjunctions, the plus-que-parfait', teaches: ['nationalities', 'connectors', 'plus-que-parfait'], uses: ['passe-compose'] },
+  28: { label: 'languages, the unstable e, à or de before an infinitive', teaches: ['a-preposition', 'aimer-infinitive'] },
+  29: { label: 'on the phone, elision, stressed pronouns, the present participle', teaches: ['phone-numbers', 'stressed-pronouns', 'reported-speech'] },
+  30: { label: 'dishes, contractions, comparing', teaches: ['food', 'comparatives'] },
 };
 function lawlessTask(week: string, slot: 1 | 2, unit: number | 'review', minutes: number): FrenchTask {
   const id = `${week}-lawless-${slot}`;
-  if (unit === 'review') return task(id, 'course', minutes, 'Lawless French: redo the two units 16–30 you found hardest', {
+  if (unit === 'review') return task(id, 'course', minutes, 'Lawless French: redo the two units from 16–30 you found hardest', 'Two units redone, with five sentences about your own week for each grammar point.', {
     resource: 'lawless-beginners', url: `${LAW}/unit-22/`,
-    detail: 'Unit 22, passé composé or imparfait, is the usual one. For each unit, reread the lessons and write five sentences about your own week that use the point.',
+    detail: 'Unit 22, passé composé or imparfait, is the usual one. Use your "took longer" and "lost me" marks to pick the other.',
+    scope: 'Two units, grammar lessons only. Five sentences of your own per grammar point.',
+    skip: 'The vocabulary and sound lessons in those units, and every unit that felt fine.',
   });
-  return task(id, 'course', minutes, `Lawless French, unit ${unit}: ${lawlessUnits[unit]}`, {
+  const info = lawlessUnits[unit];
+  return task(id, 'course', minutes, `Lawless French, unit ${unit}: ${info.label}`, 'Every lesson on the checklist read with its audio, and three sentences of your own for each grammar point.', {
     resource: 'lawless-beginners', url: `${LAW}/unit-${unit}/`,
-    detail: 'Work through every lesson on the unit checklist: read it, play the audio and say the examples aloud. Then write three sentences of your own for each grammar point. Skip the paid quizzes.',
+    detail: 'Read each lesson, play the audio and say the examples aloud. The quizzes need a paid Kwiziq account after ten a month, so skip them.',
+    scope: list([
+      'Every lesson on the unit checklist, once.',
+      'From the vocabulary lesson, the 10 words you would actually use, into Anki.',
+      'Three sentences of your own for each grammar point.',
+    ]),
+    skip: [info.skip, 'The rest of each vocabulary list, the quizzes, and the "related lessons" links.'].filter(Boolean).join(' '),
+    teaches: info.teaches, uses: info.uses,
   });
 }
 
-// Listening
-const easyA2B1 = `${YT}PLnazreCxpqRmpb4lGvzvCGXIXZkL3Nc27`;
-const easyB1 = `${YT}PLnazreCxpqRkOoB4MhjCtN0R_6IhLgQfp`;
-const fciA2 = `${YT}PLXweyiR2fMMdOhjVUW5416qBAtB_YZag5`;
+// ─── Listening ───────────────────────────────────────────────────────────────────────────────────────
+const easyA2B1 = 'PLnazreCxpqRmpb4lGvzvCGXIXZkL3Nc27';
+const easyB1 = 'PLnazreCxpqRkOoB4MhjCtN0R_6IhLgQfp';
+const fciA2 = 'PLXweyiR2fMMdOhjVUW5416qBAtB_YZag5';
 const jff = 'https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/';
 const javaFr = 'https://fr.linkedin.com/learning/l-essentiel-de-java-10437557';
 
-const easyTask = (week: string, slot: number, minutes: number, b1: boolean): FrenchTask =>
-  task(`${week}-listen-${slot}`, 'listen', minutes, `Easy French, ${b1 ? 'B1' : 'A2–B1'} playlist: three street interviews`, {
-    resource: 'easy-french', url: b1 ? easyB1 : easyA2B1,
-    detail: 'Pick up where you stopped last week. Watch each video once with French subtitles only, then once more and pause to repeat the answers you like. Add five real phrases to Anki.',
+const easyNext = { a2: 1, b1: 1 };
+function easyTask(week: string, slot: number, minutes: number, b1: boolean): FrenchTask {
+  const key = b1 ? 'b1' : 'a2';
+  const from = easyNext[key];
+  easyNext[key] += 3;
+  const size = b1 ? 'more than 100' : '62';
+  return task(`${week}-listen-${slot}`, 'listen', minutes, `Easy French, ${b1 ? 'B1' : 'A2–B1'} playlist: videos ${from}–${from + 2}`, 'Three videos watched twice, and five real phrases in Anki.', {
+    resource: 'easy-french', url: `${YT}${b1 ? easyB1 : easyA2B1}`,
+    detail: 'Street interviews at natural speed. Most are about 10 minutes.',
+    scope: `Videos ${from}, ${from + 1} and ${from + 2} of the playlist (it has ${size}): each once with French subtitles only, then again, pausing to repeat answers you like. If one runs past 20 minutes, watch only its first 10.`,
+    skip: 'English subtitles, and the next videos: they are next week\'s.',
   });
+}
+const fciNext = { n: 1 };
+function fciTask(week: string, slot: number, minutes: number): FrenchTask {
+  const from = fciNext.n;
+  fciNext.n += 4;
+  return task(`${week}-listen-${slot}`, 'listen', minutes, `French Comprehensible Input, A2 playlist: videos ${from}–${from + 3}`, 'Four videos watched, and four sentences you could say about yourself written down.', {
+    resource: 'fci', url: `${YT}${fciA2}`,
+    detail: 'The playlist has 20 videos of about 8 minutes, so weeks 9–13 cover it exactly.',
+    scope: `Videos ${from} to ${from + 3}: each without subtitles, then with French subtitles. From each, one sentence you could reuse about yourself, said aloud in your own version.`,
+    skip: 'Videos outside this week\'s four.',
+  });
+}
 const jffTask = (week: string, slot: number, minutes: number): FrenchTask =>
-  task(`${week}-listen-${slot}`, 'listen', minutes, 'RFI *Journal en français facile*: one episode a day, five days', {
+  task(`${week}-listen-${slot}`, 'listen', minutes, 'RFI *Journal en français facile*: five episodes, one a day', 'Five episodes heard, and one story retold aloud in four or five sentences.', {
     resource: 'rfi-jff', url: jff,
-    detail: 'Ten minutes of world news in simple French. Listen once without the transcript and note the topics, then read the transcript while listening. Look up only the words that come back across episodes. Finish by retelling one story aloud in four or five sentences: listening you then say is listening you keep.',
+    detail: 'Ten minutes of world news in simple French, with a transcript on each episode page. Listening you then say is listening you keep.',
+    scope: 'The five most recent weekday episodes: each once without the transcript (note the topics), then once reading along. On the last day, retell one story aloud.',
+    skip: 'Looking up every unknown word: only the ones that come back in two or more episodes.',
   });
 const linkedinTask = (week: string, slot: number, minutes: number, course: 'java' | 'agile' | 'cloud'): FrenchTask => {
   const name = { java: '*L\'essentiel de Java*', agile: 'the *Maîtriser les méthodes agiles* path', cloud: '*Découvrir le cloud computing*' }[course];
-  return task(`${week}-listen-${slot}`, 'listen', minutes, `LinkedIn Learning in French: ${name}`, {
+  return task(`${week}-listen-${slot}`, 'listen', minutes, `LinkedIn Learning in French: ${name}`, 'One section watched with the transcript, ten work words in Anki, and one idea explained aloud.', {
     resource: 'linkedin-fr', url: course === 'java' ? javaFr : undefined,
-    detail: `${course === 'java' ? '' : 'Search LinkedIn Learning for the title with the content language set to French. '}Watch a section on something you already know, with the French transcript open. Copy ten work words into Anki: they are the words you will need in a French-speaking team. Then explain one idea from the section aloud, as if to a new colleague.`,
+    detail: `${course === 'java' ? '' : 'Search LinkedIn Learning for the title with the content language set to French. '}Pick sections on things you already know, so the French is the only new part.`,
+    scope: 'One section of 30 minutes or less, with the French transcript open. Ten work words into Anki. Then explain one idea from it aloud, as if to a new colleague. If time is left, watch the section again without the transcript.',
+    skip: 'The quizzes, the exercise files, and a second section.',
+    teaches: ['tech-work'],
   });
 };
 
-// Speaking and writing
-const exchange = (week: string, minutes: number, topic: string): FrenchTask =>
-  task(`${week}-speak-1`, 'speak', minutes, `Talk with an exchange partner: ${topic}`, {
-    resource: 'tandem', detail: `A call or voice messages on Tandem or HelloTalk. Prepare three questions and one short story about ${topic}. Ask your partner to correct one sentence you said, and write it down.`,
+// ─── Speaking and writing ────────────────────────────────────────────────────────────────────────────
+const exchange = (week: string, minutes: number, topic: string, uses: ConceptId[] = []): FrenchTask =>
+  task(`${week}-speak-1`, 'speak', minutes, `Talk with an exchange partner: ${topic}`, 'The exchange done, and one sentence your partner corrected written down.', {
+    resource: 'tandem',
+    detail: 'Offer English or Vietnamese practice in return, after the French half.',
+    scope: `One call of 40 minutes or less, or about 10 voice messages. Prepare three questions and one short story about ${topic}. Ask your partner to correct one sentence you said.`,
+    skip: 'Switching to English to fill a silence: say it more simply in French.',
+    uses,
   });
-const rolePlay = (week: string, minutes: number, scenario: string, extra = ''): FrenchTask =>
-  task(`${week}-speak-2`, 'speak', minutes, `Coach role-play: *${scenario}*`, {
-    detail: `Open **Coach → Role-play**, pick *${scenario}*, and say each reply out loud before typing it. Type "stop" at the end and add its five useful phrases to Anki.${extra}`,
+const rolePlay = (week: string, minutes: number, scenario: string, uses: ConceptId[], extra = '', teaches?: ConceptId[]): FrenchTask =>
+  task(`${week}-speak-2`, 'speak', minutes, `Coach role-play: *${scenario}*`, 'One role-play finished aloud, and its five most useful phrases in Anki.', {
+    detail: `Open **Coach → Role-play**, pick *${scenario}*, and say each reply out loud before typing it.${extra}`,
+    scope: 'Up to 15 replies, then type "stop" for the summary. Five phrases from it into Anki.',
+    skip: 'Writing a reply first and reading it out: say, then type.',
+    uses, teaches,
   });
-const voice = (week: string, minutes: number, prompt: string, how: string): FrenchTask =>
-  task(`${week}-speak-2`, 'speak', minutes, `Voice practice: the *${prompt}* prompt in ChatGPT or Gemini`, {
+const voice = (week: string, minutes: number, prompt: string, how: string, uses: ConceptId[]): FrenchTask =>
+  task(`${week}-speak-2`, 'speak', minutes, `Voice practice: the *${prompt}* prompt in ChatGPT or Gemini`, 'The session done in voice mode, and its three main corrections written down.', {
     detail: `The prompt is under **Coach → Voice practice prompts**. ${how}`,
+    scope: `About ${minutes - 10} minutes of speaking, then 10 minutes writing down the corrections and saying each one right.`,
+    skip: 'Typing instead of talking.',
+    uses,
   });
-const writeTask = (week: string, minutes: number, title: string, how: string): FrenchTask =>
-  task(`${week}-write`, 'write', minutes, title, { detail: `${how} Correct it with **Coach → Correct my writing**, then read the corrected version aloud.` });
+const writeTask = (week: string, minutes: number, title: string, how: string, uses: ConceptId[]): FrenchTask =>
+  task(`${week}-write`, 'write', minutes, title, 'Corrected by the coach, read aloud once, and each correction made into an Anki card.', {
+    detail: 'Correct it with **Coach → Correct my writing**, then read the corrected version aloud.',
+    scope: `${how} Stay within the word count in the title.`,
+    skip: 'A translator for whole sentences: write what you can, the coach fixes the rest.',
+    uses,
+  });
 
 const anki = (week: string, phase: PhaseId): FrenchTask => task(`${week}-anki`, 'anki', 140,
   phase === 'a2' ? 'Anki every day: reviews, 15 new words, 5 new sentences' : 'Anki every day: reviews, 10 new words, and your own cards',
-  { resource: 'anki', detail: phase === 'a2'
-    ? 'About 20 minutes a day. You reach about word 800 of the 5000-word deck as A2 starts. Add your own cards from courses and conversations, nouns with their article, and one card for every correction you get: your sentence on the front, the fixed one on the back.'
-    : 'About 20 minutes a day. Slow the frequency deck to 10 new words and spend the time on cards you made from mistakes the coach and your partners corrected.' });
+  'Nothing due at the end of each day this week.', {
+    resource: 'anki',
+    detail: phase === 'a2'
+      ? 'You reach about word 800 of the 5000-word deck as A2 starts. Nouns go in with their article.'
+      : 'The frequency deck slows down; the time goes to cards from mistakes the coach and your partners corrected.',
+    scope: phase === 'a2'
+      ? 'About 20 minutes a day: all reviews, 15 new words, 5 new sentences, and one card for every correction you got (your sentence on the front, the fixed one on the back).'
+      : 'About 20 minutes a day: all reviews, 10 new words, and one card for every correction you got.',
+    skip: 'New cards on a day when reviews alone take 20 minutes.',
+  });
 
 const weekId = (n: number) => `w${String(n).padStart(2, '0')}`;
 const unit = (n: number, phase: PhaseId, focus: string, tasks: FrenchTask[]): PlanUnit =>
@@ -136,68 +245,81 @@ function a2Week(n: number): PlanUnit {
     return unit(n, 'a2', 'End of A2: the last chapter, then an official DELF A2 sample under exam timing and the A2 checkpoint.', [
       anki(w, 'a2'),
       ...chapterTasks(w, chapters[7], 150),
-      task(`${w}-mock`, 'mock', 180, 'Sit the official DELF A2 sample', { mockId: 'mock-a2',
-        detail: 'Do listening, reading and writing in one sitting with a timer, then the speaking part with the coach or a partner. Mark it with the key and the grids, and log your four scores in **Mock exams**.' }),
-      task(`${w}-checkpoint`, 'checkpoint', 30, 'End-of-A2 checkpoint: rate yourself', { checkpointId: 'cd-a2',
-        detail: 'Rate each statement next to your mock score. Anything at "Not yet" becomes a priority in the first B1 weeks. Mark any week that ran long or lost you, and copy your marks for Claude.' }),
+      task(`${w}-mock`, 'mock', 180, 'Sit the official DELF A2 sample', 'All four parts done under timing, marked with the key and grids, and the four scores logged.', { mockId: 'mock-a2',
+        detail: 'The papers, audio, key and grids are in **Mock exams**.',
+        scope: 'Listening, reading and writing in one sitting with a timer, no pausing. Then the speaking part with the coach or a partner. Mark everything and log four scores out of 25.',
+        skip: 'A dictionary, and a second attempt at any part.',
+        teaches: ['delf-format'] }),
+      task(`${w}-checkpoint`, 'checkpoint', 30, 'End-of-A2 checkpoint: rate yourself', 'Every statement rated, and your marks copied for Claude.', { checkpointId: 'cd-a2',
+        detail: 'Anything at "Not yet" becomes a priority in the first B1 weeks.',
+        scope: 'The A2 statements next to your mock score, then mark any week that ran long or lost you, then **Copy for Claude**.' }),
       easyTask(w, 1, 90, false),
       jffTask(w, 2, 90),
-      exchange(w, 50, 'what you have learned in four months, and why you are learning French'),
-      voice(w, 50, 'Standup role-play', 'Run it twice: once about a real ticket from this week, once about an imaginary bug.'),
-      writeTask(w, 60, 'Rewrite your mock A2 writing', 'Take the mock\'s writing task and write it again from scratch, using the key\'s feedback and the grid.'),
+      exchange(w, 50, 'what you have learned in four months, and why you are learning French', ['passe-compose', 'futur-simple']),
+      voice(w, 50, 'Standup role-play', 'Run it twice: once about a real ticket from this week, once about an imaginary bug.', ['tech-work', 'passe-compose']),
+      writeTask(w, 60, 'Rewrite your mock A2 writing', 'Take the mock\'s writing task and write it again from scratch, using the key and the grid.', ['delf-format']),
     ]);
   }
 
   const course = n === 9
     ? [
-      task(`${w}-course-1`, 'course', 120, 'Première classe, module 7 (travel), steps 1–2: choosing a destination, booking with the passé composé', {
+      task(`${w}-course-1`, 'course', 120, 'Première classe, module 7 (travel), steps 1–2: choosing a destination, booking with the passé composé', 'All eight series done once, and five travel words in Anki.', {
         resource: 'tv5-premiere-classe', url: `${pcTravel}#ssmodule563`,
-        detail: `The last Première classe module. Do all four series of ${link('step 1', `${pcTravel}#ssmodule563`)} and ${link('step 2', `${pcTravel}#ssmodule564`)}, transcript on the second time through.`,
+        detail: 'The last Première classe module. Same routine as A1: each exercise once, then the transcript.',
+        scope: `${link('Step 1', `${pcTravel}#ssmodule563`)} and ${link('step 2', `${pcTravel}#ssmodule564`)}: all four series of each, every exercise once, with **Transcription** on a second listen.`,
+        skip: 'Redoing exercises for score.',
+        teaches: ['transport', 'passe-compose'], uses: ['passe-compose'],
       }),
-      task(`${w}-course-2`, 'course', 120, 'Première classe, module 7, steps 3–4: visiting, and telling the story of a trip', {
+      task(`${w}-course-2`, 'course', 120, 'Première classe, module 7, steps 3–4: visiting, and telling the story of a trip', 'All eight series done once, and a real trip of yours told aloud in six sentences.', {
         resource: 'tv5-premiere-classe', url: `${pcTravel}#ssmodule565`,
-        detail: `Do ${link('step 3', `${pcTravel}#ssmodule565`)} and ${link('step 4', `${pcTravel}#ssmodule566`)}. Step 4 is your first long story in the past: say it aloud about a real trip.`,
+        detail: 'Step 4 is your first long story in the past.',
+        scope: `${link('Step 3', `${pcTravel}#ssmodule565`)} and ${link('step 4', `${pcTravel}#ssmodule566`)}: all four series of each, every exercise once. Then tell a real trip of yours aloud.`,
+        skip: 'Redoing exercises for score.',
+        teaches: ['transport'], uses: ['passe-compose'],
       }),
     ]
     : chapterTasks(w, chapters[n - 10], [120, 120]);
 
   const listen: FrenchTask[] = [easyTask(w, 1, 70, false)];
-  listen.push(late ? linkedinTask(w, 2, 70, 'java') : task(`${w}-listen-2`, 'listen', 70, 'French Comprehensible Input, A2 playlist: four videos', {
-    resource: 'fci', url: fciA2, detail: 'Watch without subtitles first, then with French subtitles. Pause on any sentence you could reuse about yourself and say it in your own version.',
-  }));
+  listen.push(late ? linkedinTask(w, 2, 70, 'java') : fciTask(w, 2, 70));
   if (late) listen.push(jffTask(w, 3, 70));
-  else if (n === 12) listen.push(task(`${w}-listen-3`, 'course', 70, 'TV5MONDE *La grammaire en A2*: passé composé or imparfait', {
+  else if (n === 12) listen.push(task(`${w}-listen-3`, 'course', 70, 'TV5MONDE *La grammaire en A2*: passé composé or imparfait', 'Every exercise in the alternance part done once, and five sentences about last weekend using both tenses.', {
     resource: 'tv5-grammaire-a2', url: `${TV5}/la-grammaire-en-a2/le-passe-compose-et-limparfait`,
-    detail: 'Video-based exercises on the A2 tense that trips everyone up. It pairs with Lawless unit 22 this week.',
+    detail: 'It pairs with Lawless unit 22 this week.',
+    scope: 'The module\'s third part only, on choosing between the two tenses (*l\'alternance*): every exercise once, transcript on the second listen.',
+    skip: 'The first two parts (the forms of each tense): you did those in weeks 10 and 11.',
+    teaches: ['pc-vs-imparfait'], uses: ['passe-compose', 'imparfait'],
   }));
-  else listen.push(task(`${w}-listen-3`, 'listen', 70, 'TV5MONDE A2: two video series on work or daily life', {
+  else listen.push(task(`${w}-listen-3`, 'listen', 70, 'TV5MONDE A2: two video series on work or daily life', 'Two series done, each without and then with the transcript.', {
     resource: 'tv5-a2', url: `${TV5}/a2-elementaire`,
-    detail: 'Filter by a theme you care about. Do each series without the transcript, then with it. Each series has about four short exercises.',
+    detail: 'Filter the catalog by a theme you care about.',
+    scope: 'Two series, about four short exercises each: once without the transcript, then with it.',
+    skip: 'A third series, and redoing for score.',
   }));
 
-  const speaking: Record<number, [string, FrenchTask]> = {
-    9: ['a trip you took', rolePlay(w, 40, 'Tell a colleague about your weekend')],
-    10: ['your neighborhood in Ho Chi Minh City', rolePlay(w, 40, 'Tell a colleague about your weekend', ' Use at least three verbs with être in the passé composé.')],
-    11: ['Tết and a festival you love', voice(w, 40, 'Conversation partner', 'Talk about holidays when you were a child: that is the imparfait.')],
-    12: ['your home, and the city you grew up in', rolePlay(w, 40, 'Order at a café and pay', ' Try it at level A2 this time, and ask the server a question about the menu.')],
-    13: ['a news story you read this week', rolePlay(w, 40, 'Daily standup update')],
-    14: ['sport, health and how you relax', rolePlay(w, 40, 'Daily standup update', ' Give the update about a real ticket from your job.')],
-    15: ['your studies and your software engineering degree', voice(w, 40, 'Standup role-play', 'Do it three times and try to drop one hesitation each time.')],
-    16: ['your job and your plans for next year', rolePlay(w, 40, 'Job interview for a French-speaking track', ' It is a B1 scenario: set the level to A2 and keep your answers short.')],
+  const speaking: Record<number, [string, ConceptId[], FrenchTask]> = {
+    9: ['a trip you took', ['passe-compose'], rolePlay(w, 40, 'Tell a colleague about your weekend', ['passe-compose'])],
+    10: ['your neighborhood in Ho Chi Minh City', ['neighborhood'], rolePlay(w, 40, 'Tell a colleague about your weekend', ['passe-compose-etre'], ' Use at least three verbs with être in the passé composé.')],
+    11: ['Tết and a festival you love', ['celebrations'], voice(w, 40, 'Conversation partner', 'Talk about holidays when you were a child: that is the imparfait.', ['imparfait'])],
+    12: ['your home, and the city you grew up in', ['home', 'imparfait'], rolePlay(w, 40, 'Order at a café and pay', ['cafe', 'y-en'], ' Set the level to A2, and ask the server a question about the menu.')],
+    13: ['a news story you read this week', ['media', 'pc-vs-imparfait'], rolePlay(w, 40, 'Daily standup update', ['passe-compose', 'futur-proche'], '', ['tech-work'])],
+    14: ['sport, health and how you relax', ['body-health'], rolePlay(w, 40, 'Daily standup update', ['tech-work'], ' Give the update about a real ticket from your job.')],
+    15: ['your studies and your software engineering degree', ['studies'], voice(w, 40, 'Standup role-play', 'Do it three times and try to drop one hesitation each time.', ['tech-work'])],
+    16: ['your job and your plans for next year', ['work-life', 'futur-simple'], rolePlay(w, 40, 'Job interview for a French-speaking track', ['self-intro-work', 'work-life'], ' It is a B1 scenario: set the level to A2 and keep your answers short.')],
   };
-  const [topic, second] = speaking[n];
+  const [topic, topicUses, second] = speaking[n];
 
-  const writing: Record<number, [string, string]> = {
-    9: ['Email a friend about a trip (60–80 words)', 'Where you went, what you did, how it was. Use the passé composé.'],
-    10: ['Describe your neighborhood for a French visitor (80 words)', 'What is there, where things are, what you like. Use ce, cette, ces.'],
-    11: ['Tell how your family celebrated Tết when you were a child (80–100 words)', 'Habits and scenery in the imparfait, one event in the passé composé.'],
-    12: ['A message to a landlord about a problem in your flat (80 words)', 'Polite and clear: what is wrong, since when, what you would like. Use y or en once.'],
-    13: ['Comment on a news item (80–100 words)', 'Say what happened and what you think. Use qui and que in at least two sentences.'],
-    14: ['Advice to a colleague who works too much (80–100 words)', 'Use il faut, il est important de, and the imperative.'],
-    15: ['Your studies and why you chose software engineering (100 words)', 'Use depuis, il y a ("ago"), and one sentence with il faut que + subjunctive.'],
-    16: ['Where you will be in a year: your job and your French (100–120 words)', 'Use the simple future, and one sentence with je doute que.'],
+  const writing: Record<number, [string, string, ConceptId[]]> = {
+    9: ['Email a friend about a trip (60–80 words)', 'Where you went, what you did, how it was. Use the passé composé.', ['passe-compose']],
+    10: ['Describe your neighborhood for a French visitor (80 words)', 'What is there, where things are, what you like. Use ce, cette, ces.', ['neighborhood', 'demonstratives']],
+    11: ['Tell how your family celebrated Tết when you were a child (80–100 words)', 'Habits and scenery in the imparfait, one event in the passé composé.', ['imparfait', 'passe-compose']],
+    12: ['A message to a landlord about a problem in your flat (80 words)', 'Polite and clear: what is wrong, what you would like. Use y or en once.', ['home', 'y-en']],
+    13: ['Comment on a news item (80–100 words)', 'Say what happened and what you think. Use qui and que in at least two sentences.', ['relative-pronouns', 'pc-vs-imparfait']],
+    14: ['Advice to a colleague who works too much (80–100 words)', 'Use il faut, il est important de, and the imperative.', ['il-faut', 'imperative']],
+    15: ['Your studies and why you chose software engineering (100 words)', 'Use il y a meaning "ago", savoir and connaître once each, and one sentence with il faut que + subjunctive.', ['il-y-a', 'savoir-connaitre', 'subjunctive']],
+    16: ['Where you will be in a year: your job and your French (100–120 words)', 'Say how long you have worked where you are with depuis, then use the simple future, and one sentence with je doute que.', ['depuis-pendant', 'futur-simple', 'subjunctive-triggers']],
   };
-  const [writeTitle, writeHow] = writing[n];
+  const [writeTitle, writeHow, writeUses] = writing[n];
 
   const focus: Record<number, string> = {
     9: 'A2 begins: finish Première classe with travel and your first stories in the past.',
@@ -216,51 +338,63 @@ function a2Week(n: number): PlanUnit {
     lawlessTask(w, 1, lawless![0], 60),
     lawlessTask(w, 2, lawless![1], 60),
     ...listen,
-    exchange(w, 40, topic),
+    exchange(w, 40, topic, topicUses),
     second,
-    writeTask(w, 50, writeTitle, writeHow),
+    writeTask(w, 50, writeTitle, writeHow, writeUses),
   ]);
 }
 
-// B1: TV5MONDE B1 and Mieux se comprendre, Tex grammar at B1, DELF practice, and the work scenarios.
+// ─── B1: TV5MONDE B1 and Mieux se comprendre, Tex grammar at B1, DELF practice, work scenarios ──────
 const mieux = [
-  { slug: 'les-defis-de-la-communication-interculturelle', title: 'Les défis de la communication interculturelle', english: 'the challenges of intercultural communication' },
-  { slug: 'la-notion-de-culture', title: 'La notion de culture', english: 'what culture means' },
-  { slug: 'la-culture-en-action', title: 'La culture en action', english: 'culture in action' },
-  { slug: 'les-competences-interculturelles', title: 'Les compétences interculturelles', english: 'intercultural skills' },
+  { slug: 'les-defis-de-la-communication-interculturelle', title: 'Les défis de la communication interculturelle', english: 'the challenges of intercultural communication', series: 11 },
+  { slug: 'la-notion-de-culture', title: 'La notion de culture', english: 'what culture means', series: 8 },
+  { slug: 'la-culture-en-action', title: 'La culture en action', english: 'culture in action', series: 13 },
+  { slug: 'les-competences-interculturelles', title: 'Les compétences interculturelles', english: 'intercultural skills', series: 9 },
 ];
 const mieuxTask = (week: string, slot: number, index: number): FrenchTask => {
   const module = mieux[index];
-  return task(`${week}-course-${slot}`, 'course', 90, `TV5MONDE *Mieux se comprendre*, module ${index + 1}: *${module.title}*`, {
+  return task(`${week}-course-${slot}`, 'course', 90, `TV5MONDE *Mieux se comprendre*, module ${index + 1}: *${module.title}*`, 'Six series done, and one situation you have lived noted for your exchange partner.', {
     resource: 'tv5-mieux', url: `${TV5}/mieux-se-comprendre/${module.slug}`,
-    detail: `A B1 module on ${module.english}. Do every step with the transcript off first. Note one situation you have lived, with clients or colleagues, and tell it to your exchange partner this week.`,
+    detail: `A B1 module on ${module.english}. Tell your noted situation, with clients or colleagues, to your exchange partner this week.`,
+    scope: `The first 6 of the module's ${module.series} series, in order, transcript off first.`,
+    skip: `Series 7–${module.series}: optional, for a week with time left.`,
   });
 };
 const tv5B1 = (week: string, slot: number, theme: string): FrenchTask =>
-  task(`${week}-course-${slot}`, 'course', 90, `TV5MONDE B1: two video series on ${theme}`, {
+  task(`${week}-course-${slot}`, 'course', 90, `TV5MONDE B1: two video series on ${theme}`, 'Two series done, and one video summarized aloud in five sentences.', {
     resource: 'tv5-b1', url: `${TV5}/b1-intermediaire`,
-    detail: 'Pick series on the theme from the B1 catalog. Watch once without the transcript and answer; then read the transcript and replay the parts you missed. Summarize one video aloud in five sentences.',
+    detail: 'Pick series on the theme from the B1 catalog.',
+    scope: 'Two series: each once without the transcript, then read the transcript and replay the parts you missed. Then summarize one video aloud.',
+    skip: 'A third series.',
   });
 
-const b1Grammar: Record<number, [string, string]> = {
-  18: ['Telling a story in the past: passé composé, imparfait and plus-que-parfait', `${tex('Narration', 'tap8')} · ${tex('Plus-que-parfait', 'tap9')}. Then write the story of your first week at work using all three tenses.`],
-  19: ['Relative pronouns: qui, que, où, dont, ce qui, ce que', `${tex('qui and que', 'pror1')} · ${tex('ce qui and ce que', 'pror2')} · ${tex('dont, où, lequel', 'pror3')}. Describe three tools you use at work with a relative clause each.`],
-  20: ['The subjunctive: forms and the most common triggers', `${tex('Regular forms', 'tas1')} · ${tex('Irregular forms', 'tas2')} · ${tex('Will, emotion, desire', 'tas4')}. Write ten sentences starting *Je voudrais que…* or *Il faut que…*.`],
-  21: ['Conjunctions that take the subjunctive, and how to avoid it', `${tex('Conjunctions with the subjunctive', 'tas5')} · ${tex('Ways to avoid the subjunctive', 'tas8')}. Bien que, pour que, avant que: three sentences each about your projects.`],
-  22: ['The conditional and si clauses: polite requests and hypotheses', `${tex('Conditional', 'tac1')} · ${tex('Past conditional', 'tac2')} · ${tex('Si clauses', 'tac3')}. Write the interview answer "What would you change in your last project?"`],
-  23: ['Connecting ideas for an argument: car, pourtant, cependant, donc', `${tex('Coordinating conjunctions', 'con2')} · ${tex('Subordinating conjunctions', 'con3')}. Rewrite last week\'s essay using six different connectors.`],
-  24: ['Two object pronouns in one sentence: je le lui ai dit', `${tex('Order of object pronouns', 'pro9')} · ${tex('y', 'pro6')} · ${tex('en', 'pro7')}. Say ten sentences about sending, giving and explaining things to colleagues.`],
-  25: ['Reported speech, the passive and the present participle', `${tex('Reported speech in the past', 'tad2')} · ${tex('Active vs passive', 'tav1')} · ${tex('Present participle', 'vpp1')}. Report what a client told you about a bug.`],
-  26: ['Your ten most frequent mistakes', 'Go back through your coach corrections and exchange notes. List the ten mistakes you make most, look each one up in Tex\'s French Grammar, and write two correct sentences for each.'],
+const b1Grammar: Record<number, [string, string, ConceptId[], ConceptId[]]> = {
+  18: ['Telling a story in the past: passé composé, imparfait and plus-que-parfait', `${tex('Narration', 'tap8')} · ${tex('Plus-que-parfait', 'tap9')}. Then write the story of your first week at work using all three tenses.`, ['pc-vs-imparfait', 'plus-que-parfait'], ['passe-compose', 'imparfait']],
+  19: ['Relative pronouns: qui, que, où, dont, ce qui, ce que', `${tex('qui and que', 'pror1')} · ${tex('ce qui and ce que', 'pror2')} · ${tex('dont, où, lequel', 'pror3')}. Describe three tools you use at work with a relative clause each.`, ['relative-pronouns'], ['relative-pronouns']],
+  20: ['The subjunctive: forms and the most common triggers', `${tex('Regular forms', 'tas1')} · ${tex('Irregular forms', 'tas2')} · ${tex('Will, emotion, desire', 'tas4')}. Write ten sentences starting *Je voudrais que…* or *Il faut que…*.`, ['subjunctive', 'subjunctive-triggers'], ['subjunctive']],
+  21: ['Conjunctions that take the subjunctive, and how to avoid it', `${tex('Conjunctions with the subjunctive', 'tas5')} · ${tex('Ways to avoid the subjunctive', 'tas8')}. Bien que, pour que, avant que: three sentences each about your projects.`, ['subjunctive-triggers', 'connectors'], ['subjunctive']],
+  22: ['The conditional and si clauses: polite requests and hypotheses', `${tex('Conditional', 'tac1')} · ${tex('Past conditional', 'tac2')} · ${tex('Si clauses', 'tac3')}. Write the interview answer "What would you change in your last project?"`, ['conditional', 'si-clauses'], ['conditional', 'imparfait']],
+  23: ['Connecting ideas for an argument: car, pourtant, cependant, donc', `${tex('Coordinating conjunctions', 'con2')} · ${tex('Subordinating conjunctions', 'con3')}. Rewrite last week's essay using six different connectors.`, ['connectors'], []],
+  24: ['Two object pronouns in one sentence: je le lui ai dit', `${tex('Order of object pronouns', 'pro9')} · ${tex('y', 'pro6')} · ${tex('en', 'pro7')}. Say ten sentences about sending, giving and explaining things to colleagues.`, ['object-pronouns', 'y-en'], ['object-pronouns', 'y-en']],
+  25: ['Reported speech, the passive and the present participle', `${tex('Reported speech in the past', 'tad2')} · ${tex('Active vs passive', 'tav1')} · ${tex('Present participle', 'vpp1')}. Report what a client told you about a bug.`, ['reported-speech'], ['passe-compose', 'imparfait']],
+  26: ['Your ten most frequent mistakes', 'Go back through your coach corrections and exchange notes. List the ten mistakes you make most, look each one up in Tex\'s French Grammar, and write two correct sentences for each.', [], []],
 };
 const grammarTask = (week: string, n: number): FrenchTask => {
-  const [title, how] = b1Grammar[n];
-  return task(`${week}-grammar`, 'course', 100, `Grammar: ${title}`, { resource: 'tex-grammar', detail: how });
+  const [title, how, teaches, uses] = b1Grammar[n];
+  return task(`${week}-grammar`, 'course', 100, `Grammar: ${title}`, n === 26 ? 'Ten mistakes listed, each with two correct sentences.' : 'Every linked point read with its exercises done, and the writing at the end corrected by the coach.', {
+    resource: 'tex-grammar', detail: 'Each Tex\'s French Grammar page has an explanation, a short dialogue and self-check exercises.',
+    scope: how,
+    skip: n === 26 ? 'Mistakes you made only once.' : 'The other Tex chapters each page links to.',
+    teaches, uses,
+  });
 };
 
 const delfEssay = (week: string, minutes: number, topic: string): FrenchTask =>
-  task(`${week}-write`, 'write', minutes, `DELF B1 writing: ${topic} (at least 160 words, 45 minutes)`, {
-    detail: 'Time yourself: 45 minutes, no dictionary for the first draft. Give your opinion, two arguments with examples, and a conclusion. Paste it into **Coach → Correct my writing** at level B1 to get the **DELF B1 estimate**, then rewrite it.',
+  task(`${week}-write`, 'write', minutes, `DELF B1 writing: ${topic} (at least 160 words, 45 minutes)`, 'Written in 45 minutes, scored with the **DELF B1 estimate**, and rewritten once.', {
+    detail: 'Paste it into **Coach → Correct my writing** at level B1 to get the **DELF B1 estimate**.',
+    scope: 'One essay: your opinion, two arguments with examples, and a conclusion. 45 minutes on the clock for the first draft, then one rewrite.',
+    skip: 'A dictionary during the 45 minutes, and a third draft.',
+    uses: ['connectors', 'delf-format'],
   });
 
 function b1Week(n: number): PlanUnit {
@@ -269,23 +403,33 @@ function b1Week(n: number): PlanUnit {
   const mock = { 20: 'mock-b1-1', 24: 'mock-b1-2' } as Record<number, string>;
 
   if (n === 18) tasks.push(
-    task(`${w}-course-1`, 'course', 90, 'Read the DELF B1 candidate handbook, then one TV5MONDE B1 series', {
+    task(`${w}-course-1`, 'course', 90, 'Read the DELF B1 candidate handbook, then one TV5MONDE B1 series', 'The four parts, their timing and the pass mark known, the registration dates in your calendar, and one series done.', {
       resource: 'fei-delf-b1', url: `${FEI}/document/manuel-candidat-delf-b1`,
-      detail: 'Learn the four parts, the timing and the pass mark (50/100, at least 5/25 in each skill). Look at the DELF fit in the progress panel and put its registration dates in your calendar. Spend the rest on one TV5MONDE B1 series.',
+      detail: 'The pass mark is 50/100, with at least 5/25 in each skill. The DELF fit in the progress panel shows the next sessions.',
+      scope: 'The handbook\'s sections on the four parts and the marking, then one TV5MONDE B1 series.',
+      skip: 'The handbook\'s administrative sections (accommodations, appeals).',
+      teaches: ['delf-format'], uses: ['delf-format'],
     }),
     tv5B1(w, 2, 'work and the workplace'),
   );
-  else if (mock[n]) tasks.push(task(`${w}-mock`, 'mock', 180, n === 20 ? 'Official DELF B1 sample 1, as a diagnostic' : 'Official DELF B1 sample 2, under full exam conditions', {
+  else if (mock[n]) tasks.push(task(`${w}-mock`, 'mock', 180, n === 20 ? 'Official DELF B1 sample 1, as a diagnostic' : 'Official DELF B1 sample 2, under full exam conditions', 'All four parts done, marked with the key and grids, and the four scores logged.', {
     mockId: mock[n],
     detail: n === 20
-      ? 'Do listening, reading and writing in one sitting with the timings. Do the speaking part with the coach or a partner. Mark it with the key and grids, and log the scores. It shows which skill needs the most work in weeks 21–23.'
-      : 'One sitting, real timings, no pausing the audio. Speaking with a partner or the DELF voice prompt. Log the scores: the weakest two skills are what the final week redoes.',
+      ? 'It shows which skill needs the most work in weeks 21–23.'
+      : 'The weakest two skills are what the final week redoes.',
+    scope: 'Listening, reading and writing in one sitting with real timings, no pausing the audio. Speaking with a partner or the DELF voice prompt. Log four scores out of 25.',
+    skip: 'A dictionary, and retakes.',
+    uses: ['delf-format'],
   }));
   else if (n === 26) tasks.push(
-    task(`${w}-mock`, 'mock', 150, 'Final mock: redo your two weakest skills', { mockId: 'mock-b1-final',
-      detail: 'Use your sample 2 scores to choose. Sit those two parts under exam timing, mark them with the grids, and log all four scores.' }),
-    task(`${w}-checkpoint`, 'checkpoint', 30, 'End-of-B1 checkpoint: rate yourself', { checkpointId: 'cd-b1',
-      detail: 'Rate each statement next to your final mock. Then copy your marks for Claude and plan the next step: the DELF session that fits, or B2.' }),
+    task(`${w}-mock`, 'mock', 150, 'Final mock: redo your two weakest skills', 'Two parts sat under timing, marked, and all four scores logged.', { mockId: 'mock-b1-final',
+      detail: 'Use your sample 2 scores to choose.',
+      scope: 'The two weakest parts from sample 2, under exam timing, marked with the grids.',
+      skip: 'The two parts you already pass comfortably.',
+      uses: ['delf-format'] }),
+    task(`${w}-checkpoint`, 'checkpoint', 30, 'End-of-B1 checkpoint: rate yourself', 'Every statement rated, and your marks copied for Claude.', { checkpointId: 'cd-b1',
+      detail: 'Then plan the next step: the DELF session that fits, or B2.',
+      scope: 'The B1 statements next to your final mock, then **Copy for Claude**.' }),
   );
   else {
     const courses: Record<number, FrenchTask[]> = {
@@ -303,23 +447,25 @@ function b1Week(n: number): PlanUnit {
   const linkedin = n <= 20 ? 'java' : n <= 23 ? 'agile' : 'cloud';
   tasks.push(
     jffTask(w, 1, 80),
-    n % 2 === 0 ? easyTask(w, 2, 80, true) : task(`${w}-listen-2`, 'listen', 80, 'InnerFrench: two podcast episodes', {
+    n % 2 === 0 ? easyTask(w, 2, 80, true) : task(`${w}-listen-2`, 'listen', 80, 'InnerFrench: two podcast episodes', 'Two episodes heard twice, and a one-minute spoken opinion on each.', {
       resource: 'innerfrench', url: 'https://innerfrench.com/podcast/',
-      detail: 'Pick topics you care about from the archive. Listen once without the transcript while walking or commuting, then once with it at your desk. Say aloud whether you agree with the host, and why, in a minute.',
+      detail: 'Pick topics you care about from the archive.',
+      scope: 'Two episodes: each once without the transcript (walking or commuting), once with it at your desk. Then say aloud whether you agree with the host, and why, in a minute.',
+      skip: 'The paid courses the site advertises.',
     }),
     linkedinTask(w, 3, 80, linkedin),
   );
 
   const speaking: Record<number, [string, FrenchTask]> = {
-    18: ['why you are learning French and what you want from it', rolePlay(w, 50, 'DELF B1 speaking, part 2: interaction')],
-    19: ['a misunderstanding you once had with someone from another culture', voice(w, 50, 'Conversation partner', 'Ask it to raise the level to B1 and to push you to explain your opinions.')],
-    20: ['how the mock felt, and what you will change', voice(w, 50, 'DELF B1 speaking simulation', 'If you already did the mock\'s speaking with a partner, use this as a second try on new topics.')],
-    21: ['a decision you made at work and why', rolePlay(w, 50, 'DELF B1 speaking, part 2: interaction', ' Ask for a new scenario each time.')],
-    22: ['the job you want and why', rolePlay(w, 50, 'Job interview for a French-speaking track', ' Prepare answers to "Why this company?" and "Tell me about a project" first.')],
-    23: ['a project you are proud of', rolePlay(w, 50, 'Job interview for a French-speaking track', ' Answer for about two minutes each time, without notes.')],
-    24: ['a news story and what you think of it', voice(w, 50, 'DELF B1 speaking simulation', 'Use it for the mock\'s speaking part if you have no partner.')],
-    25: ['a production bug you once fixed', rolePlay(w, 50, 'Explain a bug to a client', ' Then do *Daily standup update* at B1 level in the same session.')],
-    26: ['what six months of French changed for you', voice(w, 50, 'DELF B1 speaking simulation', 'One last full run. Compare its score with sample 2.')],
+    18: ['why you are learning French and what you want from it', rolePlay(w, 50, 'DELF B1 speaking, part 2: interaction', ['delf-format'])],
+    19: ['a misunderstanding you once had with someone from another culture', voice(w, 50, 'Conversation partner', 'Ask it to raise the level to B1 and to push you to explain your opinions.', ['pc-vs-imparfait'])],
+    20: ['how the mock felt, and what you will change', voice(w, 50, 'DELF B1 speaking simulation', 'If you already did the mock\'s speaking with a partner, use this as a second try on new topics.', ['delf-format'])],
+    21: ['a decision you made at work and why', rolePlay(w, 50, 'DELF B1 speaking, part 2: interaction', ['delf-format', 'connectors'], ' Ask for a new scenario each time.')],
+    22: ['the job you want and why', rolePlay(w, 50, 'Job interview for a French-speaking track', ['self-intro-work', 'conditional'], ' Prepare answers to "Why this company?" and "Tell me about a project" first.')],
+    23: ['a project you are proud of', rolePlay(w, 50, 'Job interview for a French-speaking track', ['self-intro-work', 'connectors'], ' Answer for about two minutes each time, without notes.')],
+    24: ['a news story and what you think of it', voice(w, 50, 'DELF B1 speaking simulation', 'Use it for the mock\'s speaking part if you have no partner.', ['delf-format'])],
+    25: ['a production bug you once fixed', rolePlay(w, 50, 'Explain a bug to a client', ['tech-work', 'reported-speech'], ' Then do *Daily standup update* at B1 level in the same session.')],
+    26: ['what six months of French changed for you', voice(w, 50, 'DELF B1 speaking simulation', 'One last full run. Compare its score with sample 2.', ['delf-format'])],
   };
   const [topic, second] = speaking[n];
   tasks.push(exchange(w, 50, topic), second);
@@ -327,16 +473,18 @@ function b1Week(n: number): PlanUnit {
   const essays: Record<number, string> = {
     18: 'should companies let people work from home?',
     19: 'is it better to live in a big city or a small town?',
-    20: 'rewrite the mock essay with the key and the grid',
     21: 'should everyone learn a second foreign language at school?',
     22: 'are social networks good for friendship?',
     23: 'would you accept a better-paid job far from your family?',
-    24: 'rewrite the mock essay with the key and the grid',
     25: 'should artificial intelligence write code instead of developers?',
     26: 'is it worth learning a new language as an adult?',
   };
   tasks.push(n === 20 || n === 24
-    ? task(`${w}-write`, 'write', 80, 'Rewrite your mock essay', { detail: 'Use the marking key and the writing grid. Fix every error, then make it more natural. Paste it into **Coach → Correct my writing** at level B1 and compare the estimate with your mock mark.' })
+    ? task(`${w}-write`, 'write', 80, 'Rewrite your mock essay', 'Every error fixed, and the coach\'s B1 estimate compared with your mock mark.', {
+      detail: 'Paste it into **Coach → Correct my writing** at level B1.',
+      scope: 'The essay from this week\'s mock: fix every error the key and the grid point to, then make it more natural.',
+      skip: 'Writing a new essay this week.',
+      uses: ['delf-format'] })
     : delfEssay(w, 80, essays[n]));
 
   const focus: Record<number, string> = {

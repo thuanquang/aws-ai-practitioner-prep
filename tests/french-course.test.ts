@@ -4,6 +4,7 @@ import { TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinut
 import { notUsed, resourceById, resources } from '../src/lib/french/resources';
 import { checkpoints, delfSessions, mockById, mockExams } from '../src/lib/french/assessment';
 import { frenchLessons } from '../src/lib/french/lessons';
+import { conceptIds, type ConceptId } from '../src/lib/french/syllabus';
 import {
   addDays, cleanFrenchProgress, daysBetween, fittingSession, frenchProgressSchema, mockOutcome, nextUnit, pace, studyDaysDone, unitDaysDone,
 } from '../src/lib/french/progress';
@@ -104,6 +105,51 @@ test('the sound lessons come in the trial, and every lesson comes before the che
   assert.ok(dayOf('fr-verbs-system') < dayOf('fr-negation-questions'));
   assert.ok(dayOf('fr-verbs-system') < dayOf('fr-passe-compose'));
   assert.ok(dayOf('fr-negation-questions') < dayOf('fr-self-intro'));
+});
+
+test('numbers are taught in the trial: 0–69 on day 3, from 70 up on day 12, before anything relies on them', () => {
+  const dayOf = (id: string) => planUnits.find(unit => unit.tasks.some(task => task.id === id))!.startDay;
+  assert.equal(dayOf('fr-numbers-small'), 3);
+  assert.equal(dayOf('fr-numbers-big'), 12);
+  const firstTaught = conceptFirstTaught();
+  for (const id of ['numbers-0-69', 'numbers-70-up', 'phone-numbers', 'time'] as const) assert.ok(firstTaught.get(id)! <= 14, `${id} is taught in the trial`);
+});
+
+test('every task says how much to do, what to skip, and when it is done', () => {
+  for (const task of planTasks) {
+    assert.ok(task.doneWhen.trim().length > 10, `${task.id} done-when`);
+    if (task.resource || task.url || task.kind === 'lesson') assert.ok(task.scope?.trim(), `${task.id} has a scope`);
+    if (['course', 'listen', 'sounds'].includes(task.kind)) assert.ok(task.skip?.trim(), `${task.id} says what to skip`);
+    assert.ok(!/—/u.test(JSON.stringify(task)), `${task.id} uses no long dashes`);
+    for (const url of `${task.scope ?? ''} ${task.skip ?? ''}`.match(/\]\(([^)]+)\)/gu) ?? []) https(url.slice(2, -1), task.id);
+  }
+});
+
+/** Each concept's first day, from tasks in plan order. */
+function conceptFirstTaught() {
+  const first = new Map<ConceptId, number>();
+  for (const unit of planUnits) for (const task of unit.tasks) for (const id of task.teaches ?? []) if (!first.has(id)) first.set(id, unit.startDay);
+  return first;
+}
+
+test('each day builds on the days before: nothing is relied on before it is taught, and everything is taught', () => {
+  const taught = new Set<ConceptId>();
+  const problems: string[] = [];
+  for (const unit of planUnits) for (const task of unit.tasks) {
+    for (const id of task.uses ?? []) if (!taught.has(id)) problems.push(`${task.id} uses ${id} before it is taught`);
+    for (const id of task.teaches ?? []) taught.add(id);
+  }
+  assert.deepEqual(problems, []);
+  assert.deepEqual(conceptIds.filter(id => !taught.has(id)), [], 'every concept is taught somewhere');
+  for (const task of planTasks) for (const id of [...(task.teaches ?? []), ...(task.uses ?? [])]) assert.ok(conceptIds.includes(id), `${task.id}: ${id} is a concept`);
+});
+
+test('every checkpoint asks only for what the plan has taught by its day', () => {
+  const first = conceptFirstTaught();
+  for (const checkpoint of checkpoints) for (const statement of checkpoint.statements) for (const id of statement.requires ?? []) {
+    assert.ok(first.has(id) && first.get(id)! <= checkpoint.day, `${statement.id} requires ${id}, taught on day ${first.get(id)}`);
+  }
+  assert.ok(checkpoints[0].statements.every(statement => statement.skill === 'tools' || statement.requires?.length), 'every trial statement says what it requires');
 });
 
 test('each checkpoint and mock is scheduled exactly once, on its day', () => {

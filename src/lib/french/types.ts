@@ -1,3 +1,5 @@
+import type { ConceptId } from './syllabus';
+
 /**
  * The French A0 → B1 track. The app is a hub: most work happens on free external sites,
  * and in-app lessons fill the gaps those sites leave. See docs/plans/2026-12-02-french-b1-design.md.
@@ -32,8 +34,18 @@ export type FrenchTask = {
   resource?: string;
   /** A deeper link than the resource's entry page: the exact module, unit, episode or video. */
   url?: string;
-  /** What exactly to do and when to stop, Markdown. */
+  /** How to work through it, Markdown. */
   detail?: string;
+  /** The upper bound: exactly which parts of the link to do, with counts, Markdown. */
+  scope?: string;
+  /** What on the page to leave alone today, and when it comes back, Markdown. */
+  skip?: string;
+  /** An observable stop condition, Markdown. Stop when it holds or when the minutes run out. */
+  doneWhen: string;
+  /** Concepts this task teaches (first time) or practices again (later times). */
+  teaches?: ConceptId[];
+  /** Concepts this task relies on. Each must be taught by an earlier task. */
+  uses?: ConceptId[];
   /** In-app lesson for kind "lesson". */
   lessonId?: string;
   /** Can-do checkpoint for kind "checkpoint". */
@@ -68,7 +80,8 @@ export type Phase = {
 };
 
 export type CanDoRating = 'no' | 'help' | 'yes';
-export type CanDoStatement = { id: string; skill: Skill; text: string };
+/** `requires` lists what the plan must have taught before the checkpoint asks for it. */
+export type CanDoStatement = { id: string; skill: Skill; text: string; requires?: ConceptId[] };
 export type Checkpoint = { id: string; title: string; day: number; summary: string; statements: CanDoStatement[] };
 
 export type MockDocument = { title: string; url: string };

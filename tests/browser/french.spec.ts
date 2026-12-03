@@ -24,6 +24,13 @@ test('today shows day 1, and ticking a task saves it', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('Saved');
   const today = page.locator('#today');
   await expect(today.getByText('Day 1', { exact: true })).toBeVisible();
+  // Each task bounds the work: what to do, what to skip, and when to stop.
+  const alphabet = today.locator('li', { hasText: 'Lawless French: the alphabet and the accents' });
+  await expect(alphabet.getByText('Do', { exact: true })).toBeVisible();
+  await expect(alphabet.getByText(/All 26 letters: play each of the 27 clips/)).toBeVisible();
+  await expect(alphabet.getByText(/Spelling with accents/)).toBeVisible();
+  await expect(alphabet.getByText('Done when', { exact: true })).toBeVisible();
+  await expect(today.getByText('New', { exact: true })).toBeVisible();
   await today.getByRole('checkbox').first().check();
   await expect.poll(() => saved.puts).toBeGreaterThan(0);
   expect(saved.progress?.checked).toEqual(['d01-anki']);
