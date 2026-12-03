@@ -13,6 +13,7 @@ import { useSavedProgress } from "@/lib/use-saved-progress";
 import { TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinutesThrough, plannedMinutesTotal, unitById, unitLabel, unitMinutes, unitOfTask } from "@/lib/french/plan";
 import { notUsed, resourceById, resources, skillLabels } from "@/lib/french/resources";
 import { frenchLessons } from "@/lib/french/lessons";
+import { conceptLabel, unitLedger } from "@/lib/french/ledger";
 import { DELF_B1_FEE, DELF_INFO_URL } from "@/lib/french/assessment";
 import {
   LOG_NOTE_LIMIT, cleanFrenchProgress, emptyFrenchProgress, fittingSession, isUnitDone, localToday, loggedMinutes,
@@ -155,6 +156,7 @@ export default function FrenchCourse() {
                   <div><b className={s.spot}>Mark it</b><span>If a day ran long or lost you, mark it. Your marks shape the later weeks.</span></div>
                 </div>
                 <p className={s.howto}>Start from Today. Links open the exact module, unit or episode. These are study days, not calendar days: skip a day when you must and carry on. The pace line shows what that does to a six-month finish.</p>
+                <p className={s.howto}>Every task says what to do, what to skip, and when it is done, so you never have to guess how much is enough. When a task's minutes run out, stop anyway, tick it, and mark the day "took longer". Each day also lists what it introduces and which earlier days it builds on.</p>
               </details>
             </section>
 
@@ -201,7 +203,8 @@ export default function FrenchCourse() {
                     <h2>Today</h2>
                     <p>{todayUnit?.kind === "week"
                       ? "Your current week. Each study day, do Anki first, then work down the list: a slice of the course, some listening, and speaking or writing."
-                      : "Your next unfinished day. Do the tasks in order: Anki while you are fresh, then the course, listening, and output."}</p>
+                      : "Your next unfinished day. Do the tasks in order: Anki while you are fresh, then the course, listening, and output."}
+                      {" "}Each task says what to do, what to skip and when it is done. When its minutes run out, stop anyway and mark the day "took longer".</p>
                   </div>
                   {!progress.startDate && <StartDate today={today} disabled={!loaded}
                     onStart={date => update(previous => ({ ...previous, startDate: date }))} />}
@@ -355,6 +358,19 @@ function TypicalDay({ unit }: { unit: PlanUnit }) {
   );
 }
 
+/** What this unit introduces and which earlier units it relies on, from the plan's ledger. */
+function UnitLedger({ unit }: { unit: PlanUnit }) {
+  const { introduces, buildsOn } = unitLedger(unit);
+  if (!introduces.length && !buildsOn.length) return null;
+  return (
+    <dl className={f.ledger}>
+      {introduces.length > 0 && <><dt>New</dt><dd>{introduces.map(conceptLabel).join(" · ")}</dd></>}
+      {buildsOn.length > 0 && <><dt>Builds on</dt><dd>{buildsOn.map(({ id, unit: from }) =>
+        <span key={id}>{conceptLabel(id)} <small>({unitLabel(from).split(" · ")[0].toLowerCase()})</small></span>)}</dd></>}
+    </dl>
+  );
+}
+
 /** A day or week: its focus, and its tasks once expanded. */
 function UnitCard({ unit, expanded, fixed, next, onExpand, checked, loaded, feedback, onToggle, onSetMany, onMark }: UnitProps) {
   const done = unit.tasks.filter(task => checked.has(task.id)).length;
@@ -368,6 +384,7 @@ function UnitCard({ unit, expanded, fixed, next, onExpand, checked, loaded, feed
       <p className={f.focus}>{unit.focus}</p>
       {feedback[unit.id] && <span className={s.flags}>{feedback[unit.id].longer && <span>Took longer</span>}{feedback[unit.id].lost && <span>Lost me</span>}</span>}
       {expanded && <>
+        <UnitLedger unit={unit} />
         {unit.kind === "week" && <TypicalDay unit={unit} />}
         <ul className={s.items}>
           {unit.tasks.map(task => <TaskRow key={task.id} task={task} scope={fixed ? `today-${unit.id}` : unit.id} checked={checked.has(task.id)} disabled={!loaded}
@@ -402,6 +419,12 @@ function TaskRow({ task, scope, checked, disabled, onToggle, lessonMark, onMark 
           <span className={f.meta}><span className={f.kind} data-kind={task.kind}>{kindLabels[task.kind]}</span>{task.minutes} min</span>
         </div>
         {task.detail && <div className={f.taskDetail}><RichText>{task.detail}</RichText></div>}
+        {/* The upper bound and the stop condition, so "enough" is never a guess. */}
+        <dl className={f.bounds}>
+          {task.scope && <><dt>Do</dt><dd><RichText>{task.scope}</RichText></dd></>}
+          {task.skip && <><dt>Skip</dt><dd><RichText>{task.skip}</RichText></dd></>}
+          <dt>Done when</dt><dd><RichText>{task.doneWhen}</RichText></dd>
+        </dl>
         <div className={f.taskLinks}>
           {url && <a href={url} target="_blank" rel="noreferrer noopener">{resource?.title ?? "Open"}<ArrowSquareOut size={13} /></a>}
           {lesson && <button type="button" aria-expanded={lessonOpen} onClick={() => setLessonOpen(open => !open)}>

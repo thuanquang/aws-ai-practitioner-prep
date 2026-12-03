@@ -53,6 +53,16 @@ Milestones:
 
 In-app gap lessons (written now, all scheduled in days 1–56): French vowels for a Vietnamese and English speaker; nasal vowels; the French r and silent endings; rhythm, liaison and intonation versus tones; gender and articles; verbs as a system (with tu/vous compared to Vietnamese pronouns); negation and questions; cognates and false friends with tech vocabulary; introducing yourself at work; the passé composé versus the English present perfect. A2/B1 gap lessons (tech French for standups and bugs, imparfait versus passé composé, y/en, the subjunctive, DELF B1 writing and speaking strategy) are written when those weeks are refined into days.
 
+### Bounded tasks and the ledger (added 2026-12-03)
+
+The learner asked how much of each link to do, and noticed numbers were missing. Every linked page was then opened and measured (Première classe exercise counts per series, Lawless sections, word counts and audio clips, RFI episode lengths and transcripts, every YouTube video's length), and the plan was rewritten from that data:
+
+- Every task has a **scope** (exactly which parts of the link, with counts), a **skip** (what on the page to leave, and when it comes back) and a **done when** (an observable stop condition). Choices the learner makes are bounded and named, for example "the 15 foods you actually eat". When a task's minutes run out, the learner stops anyway and marks the day "took longer".
+- Lawless units 1–15 are assigned page by page to days 15–53, each page with its own scope and check, instead of "work through unit N".
+- Numbers get two in-app lessons: 0–69, ages and small prices on day 3, before Première classe uses ages; and 70 up, phone numbers, years and the 24-hour clock on day 12, before the phone-number series on day 18. Lawless reviews them on day 22, telling time follows on day 25 and dates on day 29.
+- A **ledger** in `src/lib/french/syllabus.ts` lists about 100 concepts. Each task tags what it `teaches` and what it `uses`; each checkpoint statement lists what it `requires`. Tests check that nothing is used before an earlier task taught it, that every concept is taught, and that every checkpoint only asks for what was taught by its day. This caught, for example, week 15's writing asking for *depuis* a week before Français Interactif teaches it. Each day on the page lists what it introduces and which earlier days it builds on.
+- Listening tasks link the exact episode or video with its length: RFI *Les voisins du 12 bis* episodes 1–13, *Parlez-vous Paris?* episodes 1–8 (no transcripts; the exercises appear only after accepting RFI's cookie banner, which is the learner's choice), and chosen French Comprehensible Input, Easy French and Alice Ayel videos.
+
 ## The page (`/french`)
 
 Header: brand, the shared track selector (gains "French · A0→B1" on all three existing pages), save indicator, theme toggle.
@@ -91,7 +101,7 @@ Saved progress: `{ startDate?, checked[], log[{ id, date, minutes, note? }], can
 
 ## Testing
 
-- Unit (`tests/french-course.test.ts`): unique ids; day numbers contiguous from 1 to 182; every unit's task minutes equal its phase budget times its length; every task's resource exists and every URL is https; every gap lesson follows the lesson contract and is scheduled exactly once; pace, hours and projected-finish math; mock pass rule; schema accepts valid progress and rejects bad ids, scores and oversize notes; the PUT route rejects other origins and malformed bodies; the coach route rejects bad input before calling OpenAI and builds level-appropriate instructions.
+- Unit (`tests/french-course.test.ts`): unique ids; day numbers contiguous from 1 to 182; every unit's task minutes equal its phase budget times its length; every task's resource exists and every URL is https; every gap lesson follows the lesson contract and is scheduled exactly once; every task has a done-when, every linked task a scope, and every course or listening task a skip; the ledger holds (nothing used before it is taught, every concept taught, checkpoints only require what was taught by their day); numbers are taught in the trial; pace, hours and projected-finish math; mock pass rule; schema accepts valid progress and rejects bad ids, scores and oversize notes; the PUT route rejects other origins and malformed bodies; the coach route rejects bad input before calling OpenAI and builds level-appropriate instructions.
 - Browser (`tests/browser/french.spec.ts`), with the progress API mocked: Today shows day 1, ticking saves, start date and time log save and update the progress panel, a gap lesson opens, a mock score shows pass/fail, the selector lists all four tracks, the page fits a 375-px screen.
 - `npm test`, `npm run typecheck`, `npm run build`, `npm run test:browser`.
 
