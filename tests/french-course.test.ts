@@ -26,6 +26,20 @@ test('ids are unique and the French row is its own workspace', () => {
   assert.ok(![workspaceId('aif'), workspaceId('saa'), interviewWorkspaceId].includes(frenchWorkspaceId));
 });
 
+test('listening starts with material built for zero, and no episode or video repeats', () => {
+  // Days 1-56 link one episode or video each; the weekly A2-B1 tasks reuse series pages on purpose.
+  const listens = planUnits.filter(unit => unit.kind === 'day').flatMap(unit => unit.tasks.filter(task => task.kind === 'listen'));
+  const trial = planUnits.filter(unit => unit.phase === 'trial').flatMap(unit => unit.tasks.filter(task => task.kind === 'listen'));
+  // The RFI stories run at natural speed; they wait until the learner has two weeks of basics.
+  for (const task of trial) assert.notEqual(task.resource, 'rfi-voisins', `${task.id} is too early for a natural-speed story`);
+  assert.equal(trial[0].resource, 'fci');
+  const single = listens.filter(task => task.url && !task.url.includes('playlist?list='));
+  ids(single.map(task => task.url!.replace(/&list=.*$/u, '')));
+  const numbers = (resource: string) => listens.filter(task => task.resource === resource).map(task => Number(task.title.match(/episode (\d+)/u)?.[1]));
+  assert.deepEqual(numbers('rfi-voisins'), Array.from({ length: 13 }, (_, i) => i + 1));
+  assert.deepEqual(numbers('rfi-parlez-vi'), Array.from({ length: 8 }, (_, i) => i + 1));
+});
+
 test('study days run from 1 to 182 without gaps: 56 single days, then 18 weeks', () => {
   let day = 1;
   for (const unit of planUnits) {
