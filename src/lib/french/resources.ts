@@ -45,8 +45,8 @@ export const resources: FrenchResource[] = [
   // Listening
   { id: 'rfi-voisins', title: 'RFI: Les voisins du 12 bis (French–English)', url: 'https://francaisfacile.rfi.fr/fr/podcasts/les-voisins-du-12-bis-en-fran%C3%A7ais-anglais/', skill: 'listening', levels: ['A1'],
     cost: 'Free.', detail: 'A comic audio series for beginners, each episode about 8 minutes, explained in English.' },
-  { id: 'rfi-parlez-vi', title: 'RFI: Học tiếng Pháp với "Parlez-vous Paris?" (French–Vietnamese)', url: 'https://francaisfacile.rfi.fr/fr/podcasts/h%E1%BB%8Dc-ti%E1%BA%BFng-ph%C3%A1p-v%E1%BB%9Bi-parlez-vous-paris/', skill: 'listening', levels: ['A1'],
-    cost: 'Free.', detail: 'Twenty beginner episodes explained in Vietnamese, with transcripts. Useful when an English explanation is not enough.' },
+  { id: 'rfi-parlez-vi', title: 'RFI: Học tiếng Pháp với "Parlez-vous Paris?" (French–Vietnamese)', url: 'https://francaisfacile.rfi.fr/fr/podcasts/h%E1%BB%8Dc-ti%E1%BA%BFng-ph%C3%A1p-v%E1%BB%9Bi-parlez-vous-paris/', skill: 'listening', levels: ['B1'],
+    cost: 'Free. The exercises appear only after accepting RFI\'s advertising cookies.', detail: 'Street interviews in Paris at B1 level (RFI labels its exercises "niveau B1"), explained in Vietnamese. Not scheduled; an optional extra in the B1 weeks when a Vietnamese explanation helps.' },
   { id: 'rfi-jff', title: 'RFI: Journal en français facile', url: 'https://francaisfacile.rfi.fr/fr/podcasts/journal-en-fran%C3%A7ais-facile/', skill: 'listening', levels: ['A2', 'B1'],
     cost: 'Free, with a transcript for every episode.', detail: 'Ten minutes of world news in simple French, Monday to Friday. The daily B1 listening habit.' },
   { id: 'easy-french', title: 'Easy French (YouTube)', url: 'https://www.youtube.com/@EasyFrench', skill: 'listening', levels: ['A1', 'A2', 'B1'],

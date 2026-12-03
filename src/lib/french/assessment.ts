@@ -101,8 +101,9 @@ export const mockExams: MockExam[] = [
       { title: 'Sample page with the listening audio', url: `${fei}/diplome/delf-tout-public/niveau-b1/exemples-sujets` },
     ] },
   { id: 'mock-b1-final', title: 'Final mock: your two weakest skills', level: 'B1',
-    summary: 'Week 26. Redo sample 1 in your two weakest skills from sample 2, with a fresh writing topic and speaking role-play from the coach, and the TV5MONDE TCF simulator for extra listening and reading. Log all four scores, reusing the sample 2 score for skills you did not redo.',
+    summary: 'Week 26. Your two weakest skills from sample 2, on a paper you have not seen: the official DELF B1 junior/scolaire Exemple 1, which has the same parts and timings as the adult exam. Log all four scores, reusing the sample 2 score for skills you did not redo.',
     documents: [
+      { title: 'DELF B1 junior/scolaire samples: Exemple 1 papers, key and audio', url: `${fei}/es/node/324` },
       { title: 'Writing grid', url: `${fei}/document/grille-pe-b1` },
       { title: 'Speaking grid', url: `${fei}/document/grille-po-b1` },
       { title: 'TV5MONDE TCF practice', url: 'https://apprendre.tv5monde.com/fr/tcf' },

@@ -28,6 +28,8 @@ type Step = {
   usesA?: ConceptId[]; usesB?: ConceptId[];
   /** Something on the page that is not taught yet, and when it is. */
   notYetA?: string;
+  /** Help for a half whose clips are authentic TV or beyond the day's level: what to open before you start. */
+  helpA?: string; helpB?: string;
   /** The writing prompt that reuses this step, and what it relies on. */
   write: string; writeUses: ConceptId[];
 };
@@ -41,6 +43,7 @@ const pcModules: Module[] = [
       ser('grammaire-les-questions-pour-faire-connaissance', 'Grammar: getting-to-know-you questions', 4, 'questions-basic'),
       ser('prononciation-le-e-final-non-prononce', 'Pronunciation: the silent final e', 4, 'r-silent'),
       ser('cultures-tu-ou-vous', 'Culture: tu or vous?', 4, 'tu-vous')],
+      helpB: 'Both clips today are real, fast speech. In the silent-e series, answer exercise 1 from the gist. In the *tu ou vous* film, Paul says *tu* and Lucie says *vous*, so choose by who is speaking, and open **Transcription** before exercise 2.',
       notYetA: 'The ages in the dialogues (*24 ans*, *26 ans*): numbers come on day 3. Today, catch only the question *Quel âge avez-vous ?* and the word *ans* "years".',
       write: 'Your own identity card in five sentences: name, age, nationality, city, workplace.', writeUses: ['personal-details', 'numbers-0-69'] },
     { anchor: 538, title: 'Introducing yourself', series: [
@@ -79,7 +82,7 @@ const pcModules: Module[] = [
     { anchor: 544, title: 'Ordering at a café', series: [
       ser('vocabulaire-les-commandes-au-cafe-au-restaurant', 'Vocabulary: ordering', 4, 'cafe'),
       ser('grammaire-le-futur-proche', 'Grammar: the near future', 4, 'futur-proche'),
-      ser('prononciation-le-e-interdit', 'Pronunciation: the e you must not drop', 4, 'r-silent'),
+      ser('prononciation-le-e-interdit', 'Pronunciation: the e you must not drop', 4, 'vowels-oral'),
       ser('cultures-les-cafes-les-restaurants', 'Culture: cafés and restaurants', 4)],
       write: 'Your café order, then your plans for tonight with je vais + infinitive.', writeUses: ['cafe', 'futur-proche'] },
     { anchor: 545, title: 'Finding out about an event', series: [
@@ -102,6 +105,7 @@ const pcModules: Module[] = [
       ser('grammaire-beaucoup-trop-tres', 'Grammar: beaucoup, trop, très', 5, 'quantity-words'),
       ser('prononciation-lenchainement-consonantique', 'Pronunciation: linking consonants', 4, 'liaison'),
       ser('cultures-lacces-au-logement', 'Culture: finding a place to live', 4)],
+      helpB: 'The culture video is a real Swiss news report (a man looking for a flat), far above A1. Open **Transcription**, and *Traduire la transcription* if you need it, before exercise 2.',
       write: 'Three problems with a flat you visited, with trop, très and beaucoup de.', writeUses: ['home', 'quantity-words'] },
     { anchor: 548, title: 'Meeting your neighbors', series: [
       ser('vocabulaire-le-quartier', 'Vocabulary: the neighborhood', 4, 'neighborhood'),
@@ -139,7 +143,7 @@ const pcModules: Module[] = [
     { anchor: 553, title: 'Sharing a meal', series: [
       ser('vocabulaire-table', 'Vocabulary: at the table', 4, 'food'),
       ser('grammaire-le-verbe-avoir-au-present-et-il-y', 'Grammar: avoir and il y a', 4, 'avoir', 'il-y-a'),
-      ser('prononciation-le-son-o', 'Pronunciation: the o sounds', 6, 'vowels-oral'),
+      ser('prononciation-le-son-o', 'Pronunciation: the nasal sound *on*', 6, 'vowels-nasal'),
       ser('cultures-les-usages-pendant-les-repas', 'Culture: table manners', 4)],
       write: 'What there is in your fridge (il y a) and what you have for dinner (avoir).', writeUses: ['il-y-a', 'avoir', 'food'] },
   ] },
@@ -176,12 +180,14 @@ const pcModules: Module[] = [
       ser('grammaire-la-negation', 'Grammar: negation', 4, 'negation'),
       ser('prononciation-le-son', 'Pronunciation: the nasal sound in "an"', 5, 'vowels-nasal'),
       ser('cultures-avec-qui-parler-de-ses-problemes-de-sante-et-de-son-intimite', 'Culture: who to talk to about health', 4)],
+      helpA: 'The negation series is set in a TV drama, with tenses you have not met: *parlera* "will talk" (future) and *sache* "knows" (subjunctive). You only need to place *ne … pas* and *ne … plus*. Do exercise 4, the dictation, with the transcription open.',
       write: 'Your morning routine, and two things you never do in the morning.', writeUses: ['daily-routine', 'pronominal-verbs', 'negation'] },
     { anchor: 559, title: 'Booking a doctor', series: [
       ser('vocabulaire-les-consultations-chez-le-medecin', 'Vocabulary: at the doctor', 4, 'body-health'),
       ser('grammaire-dire-lheure', 'Grammar: telling the time', 4, 'time'),
       ser('prononciation-les-sons-p-v-et-b', 'Pronunciation: p, v and b', 5, 'consonants'),
       ser('cultures-securite-sociale-et-assurance-maladie', 'Culture: health insurance', 4)],
+      helpB: 'The health-insurance series is dense: do exercises 1–3 with the **Aide** panel open, and exercise 4 (a real news report from Morocco) with the transcription open.',
       usesA: ['numbers-0-69'],
       write: 'Book a doctor by message: what is wrong, which day, which time.', writeUses: ['body-health', 'time', 'days-months'] },
     { anchor: 560, title: 'Saying where it hurts', series: [
@@ -189,6 +195,7 @@ const pcModules: Module[] = [
       ser('grammaire-avoir-mal', 'Grammar: avoir mal', 4, 'avoir-mal'),
       ser('prononciation-les-sons-u-et-y-ou-et-u', 'Pronunciation: ou and u', 5, 'vowels-oral'),
       ser('cultures-les-vaccins-et-la-perception-de-la-douleur', 'Culture: vaccines and pain', 4)],
+      helpB: 'Exercises 2 and 4 of the culture series use real news and science reports: turn French subtitles on for both (exercise 4\'s own instruction says so).',
       write: 'Tell a doctor where it hurts and since when, with avoir mal à.', writeUses: ['avoir-mal', 'body-health'] },
     { anchor: 561, title: 'Getting treatment', series: [
       ser('vocabulaire-la-pharmacie', 'Vocabulary: the pharmacy', 4, 'body-health'),
@@ -213,7 +220,11 @@ function pcTask(id: string, half: Half, minutes: number): FrenchTask {
   return task(id, 'course', minutes, `Première classe, module ${half.m + 1} step ${half.s + 1} (${part}): *${half.step.title}*`,
     first ? `All ${count} exercises submitted once, and five words from today in Anki with their article.` : `All ${count} exercises submitted once, and every pronunciation answer said aloud.`, {
       resource: 'tv5-premiere-classe', url: `${half.module.url}#ssmodule${half.step.anchor}`,
-      detail: 'Do each exercise once without help. Then click **Transcription** under the video and replay it once, reading along.',
+      detail: [
+        'Do each exercise once without help. Then, where the series has a video, click **Transcription** and replay it once, reading along.',
+        half.m < 2 ? 'The instructions are in French; the **English** link at the top of each series page shows them in English too.' : '',
+        first ? half.step.helpA : half.step.helpB,
+      ].filter(Boolean).join(' '),
       scope: list([
         `${link(a.label, seriesUrl(a.slug))}: all ${a.exercises} exercises.`,
         `${link(b.label, seriesUrl(b.slug))}: all ${b.exercises} exercises.`,
@@ -240,8 +251,8 @@ const pages = {
   // Sounds (trial)
   alphabet: P('Alphabet', '/pronunciation/alphabet/', 'All 26 letters: play each of the 27 clips and say the letter after the speaker.', 'spell your name and *Capgemini* aloud without looking',
     { skip: 'The link lists under the table.', teaches: ['alphabet'] }),
-  accents: P('Accents', '/pronunciation/accents/', 'The five accent sections, *accent aigu* to *cédille* (about 180 words): what each mark changes, and how you say it when spelling, for example *e accent aigu*.', 'name the five accents and say which ones change how an e sounds',
-    { skip: '"Spelling with accents" (how to type them on a keyboard): come back when you need to type French.', teaches: ['accents'], uses: ['alphabet'] }),
+  accents: P('Accents', '/pronunciation/accents/', 'The five accent sections, *accent aigu* to *cédille* (about 180 words), then "Spelling with accents" (about 50 words): how you say each mark when spelling aloud, for example *t, r, e accent grave, s*. The page does not say how the accents change the e, so here it is: *é* sounds like the "ay" in "say" (without the glide), *è* and *ê* like the e in "bed".', 'name the five accents, spell *très* and *été* aloud with their accents, and say how *é* and *è* sound',
+    { skip: 'The one-line link at the end on typing accents on a keyboard: come back when you need to type French.', teaches: ['accents'], uses: ['alphabet'] }),
   i: P('The sound i', '/pronunciation/i/', 'The whole page and its 9 clips.', 'say *si, vie, ville* with spread lips and no glide', { teaches: ['vowels-oral'] }),
   u: P('The sound u', '/pronunciation/u/', 'The whole page and its 10 clips.', 'hear *tu, rue, vu* apart from *tout, roue, vous*, and say both sets', { teaches: ['vowels-oral'] }),
   nasals: P('Nasal vowels', '/pronunciation/nasal-vowels/', '"Characteristics", "Recognizing nasal vowels" and "Spelling nasal vowels", with all 11 clips.', 'read *vent, vont, vin, un* aloud with no n at the end',
@@ -251,14 +262,14 @@ const pages = {
     { skip: 'The long table of h muet words.', teaches: ['h-muet-aspire'] }),
   hAspire: P('h aspiré', '/pronunciation/h-aspire/', 'The explanation and the *Je hais les hamacs* example only (about 120 words).', 'say why it is *le haricot*, not *l\'haricot*',
     { skip: 'The "fairly complete list" of h aspiré words: look words up when you meet them.', teaches: ['h-muet-aspire'] }),
-  silent: P('Silent letters', '/pronunciation/silent-letters/', 'All four sections with their clips (about 350 words): which final consonants you say, which you don\'t, and nasal consonants.', 'read *petit, grand, avec, parc, chef* with the right final sounds',
+  silent: P('Silent letters', '/pronunciation/silent-letters/', 'The three sections (about 350 words): final consonants usually pronounced, usually silent, and nasal consonants. In each table play only the first example in each row (about 30 clips, not all 89).', 'read *petit, grand, avec, parc, chef* with the right final sounds',
     { teaches: ['r-silent'] }),
-  liaisons: P('Required liaisons', '/pronunciation/required-liaisons/', 'Sections 1–4 with all 23 clips: nominal group, verbal group, short words, fixed expressions.', 'read *les‿amis, vous‿avez, ils‿ont, très‿utile* with the linking sound',
+  liaisons: P('Required liaisons', '/pronunciation/required-liaisons/', 'Sections 1–4 with all 21 clips: nominal group, verbal group, short words, fixed expressions.', 'read *les‿amis, vous‿avez, ils‿ont, très‿utile* with the linking sound',
     { teaches: ['liaison'] }),
   enchainement: P('Enchaînement', '/pronunciation/enchainement/', 'Both sections with the 8 clips: what enchaînement is, and how it differs from liaison.', 'say *il‿arrive* and *avec‿elle* as one word each', { teaches: ['liaison'] }),
   elision: P('Elision', '/pronunciation/elision/', 'Sections 1–3: articles, object pronouns (just read), and the other short words like *je, de, ne, que* (about 210 words).', 'say why it is *j\'aime* and *l\'ami*, but *le héros*',
     { skip: 'Section 4 (fixed elisions) and "No elision": come back at A2.', teaches: ['liaison'] }),
-  consonants: P('Consonants for beginners', '/pronunciation/consonants-for-beginners/', 'The whole overview (about 180 words, no audio).', 'say which consonant letters are usually silent at the end of a word', { teaches: ['consonants'] }),
+  consonants: P('Consonants for beginners', '/pronunciation/consonants-for-beginners/', 'The whole overview (about 180 words, no audio).', 'say which consonant letters are usually said at the end of a word (day 7\'s silent-letters page: the *CaReFuL* rule, which Lawless widens to nine letters) and which are usually silent', { teaches: ['consonants'] }),
   gn: P('GN', '/pronunciation/gn/', 'The whole page and its 5 clips.', 'say *Allemagne, campagne, signe*', { teaches: ['consonants'] }),
   s: P('The letter S', '/pronunciation/s/', 'The whole page and its 7 clips: soft and hard s.', 'hear and say the difference between *poisson* and *poison*', { teaches: ['consonants'] }),
 
@@ -267,8 +278,8 @@ const pages = {
     { teaches: ['greetings'] }),
   introductions: P('Introductions', '/vocabulary/introductions/', 'Introduce yourself, introduce others, meeting people, French names: all 17 clips.', 'introduce yourself and one colleague in two sentences each',
     { teaches: ['greetings', 'sappeler'], uses: ['etre'] }),
-  bonjour: P('Listening: why bonjour matters', '/listening/de-limportance-de-dire-bonjour/', 'The recording twice: once reading the French column, once with your eyes closed. Then the comprehension questions.', 'answer the comprehension questions without the English column',
-    { skip: 'Reading the English column line by line: use it only to check a sentence you could not follow.', teaches: ['greetings'] }),
+  bonjour: P('Listening: why bonjour matters (culture, read in English)', '/listening/de-limportance-de-dire-bonjour/', 'This is native speech at intermediate level (Lawless\'s own checklist says you will understand very little), so it is a culture lesson today: read the English column first, then play the recording once while following the French column, and spot *bonjour Monsieur*, *excusez-moi* and *salle d\'attente*.', 'name three places where you must say *bonjour* first, and what you say before *excusez-moi*',
+    { skip: 'Trying to understand the French line by line, and the grammar list and quiz under the text: they use tenses that come at A2 and B1.', teaches: ['greetings'] }),
   nouns: P('Nouns', '/grammar/nouns/', '"Types of nouns", "Singulars and plurals", "Gender" and "Feminine forms and plurals" (about 360 words).', 'say why you learn every noun with its article',
     { skip: 'The related-lesson lists.', teaches: ['gender-articles', 'plurals'] }),
   verbsIntro: P('Introduction to verbs', '/grammar/introduction-to-verbs/', 'The explanation down to the five things a verb changes for (about 230 words).', 'name the three verb groups by their endings', { skip: 'The links in "French verb conjugations".', teaches: ['er-verbs'] }),
@@ -278,9 +289,9 @@ const pages = {
   politeness: P('Politeness', '/vocabulary/politeness/', 'All seven groups (please, thank you, you\'re welcome, excuse me, sorry, good wishes, titles) with the 29 clips.', 'say please, thank you, sorry and excuse me in their formal and informal forms',
     { skip: 'The quiz link (paid after ten a month).', teaches: ['politeness'] }),
   howAreYou: P('How are you? Fine.', '/vocabulary/how-are-you-fine/', '"How are you?" and "I\'m fine", with the 10 clips.', 'ask *ça va ?* and *comment allez-vous ?* and answer both honestly', { teaches: ['politeness'] }),
-  bise: P('Listening: la bise', '/listening/bise-a-la-francaise/', 'The recording once reading the French, once without, then "Listening comprehension".', 'answer the comprehension questions',
-    { skip: 'The English column (only to check), and "Bises à gogo".', teaches: ['greetings'] }),
-  vowelsReview: P('Vowels for beginners (review)', '/pronunciation/vowels-for-beginners/', 'The overview (about 190 words), as a map of the sounds from days 2–5.', 'name the four nasal vowels and the three front rounded vowels', { teaches: ['vowels-oral', 'vowels-nasal'] }),
+  bise: P('Listening: la bise (culture, read in English)', '/listening/bise-a-la-francaise/', 'Native speech at A2 level, so again a culture lesson: read the English column first, then play the recording once while following the French, and spot *on se fait la bise* and the numbers of kisses.', 'say how many *bises* people give in Paris, and who you would and would not *faire la bise* with at work',
+    { skip: 'Understanding the French line by line, the grammar list under the text, and "Bises à gogo".', teaches: ['greetings'] }),
+  vowelsReview: P('Vowels for beginners (review)', '/pronunciation/vowels-for-beginners/', 'The overview (about 190 words), as a map of the sounds from days 2–5.', 'without looking, say the nasal vowels from day 4 (*an, on, in*) and the rounded vowels from day 2 (*tu, deux, sœur*)', { teaches: ['vowels-oral', 'vowels-nasal'] }),
   subjectPronouns: P('Subject pronouns', '/grammar/subject-pronouns/', 'The whole lesson with its 9 clips.', 'say what *on* means in everyday speech', { teaches: ['subject-pronouns'] }),
   definite: P('Definite article', '/grammar/definite-article/', 'Characteristics, the forms (*le, la, l\', les*) and uses 1–5: several nouns, general sense, topics, "per", countries (about 400 words).', 'say why it is *j\'aime le café* where English says "I like coffee"',
     { skip: 'Uses 6–10 (superlatives, possession, time and date, talking to people, euphony): they return with the topics that need them.', teaches: ['gender-articles'], uses: ['gender-articles'] }),
@@ -299,9 +310,9 @@ const pages = {
   // Unit 4
   numbersReview: P('Numbers and counting (review of day 3)', '/vocabulary/numbers-and-counting/', '0–19 with the pronunciation of *cinq, six, huit, dix*, then 20–59, with all 66 clips.', 'say every number from 0 to 59 that the clips say, before the speaker',
     { skip: '"French expressions with numbers": idioms, optional.', teaches: ['numbers-0-69'], uses: ['numbers-0-69'] }),
-  numbers2059: P('Listening: numbers 20–59', '/listening/numbers-20-59/', 'Both number exercises: write each number you hear, then check.', 'get at least 8 of 10 right in each exercise', { teaches: ['numbers-0-69'], uses: ['numbers-0-69'] }),
-  phone: P('Phone numbers', '/listening/phone-numbers/', '"Numéros de téléphone", "French phone prefixes" and the listening practice (about 250 words).', 'say your own number the French way, in pairs',
-    { skip: 'International calls, emergency numbers and USSD codes.', teaches: ['phone-numbers'], uses: ['numbers-70-up'] }),
+  numbers2059: P('Listening: numbers 20–59', '/listening/numbers-20-59/', 'The first exercise only (20 numbers, in four groups of five): write each number you hear, then reveal the group and check.', 'get at least 16 of the 20 right', { teaches: ['numbers-0-69'], uses: ['numbers-0-69'] }),
+  phone: P('Phone numbers', '/listening/phone-numbers/', '"Numéros de téléphone" and "French phone prefixes" (about 250 words), then Exercise 1 only of the separate [phone number practice](https://www.lawlessfrench.com/listening/phone-number-practice/) page (6 numbers).', 'say your own number the French way, in pairs, and write down the 6 numbers of Exercise 1',
+    { skip: 'International calls, emergency numbers and USSD codes, and Exercise 2 of the practice page (spoken fast; it comes back at A2).', teaches: ['phone-numbers'], uses: ['numbers-70-up'] }),
   a: P('The letter A', '/pronunciation/a/', 'The whole page and its 9 clips.', 'say *ma, là, chat, pâte*', { teaches: ['vowels-oral'] }),
   o: P('The letter O', '/pronunciation/o/', 'The whole page and its 8 clips.', 'say *mot* and *mort* with two different o sounds', { teaches: ['vowels-oral'] }),
   ilYa: P('Il y a', '/expressions/il-y-a/', 'Uses 1–3 (*il y a* + article, + number, + quelques), "Il y a in questions" with est-ce que, and "Il y a with negation" (about 260 words).', 'say three things there are and one thing there isn\'t in your flat',
@@ -340,9 +351,9 @@ const pages = {
   h: P('The letter H', '/pronunciation/h/', 'The whole page and its 5 clips.', 'say *l\'hôtel* and *le hockey* correctly', { teaches: ['h-muet-aspire'] }),
   faire: P('Faire', '/grammar/faire-lesson/', '"To do / to make", "faire = to be" (weather, maths) and "faire = to sport" (about 260 words).', 'say three things you *fais* every week',
     { skip: '"To have done" (causative, B1) and the idioms.', teaches: ['faire'] }),
-  adjectives: P('Adjectives', '/grammar/adjectives/', '"Characteristics" and "Gender and number of French adjectives" (about 220 words).', 'make *grand, actif, heureux* agree with *une collègue*',
+  adjectives: P('Adjectives', '/grammar/adjectives/', '"Characteristics" and "Gender and number of French adjectives" (about 220 words).', 'make *grand, petit, calme* agree with *une collègue* and with *des collègues*',
     { skip: 'The quizzes.', teaches: ['adjectives'] }),
-  introduce: P('Listening: introduce yourself', '/listening/introduce-yourself/', 'The recording twice (reading, then without), and the comprehension questions.', 'answer the questions and reuse two of the speaker\'s sentences about yourself',
+  introduce: P('Listening: introduce yourself', '/listening/introduce-yourself/', 'The recording twice (reading, then without). The page has no questions, so then cover the English column and translate each French line aloud.', 'every line translated aloud, and two of the speaker\'s sentences reused about yourself',
     { teaches: ['self-intro-work'], uses: ['etre', 'sappeler'] }),
 
   // Unit 9
@@ -351,16 +362,16 @@ const pages = {
   partitive: P('Partitive article', '/grammar/partitive-article/', 'Characteristics, the forms, "Using partitive articles", "After negation" and "After expressions of quantity" (about 350 words).', 'say *je bois du café*, *je ne bois pas de thé* and *beaucoup de sucre*',
     { skip: '"Avoir envie / besoin" and "adjective before a plural noun" (A2).', teaches: ['partitive'], uses: ['indefinite-article', 'food'] }),
   nasalsReview: P('Nasal vowels (review of day 5)', '/pronunciation/nasal-vowels/', 'Play the 11 clips once and repeat.', 'say *un bon vin blanc*', { teaches: ['vowels-nasal'] }),
-  pouvoir: P('Pouvoir', '/grammar/pouvoir-lesson/', 'Ability, request, possibility and permission (about 100 words), and "Pouvoir in action".', 'ask your manager for permission and offer help, both with pouvoir',
-    { skip: 'Conditional, subjunctive, *il se peut* and the past tenses (A2 and B1).', teaches: ['modals'] }),
+  pouvoir: P('Pouvoir', '/grammar/pouvoir-lesson/', 'Ability, request, possibility and permission (about 100 words). The page has no table, so here are the present forms to say aloud: *je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent*.', 'say the six forms, then ask your manager for permission and offer help, both with pouvoir',
+    { skip: '"Pouvoir in action" (four links to other lessons), and the conditional, subjunctive, *il se peut* and the past tenses (A2 and B1).', teaches: ['modals'] }),
 
   // Unit 10
   feelings: P('Feelings', '/vocabulary/feelings/', '"Asking about someone\'s feelings", then pick the 8 feelings you would say at work from "Describing" (with their clips).', 'say how you feel today and ask a colleague how they feel',
     { skip: 'The other feelings in the list.', teaches: ['feelings'] }),
-  consonantsReview: P('Consonants (review of day 11)', '/pronunciation/consonants-for-beginners/', 'Reread the overview.', 'read *beaucoup, trop, sept, cinq* with the right final sounds', { teaches: ['consonants'] }),
+  consonantsReview: P('Final consonants (review of day 7)', '/pronunciation/silent-letters/', 'The "usually pronounced" and "usually silent" tables again: the first example in each row.', 'read *beaucoup, trop, sept, cinq* with the right final sounds', { teaches: ['consonants'] }),
   estCeQue: P('Est-ce que', '/expressions/est-ce-que/', 'The whole lesson (about 340 words).', 'turn three statements into yes/no questions with est-ce que', { teaches: ['est-ce-que'] }),
-  negative: P('Negative adverbs', '/grammar/negative-adverbs/', 'The explanation, the two differences from English, two-verb sentences, and from the table learn *ne … pas, jamais, plus, rien, personne*.', 'say five true sentences about yourself, one with each of the five',
-    { skip: 'The rest of the table (*guère, nullement*…).', teaches: ['negation'], uses: ['negation'] }),
+  negative: P('Negative adverbs', '/grammar/negative-adverbs/', 'The explanation, the two differences from English, two-verb sentences (read past-tense examples like *Il n\'a pas mangé* through their English: that tense comes on day 47), and from the table learn *ne … pas, jamais, plus, pas encore*. *Rien* you have from day 24\'s lesson.', 'say five true sentences about yourself, with *pas, jamais, plus, pas encore* and *rien*',
+    { skip: 'The rest of the table (*guère, nullement*…), and *personne* (it is on a separate pronouns page and comes back at A2).', teaches: ['negation'], uses: ['negation'] }),
 
   // Unit 11
   family: P('Family', '/vocabulary/family/', '"La famille" and "Family by marriage" with their clips: the 12 words you need for your own family go into Anki.', 'name everyone in your close family with *mon, ma, mes*',
@@ -371,7 +382,7 @@ const pages = {
   de: P('The preposition de', '/grammar/de-preposition/', 'The contractions (*du, des*) and uses 1–5: origin, reference point, possession, description, contents.', 'say where you are from, and *une tasse de café*',
     { skip: 'Uses 6–12 (cause, manner, ranges, the passive, after verbs and adjectives): A2.', teaches: ['de-possession'], uses: ['gender-articles'] }),
   possessiveDe: P('Possessive de', '/grammar/possessive-de/', 'The whole lesson (about 260 words).', 'say "Minh\'s laptop" and "the team\'s office" in French', { teaches: ['de-possession'] }),
-  recentPast: P('Venir de: the recent past', '/grammar/venir-recent-past/', 'The whole lesson (about 160 words).', 'say three things you have just done', { teaches: ['recent-past', 'venir'], uses: ['venir'] }),
+  recentPast: P('Venir de: the recent past', '/grammar/venir-recent-past/', 'The whole lesson (about 160 words) except the imperfect paragraph (*je venais de*).', 'say three things you have just done', { skip: 'The imperfect paragraph: A2.', teaches: ['recent-past', 'venir'], uses: ['venir'] }),
 
   // Unit 12
   body: P('Body', '/vocabulary/body/', 'Play all 33 clips once; the 12 parts you would need at a doctor go into Anki.', 'point at and name 12 body parts', { teaches: ['body-health'] }),
@@ -382,11 +393,11 @@ const pages = {
     { skip: 'The rest of the list (about 60 verbs).', teaches: ['pronominal-verbs', 'daily-routine'], uses: ['pronominal-verbs'] }),
 
   // Unit 13
-  clothing: P('Clothing', '/vocabulary/clothing/', 'Pick the 10 clothes you wear from the women\'s or men\'s list, and the verbs related to clothing (*porter, mettre*).', 'describe what you are wearing today',
+  clothing: P('Clothing', '/vocabulary/clothing/', 'Pick the 10 clothes you wear from the women\'s or men\'s list, and the verbs related to clothing (*porter, s\'habiller, essayer*).', 'describe what you are wearing today',
     { skip: 'The idioms and the grammar quiz.', teaches: ['clothing'] }),
-  colors: P('Colors', '/vocabulary/colors/', '"Couleurs", "Light and dark" and "Agreement", with the 18 clips.', 'say *une chemise blanche, des chaussures marron*', { skip: 'The expressions and quizzes.', teaches: ['clothing', 'adjectives'], uses: ['adjectives'] }),
-  f: P('The letter F', '/pronunciation/f/', 'The whole page and its 4 clips.', 'say *neuf* and *clef*', { teaches: ['consonants'] }),
-  p: P('The letter P', '/pronunciation/p/', 'The whole page and its 6 clips.', 'say *sept* and *septembre*', { teaches: ['consonants'] }),
+  colors: P('Colors', '/vocabulary/colors/', '"Couleurs", "Light and dark" and "Agreement", with the 18 clips. The page only says there are exceptions; the one you need is that colours named after things, like *marron* and *orange*, never change.', 'say *une chemise blanche, des chaussures marron*', { skip: 'The expressions and quizzes.', teaches: ['clothing', 'adjectives'], uses: ['adjectives'] }),
+  f: P('The letter F', '/pronunciation/f/', 'The whole page and its 4 clips. Two things the page leaves out: in *clef* "key" the f is silent, and *neuf ans* links as *neuv‿ans*.', 'say *neuf*, *neuf ans* and *clef*', { teaches: ['consonants'] }),
+  p: P('The letter P', '/pronunciation/p/', 'The whole page and its 6 clips. Not on the page: the p in *sept* is silent, but you say it in *septembre*.', 'say *sept* and *septembre*', { teaches: ['consonants'] }),
   inversion: P('Inversion', '/grammar/inversion/', '"Particularities of French inversion" and "Asking questions" (about 90 words).', 'turn *tu parles anglais ?* and *il travaille ici ?* into inversion questions',
     { skip: 'Incidental clauses, adverbs and adverbial phrases, optional inversion and the notes: they belong to formal writing at B1.', teaches: ['inversion'], uses: ['est-ce-que'] }),
 
@@ -396,12 +407,12 @@ const pages = {
   g: P('The letter G', '/pronunciation/g/', 'The whole page and its 6 clips.', 'say *gare, girafe, guitare*', { teaches: ['consonants'] }),
   aPrep: P('The preposition à', '/grammar/a-preposition/', 'The contractions (*au, aux*) and uses 1–4: destination, location, distance and point in time.', 'say where you work, where you go at lunch, and at what time',
     { skip: 'Uses 5–14 (until, range, purpose, characteristic and the rest): A2.', teaches: ['a-preposition'], uses: ['places-au-en', 'time'] }),
-  stem: P('Stem-changing verbs', '/grammar/stem-changing-verbs/', 'The introduction, type 1 (*acheter → j\'achète*) and type 2 (*appeler → je m\'appelle*), about 480 words.', 'conjugate *acheter* and *appeler* aloud',
+  stem: P('Stem-changing verbs', '/grammar/stem-changing-verbs/', 'The introduction and the rule paragraphs of type 1 (*acheter*) and type 2 (*appeler*); skim the verb lists, most are rare. The page has no tables, so here they are: *j\'achète, tu achètes, il achète, nous achetons, vous achetez, ils achètent*; *j\'appelle, tu appelles, il appelle, nous appelons, vous appelez, ils appellent*.', 'conjugate *acheter* and *appeler* aloud',
     { skip: 'Type 3 (*payer, envoyer*) and "À noter": A2.', teaches: ['stem-changing'], uses: ['er-verbs'] }),
 
   // Unit 15
   home: P('Home and furniture', '/vocabulary/home-and-furniture/', 'Play the clips and pick the 10 things in your own flat for Anki.', 'walk through your flat and name 10 things', { skip: 'The other 50-odd words.', teaches: ['home'] }),
-  k: P('The sound K', '/pronunciation/k/', 'The whole page and its 4 clips.', 'say *quatre, qui, kilo*', { teaches: ['consonants'] }),
+  k: P('The sound K', '/pronunciation/k/', 'The whole page and its 4 clips. Not on the page: *qu* is always the k sound, as in *quatre, qui, quand*.', 'say *quatre, qui, kilo*', { teaches: ['consonants'] }),
   possessives: P('Possessive adjectives', '/grammar/possessive-adjectives/', 'Characteristics, "Focus on possessor", "Focus on possession" and "French vs English" (about 290 words).', 'say why it is *son bureau* for both "his office" and "her office"',
     { skip: 'The quizzes.', teaches: ['possessives'], uses: ['possessives'] }),
   vouloir: P('Vouloir (Le Conjugueur)', 'https://leconjugueur.lefigaro.fr/conjugaison/verbe/vouloir.html', 'The *présent* table only, plus *je voudrais* from the *conditionnel présent*. (Lawless\'s own vouloir link is broken.)', 'conjugate vouloir aloud and order a coffee with *je voudrais*',
@@ -471,37 +482,43 @@ const voisins = [
   ['Awa', '20221010-%C3%A9pisode-13-awa', 8],
 ] as const;
 const voisinsUrl = (slug: string) => `https://francaisfacile.rfi.fr/fr/podcasts/les-voisins-du-12-bis-en-fran%C3%A7ais-anglais/${slug}`;
-const rfiExercises = 'Under the audio are two short exercises (*Partie 1* and *Partie 2*). RFI shows them only after you click **Accepter** on its cookie banner, which also allows advertising cookies; that is your call.';
-
-/** RFI's Vietnamese series, oldest first. About 10 minutes each, no transcript. */
-const parlez = [
-  ['Trên đỉnh Tháp Eiffel', '20240126-tr%C3%AAn-%C4%91%E1%BB%89nh-th%C3%A1p-eiffel'],
-  ['Tại cửa hàng lớn Galeries Lafayette', '20240126-t%E1%BA%A1i-c%E1%BB%ADa-h%C3%A0ng-l%E1%BB%9Bn-galeries-lafayette'],
-  ['Tại một quán cà phê vỉa hè', '20240126-t%E1%BA%A1i-m%E1%BB%99t-qu%C3%A1n-c%C3%A0-ph%C3%AA-v%E1%BB%89a-h%C3%A8'],
-  ['Tại cửa hàng bán phô mai', '20240126-t%E1%BA%A1i-c%E1%BB%ADa-h%C3%A0ng-b%C3%A1n-ph%C3%B4-mai'],
-  ['Trên sông Seine', '20240126-tr%C3%AAn-s%C3%B4ng-seine'],
-  ['Nghĩa trang Père-Lachaise', '20240227-ngh%C4%A9a-trang-p%C3%A8re-lachaise'],
-  ['Tại phiên chợ trời', '20240227-t%E1%BA%A1i-phi%C3%AAn-ch%E1%BB%A3-tr%E1%BB%9Di'],
-  ['Ngồi trên taxi', '20240313-ng%E1%BB%93i-tr%C3%AAn-taxi'],
-] as const;
-const parlezUrl = (slug: string) => `https://francaisfacile.rfi.fr/fr/podcasts/h%E1%BB%8Dc-ti%E1%BA%BFng-ph%C3%A1p-v%E1%BB%9Bi-parlez-vous-paris/${slug}`;
+const rfiExercises = 'Under the audio are two short exercises. RFI shows them only after you click **Accepter** on its cookie banner, which also allows advertising cookies; that is your call, and the task is complete without them.';
+// RFI's Vietnamese series *Parlez-vous Paris?* is not scheduled: its French is B1 street interviews
+// (RFI labels each exercise "niveau B1"), too hard for days 14-28. It stays in the library.
 
 type Video = [id: string, minutes: number, title: string];
-/** French Comprehensible Input, A1 playlist, in playlist order (24 videos; days use the first 14). */
+/**
+ * French Comprehensible Input, A1 playlist (24 videos), in the order the days use them: videos 1-13 on
+ * days 1-13, 15-22 on the even days 14-28, and 14 ("Le weekend", 18 minutes) on day 42, when the slot is longer.
+ */
 const fci: Video[] = [
   ['c2SUQVjklVA', 4, 'Introduction'], ['3ulVBcPpydk', 5, 'En Suisse'], ['in8ORZKfSPk', 7, 'J\'aime bien…'], ['OezZ0xue_yI', 5, 'Vous aimez ce sportif ?'],
   ['5MxUsevYKzA', 4, 'Une routine'], ['QPgEzFucZHo', 11, 'Révision de 10 verbes'], ['21nGI69WyCA', 6, 'Vous préférez lire ou écouter ?'], ['ailNI8RQ9bk', 3, 'Faites la connaissance de mon ami'],
   ['Yc3KB75SqIg', 13, 'Conversation informelle'], ['2bzCXZqGgwU', 8, '5 adjectifs + 5 contraires'], ['IB7eYfhP1BU', 8, 'Chiens ou chats ?'], ['vjtM9uTNF9U', 12, 'Trois personnes célèbres'],
-  ['spllNzI4V6A', 15, 'Quels moyens de transport ?'], ['9B1BMElF38g', 18, 'Le weekend'],
+  ['spllNzI4V6A', 15, 'Quels moyens de transport ?'],
+  ['dC5EH1UhL_Q', 12, 'Révision de 7 noms (partie 1)'], ['6oxGJcm0Slg', 7, 'Révision rapide de 9 noms (partie 2)'], ['r25l9L1NKqU', 8, 'Les habitudes (partie 1)'],
+  ['90M5Q5tKh0E', 7, 'Les habitudes (partie 2)'], ['qUmF3d61cuY', 9, 'Les couleurs en français'], ['YLuNXImz7Og', 8, 'Les couleurs en français (suite)'],
+  ['1kI8j4jQf48', 11, 'Je vais…'], ['uAzzOXDLoIc', 10, '5 mots'],
+  ['9B1BMElF38g', 18, 'Le weekend'],
 ];
 /** Easy French, chosen from its A1 playlist (43 videos, not graded) to follow the course's topics. */
+// Ordered by measured pace: the slowed, scripted episodes (65-98 words a minute) first, the café
+// role-play (130) on day 44, and the two street-interview episodes (140-153) on days 46 and 52.
+// "How to talk about pain" uses the passé composé, so it stays after day 47.
 const easy: Video[] = [
-  ['9RRsLDWH8KU', 7, 'What\'s your name?'], ['695ludBa7sc', 13, '9 beginner questions to get to know someone'], ['GP7NNcgK8H4', 11, 'How to talk about what you like'],
-  ['VidF6hKAiZo', 6, 'Making plans'], ['MBK7K1Xw3Lc', 5, 'How to order coffee in a French café'], ['HADlVv4nZZQ', 12, 'Inside Hélène\'s new apartment'],
-  ['PdmdX9tvJB4', 9, 'Essential shops in a Parisian neighborhood'], ['oXIWKV2VpbA', 10, 'How to order at a French bakery'], ['40IAXVvjSDA', 15, 'Having breakfast in slow French'],
-  ['IxHvEOgIkGg', 10, 'Jobs and occupations'], ['ZKnn-l4mLLQ', 9, 'Asking and giving directions'], ['Kw6SlbImmkY', 8, 'Public transport in Paris'],
+  ['HADlVv4nZZQ', 12, 'Inside Hélène\'s new apartment'], ['PdmdX9tvJB4', 9, 'Essential shops in a Parisian neighborhood'], ['GP7NNcgK8H4', 11, 'How to talk about what you like'],
+  ['VidF6hKAiZo', 6, 'Making plans'], ['Kw6SlbImmkY', 8, 'Public transport in Paris'], ['oXIWKV2VpbA', 10, 'How to order at a French bakery'],
+  ['40IAXVvjSDA', 15, 'Having breakfast in slow French'], ['MBK7K1Xw3Lc', 5, 'How to order coffee in a French café'], ['9RRsLDWH8KU', 7, 'What\'s your name? (street interviews)'],
+  ['IxHvEOgIkGg', 10, 'Jobs and occupations'], ['ZKnn-l4mLLQ', 9, 'Asking and giving directions'], ['695ludBa7sc', 13, '9 beginner questions to get to know someone (street interviews)'],
   ['tcF32PewZqY', 9, 'Morning routine in slow French'], ['KeFJN46cQ_c', 8, 'How to talk about pain'],
 ];
+/** Per-video notes where the channel's usual description does not fit, from the measured transcripts. */
+const videoNotes: Record<string, string> = {
+  ailNI8RQ9bk: 'A real conversation between two people, with no drawings, at a quicker pace. Catch who they are and one thing about each; tomorrow\'s video goes back over it.',
+  Yc3KB75SqIg: 'The quickest of these videos: the teacher goes back over yesterday\'s conversation. Pause after each expression he writes on screen and say it.',
+  '9RRsLDWH8KU': 'Street interviews at natural speed (about 150 words a minute), not a slowed episode. The question repeats; catch it and two or three answers.',
+  '695ludBa7sc': 'Street interviews at natural speed (about 140 words a minute). Each of the nine questions is shown on screen: catch the question and one answer to each.',
+};
 /** Alice Ayel, "Marie et Médor à Paris" (10 episodes; days use the first 6). */
 const alice: Video[] = [
   ['fQ_MKJMDcWk', 6, 'Marie a une obsession'], ['zikPulrqhuc', 10, 'Trop tard !'], ['uuB72nFH19g', 10, 'Tous les croissants !'],
@@ -511,27 +528,30 @@ const playlistOf = { fci: 'PLXweyiR2fMMf-ZrjCNNKWoeq8L6tlSFUV', easy: 'PLnazreCx
 type Channel = keyof typeof playlistOf;
 const channelInfo: Record<Channel, { resource: string; name: string; how: string }> = {
   fci: { resource: 'fci', name: 'French Comprehensible Input A1', how: 'The drawings and gestures carry the meaning, so the first pass has no subtitles.' },
-  easy: { resource: 'easy-french', name: 'Easy French', how: 'Real people at natural speed, slowed down. First pass with French and English subtitles, second with French only.' },
+  easy: { resource: 'easy-french', name: 'Easy French', how: 'A slowed-down, scripted episode. The French and English subtitles are burned into the picture: first pass with both, second with the English line covered.' },
   alice: { resource: 'alice-ayel', name: 'Alice Ayel, *Marie et Médor à Paris*', how: 'A story in simple French. Guess what happened on the first pass, then check with subtitles.' },
 };
 
-type Listen = Channel | 'parlez' | 'voisins';
+type Listen = Channel | 'voisins';
 /**
- * Which series fills each day's listening slot. The trial uses French Comprehensible Input, which is
- * built for people who know no French (drawings, gestures, slow repetition). The RFI stories run at
- * natural speed with real plots, so they wait until day 15, after two weeks of Première classe.
+ * Which series fills each day's listening slot. Days 1-14 use only French Comprehensible Input, which is
+ * built for people who know no French (drawings, gestures, slow repetition). The RFI story runs at
+ * natural speed with English narration, so it waits until day 15 and alternates with FCI until day 28.
  */
 export const listenCycle = (day: number): Listen =>
-  day <= 13 ? 'fci' : day === 14 ? 'parlez'
-    : day <= 28 ? (day % 2 ? 'voisins' : 'parlez')
+  day <= 14 ? 'fci'
+    : day <= 28 ? (day % 2 ? 'voisins' : 'fci')
       : day <= 42 ? (day % 2 ? 'easy' : day === 42 ? 'fci' : 'voisins')
         : (day % 2 ? 'alice' : 'easy');
-const played: Record<Listen, number> = { fci: 0, easy: 0, alice: 0, parlez: 0, voisins: 0 };
+const played: Record<Listen, number> = { fci: 0, easy: 0, alice: 0, voisins: 0 };
+/** The latest French Comprehensible Input video scheduled, which the next day's shadowing reuses. */
+let lastFci: { url: string; title: string } | undefined;
 
 function videoTask(id: string, day: number, minutes: number, channel: Channel): FrenchTask {
   const list = { fci, easy, alice }[channel];
   const [video, length, title] = list[played[channel]++];
   const info = channelInfo[channel];
+  if (channel === 'fci') lastFci = { url: `${YT}${video}&list=${playlistOf[channel]}`, title };
   const twice = length * 2 + 3 <= minutes;
   const rewatch = minutes - length - 3;
   // In the trial the goal is the gist from the pictures, not sentences to reuse.
@@ -543,7 +563,7 @@ function videoTask(id: string, day: number, minutes: number, channel: Channel): 
     resource: info.resource, url: `${YT}${video}&list=${playlistOf[channel]}`,
     detail: day === 1
       ? 'Made for people who know no French at all: the teacher draws, points and repeats everything slowly. Following the story from the pictures is the whole goal today; you are not expected to understand the words.'
-      : info.how,
+      : videoNotes[video] ? `${videoNotes[video]}${channel === 'easy' ? ' The subtitles are burned in: first pass with both lines, second with the English covered.' : ''}` : info.how,
     scope: trial
       ? twice
         ? `This one video, twice (about ${length * 2} minutes): first with no subtitles, following the drawings; then with French subtitles on. Do not pause to look words up.`
@@ -564,26 +584,13 @@ function listenTask(day: number, minutes: number): FrenchTask {
     const n = ++played.voisins;
     const [title, slug, length] = voisins[n - 1];
     return task(id, 'listen', minutes, `RFI *Les voisins du 12 bis*, episode ${n}: ${title} (${length} min)`,
-      'Heard twice, and either both exercises done or three French words you caught written down.', {
+      'Heard twice; you can retell in English what happened (the narrator tells you), and three French words or phrases you caught are written down.', {
         resource: 'rfi-voisins', url: voisinsUrl(slug),
         detail: n === 1
           ? 'Your first story at natural speed: French scenes with English narration between them. You will miss most of the French, and that is expected; the English carries the plot. There is no transcript, so the second listen is the one that counts.'
-          : 'A story in French with English explanations between the scenes. There is no transcript on the page, so the second listen is the one that counts.',
+          : 'A story in French with English explanations between the scenes. The French runs at natural speed and the plot goes beyond A1 topics, so the goal stays the same as on day 15: the plot from the English, plus a few French words.',
         scope: `This episode, twice. ${rfiExercises}`,
         skip: 'Looking for a transcript (there isn\'t one), and the other RFI series in the sidebar.',
-      });
-  }
-  if (kind === 'parlez') {
-    const n = ++played.parlez;
-    const [title, slug] = parlez[n - 1];
-    return task(id, 'listen', minutes, `RFI *Parlez-vous Paris?* in Vietnamese, episode ${n}: *${title}* (10 min)`,
-      'Heard once with full attention, and the French phrases the host repeats written down.', {
-        resource: 'rfi-parlez-vi', url: parlezUrl(slug),
-        detail: n === 1
-          ? 'Short French scenes explained in Vietnamese, with the key phrases repeated. Until day 28 it takes every other listening day, alternating with RFI\'s French–English story *Les voisins du 12 bis*.'
-          : 'French scenes explained in Vietnamese.',
-        scope: `This episode once (about 10 minutes); then replay only the French lines and say each one aloud. ${rfiExercises}`,
-        skip: 'The other 7 episodes: one per listening day is the plan (15 exist; days 14–28 use 8).',
       });
   }
   return videoTask(id, day, minutes, kind);
@@ -603,9 +610,11 @@ const latestStep = (day: number) => {
 
 function writeTask(id: string, day: number, minutes: number, prompt: string, uses: ConceptId[]): FrenchTask {
   const past = day >= 48 ? ' Add two sentences in the passé composé about what you did yesterday.' : '';
-  return task(id, 'write', minutes, 'Write 4–6 sentences', 'Corrected by the coach, the corrected version read aloud once, and each correction turned into an Anki card.', {
+  // Day 30 writes out the lesson's 60-second introduction, which is about nine sentences.
+  const long = day === 30;
+  return task(id, 'write', minutes, long ? 'Write out your 60-second introduction' : 'Write 4–6 sentences', 'Corrected by the coach, the corrected version read aloud once, and each correction turned into an Anki card.', {
     detail: 'Paste your sentences into **Coach → Correct my writing**. Copy the corrected version into your notes and read it aloud.',
-    scope: `${prompt}${past} Four to six sentences, no more: short and right beats long and wrong.`,
+    scope: long ? `${prompt} Up to nine sentences, like the lesson's model.` : `${prompt}${past} Four to six sentences, no more: short and right beats long and wrong.`,
     skip: 'A dictionary for whole sentences or a translator: write what you can, the coach fixes the rest.',
     uses: day >= 48 ? [...uses, 'passe-compose'] : uses,
   });
@@ -623,9 +632,12 @@ function outputTask(day: number, minutes: number): FrenchTask {
       skip: 'Writing your replies first and reading them out: say, then type.',
       uses: ['self-intro-work'],
     });
-    return task(id, 'speak', minutes, 'Shadow and record yourself', 'Six to eight lines shadowed, one recording compared with the original, and the worst line re-recorded.', {
-      resource: 'tv5-premiere-classe', url: `${TV5}/premiere-classe`,
-      detail: 'Open the most recent Première classe exercise you did, click **Transcription**, and read along with the video, matching its rhythm.',
+    // Shadow yesterday's French Comprehensible Input video: slow, clear speech made for learners, with
+    // French subtitles. (Première classe's clips are often authentic TV reports, or pictures with no video.)
+    const video = lastFci!;
+    return task(id, 'speak', minutes, `Shadow and record yourself: yesterday's video, *${video.title}*`, 'Six to eight lines shadowed, one recording compared with the original, and the worst line re-recorded.', {
+      resource: 'fci', url: video.url,
+      detail: 'Turn on French subtitles. Play a line, pause, and say it just after the teacher, matching the rhythm and the rise and fall of the voice.',
       scope: 'Six to eight lines of one video. Record yourself reading them, compare with the original, and re-record the line that sounded worst.',
       skip: 'Whole videos: eight lines done well is the job.',
       uses: ['intonation'],
@@ -660,9 +672,12 @@ function outputTask(day: number, minutes: number): FrenchTask {
     });
     case 6: return task(id, 'write', minutes, 'Write your week in 60–80 words', 'Corrected by the coach and sent to an exchange partner.', {
       detail: 'Correct it with **Coach → Correct my writing** and send the corrected version to an exchange partner.',
-      scope: `What you did, what you learned, what was hard: 60–80 words.${day >= 48 ? ' Use the passé composé for what you did.' : ''}`,
-      skip: 'Going past 80 words.',
-      uses: day >= 48 ? ['passe-compose'] : ['present-tense'],
+      scope: day >= 48
+        ? 'What you did, what you learned, what was hard: 60–80 words. Use the passé composé for what you did.'
+        // The passé composé arrives on day 47, so before it the week is told without a past tense.
+        : 'What you are working on this week (present), one thing you have just finished (*je viens de…*), and what you are going to do next week (*je vais…*): 60–80 words.',
+      skip: day >= 48 ? 'Going past 80 words.' : 'Going past 80 words, and any past tense: it comes on day 47.',
+      uses: day >= 48 ? ['passe-compose'] : ['present-tense', 'recent-past', 'futur-proche'],
     });
     default: return writeTask(id, day, minutes, step.write, step.writeUses);
   }
@@ -681,10 +696,14 @@ function ankiTask(day: number): FrenchTask {
     ]),
     skip: 'Every other setting, add-on and theme: the defaults are fine.',
   });
-  if (day <= 14) return task(id, 'anki', 20, 'Anki: all reviews, then 10 new words and the sounds deck', 'Nothing due, 10 new words seen, and the sounds deck either done for today or finished.', {
+  // The sounds deck has 38 cards at 20 new a day, so its new cards run out on day 2.
+  const sounds = day <= 2;
+  if (day <= 14) return task(id, 'anki', 20, sounds ? 'Anki: all reviews, then 10 new words and the sounds deck' : 'Anki: all reviews, then 10 new words', sounds ? 'Nothing due, 10 new words seen, and the sounds deck\'s last new cards done.' : 'Nothing due, and 10 new words seen.', {
     resource: 'anki',
-    detail: 'Say every word aloud before you flip the card. If the audio sounds odd, check the word on Forvo.',
-    scope: 'All due reviews, 10 new words, the sounds deck\'s new cards (it is finished by day 3), and the cards you added yesterday from Première classe.',
+    detail: `Say every word aloud before you flip the card. If the audio sounds odd, check the word on Forvo.${sounds ? ' The sounds deck shows phonetic symbols with technical names: you only need the sound and its example word, and 9 of its cards have no audio, so skip those.' : ''}`,
+    scope: sounds
+      ? 'All due reviews, 10 new words, the sounds deck\'s remaining new cards (today finishes it), and the cards you added yesterday from Première classe.'
+      : 'All due reviews (the sounds deck\'s included), 10 new words, and the cards you added yesterday from Première classe.',
     skip: '"Custom study" and extra new cards, even on a good day: they come back as reviews tomorrow.',
   });
   if (day === 15) return task(id, 'anki', 20, 'Anki: go to 15 new words a day and start the sentence deck', 'New limits set and today\'s cards done.', {
@@ -715,10 +734,14 @@ const soundsTasks: Record<number, FrenchTask | 'lesson'> = {
   7: lawlessPagesTask('d07-sounds', 'sounds', 30, 'Lawless French: the R, the h and silent letters', ['r', 'hMuet', 'hAspire', 'silent'], { uses: ['r-silent'] }),
   8: 'lesson',
   9: lawlessPagesTask('d09-sounds', 'sounds', 30, 'Lawless French: liaison, enchaînement and elision', ['liaisons', 'enchainement', 'elision'], { uses: ['liaison'] }),
-  10: task('d10-sounds', 'sounds', 30, 'Shadow a Première classe video, line by line', 'The whole video shadowed, and five lines recorded and compared.', {
+  10: task('d10-sounds', 'sounds', 30, 'Shadow four short Première classe clips, line by line', 'All four clips shadowed, and five lines recorded and compared.', {
     resource: 'tv5-premiere-classe', url: seriesUrl('prononciation-laccentuation-de-la-derniere-syllabe'),
-    detail: 'Today\'s pronunciation series is about stress on the last syllable, so shadow its video. Play one line, pause, and repeat it with the same rhythm and melody.',
-    scope: 'Exercise 1\'s video, with **Transcription** open: every line once. Then record five lines and compare with the original.',
+    detail: 'Today\'s pronunciation series is about stress on the last syllable, so shadow its video first. Play one line, pause, and repeat it with the same rhythm and melody. Each clip is under 20 seconds, so do every line twice.',
+    scope: list([
+      'Exercise 1\'s video of today\'s stress series (14 seconds), with **Transcription** open.',
+      `Then three module 1 clips you already know, each the video of exercise 1: ${link('personal details', seriesUrl('vocabulaire-letat-civil'))}, ${link('être and s\'appeler', seriesUrl('grammaire-le-verbe-etre-et-le-verbe-sappeler-au-present'))} and ${link('nationalities', seriesUrl('vocabulaire-les-nationalites'))}.`,
+      'Record five lines from the four clips and compare each with the original.',
+    ]),
     skip: 'The exercises themselves: they are in today\'s Première classe task.',
     uses: ['intonation', 'liaison'],
   }),
@@ -825,20 +848,25 @@ function buildDay(day: number): PlanUnit {
   } else if (day === 55) {
     tasks.push(task('d55-mock', 'mock', 80, 'Sit the official DELF A1 sample: listening, reading and writing', 'All three parts done in one sitting, on the clock.', { mockId: 'mock-a1',
       detail: 'No dictionary, no pausing. The papers and audio are in **Mock exams**.',
-      scope: 'Listening about 20 minutes (each recording twice, as in the exam), reading 30 minutes, writing 30 minutes.',
+      scope: 'Listening about 20 minutes, reading 30 minutes, writing 30 minutes. For listening, the sample page has two sets of audio: play **Exemple 1**, the track *Écouter l\'intégralité*. It already plays each recording twice with the exam\'s pauses, so do not replay anything.',
       skip: 'The speaking part: it is tomorrow.', teaches: ['delf-format'] }));
     tasks.push(task('d55-mark', 'admin', 20, 'Mark your DELF A1 sample and log the scores', 'Three scores out of 25 logged in **Mock exams**.', {
       detail: 'A low skill is not a failure: it tells you what to push in the A2 weeks.',
       scope: 'Listening and reading with the marking key; writing with the grid, strictly.',
       skip: 'Speaking: you add it tomorrow.' }));
   } else if (day === 56) {
-    tasks.push(task('d56-checkpoint', 'checkpoint', 30, 'End-of-A1 checkpoint: rate yourself', 'Every statement rated, and your marks copied for Claude.', { checkpointId: 'cd-a1',
+    tasks.push(task('d56-checkpoint', 'checkpoint', 20, 'End-of-A1 checkpoint: rate yourself', 'Every statement rated, and your marks copied for Claude.', { checkpointId: 'cd-a1',
       detail: 'Rate each statement next to your mock score. Anything at "Not yet" goes into your notes for the A2 weeks.',
       scope: 'The A1 statements, then mark any day in this phase that ran long or lost you, then **Copy for Claude**.' }));
-    tasks.push(task('d56-speak', 'speak', 20, 'DELF A1 speaking: the three parts of the sample', 'All three parts done aloud and scored with the speaking grid.', {
-      detail: 'Use the speaking candidate paper in **Mock exams**, with an exchange partner or **Coach → Role-play** (*Order at a café and pay*).',
-      scope: 'Ten minutes of preparation, then the guided interview, the information exchange and the role-play. Add the score to your DELF A1 result.',
-      uses: ['self-intro-work', 'questions-basic', 'numbers-0-69', 'cafe'] }));
+    tasks.push(task('d56-speak', 'speak', 30, 'DELF A1 speaking: the three parts of the sample', 'All three parts done aloud and scored with the speaking grid.', {
+      detail: 'The candidate paper in **Mock exams** has only the instructions. The questions and subjects are in the **examiner guide**, pages 2–4: give it to an exchange partner, or read it yourself just before each part.',
+      scope: list([
+        'Part 1, guided interview: your partner asks the page 1 questions (or read them aloud and answer).',
+        'Part 2, information exchange: draw four of the six question cards and ask a question with each word.',
+        'Part 3, role-play: the clothes-shop subject, with its prices. Ten minutes of preparation before part 3 only.',
+        'Score yourself with the speaking grid and add it to your DELF A1 result.',
+      ]),
+      uses: ['self-intro-work', 'questions-basic', 'numbers-0-69', 'clothing'] }));
     tasks.push(pcOrReview(day, 30), listenTask(day, 20));
   } else {
     tasks.push(pcOrReview(day, 30), lawlessTask(day, 25), listenTask(day, 25), outputTask(day, 20));

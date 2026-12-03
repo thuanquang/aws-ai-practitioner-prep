@@ -36,8 +36,8 @@ Verified on 2026-12-02:
 
 | Phase | Study days | Minutes/day | Hours by end | Spine | Listening |
 |---|---|---|---|---|---|
-| Trial | 1–14 | 90 | 21 | Lawless French pronunciation, in-app sound lessons, TV5MONDE *Première classe* module 1 | French Comprehensible Input A1 (built for zero), then RFI *Parlez-vous Paris?* on day 14 |
-| A1 | 15–56 | 120 | 105 | *Première classe* modules 2–7, Lawless *French for Beginners* units 1–15 | RFI *Les voisins du 12 bis* and *Parlez-vous Paris?*, Easy French A1, Alice Ayel |
+| Trial | 1–14 | 90 | 21 | Lawless French pronunciation, in-app sound lessons, TV5MONDE *Première classe* module 1 | French Comprehensible Input A1 videos 1–13 and 15 (built for zero) |
+| A1 | 15–56 | 120 | 105 | *Première classe* modules 2–7, Lawless *French for Beginners* units 1–15 | French Comprehensible Input A1, RFI *Les voisins du 12 bis*, Easy French A1, Alice Ayel |
 | A2 | 57–119 (weeks 9–17) | 120 | 231 | *Français Interactif* (UT Austin) chapters 6–13, Lawless units 16–30, TV5MONDE A2 and *La grammaire en A2* | French Comprehensible Input A2, Easy French A2–B1 |
 | B1 | 120–182 (weeks 18–26) | 120 | 357 | TV5MONDE B1 and *Mieux se comprendre*, LinkedIn Learning in French, official DELF B1 samples | RFI *Journal en français facile*, InnerFrench archive |
 
@@ -61,7 +61,8 @@ The learner asked how much of each link to do, and noticed numbers were missing.
 - Lawless units 1–15 are assigned page by page to days 15–53, each page with its own scope and check, instead of "work through unit N".
 - Numbers get two in-app lessons: 0–69, ages and small prices on day 3, before Première classe uses ages; and 70 up, phone numbers, years and the 24-hour clock on day 12, before the phone-number series on day 18. Lawless reviews them on day 22, telling time follows on day 25 and dates on day 29.
 - A **ledger** in `src/lib/french/syllabus.ts` lists about 100 concepts. Each task tags what it `teaches` and what it `uses`; each checkpoint statement lists what it `requires`. Tests check that nothing is used before an earlier task taught it, that every concept is taught, and that every checkpoint only asks for what was taught by its day. This caught, for example, week 15's writing asking for *depuis* a week before Français Interactif teaches it. Each day on the page lists what it introduces and which earlier days it builds on.
-- Listening tasks link the exact episode or video with its length. Days 1–13 use French Comprehensible Input A1 videos 1–13, which are made for people with no French; the natural-speed RFI stories wait until day 15. Then RFI *Les voisins du 12 bis* episodes 1–13 (days 15–40), *Parlez-vous Paris?* episodes 1–8 (no transcripts; the exercises appear only after accepting RFI's cookie banner, which is the learner's choice), and chosen French Comprehensible Input, Easy French and Alice Ayel videos.
+- Listening tasks link the exact episode or video with its length. Days 1–14 use only French Comprehensible Input A1, which is made for people with no French. RFI *Les voisins du 12 bis* (natural speed, English narration, no transcript; its exercises appear only after accepting RFI's cookie banner, which is the learner's choice) starts on day 15 and alternates with FCI A1 videos 15–22 until day 28, then with Easy French until day 40. RFI *Parlez-vous Paris?* is not scheduled: its French is B1 (RFI labels its exercises "niveau B1").
+- Difficulty audit (2026-12-03): every linked page was opened and judged against what the course has taught by that day. The fixes: authentic clips get a scaffold (open the transcript first, or listen for gist), native-speed listening texts in the A1 weeks become culture readings in English first, tasks whose page lacks what the done-when tests give the missing fact in the task, counts match the pages, RFI's news starts with headlines and one story, and InnerFrench is one early episode a week.
 
 ## The page (`/french`)
 
