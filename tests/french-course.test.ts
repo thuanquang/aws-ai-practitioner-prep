@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinutesThrough, plannedMinutesTotal, unitMinutes } from '../src/lib/french/plan';
+import { TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinutesThrough, plannedMinutesTotal, unitMinutes, unitOfTask } from '../src/lib/french/plan';
 import { notUsed, resourceById, resources } from '../src/lib/french/resources';
 import { checkpoints, delfSessions, mockById, mockExams } from '../src/lib/french/assessment';
 import { frenchLessons } from '../src/lib/french/lessons';
@@ -30,14 +30,22 @@ test('listening starts with material built for zero, and no episode or video rep
   // Days 1-56 link one episode or video each; the weekly A2-B1 tasks reuse series pages on purpose.
   const listens = planUnits.filter(unit => unit.kind === 'day').flatMap(unit => unit.tasks.filter(task => task.kind === 'listen'));
   const trial = planUnits.filter(unit => unit.phase === 'trial').flatMap(unit => unit.tasks.filter(task => task.kind === 'listen'));
-  // The RFI stories run at natural speed; they wait until the learner has two weeks of basics.
-  for (const task of trial) assert.notEqual(task.resource, 'rfi-voisins', `${task.id} is too early for a natural-speed story`);
-  assert.equal(trial[0].resource, 'fci');
+  // The trial uses only videos made for absolute beginners; the RFI story runs at natural speed.
+  for (const task of trial) assert.equal(task.resource, 'fci', `${task.id} should be a video made for beginners`);
+  // RFI's Parlez-vous Paris? is B1 French (RFI labels its exercises "niveau B1"), so no A1 day uses it.
+  assert.ok(!planTasks.some(task => task.resource === 'rfi-parlez-vi' && (unitOfTask.get(task.id)?.startDay ?? 0) < 120));
   const single = listens.filter(task => task.url && !task.url.includes('playlist?list='));
   ids(single.map(task => task.url!.replace(/&list=.*$/u, '')));
   const numbers = (resource: string) => listens.filter(task => task.resource === resource).map(task => Number(task.title.match(/episode (\d+)/u)?.[1]));
   assert.deepEqual(numbers('rfi-voisins'), Array.from({ length: 13 }, (_, i) => i + 1));
-  assert.deepEqual(numbers('rfi-parlez-vi'), Array.from({ length: 8 }, (_, i) => i + 1));
+  // Natural-speed street interviews come only after two weeks of slowed Easy French episodes.
+  for (const task of listens.filter(task => task.title.includes('street interviews'))) assert.ok((unitOfTask.get(task.id)?.startDay ?? 0) >= 44, `${task.id} is a street interview too early`);
+  // The weekly Easy French tasks never repeat a video another week or day already uses.
+  const easyPicks = planTasks.filter(task => task.title.startsWith('Easy French, A2–B1')).flatMap(task => task.title.replace(/^.*videos /u, '').split(', ').map(Number));
+  ids(easyPicks.map(String));
+  for (const n of [10, 21, 26, 27]) assert.ok(!easyPicks.includes(n), `A2–B1 playlist video ${n} repeats another task's video`);
+  // Shadowing reuses the previous day's beginner video, never an authentic TV clip.
+  for (const task of planTasks.filter(task => task.title.startsWith('Shadow and record yourself'))) assert.equal(task.resource, 'fci', task.id);
 });
 
 test('study days run from 1 to 182 without gaps: 56 single days, then 18 weeks', () => {
