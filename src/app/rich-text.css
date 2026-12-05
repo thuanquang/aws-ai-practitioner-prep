@@ -24,3 +24,9 @@
 .rich-text.rich-text .katex { font-size: 1.08em; }
 .rich-inline.rich-inline { display: inline; max-width: none; line-height: inherit; }
 .rich-inline.rich-inline > span { display: inline; }
+.say-button { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin: 0 .1em 0 .2em; padding: 0; vertical-align: -0.3em; border: 0; border-radius: 50%; background: transparent; color: var(--accent-strong); cursor: pointer; }
+.say-button:hover { background: var(--accent-soft); }
+.say-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.say-button[data-busy] { background: var(--accent-soft); animation: say-pulse 1s ease-in-out infinite; }
+@keyframes say-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .say-button[data-busy] { animation: none; } }

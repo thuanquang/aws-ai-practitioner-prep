@@ -79,6 +79,16 @@ Sections, linked from a sticky index that also shows progress:
 7. **Coach.** Three modes: correct my writing, role-play (scenario list by level), ask about French. Level defaults to the current phase. Chats are not saved. Below it, copyable prompts for voice practice in ChatGPT or Gemini.
 8. **Resources.** Grouped by skill, each with what is free. A "not used, and why" list records the rejected resources.
 
+## Pronunciation buttons (2026-12-05)
+
+Every French word or phrase the course sets in italics, in lessons, tasks and coach replies, gets a small speaker button after it. Audio comes in three tiers, best first:
+
+1. **Human recording** from Lingua Libre (Wikimedia Commons, CC BY-SA 4.0). Only speakers whose residence is in France count, and each item takes the speaker who covers the most items, so one voice dominates (Sartus85 for most words). The Commons mp3 transcode is copied into `public/audio/fr/`; Wikimedia throttles scripted downloads, so each script run copies for at most 15 minutes and recordings not yet copied play from Commons.
+2. **Generated voice** (OpenAI `gpt-4o-mini-tts`, voice `marin`, told to speak standard Paris French) for items with no recording, mostly phrases. `GET /api/french/say?k=<key>` makes the clip on first play with the deployment's OpenAI key, and the CDN keeps it for a year. It speaks only keys the manifest marks as generated, in the course's own wording, so the key cannot be used for arbitrary audio; it is rate limited and returns 503 without a key, when the browser voice takes over.
+3. **The browser's French voice** for italics with no file, such as coach replies, and whenever a file fails to load.
+
+`src/lib/french/pronounce.ts` decides what gets a button and what is said. Vietnamese, English titles, single letters and spelling fragments (*-ez*, *eu*) get none, because a word recording would teach the wrong sound. `scripts/french-audio.ts` rebuilds `pronunciations.json` and the copied recordings, fetching only what is missing. Coverage on 2026-12-05: 1,048 items; 412 have a human recording (about 93% of single words), 636 use the generated voice. A test fails when course text gains an italic French item without audio. Inline rich text (task titles inside checkbox labels) gets no button, because a button there would toggle the checkbox. The Resources section credits Lingua Libre, and each button's tooltip names its speaker.
+
 ## Architecture
 
 - `src/lib/french/types.ts`: resources, tasks, units (a unit is a day or a week, with `startDay` and `length`), phases, checkpoints, mocks.
@@ -108,4 +118,4 @@ Saved progress: `{ startDate?, checked[], log[{ id, date, minutes, note? }], can
 
 ## Later (not in this change)
 
-Refining weeks 9–26 into days, with their gap lessons, when the learner reaches week 8 and shares their marks. Audio inside lessons. Saving coach chats.
+Refining weeks 9–26 into days, with their gap lessons, when the learner reaches week 8 and shares their marks. Saving coach chats.

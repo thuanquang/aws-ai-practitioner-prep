@@ -81,6 +81,22 @@ test('an in-app lesson opens inside its day and can be marked', async ({ page })
   await expect(page.getByRole('button', { name: 'Copy for Claude' })).toBeVisible();
 });
 
+test('French words in a lesson have a button that plays their recording', async ({ page }) => {
+  await savedProgress(page);
+  await page.goto('/french');
+  await expect(page.getByRole('status')).toHaveText('Saved');
+  await page.locator('#plan').getByRole('button', { name: /^Day 2\b/u }).click();
+  const day = page.locator('#unit-d02');
+  await day.getByRole('button', { name: 'Open the lesson' }).click();
+  const hear = day.getByRole('button', { name: /^Hear "rue"\. Recorded by .+, Lingua Libre/u }).first();
+  await expect(hear).toBeVisible();
+  const request = page.waitForRequest(/\/audio\/fr\/[0-9a-z]+\.mp3$/u);
+  await hear.click();
+  expect((await request).url()).toMatch(/\/audio\/fr\//u);
+  // A button inside a checkbox label would tick the box, so titles get none.
+  await expect(page.locator('label .say-button')).toHaveCount(0);
+});
+
 test('mock scores show pass or not yet, with the per-skill minimum', async ({ page }) => {
   const saved = await savedProgress(page);
   await page.goto('/french');

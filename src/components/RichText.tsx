@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkBreaks from 'remark-breaks';
 import rehypeKatex from 'rehype-katex';
+import { FrenchEm } from './Pronounce';
 
 /** Currency stays literal; formulas use $$...$$ inline or on separate lines. */
 function RichText({ children, inline = false, className = '' }: {
@@ -15,6 +16,7 @@ function RichText({ children, inline = false, className = '' }: {
     remarkPlugins={[remarkGfm, remarkBreaks, [remarkMath, { singleDollarTextMath: false }]]}
     rehypePlugins={[[rehypeKatex, { trust: false, strict: 'ignore' }]]}
     components={{
+      em: ({ children }) => <FrenchEm inline={inline}>{children}</FrenchEm>,
       p: ({ children }) => inline ? <span>{children}</span> : <p>{children}</p>,
       h1: ({ children }) => <h3>{children}</h3>,
       h2: ({ children }) => <h3>{children}</h3>,

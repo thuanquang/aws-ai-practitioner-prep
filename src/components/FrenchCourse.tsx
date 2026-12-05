@@ -7,6 +7,7 @@ import { SaveIndicator } from "./SaveIndicator";
 import FeedbackMarks from "./FeedbackMarks";
 import FrenchAssessment from "./FrenchAssessment";
 import FrenchCoach from "./FrenchCoach";
+import { PronounceProvider } from "./Pronounce";
 import s from "./InterviewPrep.module.css";
 import f from "./FrenchCourse.module.css";
 import { useSavedProgress } from "@/lib/use-saved-progress";
@@ -111,6 +112,7 @@ export default function FrenchCourse() {
   } : unitProps;
 
   return (
+    <PronounceProvider>
     <main className={s.shell}>
       <div className={s.frame}>
         <header className={s.header}>
@@ -320,6 +322,7 @@ export default function FrenchCourse() {
                     <ul>{notUsed.map(item => <li key={item.title}><b>{item.title}.</b> {item.reason}</li>)}</ul>
                   </details>
                   <p className={f.small}>Real exam: DELF B1 in Ho Chi Minh City costs {DELF_B1_FEE}. Dates and registration windows are in Mock exams.</p>
+                  <p className={f.small}>Pronunciation buttons: single words play human recordings by <a href="https://lingualibre.org" target="_blank" rel="noreferrer noopener">Lingua Libre</a> speakers who live in France (CC BY-SA 4.0, via Wikimedia Commons; hover a button to see the speaker). Phrases with no recording use a generated voice, and anything else uses your browser&apos;s French voice.</p>
                 </section>
               </div>
             </div>
@@ -327,6 +330,7 @@ export default function FrenchCourse() {
         </div>
       </div>
     </main>
+    </PronounceProvider>
   );
 }
 
