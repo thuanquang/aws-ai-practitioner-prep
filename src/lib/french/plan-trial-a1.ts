@@ -212,7 +212,8 @@ const pcHalves = pcModules.flatMap((module, m) => module.steps.flatMap((step, s)
 type Half = typeof pcHalves[number];
 const halfSeries = (half: Half): [Series, Series] => half.half === 0 ? [half.step.series[0], half.step.series[1]] : [half.step.series[2], half.step.series[3]];
 
-function pcTask(id: string, half: Half, minutes: number): FrenchTask {
+/** On a light day (a sound-lesson day), only the hardest video gets a second, read-along pass. */
+function pcTask(id: string, half: Half, minutes: number, light = false): FrenchTask {
   const [a, b] = halfSeries(half);
   const first = half.half === 0;
   const part = first ? 'vocabulary and grammar' : 'pronunciation and culture';
@@ -221,7 +222,9 @@ function pcTask(id: string, half: Half, minutes: number): FrenchTask {
     first ? `All ${count} exercises submitted once, and five words from today in Anki with their article.` : `All ${count} exercises submitted once, and every pronunciation answer said aloud.`, {
       resource: 'tv5-premiere-classe', url: `${half.module.url}#ssmodule${half.step.anchor}`,
       detail: [
-        'Do each exercise once without help. Then, where the series has a video, click **Transcription** and replay it once, reading along.',
+        light
+          ? 'Do each exercise once without help. Then click **Transcription** on the one video you understood least and replay it once, reading along. Today is a short slot, because the sound lesson takes 40 minutes.'
+          : 'Do each exercise once without help. Then, where the series has a video, click **Transcription** and replay it once, reading along.',
         half.m < 2 ? 'The instructions are in French; the **English** link at the top of each series page shows them in English too.' : '',
         first ? half.step.helpA : half.step.helpB,
       ].filter(Boolean).join(' '),
@@ -489,11 +492,11 @@ const rfiExercises = 'Under the audio are two short exercises. RFI shows them on
 type Video = [id: string, minutes: number, title: string];
 /**
  * French Comprehensible Input, A1 playlist (24 videos), in the order the days use them: videos 1-13 on
- * days 1-13, 15-22 on the even days 14-28, and 14 ("Le weekend", 18 minutes) on day 42, when the slot is longer.
+ * days 1-13 (6 and 7 swapped, so the 11-minute review lands on a day with a 15-minute slot), 15-22 on the even days 14-28, and 14 ("Le weekend", 18 minutes) on day 42, when the slot is longer.
  */
 const fci: Video[] = [
   ['c2SUQVjklVA', 4, 'Introduction'], ['3ulVBcPpydk', 5, 'En Suisse'], ['in8ORZKfSPk', 7, 'J\'aime bien…'], ['OezZ0xue_yI', 5, 'Vous aimez ce sportif ?'],
-  ['5MxUsevYKzA', 4, 'Une routine'], ['QPgEzFucZHo', 11, 'Révision de 10 verbes'], ['21nGI69WyCA', 6, 'Vous préférez lire ou écouter ?'], ['ailNI8RQ9bk', 3, 'Faites la connaissance de mon ami'],
+  ['5MxUsevYKzA', 4, 'Une routine'], ['21nGI69WyCA', 6, 'Vous préférez lire ou écouter ?'], ['QPgEzFucZHo', 11, 'Révision de 10 verbes'], ['ailNI8RQ9bk', 3, 'Faites la connaissance de mon ami'],
   ['Yc3KB75SqIg', 13, 'Conversation informelle'], ['2bzCXZqGgwU', 8, '5 adjectifs + 5 contraires'], ['IB7eYfhP1BU', 8, 'Chiens ou chats ?'], ['vjtM9uTNF9U', 12, 'Trois personnes célèbres'],
   ['spllNzI4V6A', 15, 'Quels moyens de transport ?'],
   ['dC5EH1UhL_Q', 12, 'Révision de 7 noms (partie 1)'], ['6oxGJcm0Slg', 7, 'Révision rapide de 9 noms (partie 2)'], ['r25l9L1NKqU', 8, 'Les habitudes (partie 1)'],
@@ -727,7 +730,7 @@ const soundsTasks: Record<number, FrenchTask | 'lesson'> = {
   3: 'lesson',
   4: 'lesson',
   5: lawlessPagesTask('d05-sounds', 'sounds', 30, 'Lawless French: the sounds i and u, and nasal vowels', ['i', 'u', 'nasals'], {
-    detail: 'Read each part, play every clip and say it after the speaker. Then search *tu*, *tout*, *rue* and *roue* on YouGlish French and repeat each after three speakers.',
+    detail: 'Read each part, play every clip and say it after the speaker. Then play *tu*, *tout*, *rue* and *roue* here and repeat each one three times.',
     uses: ['vowels-oral', 'vowels-nasal'],
   }),
   6: 'lesson',
@@ -746,7 +749,7 @@ const soundsTasks: Record<number, FrenchTask | 'lesson'> = {
     uses: ['intonation', 'liaison'],
   }),
   11: lawlessPagesTask('d11-sounds', 'sounds', 30, 'Lawless French: consonants, gn and s', ['consonants', 'gn', 's'], {
-    detail: 'Read each part and say every clip after the speaker. Then say *Allemagne, campagne, poisson, poison* and check them on Forvo.',
+    detail: 'Read each part and say every clip after the speaker. Then say *Allemagne, campagne, poisson, poison* and play them here to check.',
   }),
   12: 'lesson',
   13: task('d13-sounds', 'sounds', 30, 'Record yourself reading a Première classe transcript', 'Two recordings made, and three differences from the original written down and fixed.', {
@@ -773,6 +776,8 @@ const a1LessonByDay: Record<number, [string, string, ConceptId[], ConceptId[]]> 
   30: ['fr-self-intro', 'Introduce yourself at work', ['self-intro-work'], ['etre', 'sappeler', 'jobs', 'negation', 'numbers-0-69']],
   47: ['fr-passe-compose', 'Talking about what you did: the passé composé', ['passe-compose'], ['avoir', 'er-verbs', 'negation']],
 };
+/** Trial days whose lesson is a sound lesson: about 2,000 words with mouth practice, so 40 minutes. */
+const soundLesson = (day: number) => trialLessonByDay[day]?.[0].startsWith('fr-sounds-') ?? false;
 const lessonTask = ([id, title, teaches, uses]: [string, string, ConceptId[], ConceptId[]], minutes: number) =>
   task(id, 'lesson', minutes, title, 'All three checks answered right before you opened the answers.', {
     lessonId: id,
@@ -815,9 +820,9 @@ const lessonDays = new Set(Object.keys(a1LessonByDay).map(Number));
 const pcDays = [...Array.from({ length: 14 }, (_, i) => i + 1), ...Array.from({ length: 42 }, (_, i) => i + 15).filter(day => !lessonDays.has(day))];
 const pcHalfByDay = new Map(pcDays.map((day, i) => [day, pcHalves[i]] as const).filter(([, half]) => half));
 
-function pcOrReview(day: number, minutes: number): FrenchTask {
+function pcOrReview(day: number, minutes: number, light = false): FrenchTask {
   const half = pcHalfByDay.get(day);
-  if (half) return pcTask(`${dayId(day)}-course`, half, minutes);
+  if (half) return pcTask(`${dayId(day)}-course`, half, minutes, light);
   return task(`${dayId(day)}-course`, 'course', minutes, 'Première classe: redo the four series you found hardest', 'Four series redone with the transcript off, and your notes updated.', {
     resource: 'tv5-premiere-classe', url: 'https://apprendre.tv5monde.com/fr/exercices/premiere-classe',
     detail: 'With a free account the site shows your scores. Without one, use your notes and your "took longer" marks.',
@@ -840,9 +845,10 @@ function buildDay(day: number): PlanUnit {
         scope: '1. Which stacks or teams do French-speaking hires usually land in? 2. What French level gets someone hired: spoken B1 in an interview, or B2 or a DELF certificate?' }));
     } else {
       const sounds = soundsTasks[day];
-      tasks.push(sounds === 'lesson' ? lessonTask(trialLessonByDay[day], 30) : sounds);
+      tasks.push(sounds === 'lesson' ? lessonTask(trialLessonByDay[day], soundLesson(day) ? 40 : 30) : sounds);
     }
-    tasks.push(pcOrReview(day, 25), listenTask(day, 15));
+    // A sound lesson takes 40 minutes (day 2 ran past two hours at 30), so the course and the video give way.
+    tasks.push(pcOrReview(day, soundLesson(day) ? 20 : 25, soundLesson(day)), listenTask(day, soundLesson(day) ? 10 : 15));
   } else if (lessonDays.has(day)) {
     tasks.push(lessonTask(a1LessonByDay[day], 40), lawlessTask(day, 20), listenTask(day, 20), outputTask(day, 20));
   } else if (day === 55) {

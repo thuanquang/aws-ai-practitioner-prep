@@ -3,12 +3,12 @@ import type { InterviewLessonSet } from '../../interview/lesson-types';
 /**
  * Pronunciation gap lessons for the French track's trial weeks. They sit beside Lawless French and
  * TV5MONDE Première classe and add what those leave out: contrasts with English and Vietnamese.
- * Standard metropolitan French. IPA uses /ʁ/ for r and ‿ for liaison. The app has no audio, so every
- * listening step names a word or phrase to search on YouGlish French or Forvo.
+ * Standard metropolitan French. IPA uses /ʁ/ for r and ‿ for liaison. Every French word or phrase in
+ * italics has a play button in the app, so listening steps say which ones to play.
  */
 export const soundLessons: InterviewLessonSet = {
   'fr-sounds-vowels': {
-    minutes: 30,
+    minutes: 40,
     problem: `Picture a video call with a new French colleague who asks where you live. You say *J'habite rue Pasteur* "I live on Pasteur Street", but *rue* "street" comes out as *roue* "wheel", because your tongue slid back to the vowel English uses in "true". A minute later *tu* "you" comes out as *tout* "all", and your colleague has to guess from context. English has no vowel between those two, so your ear doesn't yet hear a difference that French uses to tell hundreds of words apart.`,
     sections: [
       {
@@ -23,7 +23,7 @@ French breaks that link. A **rounded vowel** is one said with the lips pushed fo
 | /e/, as in *été* "summer" | /ø/ | *deux* /dø/ "two" |
 | /ɛ/, as in *mère* "mother" | /œ/ | *heure* /œʁ/ "hour" |
 
-Here's the trick for /y/, and it works the same way for the other two. Say a long /i/, as in "see". Keep the sound going. Now push your lips forward into a tight circle, as if you were about to whistle, but don't let your tongue move. The tip of your tongue stays pressed behind your lower front teeth. What comes out is /y/. If it turns into /u/, your tongue slid back, so start again from /i/ and watch your mouth in a mirror. To hear the target, search *tu* on [YouGlish French](https://youglish.com/french) and play a few clips.
+Here's the trick for /y/, and it works the same way for the other two. Say a long /i/, as in "see". Keep the sound going. Now push your lips forward into a tight circle, as if you were about to whistle, but don't let your tongue move. The tip of your tongue stays pressed behind your lower front teeth. What comes out is /y/. If it turns into /u/, your tongue slid back, so start again from /i/ and watch your mouth in a mirror. To hear the target, play *tu* with its button.
 
 This contrast separates very common words: *tu* and *tout*, *vu* "seen" and *vous* "you" in its formal or plural sense, *rue* and *roue*. The spelling helps you here. The letter *u* on its own is /y/, and the two letters *ou* together are /u/.
 
@@ -71,7 +71,7 @@ Three habits make the table work:
 - *ou*, *eu* and *oi* are single sounds. Never read *ou* as o followed by u.
 - The table covers the letters you hear. Final consonants and a final *e* are usually silent, so *dos* "back" ends on /o/ and *porte* ends on /t/. The lesson on silent letters explains when.
 
-The table gives the usual value, and a few words break it. Check any new word on [Forvo](https://forvo.com/languages/fr/) before you drill it.
+The table gives the usual value, and a few words break it. Play any new word before you drill it.
 
 **Vietnamese note:** Here Vietnamese gives you a head start that English doesn't. Vietnamese *ê* and *e* are very close to French /e/ and /ɛ/: compare *bế* "to carry a child in your arms" with *bé* "small", and ignore the tone. Vietnamese *ô* and *o* match French /o/ and /ɔ/ in the same way: *cố* "to try hard" against *có* "to have". And Vietnamese *ơ*, as in *mơ* "to dream", is a reasonable starting point for the e of *le*: say *ơ*, then round your lips a little and bring the sound slightly forward.`,
       },
@@ -82,7 +82,7 @@ The table gives the usual value, and a few words break it. Check any new word on
         `Write the four pairs on paper in two columns: *tu*, *vu*, *rue*, *deux* on the left, and *tout*, *vous*, *roue*, *de* on the right. Next to each word, write its IPA from this lesson: /ty/, /vy/, /ʁy/, /dø/ and /tu/, /vu/, /ʁu/, /də/. The r of *rue* and *roue* has its own lesson.`,
         `Warm up the /y/ trick. Say /i/ for three seconds, then round your lips into a tight circle without moving your tongue. Do it five times. Then slide between /y/ and /u/ on one breath: only your tongue should move, forward and back, while your lips stay rounded.`,
         `Read each pair aloud three times, left word then right word, and record yourself on your phone. Keep every vowel steady, with no glide at the end.`,
-        `Listen to the models. Search each of the eight words on [YouGlish French](https://youglish.com/french) and play two or three clips, or open the word on [Forvo](https://forvo.com/languages/fr/). Then play your recording right after, and note any pair where your two words sound the same.`,
+        `Listen to the models: play each of the eight words with its button in step 1, then your recording right after. Note any pair where your two words sound the same.`,
         `Test your own ear. Write the eight words on small cards, shuffle them face down, and record yourself reading them in that order. The next day, play the recording without looking, write down each word you hear, and compare with the cards.`,
       ],
       result: `Your pairs pass when the two words differ only in where your tongue is, with your lips equally rounded in both. *Tu*, *vu* and *rue* should sound bright, close to /i/. *Tout*, *vous* and *roue* should sound darker, from deeper in the mouth. If your *tu* sounded like *tout*, your tongue slid back as your lips rounded, so go back to the /i/ warm-up. *Deux* and *de* will sound close when said alone, and that's fine.
@@ -108,12 +108,12 @@ On the next-day test, aim for seven of the eight. Fewer means your ear is still 
       {
         kind: 'scenario',
         question: `You record yourself reading *Tu as vu la rue ?* "Did you see the street?" On playback, *tu*, *vu* and *rue* sound like *tout*, *vous* and *roue*. What went wrong, and what do you practice?`,
-        answer: `All three /y/ vowels came out as /u/. Your lips rounded, but your tongue pulled back to where English puts the vowel of "food". Practice the slide from /i/ to /y/ with the tongue held still, then the slide from /y/ to /u/ where only the tongue moves. Check each word on YouGlish French and re-record until the two sets sound different.`,
+        answer: `All three /y/ vowels came out as /u/. Your lips rounded, but your tongue pulled back to where English puts the vowel of "food". Practice the slide from /i/ to /y/ with the tongue held still, then the slide from /y/ to /u/ where only the tongue moves. Play each word with its button and re-record until the two sets sound different.`,
       },
       {
         kind: 'transfer',
         question: `Your Anki deck shows four new words: *fleur* "flower", *bleu* "blue", *mot* "word" and *loup* "wolf". Using only the spelling table, predict each vowel sound and how you would check it.`,
-        answer: `*Fleur* is /flœʁ/: *eu* before a consonant sound in the same syllable gives /œ/. *Bleu* is /blø/: nothing follows the *eu*, so it is /ø/. *Mot* is /mo/: the t is silent, so *o* ends the spoken word and is /o/. *Loup* is /lu/: *ou* is /u/ and the final p is silent. Check each one on Forvo or YouGlish French before you trust your guess.`,
+        answer: `*Fleur* is /flœʁ/: *eu* before a consonant sound in the same syllable gives /œ/. *Bleu* is /blø/: nothing follows the *eu*, so it is /ø/. *Mot* is /mo/: the t is silent, so *o* ends the spoken word and is /o/. *Loup* is /lu/: *ou* is /u/ and the final p is silent. Play each one before you trust your guess: *fleur*, *bleu*, *mot*, *loup*.`,
       },
     ],
     sources: [
@@ -124,7 +124,7 @@ On the next-day test, aim for seven of the eight. Fewer means your ear is still 
   },
 
   'fr-sounds-nasals': {
-    minutes: 30,
+    minutes: 40,
     problem: `Picture your first French self-introduction on a video call. You say *Bonjour, je suis vietnamien* or *je suis vietnamienne* "I'm Vietnamese", and you close every n with your tongue, the way English closes the n in "bonfire". Your listener understands you, but those extra n sounds mark you as a beginner more than any grammar slip. Worse, in pairs like *vietnamien* and *vietnamienne*, hearing an n or not hearing one is exactly how French tells masculine from feminine.`,
     sections: [
       {
@@ -147,7 +147,7 @@ There used to be a fourth one, /œ̃/, a rounded vowel heard in *un* "a, one" an
 
 How can you tell you've got a nasal vowel? Try the pinch test. Say a long /a/ and pinch your nose shut: nothing changes, because no air was going through it. Now say *an* /ɑ̃/ and pinch: the sound turns muffled, because part of it was leaving through your nose.
 
-Then check the end. Hold the end of *bon* and notice your tongue. If the tip touched the ridge behind your top teeth, you said an n. If the back of your tongue rose against the soft palate, you said "ng". In a French nasal vowel, the tongue touches nothing, and the vowel simply stops. To hear the three, search *an*, *bon* and *vin* on [Forvo](https://forvo.com/languages/fr/).
+Then check the end. Hold the end of *bon* and notice your tongue. If the tip touched the ridge behind your top teeth, you said an n. If the back of your tongue rose against the soft palate, you said "ng". In a French nasal vowel, the tongue touches nothing, and the vowel simply stops. To hear the three, play *an*, *bon* and *vin*.
 
 **Vietnamese note:** Vietnamese spelling will pull you the wrong way here. Vietnamese *-n* and *-ng* are real final consonants. In *bông* "cotton, flower", the back of your tongue closes against the soft palate at the end, and your lips often close too. French *bon* /bɔ̃/ must not sound like *bông*. Your mouth stays open, your tongue stays low, and the sound ends as a vowel.`,
       },
@@ -196,7 +196,7 @@ That's also why the extra n from the problem matters. If you add an n to *bon*, 
         `Write the two sets with their glosses and IPA: *vent* /vɑ̃/ "wind", *vont* /vɔ̃/ "(they) go", *vin* /vɛ̃/ "wine"; *lent* /lɑ̃/ "slow", *long* /lɔ̃/ "long", *lin* /lɛ̃/ "linen". Cross out every letter after the vowel sound. None of them is pronounced.`,
         `Find the three mouth shapes in a mirror, using the table: jaw open for /ɑ̃/, lips tight and pushed forward for /ɔ̃/, lips spread for /ɛ̃/. Say each vowel alone for two seconds and do the pinch test on each. All three should turn muffled when you pinch.`,
         `Say *vent, vont, vin*, then *lent, long, lin*, three times each. Hold the end of every word for a moment to check that your tongue touches nothing. Record yourself.`,
-        `Listen to the models. Search *vent*, *vont*, *vin*, *lent*, *long* and *lin* on [Forvo](https://forvo.com/languages/fr/), where single words are easiest to find, or on [YouGlish French](https://youglish.com/french). Compare your recording word by word.`,
+        `Listen to the models: play *vent*, *vont*, *vin*, *lent*, *long* and *lin*, and compare your recording word by word.`,
         `Test your ear. Record the six words in a shuffled order, and the next day write down what you hear without looking at the list.`,
       ],
       result: `You pass when the three words in each set differ only by their vowel, and none of them ends in an n or an ng.
@@ -238,7 +238,7 @@ The pair learners confuse most is /ɑ̃/ and /ɔ̃/, as in *vent* and *vont*. In
   },
 
   'fr-sounds-r-silent': {
-    minutes: 30,
+    minutes: 40,
     problem: `Your *Première classe* lesson shows *Ils parlent français* "They speak French", and you read it the way the letters suggest: an s on *ils*, a nasal vowel at the end of *parlent*, and an English r. Every one of those is wrong. In French, *ils parlent* sounds exactly like *il parle* "he speaks", /il paʁl/, and the r is made far back in your mouth, not with your tongue tip. Neither fact shows in the spelling, so you need a few rules for the letters you skip and a new place in your mouth for the r.`,
     sections: [
       {
@@ -254,7 +254,7 @@ Here's a route that works for most people:
 3. Move that same gap a little further back, toward where you would gargle. That's /ʁ/. If step 2 doesn't come, do a light gargle without water instead and keep it going while you say "a".
 4. Keep the tip of your tongue resting behind your lower front teeth the whole time. If the tip moves, you're making an English r.
 
-Keep it soft. In everyday speech the French r is a light scrape, and a loud, harsh gargle sounds like a cartoon of French. To hear the real thing, search *Paris* and *merci* on [YouGlish French](https://youglish.com/french).
+Keep it soft. In everyday speech the French r is a light scrape, and a loud, harsh gargle sounds like a cartoon of French. To hear the real thing, play *Paris* and *merci*.
 
 Practice the r where it's easiest first, between vowels, then in harder places:
 
@@ -282,7 +282,7 @@ Four letters are the usual exceptions. **CaReFuL** is a memory aid built from th
 
 The biggest exception by far is a final *-er*. Every infinitive ending in *-er* ends in /e/ with a silent r: *parler* /paʁ.le/, *manger* /mɑ̃.ʒe/ "to eat". So do most longer nouns and adjectives in *-er* and *-ier*: *premier* /pʁə.mje/ "first", *dossier* /do.sje/ "folder", *papier* /pa.pje/ "paper". Short words keep the r: *mer*, *cher* /ʃɛʁ/ "dear", *fer* /fɛʁ/ "iron".
 
-CaReFuL is a rule of thumb, not a law. A few other final consonants are pronounced, especially in numbers: *sept* /sɛt/ "seven", *huit* /ɥit/ "eight". So when a new word ends in a consonant, guess silent unless it's c, r, f or l, and then check it on [Forvo](https://forvo.com/languages/fr/).`,
+CaReFuL is a rule of thumb, not a law. A few other final consonants are pronounced, especially in numbers: *sept* /sɛt/ "seven", *huit* /ɥit/ "eight". So when a new word ends in a consonant, guess silent unless it's c, r, f or l, and then play it to check.`,
       },
       {
         title: 'Final e, plural s and the verb ending -ent',
@@ -315,7 +315,7 @@ You can't tell the two kinds apart from spelling, so learn h aspiré words one b
         `Copy these two sentences by hand, leaving a little space between the letters: *Mes trois petits chats dorment souvent sur le lit.* "My three little cats often sleep on the bed." *Il parle avec le chef du bureau.* "He talks with the head of the office."`,
         `Cross out every letter you think is silent. Work word by word with the rules: a final consonant is silent unless it's c, r, f or l; a final *e* is silent in longer words; a plural s is silent; and *-ent* is silent on a verb with a plural subject. Don't cross out the n of a nasal vowel: it's a signal, not a silent letter.`,
         `Read both sentences aloud, saying only the letters you kept. Use your back-of-the-mouth r in *trois*, *dorment*, *sur*, *parle* and *bureau*.`,
-        `Check your crossings against the result below. Then search *dorment*, *souvent* and *avec* on [Forvo](https://forvo.com/languages/fr/) or [YouGlish French](https://youglish.com/french), listen to two or three clips, and read the sentences again.`,
+        `Check your crossings against the result below. Then play *dorment*, *souvent* and *avec*, and read the sentences again.`,
       ],
       result: `Silent letters are shown in brackets:
 
@@ -361,7 +361,7 @@ If you missed one, find the rule you skipped. In fast speech, *parle avec* runs 
   },
 
   'fr-sounds-rhythm': {
-    minutes: 30,
+    minutes: 40,
     problem: `You record your self-introduction and play it right after a YouGlish clip of a French speaker saying something similar. Every word of yours is correct, but yours sounds like a list: each word has its own little stress or tone, with a tiny stop after it. The French speaker's sentence sounds like one long word, and *vous avez* comes out as "vou-za-vé", with a z you never saw on the page. That gap comes from rhythm, linking and melody, and none of them is written in the spelling.`,
     sections: [
       {
@@ -431,7 +431,7 @@ First, it marks the groups. In a statement, the last syllable of each group exce
 
 Second, it can turn a statement into a question. In everyday French, the most common yes/no question is a statement with rising pitch at the end. *Vous avez des questions ↘.* "You have questions." becomes *Vous avez des questions ↗ ?* "Do you have any questions?" The words are the same, and only the melody changed. Questions with a question word, like *Où est-ce que vous habitez ?* "Where do you live?", usually start high and fall, like statements.
 
-To hear the rising question, search *vous avez des questions* on [YouGlish French](https://youglish.com/french) and listen to the last syllable.`,
+To hear the rising question, play *Vous avez des questions ?* and listen to the last syllable.`,
       },
     ],
     example: {
@@ -441,7 +441,7 @@ To hear the rising question, search *vous avez des questions* on [YouGlish Frenc
         `Mark the rhythmic groups. Draw a vertical bar after each group and underline its last syllable. Most speakers would make about eight groups here.`,
         `Mark the links. Write ‿ between words joined by liaison, and draw a curved line under each enchaînement. Circle every elision. Hint: there are four liaisons.`,
         `Read it aloud slowly on a nearly level pitch. Rise a little at the end of each group inside a sentence, fall at each full stop, and rise on the final question. Record yourself.`,
-        `Search *j'habite au*, *deux ans d'expérience* and *vous avez des questions* on [YouGlish French](https://youglish.com/french). Listen for the z in *deux ans* and *vous avez* and for where the voice rises and falls, then re-record and compare.`,
+        `Play *j'habite au*, *deux ans d'expérience* and *vous avez des questions*. Listen for the z in *deux ans* and *vous avez* and for where the voice rises and falls, then re-record and compare.`,
       ],
       result: `Here is one good marking. Bars end the groups, the stressed syllable of each group is in capitals, and ‿ marks a liaison:
 

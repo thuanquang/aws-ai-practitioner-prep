@@ -2,7 +2,8 @@ import type { InterviewLessonSet } from '../../interview/lesson-types';
 
 /**
  * French gap lessons for the workplace: cognates and false friends, and a spoken self-introduction.
- * Standard metropolitan French. The app has no audio, so pronunciation points to YouGlish French.
+ * Standard metropolitan French. Italic French has a play button in the app; YouGlish French is for
+ * hearing a word in real speech.
  */
 export const workLessons: InterviewLessonSet = {
   'fr-cognates': {
@@ -45,7 +46,7 @@ A few spelling rules cover most cognates:
 - *-iser* is /i.ze/, because a single *s* between vowels sounds /z/: *optimiser* /ɔp.ti.mi.ze/.
 - Many final consonants are silent: *le client* /kli.jɑ̃/, *le projet* /pʁɔ.ʒɛ/.
 
-To hear any of these, search the exact word on YouGlish French (https://youglish.com/french) and set the accent filter to France. Start with *information*, *qualité* and *technique*.
+To hear any of these, play it with its button. Start with *information*, *qualité* and *technique*.
 
 **Vietnamese note:** Vietnamese borrowed French words too, during the colonial period: *cà phê* from *café*, *ga* from *gare* ("station"), *ô tô* from *auto*, *phô mai* from *fromage*, *bơ* from *beurre*, *xà phòng* from *savon* ("soap") and *sơ mi* from *chemise* ("shirt"). They also carry a pronunciation gift. The *ê* of *cà phê* is the French *é* /e/, and the *ô* of *ô tô* is the closed French /o/ of *auto* /o.to/. English speakers turn those vowels into glides, as in "say" and "go", but you already hold them steady.`,
       },
@@ -107,7 +108,7 @@ Put these in Anki with the article on the French side of the card, so you never 
 > *Actuellement, l'équipe optimise la sécurité de l'application. Jeudi, toute l'équipe assiste à une formation sur les données sensibles. La mise en production sera éventuellement décalée d'une semaine. On fait un point demain à 10 h.*`,
         `Sort your underlined words into two piles, using the two tables in this lesson. Pile one holds pattern cognates you can trust. Pile two holds false friends, which you translate with their real meaning.`,
         `Here are the words that aren't cognates: *l'équipe* "the team", *jeudi* "Thursday", *toute* "all, the whole", *les données* "the data", *sera* "will be", *décalée* "pushed back", *une semaine* "a week", *demain* "tomorrow", *on fait* "we're having". Now write a full English translation.`,
-        `Say *sécurité*, *application* and *formation* aloud. Then search each one on YouGlish French (https://youglish.com/french) with the accent set to France. Listen for even syllables and for the nasal /ɔ̃/ at the end of *-tion*.`,
+        `Say *sécurité*, *application* and *formation* aloud, then play each one. Listen for even syllables and for the nasal /ɔ̃/ at the end of *-tion*.`,
       ],
       result: `Your translation should be close to this: "Hello everyone. At the moment, the team is optimizing the app's security. On Thursday, the whole team is attending a training session on sensitive data. The release to production may be pushed back by a week. We're having a quick check-in tomorrow at 10."
 
@@ -122,7 +123,7 @@ If your draft said "actually", "assists", "a formation" or "eventually", that's 
     recap: [
       `Roughly a third of English words come from French, mostly formal and technical ones, so the vocabulary of a design document is where your English helps most.`,
       `Six suffix patterns convert reliably: -tion, -té, -ment, -eux/-euse, -ique and -iser. Nouns in -tion and -té are almost always feminine.`,
-      `A cognate's meaning transfers more often than its sound. Say it with even French syllables, and check it on YouGlish.`,
+      `A cognate's meaning transfers more often than its sound. Say it with even French syllables, and play it to check.`,
       `A few false friends matter at work: *actuellement* is "currently", *éventuellement* is "possibly", *une formation* is "training", *assister à* is "to attend", and *un délai* is a time frame.`,
     ],
     checks: [
@@ -217,7 +218,7 @@ Two French ideas shape how the words join up. **Enchaînement** is linking a con
 
 **Liaison** is different. In a liaison, a final consonant that's normally silent gets pronounced because the next word starts with a vowel sound. Some liaisons are required: if you count in years, *deux‿ans* is always /dø.z‿ɑ̃/. Others are optional. *Je suis‿ingénieur* can be /ʒə sɥi.z‿ɛ̃.ʒe.njœʁ/ or /ʒə sɥi ɛ̃.ʒe.njœʁ/. Both are correct, and the liaison sounds a little more careful, which suits an interview.
 
-The app has no audio, so use YouGlish French (https://youglish.com/french) with the accent set to France. Search these exact phrases: *je m'appelle*, *vietnamien* (or *vietnamienne*), *ingénieur*, *depuis deux mois*.`,
+Play these with their buttons: *je m'appelle*, *vietnamien* (or *vietnamienne*), *ingénieur*, *depuis deux mois*.`,
       },
       {
         title: 'Vous, and two questions to ask back',
@@ -240,7 +241,7 @@ Near the end of an interview, you'll hear *Vous avez des questions ?* ("Do you h
       steps: [
         `Without looking at the scripts, write your own 20-second version by hand: greeting and name, nationality and city, work, languages. Pick one form for each gendered word. Look back at the first table only if you get stuck.`,
         `Read it aloud three times with a timer. Aim for about 20 seconds at a calm pace. If you're far over, you're probably pausing between words, so link them with enchaînement instead, as in *j'habite à* /ʒa.bi.ta/.`,
-        `Record yourself on your phone. Then search three key words on YouGlish French with the accent set to France: your form of *vietnamien*, your job word, and *depuis*. Play a French speaker, then yourself, and write down one difference for each word.`,
+        `Record yourself on your phone. Then play three key words: your form of *vietnamien*, your job word, and *depuis*. Play the word, then yourself, and write down one difference for each word.`,
         `Re-record, fixing those three words. Then turn the page over and say the whole thing without reading. Repeat until you get through it twice in a row without stopping.`,
         `Finally, open the app's coach, choose **Role-play**, and pick the self-introduction scenario, "Introduce yourself to a new team". The coach plays a team lead welcoming you. Introduce yourself, and when the coach replies, ask one of your two questions back with *vous*.`,
       ],
@@ -261,7 +262,7 @@ If all four hold and you said it twice without the page, this version is ready. 
       `A work introduction is six swappable parts: greeting and name, nationality and city, work, languages, how long you've been learning, and one thing you like.`,
       `Nationality and job words agree with you: *vietnamien* or *vietnamienne*, *développeur* or *développeuse*, *ingénieur* or *ingénieure*. A job after *je suis* takes no article.`,
       `*Depuis* plus the present describes something still going on: *J'apprends le français depuis deux mois.*`,
-      `Use *vous* in an interview, have two questions ready, and rehearse by recording yourself and checking key words on YouGlish until you can say it without the page.`,
+      `Use *vous* in an interview, have two questions ready, and rehearse by recording yourself and checking key words with their play buttons until you can say it without the page.`,
     ],
     checks: [
       {
