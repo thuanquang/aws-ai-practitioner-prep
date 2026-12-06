@@ -76,7 +76,7 @@ test('an in-app lesson opens inside its day and can be marked', async ({ page })
   const lesson = page.locator('#unit-d02');
   await expect(lesson.getByText('The problem', { exact: true })).toBeVisible();
   await lesson.getByText('Show the answer').first().click();
-  await lesson.getByRole('group', { name: 'How this lesson went' }).getByRole('button', { name: 'Took longer than 30 min' }).click();
+  await lesson.getByRole('group', { name: 'How this lesson went' }).getByRole('button', { name: 'Took longer than 40 min' }).click();
   await expect.poll(() => JSON.stringify(saved.progress?.feedback)).toBe(JSON.stringify({ 'fr-sounds-vowels': { longer: true } }));
   await expect(page.getByRole('button', { name: 'Copy for Claude' })).toBeVisible();
 });
