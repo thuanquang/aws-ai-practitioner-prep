@@ -27,7 +27,7 @@ import { duration, formatDate, hours, plural } from "@/lib/french/format";
 import type { FrenchTask, PlanUnit, TaskKind } from "@/lib/french/types";
 
 const ENDPOINT = "/api/french/progress";
-const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview", french: "/french" };
+const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview", french: "/french", react: "/react" };
 const kindLabels: Record<TaskKind, string> = {
   anki: "Anki", course: "Course", sounds: "Sounds", listen: "Listen", speak: "Speak", write: "Write",
   lesson: "In-app lesson", checkpoint: "Checkpoint", mock: "Mock exam", admin: "To do", review: "Review", read: "Read",
@@ -132,6 +132,7 @@ export default function FrenchCourse() {
               <option value="saa">Solutions Architect · SAA-C03</option>
               <option value="interview">Interview · OPSWAT</option>
               <option value="french">French · A0→B1</option>
+              <option value="react">React · Agent-first</option>
             </select>
             <SaveIndicator status={saved.status} conflict={saved.conflict}
               retry={() => loaded ? void saved.flush() : void saved.load()}

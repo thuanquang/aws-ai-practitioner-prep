@@ -185,13 +185,13 @@ test('the coach shows a reply in a role-play', async ({ page }) => {
   await expect(coach.getByRole('list', { name: 'Conversation' })).toContainText('Comment vous appelez-vous');
 });
 
-test('the selector lists all four tracks, and the page fits a phone screen', async ({ page }) => {
+test('the selector lists all five tracks, and the page fits a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await savedProgress(page);
   await page.goto('/french');
   await expect(page.getByLabel('Certification', { exact: true })).toHaveValue('french');
   await expect(page.getByLabel('Certification', { exact: true }).locator('option')).toHaveText([
-    'AI Practitioner · AIF-C01', 'Solutions Architect · SAA-C03', 'Interview · OPSWAT', 'French · A0→B1',
+    'AI Practitioner · AIF-C01', 'Solutions Architect · SAA-C03', 'Interview · OPSWAT', 'French · A0→B1', 'React · Agent-first',
   ]);
   await expect(page.getByRole('status')).toHaveText('Saved');
   await page.locator('#plan').getByRole('button', { name: /^Day 2\b/u }).click();

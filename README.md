@@ -33,6 +33,22 @@ Today, the lesson library and the downloadable guide share explanations. Histori
 
 French progress is stored separately from the AWS and interview tracks. The [design](docs/plans/2026-12-02-french-b1-design.md) records the decisions and sources. Links and DELF dates were checked in December 2026.
 
+## React, agent-first
+
+`/react` is a course for someone who knows a little HTML and CSS and almost no JavaScript. A coding agent writes most of the code; the learner plans the change, reads the code, predicts what it does, finds the mistakes, tests it and explains it. Pick it from the same selector.
+
+- **Plan:** 168 study days. A 14-day trial at 60 minutes a day, then 90. Days 1 to 56 (JavaScript, the web, TypeScript, React) are planned day by day; weeks 9 to 24 (testing, a full app, C# and ASP.NET Core, interviews) week by week. A light catch-up day follows every seven study days, and Tết, 4 to 10 February 2027, is off. The pace panel counts both.
+- **Hub first:** tasks link to the exact page of react.dev and other official docs, or to named LinkedIn Learning videos with their lengths. Nine in-app lessons cover what those leave out, such as planning with an agent, reading a diff and reviewing a React component.
+- **By hand, no AI:** twelve short exercises. One solved alone returns after 3, 7 and 21 study days, and one that needed help returns on the next study day.
+- **Review rounds:** ten changes written by an agent, with 35 known bugs planted in them. Missed bug types return on catch-up days.
+- **Evidence:** checkpoints on days 14, 56, 84, 126 and 168. The third one says when to start applying.
+- **One app:** the Essay review desk grows through the whole course, in the learner's own repository.
+- **Fast start:** Today appears first and the long sections follow. Math, French recordings and lesson texts load only when a lesson is opened, and browser tests fail if they slip into the first load or if the page jumps while it loads.
+
+`src/lib/react/syllabus.ts` tags what each task teaches and uses, and a test fails if a day uses something no earlier day taught. Saved progress carries a plan version, so a changed plan never reopens a finished day.
+
+`npm test` checks the plan, the JavaScript exercises and the predictions. The React and TypeScript code needs its own small project, so `npx tsx scripts/verify-react-course.ts` checks every solution, every listed mistake and every planted bug there. Its first lines say how to set that project up. The [design](docs/plans/2026-12-22-react-agent-first-design.md) records the decisions and sources. Links were checked in December 2026.
+
 ## Project and deployment
 
 Private repository: [thuanquang/aws-ai-practitioner-prep](https://github.com/thuanquang/aws-ai-practitioner-prep).

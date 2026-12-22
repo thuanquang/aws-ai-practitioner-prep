@@ -1,0 +1,100 @@
+/* React track additions on top of InterviewPrep.module.css and FrenchCourse.module.css. */
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 4px; border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.body > p { margin: 0; }
+.step { margin: 4px 0 0; font-weight: 800; font-size: 13.5px; color: var(--ink); }
+.cardHead { width: 100%; }
+.cardHead:hover strong { color: var(--accent-strong); }
+.button, .copy {
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); border-radius: var(--radius-small);
+  padding: 6px 12px; cursor: pointer; font: inherit; font-weight: 700; font-size: 13px;
+}
+.copy { padding: 3px 10px; font-size: 12.5px; }
+.button:disabled { opacity: .5; cursor: progress; }
+
+/* A details element ignores the grid gap of its class, so its parts need their own space. */
+.about > :not(summary):not(:first-child) { margin-top: 12px; }
+.about > div > div { align-content: start; }
+
+.loading { margin: 0; color: var(--ink-soft); }
+
+/* Code */
+.code { border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface-soft); min-width: 0; overflow: hidden; }
+.codeHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; border-bottom: 1px solid var(--line); padding: 6px 10px; font-size: 12.5px; color: var(--ink-soft); }
+.codeHead code { overflow-wrap: anywhere; }
+.codeHead .copy { margin-left: auto; }
+.code pre { margin: 0; padding: 10px 0; overflow-x: auto; font-size: 13px; line-height: 1.6; tab-size: 2; counter-reset: line; }
+.code pre code { display: block; width: max-content; min-width: 100%; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+.code pre span { display: block; padding: 0 14px; }
+.code pre[data-numbered] span::before {
+  counter-increment: line; content: counter(line); display: inline-block; width: 2.2em; margin-right: 1em; text-align: right;
+  color: var(--ink-faint); user-select: none; font-variant-numeric: tabular-nums;
+}
+.code pre span[data-marked] { background: var(--bad-soft); box-shadow: inset 3px 0 0 var(--bad); }
+.manual { flex-basis: 100%; width: 100%; box-sizing: border-box; font: inherit; font-size: 12.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-small); padding: 8px 10px; }
+
+/* Parts of a study day */
+.parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.part > h4 { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13px; font-weight: 800; }
+.part > h4 span { font-weight: 600; font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.due { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 12px 14px; font-size: 13.5px; }
+.due ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.due a { color: var(--accent-strong); font-weight: 700; }
+.due li > span { white-space: nowrap; }
+
+/* By hand */
+.timer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.timer b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.fold { border: 1px solid var(--line); border-radius: var(--radius-control); padding: 10px 14px; min-width: 0; }
+.fold > summary { cursor: pointer; font-weight: 700; color: var(--accent-strong); }
+.fold > p { margin: 0; }
+.fold > :not(summary) { margin-top: 10px; }
+.mistakes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mistakes li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.mistakes :global(.rich-text) p { margin: 0; }
+
+/* Review rounds */
+.missed { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 12px 14px; }
+.missed h3 { margin: 0; font-size: 15px; font-weight: 800; }
+.missed ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.missed li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+.missed li a { font-size: 13px; }
+.missed .button { padding: 4px 10px; }
+.notes { display: grid; gap: 4px; min-width: 0; }
+.notes textarea, .notes input {
+  width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small); padding: 8px 10px; resize: vertical;
+}
+.fine { border-left: 3px solid var(--good); padding: 2px 0 2px 12px; font-size: 13.5px; }
+.fine ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--ink-soft); }
+
+/* Predictions */
+.answers { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.answers li { border-left: 3px solid var(--bad); padding-left: 10px; min-width: 0; overflow-wrap: anywhere; }
+.answers li[data-right] { border-left-color: var(--good); }
+.answers li > code { font-weight: 700; margin-right: 10px; }
+.answers :global(.rich-text) p { margin: 2px 0 0; color: var(--ink-soft); font-size: 13.5px; }
+
+/* Checkpoints */
+.proofs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.proofs li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.proofs li:first-child { border-top: 0; padding-top: 0; }
+.proofActions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+
+/* Prompts and setup */
+.prompts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.promptHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.promptHead .copy { margin-left: auto; }
+.promptText { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 13.5px; color: var(--ink-soft); }
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.file { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+@media (max-width: 560px) {
+  .code pre { font-size: 12.5px; }
+  .code pre span { padding: 0 10px; }
+  .code pre[data-numbered] span::before { width: 1.6em; margin-right: .8em; }
+  /* The state of an exercise or round goes under its title, so a long title keeps its width. */
+  .cardHead { flex-wrap: wrap; gap: 2px 10px; }
+  .cardHead strong { flex-basis: 100%; }
+  .cardHead span { margin-left: 0; }
+}
