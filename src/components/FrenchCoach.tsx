@@ -14,6 +14,7 @@ export default function FrenchCoach({ defaultLevel }: { defaultLevel: CoachLevel
   const [mode, setMode] = useState<CoachMode>("correct");
   const [level, setLevel] = useState<CoachLevel>(defaultLevel);
   const [scenario, setScenario] = useState<ScenarioId>(scenarios.find(item => item.level === defaultLevel)?.id ?? "self-intro");
+  const [hintsFirst, setHintsFirst] = useState(true);
   const [explainIn, setExplainIn] = useState<"English" | "Vietnamese">("English");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
@@ -32,7 +33,7 @@ export default function FrenchCoach({ defaultLevel }: { defaultLevel: CoachLevel
     try {
       const response = await fetch("/api/french/coach", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, level, explainIn, message, history: turns.slice(-COACH_HISTORY_LIMIT), ...(mode === "roleplay" && { scenario }) }),
+        body: JSON.stringify({ mode, level, explainIn, message, history: turns.slice(-COACH_HISTORY_LIMIT), ...(mode === "roleplay" && { scenario }), ...(mode === "correct" && hintsFirst && { hintsFirst }) }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || typeof data.text !== "string") throw new Error(data.error ?? "The coach is unavailable right now.");
@@ -74,6 +75,7 @@ export default function FrenchCoach({ defaultLevel }: { defaultLevel: CoachLevel
             <option value="Vietnamese">Vietnamese</option>
           </select>
         </label>
+        {mode === "correct" && <label className={f.hints}><input type="checkbox" checked={hintsFirst} onChange={event => { setHintsFirst(event.target.checked); restart(); }} /><span>Hints first: show me where, let me fix it</span></label>}
         {mode === "roleplay" && <label className={f.grow}><span>Situation</span>
           <select value={scenario} onChange={event => { setScenario(event.target.value as ScenarioId); restart(); }}>
             {scenarios.map(item => <option key={item.id} value={item.id}>{item.level} · {item.title}</option>)}
@@ -104,7 +106,7 @@ export default function FrenchCoach({ defaultLevel }: { defaultLevel: CoachLevel
 
       <div className={f.prompts}>
         <h3>Voice practice prompts</h3>
-        <p className={f.small}>Paste one into ChatGPT or Gemini, then switch to voice mode and talk. They are filled in for level {level}.</p>
+        <p className={f.small}>Copy one into a normal Gemini chat, send it, then tap Live and talk. Live cannot open your notebook or a Gem, so the prompt has to be in the chat. They are filled in for level {level}. ChatGPT voice works the same way.</p>
         <ul>
           {voicePrompts(level).map(prompt => (
             <li key={prompt.id}>

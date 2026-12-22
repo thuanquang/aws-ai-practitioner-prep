@@ -7,17 +7,20 @@ import { SaveIndicator } from "./SaveIndicator";
 import FeedbackMarks from "./FeedbackMarks";
 import FrenchAssessment from "./FrenchAssessment";
 import FrenchCoach from "./FrenchCoach";
+import FrenchAnswers from "./FrenchAnswers";
+import FrenchEarTest from "./FrenchEarTest";
 import { PronounceProvider } from "./Pronounce";
 import s from "./InterviewPrep.module.css";
 import f from "./FrenchCourse.module.css";
 import { useSavedProgress } from "@/lib/use-saved-progress";
-import { TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinutesThrough, plannedMinutesTotal, unitById, unitLabel, unitMinutes, unitOfTask } from "@/lib/french/plan";
+import { CATCH_UP_DAYS, TOTAL_STUDY_DAYS, phaseById, phases, planTasks, planUnits, plannedMinutesThrough, plannedMinutesTotal, unitById, unitLabel, unitMinutes, unitOfTask } from "@/lib/french/plan";
 import { notUsed, resourceById, resources, skillLabels } from "@/lib/french/resources";
+import { EAR_PASS, EAR_QUESTIONS } from "@/lib/french/ear";
 import { frenchLessons } from "@/lib/french/lessons";
 import { conceptLabel, unitLedger } from "@/lib/french/ledger";
 import { DELF_B1_FEE, DELF_INFO_URL } from "@/lib/french/assessment";
 import {
-  LOG_NOTE_LIMIT, cleanFrenchProgress, emptyFrenchProgress, fittingSession, isUnitDone, localToday, loggedMinutes,
+  LOG_NOTE_LIMIT, catchUpsDone, cleanFrenchProgress, emptyFrenchProgress, fittingSession, isUnitDone, localToday, loggedMinutes,
   newEntryId, nextUnit, pace, studyDaysDone, unitDaysDone, type FrenchProgress, type LogEntry, type Mark,
 } from "@/lib/french/progress";
 import { duration, formatDate, hours, plural } from "@/lib/french/format";
@@ -27,8 +30,10 @@ const ENDPOINT = "/api/french/progress";
 const paths: Record<string, string> = { aif: "/certification", saa: "/certification/saa", interview: "/interview", french: "/french" };
 const kindLabels: Record<TaskKind, string> = {
   anki: "Anki", course: "Course", sounds: "Sounds", listen: "Listen", speak: "Speak", write: "Write",
-  lesson: "In-app lesson", checkpoint: "Checkpoint", mock: "Mock exam", admin: "To do",
+  lesson: "In-app lesson", checkpoint: "Checkpoint", mock: "Mock exam", admin: "To do", review: "Review", read: "Read",
 };
+const sectionLabels = { answers: "Go to the interview answers", ear: "Go to the ear test", coach: "Go to the coach and prompts", lessons: "Go to the lessons" };
+const unitNoun = { day: "day", week: "week", catchup: "catch-up day" } as const;
 const lessonTasks = planTasks.filter(task => task.kind === "lesson");
 
 export default function FrenchCourse() {
@@ -56,7 +61,7 @@ export default function FrenchCourse() {
   const current = nextUnit(checked);
   const currentPhase = current ? phaseById[current.phase] : phases.at(-1)!;
   const minutesLogged = loggedMinutes(progress.log);
-  const paceNow = progress.startDate && today ? pace(progress.startDate, today, daysDone) : undefined;
+  const paceNow = progress.startDate && today ? pace(progress.startDate, today, daysDone, catchUpsDone(checked)) : undefined;
   const session = paceNow ? fittingSession(paceNow.projectedFinish, today) : undefined;
   const pinned = shownId ? unitById.get(shownId) : undefined;
   const todayUnit = pinned && isUnitDone(pinned, checked) ? pinned : current;
@@ -153,11 +158,11 @@ export default function FrenchCourse() {
                 <summary>How this course works</summary>
                 <p>Capgemini Vietnam hires French speakers for some engineering tracks and trains the technical part. This page is your plan and your progress bar. Each day sends you to the best free resource for that step, and the app teaches what those resources leave out. The finish line covers both a French interview and the DELF B1 exam.</p>
                 <div className={s.gates}>
-                  <div><b className={s.explain}>Every day</b><span>Anki first, with your corrections from yesterday, then the course, listening, and speaking or writing.</span></div>
+                  <div><b className={s.explain}>Every day</b><span>Anki first, then the course, listening, and something said aloud. You speak from the first weeks, not at the end.</span></div>
                   <div><b className={s.verify}>Tick and log</b><span>Tick tasks as you finish them, and log the minutes you really studied.</span></div>
                   <div><b className={s.spot}>Mark it</b><span>If a day ran long or lost you, mark it. Your marks shape the later weeks.</span></div>
                 </div>
-                <p className={s.howto}>Start from Today. Links open the exact module, unit or episode. These are study days, not calendar days: skip a day when you must and carry on. The pace line shows what that does to a six-month finish.</p>
+                <p className={s.howto}>Start from Today. Links open the exact module, unit or episode. After every seven study days comes a light catch-up day: use it for what you missed, or to rest. Tết, 4 to 10 February 2027, is off. The pace line counts both, so using them never puts you behind.</p>
                 <p className={s.howto}>Every task says what to do, what to skip, and when it is done, so you never have to guess how much is enough. When a task's minutes run out, stop anyway, tick it, and mark the day "took longer". Each day also lists what it introduces and which earlier days it builds on.</p>
               </details>
             </section>
@@ -172,10 +177,12 @@ export default function FrenchCourse() {
                   <strong data-testid="hours-logged">{hours(minutesLogged)} <small>/ {hours(plannedMinutesTotal)}</small></strong>
                   <div className={s.track}><i style={{ width: `${Math.min(minutesLogged / plannedMinutesTotal, 1) * 100}%` }} /></div>
                   {paceNow ? <div className={f.pace} data-testid="pace">
-                    <span>{paceNow.behind > 0 ? `${plural(paceNow.behind, "study day")} behind a six-month finish`
+                    <span>{paceNow.today === "break" ? `${paceNow.breakName} break: nothing planned today`
+                      : paceNow.behind > 0 ? `${plural(paceNow.behind, "study day")} behind the plan`
                       : paceNow.ahead > 0 ? `${plural(paceNow.ahead, "study day")} ahead of pace`
-                        : paceNow.todayDone ? "On pace: today's study day is done" : "On pace: today's study day is next"}</span>
-                    <span>Planned by today: {hours(plannedMinutesThrough(paceNow.calendarDay))}</span>
+                        : paceNow.today === "catchup" ? "On pace: today is a catch-up day"
+                          : paceNow.todayDone ? "On pace: today's study day is done" : "On pace: today's study day is next"}</span>
+                    <span>Planned by today: {hours(plannedMinutesThrough(paceNow.planDay))}</span>
                     <span>Projected finish: {formatDate(paceNow.projectedFinish)}</span>
                     {session ? <span>DELF B1 that fits: <a href={DELF_INFO_URL} target="_blank" rel="noreferrer noopener">{formatDate(session.exam)}</a>, register {formatDate(session.registrationOpens)} – {formatDate(session.registrationCloses)}</span>
                       : <span>No 2027 HCMC session left after that date. <a href={DELF_INFO_URL} target="_blank" rel="noreferrer noopener">Check new dates</a>.</span>}
@@ -191,6 +198,8 @@ export default function FrenchCourse() {
                   <li><a href="#today"><span>Today</span>{current && <span className={s.count}>{unitLabel(current).split(" · ")[0]}</span>}</a></li>
                   <li><a href="#plan"><span>Plan</span><span className={s.count}>{currentPhase.title.split(" · ")[0]}</span></a></li>
                   <li><a href="#lessons"><span>In-app lessons</span><span className={s.count}>{lessonTasks.filter(task => checked.has(task.id)).length}/{lessonTasks.length}</span></a></li>
+                  <li><a href="#answers"><span>Interview answers</span></a></li>
+                  <li><a href="#ear"><span>Ear test</span></a></li>
                   <li><a href="#checkpoints"><span>Can-do checkpoints</span></a></li>
                   <li><a href="#mocks"><span>Mock exams</span></a></li>
                   <li><a href="#coach"><span>Coach</span></a></li>
@@ -205,6 +214,7 @@ export default function FrenchCourse() {
                     <h2>Today</h2>
                     <p>{todayUnit?.kind === "week"
                       ? "Your current week. Each study day, do Anki first, then work down the list: a slice of the course, some listening, and speaking or writing."
+                      : todayUnit?.kind === "catchup" ? "A light day. Finish anything you missed first; if there is nothing, do these tasks or rest, then tick the day."
                       : "Your next unfinished day. Do the tasks in order: Anki while you are fresh, then the course, listening, and output."}
                       {" "}Each task says what to do, what to skip and when it is done. When its minutes run out, stop anyway and mark the day "took longer".</p>
                   </div>
@@ -212,7 +222,7 @@ export default function FrenchCourse() {
                     onStart={date => update(previous => ({ ...previous, startDate: date }))} />}
                   {finished && <div className={f.doneBanner} aria-live="polite">
                     <b>{unitLabel(finished).split(" · ")[0]} is done.</b>
-                    <span>Log the time you really spent, and mark the {finished.kind} below if it ran long or lost you. That is how the later weeks get adjusted to you.</span>
+                    <span>Log the time you really spent, and mark the {unitNoun[finished.kind]} below if it ran long or lost you. That is how the later weeks get adjusted to you.</span>
                     {current && <button type="button" onClick={() => setShownId(undefined)}>Go to {unitLabel(current).split(" · ")[0]}</button>}
                   </div>}
                   {todayUnit ? <UnitCard unit={todayUnit} expanded fixed {...todayProps} />
@@ -229,13 +239,13 @@ export default function FrenchCourse() {
                   <div className={s.moduleHead}>
                     <span className={s.label}>Schedule</span>
                     <h2>Plan</h2>
-                    <p>{TOTAL_STUDY_DAYS} study days, about {hours(plannedMinutesTotal)}. Days 1–56 are written day by day. Weeks 9–26 are written as weekly targets and will be turned into days when you reach them, using your marks.</p>
-                    <p>French schools usually estimate 350–400 hours of study for B1, so {hours(plannedMinutesTotal)} is the low end. The official sample papers on day 55 and in weeks 17, 20 and 24 tell you honestly where you stand; if you fall behind, the plan stretches, it does not fail.</p>
+                    <p>{TOTAL_STUDY_DAYS} study days and {CATCH_UP_DAYS} light catch-up days, about {hours(plannedMinutesTotal)}. Days 1–56 are written day by day. Weeks 9–26 are written as weekly targets and will be turned into days when you reach them, using your marks.</p>
+                    <p>French schools usually estimate 350–400 hours of study for B1, so {hours(plannedMinutesTotal)} is inside that range, at the lower end. The official sample papers on day 55 and in weeks 17, 20 and 24 tell you honestly where you stand; if you fall behind, the plan stretches, it does not fail.</p>
                   </div>
                   {phases.map(phase => {
                     const units = planUnits.filter(unit => unit.phase === phase.id);
                     const first = units[0].startDay;
-                    const last = units.at(-1)!.startDay + units.at(-1)!.length - 1;
+                    const last = Math.max(...units.map(unit => unit.kind === "catchup" ? unit.startDay : unit.startDay + unit.length - 1));
                     const done = units.reduce((sum, unit) => sum + unitDaysDone(unit, checked), 0);
                     return (
                       <details key={phase.id} className={f.phase} open={phase.id === currentPhase.id}>
@@ -284,13 +294,31 @@ export default function FrenchCourse() {
                   </ul>
                 </section>
 
+                <section id="answers" className={s.module}>
+                  <div className={s.moduleHead}>
+                    <span className={s.label}>For the interview</span>
+                    <h2>Interview answers</h2>
+                    <p>Eight answers you build from week 3 and keep until the interview. Each starts short and grows at A2 and B1. Change everything in [brackets] to your own facts, and say it aloud: three rounds, a little faster each time.</p>
+                  </div>
+                  <FrenchAnswers key={currentPhase.level} defaultLevel={currentPhase.level} />
+                </section>
+
+                <section id="ear" className={s.module}>
+                  <div className={s.moduleHead}>
+                    <span className={s.label}>Listening for sounds</span>
+                    <h2>Ear test</h2>
+                    <p>You hear one word from a native speaker who lives in France, and choose which word it was. The voices change on purpose, so you learn the sound and not one person. {EAR_PASS} of {EAR_QUESTIONS} is a pass.</p>
+                  </div>
+                  <FrenchEarTest />
+                </section>
+
                 <FrenchAssessment progress={progress} update={update} loaded={loaded} today={today} />
 
                 <section id="coach" className={s.module}>
                   <div className={s.moduleHead}>
                     <span className={s.label}>Practice partner</span>
                     <h2>Coach</h2>
-                    <p>Free speaking practice is the hardest part to find, so use this every day you have an output slot. The coach writes; for spoken practice, paste a voice prompt into ChatGPT or Gemini voice mode.</p>
+                    <p>For speaking, copy a voice prompt below into Gemini and talk: that is your main practice. The coach here is for writing and questions, and its typed role-play is there for days when you can&apos;t speak aloud.</p>
                   </div>
                   <FrenchCoach key={currentPhase.level} defaultLevel={currentPhase.level} />
                 </section>
@@ -299,7 +327,7 @@ export default function FrenchCourse() {
                   <div className={s.moduleHead}>
                     <span className={s.label}>Links</span>
                     <h2>Resources</h2>
-                    <p>Everything here is free, or something you already have. Checked on 2 December 2026.</p>
+                    <p>Everything here is free, or something you already have. Most links were checked on 2 December 2026, the reading texts on 22 December.</p>
                   </div>
                   {Object.entries(skillLabels).map(([skill, label]) => {
                     const group = resources.filter(resource => resource.skill === skill);
@@ -350,7 +378,7 @@ function TypicalDay({ unit }: { unit: PlanUnit }) {
   const parts = [
     `Anki ${perDay(unit, ["anki"])} min`,
     `about ${perDay(unit, ["course", "lesson", "sounds"])} min of course and grammar`,
-    `${perDay(unit, ["listen"])} min of listening`,
+    `${perDay(unit, ["listen", "read"])} min of listening${unit.tasks.some(task => task.kind === "read") ? " and reading" : ""}`,
     `${perDay(unit, ["speak", "write"])} min of speaking or writing`,
   ];
   return (
@@ -396,10 +424,10 @@ function UnitCard({ unit, expanded, fixed, next, onExpand, checked, loaded, feed
         </ul>
         <div className={f.unitActions}>
           <button type="button" disabled={!loaded} onClick={() => onSetMany(unit.tasks.map(task => task.id), !complete)}>
-            {complete ? `Untick the whole ${unit.kind}` : `Tick the whole ${unit.kind}`}
+            {complete ? `Untick the whole ${unitNoun[unit.kind]}` : `Tick the whole ${unitNoun[unit.kind]}`}
           </button>
         </div>
-        <FeedbackMarks what={unit.kind} minutes={minutes} value={feedback[unit.id] ?? {}} disabled={!loaded} onChange={patch => onMark(unit.id, patch)} />
+        <FeedbackMarks what={unitNoun[unit.kind]} minutes={minutes} value={feedback[unit.id] ?? {}} disabled={!loaded} onChange={patch => onMark(unit.id, patch)} />
       </>}
     </article>
   );
@@ -435,6 +463,7 @@ function TaskRow({ task, scope, checked, disabled, onToggle, lessonMark, onMark 
             {lessonOpen ? "Close the lesson" : "Open the lesson"}</button>}
           {task.checkpointId && <a href="#checkpoints">Go to the checkpoint</a>}
           {task.mockId && <a href="#mocks">Go to the mock exam</a>}
+          {task.section && <a href={`#${task.section}`}>{sectionLabels[task.section]}</a>}
         </div>
         {/* The lesson opens in place, so the learner never loses their day. */}
         {lesson && lessonOpen && <div className={f.inlineLesson}>

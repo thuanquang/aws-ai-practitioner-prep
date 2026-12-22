@@ -80,6 +80,21 @@ Sections, linked from a sticky index that also shows progress:
 7. **Coach.** Three modes: correct my writing, role-play (scenario list by level), ask about French. Level defaults to the current phase. Chats are not saved. Below it, copyable prompts for voice practice in ChatGPT or Gemini.
 8. **Resources.** Grouped by skill, each with what is free. A "not used, and why" list records the rejected resources.
 
+## Speaking first (2026-12-22)
+
+A review of the whole plan found that only about 6% of the time was spent speaking, most role-plays were typed, and nothing had slack. The learner approved these changes:
+
+- **Something said aloud every study day.** From day 10, the days on the pronunciation half of a *Première classe* step make the culture series optional and spend ten minutes speaking. Vocabulary and grammar days have a spoken output slot, and writing moves to the other days. Role-plays are spoken with Gemini Live; the typed coach stays as a fallback. Live cannot open Gems or notebooks, so every prompt is pasted into a normal chat first.
+- **Interview answers.** Eight answers in `answers.ts`, introduced one a week from week 3 and extended at A2 and B1, rehearsed three times with rising speed.
+- **Catch-up days.** 25 units of kind `catchup`, one after every seven study days except the last. They are not study days, so day numbers and the 182 total do not change. Each has 45 light minutes: Anki reviews, old lesson checks, interview answers from memory, and the ear test or a two-sentence dictation. Every fourth one is a recording of the same introduction. `planBreaks` leaves out Tết (4 to 10 February 2027). A learner exactly on plan from 4 December 2026 finishes on 5 July 2027.
+- **Anki.** Ten new words a day throughout, no sentence deck, at most three own cards a day, and only correct French on the back.
+- **Word endings.** New lesson `fr-sounds-endings` on day 23, with a self-test first because good English may already cover it. The Lawless pages on single letters that repeated the trial are gone.
+- **Ear test.** `ear.ts` and `FrenchEarTest.tsx`: minimal pairs with up to four native speakers per word. `scripts/french-ear-audio.ts` keeps only Lingua Libre speakers who live in France and list French as native. It replaces tests on the learner's own recordings. Scores are not saved.
+- **A2 and B1.** One Lawless hour a week instead of two, keeping only what Français Interactif leaves out. The time goes to interview answers and one short graded text a week. In B1 it comes from one TV5MONDE slot and part of LinkedIn. Easy French tasks name one feature of casual speech to notice each week.
+- **Coach.** "Hints first" marks the mistakes, the learner repairs them, and then the corrections appear.
+
+**Saved progress.** `progress.plan` records the plan version. Progress saved under plan 1 is carried over once: a day that was finished stays finished, so its new tasks count as done, and catch-up days already passed count as taken. A test runs this for every possible stopping point.
+
 ## Pronunciation buttons (2026-12-05)
 
 Every French word or phrase the course sets in italics, in lessons, tasks and coach replies, gets a small speaker button after it. Audio comes in three tiers, best first:

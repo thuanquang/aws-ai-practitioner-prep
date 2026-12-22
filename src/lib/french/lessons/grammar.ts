@@ -291,7 +291,7 @@ Swap *pas* for another word and you get other negatives. The pattern stays the s
 
 In *ne … plus*, the s of *plus* is silent: /ply/. And the article rule from the gender lesson applies to all of these: *Il n'y a plus de café* "There's no more coffee".
 
-In casual speech, *ne* often disappears: *Je sais pas* "I don't know", *C'est pas grave*. In fast speech, *je sais pas* can shrink further, to something like *chais pas*. To hear it, search YouGlish French (https://youglish.com/french) for *je sais pas*. So which piece carries the meaning? In speech, *pas*. That's why *pas* is never dropped, while *ne* often is.
+In casual speech, *ne* often disappears: *Je sais pas* "I don't know", *C'est pas grave*. In fast speech, *je sais pas* can shrink further, to something like *chais pas*. You will meet it in the Easy French street interviews from week 9. So which piece carries the meaning? In speech, *pas*. That's why *pas* is never dropped, while *ne* often is.
 
 Learn to recognize the short form, because you'll hear it constantly. But keep *ne* in your own French, for two reasons. Standard written French requires it, so an email without it looks careless. And in an interview, a dropped *ne* can sound too casual, while a kept one never sounds wrong.
 
@@ -433,7 +433,7 @@ The most common verbs are irregular, so learn their participles as vocabulary:
 
 *Comprendre* follows *prendre*, which gives *J'ai compris* "I understood, I got it".
 
-Train your ear on one small sound. *Je corrige* /ʒə kɔ.ʁiʒ/ is the present. *J'ai corrigé* /ʒe kɔ.ʁi.ʒe/ is the past. The difference is /ə/ versus /e/ right after the /ʒ/, plus the /e/ at the end. Search YouGlish French (https://youglish.com/french) for *j'ai fini* to hear the auxiliary in real speech.
+Train your ear on one small sound. *Je corrige* /ʒə kɔ.ʁiʒ/ is the present. *J'ai corrigé* /ʒe kɔ.ʁi.ʒe/ is the past. The difference is /ə/ versus /e/ right after the /ʒ/, plus the /e/ at the end. Play *j'ai fini* and listen for the auxiliary.
 
 To make it negative, wrap *ne … pas* around the auxiliary, because the auxiliary is the conjugated verb: *Je n'ai pas fini.* *Jamais*, *plus* and *rien* go in the same place: *Je n'ai rien compris* "I didn't understand anything". You'll use *Je n'ai pas encore fini* "I haven't finished yet" often. Questions work as usual: *Tu as fini ?*, *Est-ce que tu as fini ?*, *As-tu fini ?*, *A-t-il fini ?*`,
       },

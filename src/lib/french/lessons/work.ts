@@ -187,13 +187,13 @@ When *je* becomes *j'*, that's **elision**: a short word drops its vowel before 
 
 **20 seconds:**
 
-> *Bonjour, je m'appelle Minh Trần. Je suis vietnamien / vietnamienne et j'habite à Hô Chi Minh-Ville. Je suis ingénieur / ingénieure logiciel de formation. Je parle vietnamien, anglais et un peu français.*
+> *Bonjour, je m'appelle Minh Trần. Je suis vietnamien / vietnamienne et j'habite à Hô Chi Minh-Ville. J'ai un diplôme en génie logiciel. Je parle vietnamien, anglais et un peu français.*
 
-*De formation* means "by training", so the third sentence says you're a software engineer by training. That's the real meaning of *formation* from the cognates lesson.
+« Génie logiciel » is "software engineering", so the third sentence says you have a degree in it. It is true whatever your job is now, and it invites the next question. If you work as an engineer today, say *Je suis ingénieur logiciel* or *ingénieure logiciel* instead. Someone may ask about your *formation*: that means your education, as in the cognates lesson.
 
 **60 seconds:**
 
-> *Bonjour, je m'appelle Minh Trần. Vous pouvez m'appeler Minh. Je suis vietnamien / vietnamienne et j'habite à Hô Chi Minh-Ville. Je suis ingénieur / ingénieure logiciel de formation. Actuellement, j'enseigne l'anglais, mais je voudrais travailler comme développeur / développeuse. Je parle vietnamien, anglais et un peu français. J'apprends le français depuis deux mois. J'aime beaucoup les langues et la programmation. Voilà !*
+> *Bonjour, je m'appelle Minh Trần. Vous pouvez m'appeler Minh. Je suis vietnamien / vietnamienne et j'habite à Hô Chi Minh-Ville. J'ai un diplôme en génie logiciel. Actuellement, j'enseigne l'anglais, mais je voudrais travailler comme développeur / développeuse. Je parle vietnamien, anglais et un peu français. J'apprends le français depuis deux mois. J'aime beaucoup les langues et la programmation. Voilà !*
 
 The new pieces: *Vous pouvez m'appeler Minh* is "You can call me Minh". *Actuellement* is "currently". *Je voudrais travailler comme...* is "I would like to work as...", and the job after *comme* takes no article. *Voilà !* closes it, like "So that's me."
 
@@ -233,7 +233,7 @@ Near the end of an interview, you'll hear *Vous avez des questions ?* ("Do you h
 - *Quelles technologies est-ce que l'équipe utilise ?* "Which technologies does the team use?"
 - *Depuis combien de temps est-ce que vous travaillez chez Capgemini ?* "How long have you been working at Capgemini?"
 
-*Est-ce que* /ɛs.kə/ turns a statement into a question without changing the word order. *Chez* /ʃe/ means "at" a company. The second question is *depuis* plus the present again. Say *Capgemini* the French way, with a soft *g* like the *j* of *je*, and check it on YouGlish.`,
+*Est-ce que* /ɛs.kə/ turns a statement into a question without changing the word order. *Chez* /ʃe/ means "at" a company. The second question is *depuis* plus the present again. Say *Capgemini* the French way, with a soft *g* like the *j* of *je*, and link it to *chez*.`,
       },
     ],
     example: {
@@ -243,14 +243,14 @@ Near the end of an interview, you'll hear *Vous avez des questions ?* ("Do you h
         `Read it aloud three times with a timer. Aim for about 20 seconds at a calm pace. If you're far over, you're probably pausing between words, so link them with enchaînement instead, as in *j'habite à* /ʒa.bi.ta/.`,
         `Record yourself on your phone. Then play three key words: your form of *vietnamien*, your job word, and *depuis*. Play the word, then yourself, and write down one difference for each word.`,
         `Re-record, fixing those three words. Then turn the page over and say the whole thing without reading. Repeat until you get through it twice in a row without stopping.`,
-        `Finally, open the app's coach, choose **Role-play**, and pick the self-introduction scenario, "Introduce yourself to a new team". The coach plays a team lead welcoming you. Introduce yourself, and when the coach replies, ask one of your two questions back with *vous*.`,
+        `Finally, say it to someone. Copy the prompt "Role-play: Introduce yourself to a new team" from **Coach** into Gemini, tap Live, and introduce yourself to the team lead. When they reply, ask one of your two questions back with *vous*.`,
       ],
       result: `With your own name and forms, your written version should match the 20-second script in the second section nearly word for word. Then check four things:
 
-- Your gender forms agree with each other: *vietnamien* with *ingénieur*, or *vietnamienne* with *ingénieure*.
-- There's no article before the job: *ingénieur logiciel*, not *un ingénieur logiciel*.
+- Your gender forms agree with each other: *vietnamien* with *développeur*, or *vietnamienne* with *développeuse*.
+- If you name a job, there's no article before it: *Je suis développeur*, not *Je suis un développeur*.
 - On the recording, *vietnamien* ends in the nasal /ɛ̃/, or *vietnamienne* ends in a clear /n/.
-- It takes about 20 seconds. At a calm learner's pace of one and a half to two words per second, the script's 28 words take 15 to 20 seconds.
+- It takes about 20 seconds. At a calm learner's pace of one and a half to two words per second, the script's 25 words or so take 15 to 20 seconds.
 
 If all four hold and you said it twice without the page, this version is ready. Run the same routine on the 60-second version next.`,
     },
@@ -284,7 +284,6 @@ If all four hold and you said it twice without the page, this version is ready. 
     sources: [
       { title: "Tex's French Grammar (UT Austin): depuis and the present", url: 'https://www.laits.utexas.edu/tex/gr/pred1.html' },
       { title: 'Lawless French: optional liaisons', url: 'https://www.lawlessfrench.com/pronunciation/optional-liaisons/' },
-      { title: 'YouGlish French', url: 'https://youglish.com/french' },
     ],
   },
 };
