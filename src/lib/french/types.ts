@@ -21,7 +21,7 @@ export type FrenchResource = {
   detail: string;
 };
 
-export type TaskKind = 'anki' | 'course' | 'sounds' | 'listen' | 'speak' | 'write' | 'lesson' | 'checkpoint' | 'mock' | 'admin';
+export type TaskKind = 'anki' | 'course' | 'sounds' | 'listen' | 'speak' | 'write' | 'lesson' | 'checkpoint' | 'mock' | 'admin' | 'review' | 'read';
 
 export type FrenchTask = {
   /** Unique across the whole plan, e.g. "d03-course". A lesson task's id is the lesson id. */
@@ -52,17 +52,22 @@ export type FrenchTask = {
   checkpointId?: string;
   /** Mock exam for kind "mock". */
   mockId?: string;
+  /** The part of this page the task happens in, for a link to it. */
+  section?: 'answers' | 'ear' | 'coach' | 'lessons';
 };
 
 export type PhaseId = 'trial' | 'a1' | 'a2' | 'b1';
 
-/** One study day, or one study week that will be refined into days later. */
+/** One study day, one study week that will be refined into days later, or the catch-up day after every seven study days. */
 export type PlanUnit = {
-  /** "d01"…"d56" for days, "w09"…"w26" for weeks. */
+  /** "d01"…"d56" for days, "w09"…"w26" for weeks, "c01"…"c25" for catch-up days. */
   id: string;
-  kind: 'day' | 'week';
+  kind: 'day' | 'week' | 'catchup';
   phase: PhaseId;
-  /** First study day this unit covers (1-based), and how many study days it spans (1 or 7). */
+  /**
+   * First study day this unit covers (1-based), and how many days it takes (1 or 7). A catch-up day is
+   * not a study day: its startDay is the study day it follows.
+   */
   startDay: number;
   length: 1 | 7;
   /** One sentence: what this unit is for. */
@@ -86,5 +91,8 @@ export type Checkpoint = { id: string; title: string; day: number; summary: stri
 
 export type MockDocument = { title: string; url: string };
 export type MockExam = { id: string; title: string; level: 'A1' | 'A2' | 'B1'; summary: string; documents: MockDocument[] };
+
+/** Dates with nothing planned, both included. */
+export type PlanBreak = { name: string; from: string; to: string };
 
 export type DelfSession = { exam: string; registrationOpens: string; registrationCloses: string; center: string };

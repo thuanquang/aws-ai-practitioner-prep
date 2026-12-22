@@ -11,7 +11,7 @@ export const resources: FrenchResource[] = [
     detail: 'The core vocabulary deck, in frequency order, with IPA, example sentences and audio. The audio sounds synthetic; check doubtful words on Forvo or YouGlish.' },
   { id: 'anki-tatoeba', title: 'Anki deck: Tatoeba French sentences with audio', url: 'https://ankiweb.net/shared/info/1373615545', skill: 'vocabulary', levels: ['A1', 'A2', 'B1'],
     cost: 'Free shared deck.',
-    detail: 'About 8,000 short sentences ordered by difficulty, recorded by volunteers. Words stick better inside sentences.' },
+    detail: 'About 8,000 short sentences ordered by difficulty, recorded by volunteers. Optional extra: the plan no longer schedules it, because its reviews took the time that speaking needs.' },
   { id: 'anki-sounds', title: 'Anki deck: 38 elemental sounds of French', url: 'https://ankiweb.net/shared/info/1366502789', skill: 'pronunciation', levels: ['A1'],
     cost: 'Free shared deck.',
     detail: 'One card per French sound, for the trial weeks. Retire it once the sounds feel automatic.' },
@@ -76,6 +76,11 @@ export const resources: FrenchResource[] = [
     cost: 'Free.', detail: 'Timed listening and reading questions for the TCF, a different French test. Good extra practice for DELF listening and reading.' },
   { id: 'coe-grid', title: 'CEFR self-assessment grid (Council of Europe)', url: 'https://www.coe.int/en/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid', skill: 'exam', levels: ['A1', 'A2', 'B1'],
     cost: 'Free.', detail: 'The official descriptions of each level and skill. The can-do checkpoints paraphrase it.' },
+
+  // Reading
+  { id: 'lingua-reading', title: 'Lingua.com: French reading texts', url: 'https://lingua.com/french/reading/', skill: 'reading', levels: ['A2', 'B1'],
+    cost: 'Free without an account for 14 texts at A2 and 14 at B1; the audio and the other texts need Premium.',
+    detail: 'Short graded texts of 90 to 360 words with five questions each. One a week from week 9.' },
 
   // Tools
   { id: 'youglish', title: 'YouGlish French', url: 'https://youglish.com/french', skill: 'tools', levels: ['A1', 'A2', 'B1'],

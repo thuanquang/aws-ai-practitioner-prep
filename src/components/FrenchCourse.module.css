@@ -156,3 +156,21 @@ div.unitHead { cursor: default; }
 .notUsed { border: 1px solid var(--line); border-radius: var(--radius-control); padding: 10px 14px; }
 .notUsed summary { cursor: pointer; font-weight: 700; }
 .notUsed ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--ink-soft); font-size: 13.5px; }
+
+/* Interview answers and the ear test */
+.answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.answers > li { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; min-width: 0; }
+.answers .promptHead button, .answers textarea { font: inherit; font-size: 13px; color: var(--ink); }
+.answers textarea { width: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-small); padding: 8px 10px; }
+.answers .bounds { grid-template-columns: minmax(0, 1fr); }
+.answers .bounds dd { color: var(--ink); font-size: 14.5px; }
+.ear { display: grid; gap: 10px; min-width: 0; }
+.ear button { display: inline-flex; align-items: center; gap: 6px; }
+.earCard { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface-raised); padding: 14px; min-width: 0; }
+.earChoices { display: flex; flex-wrap: wrap; gap: 8px; }
+.earChoices button { justify-content: center; flex: 1 1 110px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius-control); padding: 12px; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.earChoices button:disabled { cursor: default; }
+.earChoices button[data-result="right"] { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--surface-raised)); }
+.earChoices button[data-result="wrong"] { border-color: var(--bad); background: var(--bad-soft); }
+.earResult { margin: 0; }
+.hints { display: flex !important; grid-auto-flow: column; align-items: center; gap: 6px !important; }

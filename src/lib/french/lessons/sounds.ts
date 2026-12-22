@@ -45,6 +45,10 @@ Accents on *e* tell you which e you're dealing with. The letter *é*, with an ac
 
 Some spellings without accents also give these sounds, and you'll meet them on day one. A final *-ez*, the final *-er* of verbs and most longer words, and the word *et* "and" are all /e/: *parler* /paʁ.le/ "to speak", *vous parlez* /vu paʁ.le/ "you speak". The letters *ai* are usually /ɛ/: *lait* /lɛ/ "milk", *mais* /mɛ/ "but". The one very common exception is *j'ai* /ʒe/ "I have".
 
+One case breaks the pattern in the table: before a /z/ sound, *eu* and *o* stay tight, as in *chose* /ʃoz/ "thing" and the ending *-euse* /øz/.
+
+**Vietnamese note:** The French /y/ is one steady sound. Vietnamese borrowed the French word *bus* as *buýt*, which splits it into two sounds, a glide and then i. If your *tu* has a slide in it, you are saying that *uy*. Hold the vowel for three seconds: nothing should move.
+
 Speakers vary on /e/ against /ɛ/ at the end of a word, so this is the least urgent contrast here. /y/ against /u/ is the most urgent.`,
       },
       {
@@ -83,11 +87,11 @@ The table gives the usual value, and a few words break it. Play any new word bef
         `Warm up the /y/ trick. Say /i/ for three seconds, then round your lips into a tight circle without moving your tongue. Do it five times. Then slide between /y/ and /u/ on one breath: only your tongue should move, forward and back, while your lips stay rounded.`,
         `Read each pair aloud three times, left word then right word, and record yourself on your phone. Keep every vowel steady, with no glide at the end.`,
         `Listen to the models: play each of the eight words with its button in step 1, then your recording right after. Note any pair where your two words sound the same.`,
-        `Test your own ear. Write the eight words on small cards, shuffle them face down, and record yourself reading them in that order. The next day, play the recording without looking, write down each word you hear, and compare with the cards.`,
+        `Test your ear with real voices, because your own recording only tests what you already say. Open the **Ear test**, choose "u or ou" and do one round of 12.`,
       ],
       result: `Your pairs pass when the two words differ only in where your tongue is, with your lips equally rounded in both. *Tu*, *vu* and *rue* should sound bright, close to /i/. *Tout*, *vous* and *roue* should sound darker, from deeper in the mouth. If your *tu* sounded like *tout*, your tongue slid back as your lips rounded, so go back to the /i/ warm-up. *Deux* and *de* will sound close when said alone, and that's fine.
 
-On the next-day test, aim for seven of the eight. Fewer means your ear is still learning the contrast, which is normal in your first week: repeat steps 2 to 5 tomorrow.`,
+On the ear test, 10 of 12 is a pass. Fewer means your ear is still learning the contrast, which is normal in your first week: do one more round tomorrow.`,
     },
     misconception: {
       claim: `French accents mark the stressed syllable, the way a stress mark does in a dictionary.`,
@@ -197,7 +201,7 @@ That's also why the extra n from the problem matters. If you add an n to *bon*, 
         `Find the three mouth shapes in a mirror, using the table: jaw open for /ɑ̃/, lips tight and pushed forward for /ɔ̃/, lips spread for /ɛ̃/. Say each vowel alone for two seconds and do the pinch test on each. All three should turn muffled when you pinch.`,
         `Say *vent, vont, vin*, then *lent, long, lin*, three times each. Hold the end of every word for a moment to check that your tongue touches nothing. Record yourself.`,
         `Listen to the models: play *vent*, *vont*, *vin*, *lent*, *long* and *lin*, and compare your recording word by word.`,
-        `Test your ear. Record the six words in a shuffled order, and the next day write down what you hear without looking at the list.`,
+        `Test your ear with real voices: open the **Ear test**, choose "an, on or in" and do one round of 12.`,
       ],
       result: `You pass when the three words in each set differ only by their vowel, and none of them ends in an n or an ng.
 
@@ -222,7 +226,7 @@ The pair learners confuse most is /ɑ̃/ and /ɔ̃/, as in *vent* and *vont*. In
       {
         kind: 'scenario',
         question: `You record *lent, long, lin* and play it back. All three end with a clear "ng" and sound almost the same. What two things went wrong, and how do you fix them?`,
-        answer: `First, your tongue closed at the end: its back rose to the soft palate and added a consonant. Hold the end of each word and keep your tongue low so the vowel just fades. Second, the three vowels lost their mouth shapes: open jaw for /ɑ̃/ in *lent*, tight forward lips for /ɔ̃/ in *long*, spread lips for /ɛ̃/ in *lin*. Practice each shape in a mirror with the pinch test, then compare with Forvo.`,
+        answer: `First, your tongue closed at the end: its back rose to the soft palate and added a consonant. Hold the end of each word and keep your tongue low so the vowel just fades. Second, the three vowels lost their mouth shapes: open jaw for /ɑ̃/ in *lent*, tight forward lips for /ɔ̃/ in *long*, spread lips for /ɛ̃/ in *lin*. Practice each shape in a mirror with the pinch test, then play each word with its button and compare.`,
       },
       {
         kind: 'transfer',
@@ -362,7 +366,7 @@ If you missed one, find the rule you skipped. In fast speech, *parle avec* runs 
 
   'fr-sounds-rhythm': {
     minutes: 40,
-    problem: `You record your self-introduction and play it right after a YouGlish clip of a French speaker saying something similar. Every word of yours is correct, but yours sounds like a list: each word has its own little stress or tone, with a tiny stop after it. The French speaker's sentence sounds like one long word, and *vous avez* comes out as "vou-za-vé", with a z you never saw on the page. That gap comes from rhythm, linking and melody, and none of them is written in the spelling.`,
+    problem: `You record your self-introduction and play it right after a recording of a French speaker saying something similar. Every word of yours is correct, but yours sounds like a list: each word has its own little stress or tone, with a tiny stop after it. The French speaker's sentence sounds like one long word, and *vous avez* comes out as "vou-za-vé", with a z you never saw on the page. That gap comes from rhythm, linking and melody, and none of them is written in the spelling.`,
     sections: [
       {
         title: 'Stress belongs to groups, not words',
@@ -392,11 +396,12 @@ Every other syllable gets about the same length and a full, clear vowel. *Banane
 
 In *un ami* and *en informatique*, the nasal vowel stays nasal, and an /n/ is added after it.
 
-At your level, learn the three places where liaison is required:
+At your level, learn the four places where liaison is required:
 
 - After a determiner such as *les*, *des*, *un*, *mes* or *deux*: *les amis*, *un ami*, *deux ans*.
 - Between a pronoun and its verb: *vous avez* /vu.z‿a.ve/ "you have", *ils ont* /il.z‿ɔ̃/ "they have".
 - After the short prepositions *dans*, *en* and *chez*: *dans une* /dɑ̃.z‿yn/ "in a", *en informatique*.
+- Between an adjective and the noun after it, as in *un petit écran* and *un grand écran* in the table.
 
 And the three places where it is forbidden:
 
@@ -486,6 +491,95 @@ If your recording still sounds like separate words, listen for a tiny stop befor
       { title: 'French rhythm (Lawless French)', url: 'https://www.lawlessfrench.com/pronunciation/rhythm/' },
       { title: 'Enchaînement (Lawless French)', url: 'https://www.lawlessfrench.com/pronunciation/enchainement/' },
       { title: 'Liaison (French) (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Liaison_(French)' },
+    ],
+  },
+
+  'fr-sounds-endings': {
+    minutes: 25,
+    problem: `You say *grande* "big", meaning a woman or a table, and a French colleague hears *grand*, the masculine. You did think the d. Your tongue even went to the right place. But you held it there, the way Vietnamese ends *một* or *các*, and no sound came out. In French that last consonant has to be let go, and it often carries the grammar.`,
+    sections: [
+      {
+        title: 'Test yourself first',
+        body: `Your English may already have solved half of this, so find out before you practice. Record these on your phone, at normal speed: *petite*, *grande*, *verte*, *quatre*, *table*, *texte*.
+
+Play it back and listen only to the end of each word. Can you hear a small puff or buzz after the last vowel in every one?
+
+- **All six are clear:** read the next section once, do the worked example, and keep the lesson for a day when you are tired, because that is when old habits come back.
+- **Some end in silence:** those are the ones to work on. Write them down.
+
+This is a known difficulty, not a personal one. In a study of 40 Vietnamese students of French in Hanoi, at intermediate and advanced level, 66.7% of 2,562 consonant groups were not pronounced correctly. The two most common reasons were holding the consonant without letting it go, and dropping it.`,
+      },
+      {
+        title: 'Hold it, then let it go',
+        body: `A **stop** is a consonant that blocks the air completely: /p/, /t/, /k/ and their voiced partners /b/, /d/, /ɡ/. A stop has two parts: the mouth closes, then it opens again. The opening is the **release**, and it is what a listener hears.
+
+At the end of a word, Vietnamese closes and stays closed. *Một*, *các* and *đẹp* end with the mouth shut, with no puff. French closes and then opens, so there is always a small sound after the vowel: *petite* /pə.tit/, *avec* /a.vɛk/, *grande* /ɡʁɑ̃d/.
+
+**Vietnamese note:** hold your palm in front of your mouth. Say *một*: you feel nothing at the end. Say *petite*: you should feel a light puff on the t. If you teach English, you already know this from "it" said carefully.
+
+Remember that only some written consonants are pronounced. *Petit* ends on the vowel /i/, with no t at all. *Petite* ends on /t/. The final *e* is silent, but it tells you to pronounce the consonant before it. So a missing release can turn a feminine word into a masculine one: *verte* into *vert*, *grosse* into *gros*, *française* into *français*.
+
+Voiced endings need one more thing: keep your voice on until the release. In *grande* and *rouge* the throat buzzes to the end. English speakers and Vietnamese speakers both tend to switch the voice off early, so *grande* drifts toward a t.`,
+      },
+      {
+        title: 'Two consonants together',
+        body: `Vietnamese syllables have one consonant at each end, so two in a row invite you to drop one or to slip a vowel in between. French uses groups everywhere.
+
+**At the start**, glue the two sounds together: *trois* /tʁwa/, *plus* /ply/, *projet* /pʁɔ.ʒɛ/, *client* /kli.jɑ̃/, *problème* /pʁɔ.blɛm/. If you hear a small extra vowel, as in "pe-ro-jet", go slower and start the r while your lips are still closed for the p.
+
+**At the end**, there are two kinds:
+
+- Consonant + /ʁ/ or /l/: *quatre* /katʁ/, *table* /tabl/, *simple* /sɛ̃pl/. In fast everyday speech, French people often drop the last sound before a consonant, so you will hear something like "quat" for *quatre*. Understand it, but keep the full form yourself for now.
+- Everything else, where every sound stays: *texte* /tɛkst/, *poste* /pɔst/, *merci* has the group in the middle, /mɛʁ.si/.
+
+A useful trick is to **move the ending onto the next word**. *Avec elle* is /a.vɛ.kɛl/. The k starts a new syllable, so it has to be released. That is the linking from the rhythm lesson, doing your pronunciation work for you.`,
+      },
+    ],
+    example: {
+      title: 'Drill: from the vowel to the release',
+      steps: [
+        `Pick three words from your self-test. If you had no weak ones, take *grande*, *quatre* and *texte*.`,
+        `Say the word with a long vowel and stop before the ending: "graaan". Then add only the release, as its own beat: "graaan, d". Do it three times and shorten the gap each time until it is one word.`,
+        `Say the pair, masculine then feminine: *petit*, *petite*. Then *vert*, *verte*. Then *grand*, *grande*. The first word ends open, on the vowel. The second ends with a sound you can feel on your palm.`,
+        `Put each word before a vowel so the ending has somewhere to go: « une grande équipe ». Then put it at the end, where it is harder: « elle est grande ».`,
+        `Record the three pairs. Play the model for each word, then your own, and listen to the last tenth of a second only.`,
+        `Open the **Ear test** and do one round of "Is the last consonant there?". What you can hear, you can correct on your own.`,
+      ],
+      result: `You pass when a listener could tell every masculine from every feminine with their eyes closed.
+
+Here is the check most people miss: do not add a vowel after the consonant. *Grande* is one syllable, /ɡʁɑ̃d/, not "gran-deu". A release is a puff or a short buzz, never a new syllable. (In the south of France people do add a light e there, so you may hear it, but the standard form has none.)`,
+    },
+    misconception: {
+      claim: `My tongue is in the right place for the t, so I am pronouncing the t.`,
+      correction: `In Vietnamese that is true, because the closing is the whole consonant. In French the listener is waiting for the opening. A t that is closed but never released sounds like no t at all, so *petite* is heard as *petit*. Position is half of the sound, and the release is the half that people hear.`,
+    },
+    recap: [
+      `A final consonant that French pronounces must be released: a small puff after /p t k/, a short buzz after /b d ɡ/.`,
+      `The release often carries the feminine: *petite*, *grande* and *verte* against *petit*, *grand* and *vert*.`,
+      `In a group such as *trois* or *texte*, keep every consonant and add no vowel between them.`,
+      `Linking the ending to a following vowel, as in *avec elle*, makes the release happen by itself.`,
+    ],
+    checks: [
+      {
+        kind: 'quick',
+        question: `Which of these end in a consonant you must release: *petit*, *petite*, *avec*, *grand*, *verte*?`,
+        answer: `*Petite* (t), *avec* (k) and *verte* (t). *Petit* ends on the vowel /i/ and *grand* on the nasal vowel /ɑ̃/: their written final consonants are silent, so there is nothing to release.`,
+      },
+      {
+        kind: 'scenario',
+        question: `You say « une collègue française », and your exchange partner asks whether you mean a man. Your grammar was right. What did they probably hear, and what do you fix?`,
+        answer: `They heard *français*, because the final /z/ of *française* was cut off or lost its voice. Keep your throat buzzing through the /z/ and let it finish before you stop. Then practice the pair *français*, *française* until the second one clearly ends in a buzz.`,
+      },
+      {
+        kind: 'transfer',
+        question: `Your work vocabulary has *script*, *structure* and *architecte*. Find every consonant group, and say where a Vietnamese speaker is most likely to lose a sound.`,
+        answer: `*Script* /skʁipt/ has /skʁ/ at the start and /pt/ at the end. *Structure* /stʁyk.tyʁ/ has /stʁ/ at the start and /k.t/ in the middle. *Architecte* /aʁ.ʃi.tɛkt/ has /ʁ.ʃ/ in the middle and /kt/ at the end. The most likely losses are at the ends, the /pt/ of *script* and the /kt/ of *architecte*, because Vietnamese releases no final stop and allows no final group. The study found the same: final groups were worse than groups at the start or in the middle.`,
+      },
+    ],
+    sources: [
+      { title: 'Vietnamese learners and French consonant groups (abstract, PDF)', url: 'https://www.phonetik.uni-muenchen.de/institut/veranstaltungen/soundchange/abstracts/Tran.pdf' },
+      { title: 'French silent letters (Lawless French)', url: 'https://www.lawlessfrench.com/pronunciation/silent-letters/' },
+      { title: 'Vietnamese phonology (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Vietnamese_phonology' },
     ],
   },
 };

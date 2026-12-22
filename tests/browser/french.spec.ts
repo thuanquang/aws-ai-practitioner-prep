@@ -97,6 +97,47 @@ test('French words in a lesson have a button that plays their recording', async 
   await expect(page.locator('label .say-button')).toHaveCount(0);
 });
 
+test('the ear test plays a voice, says which word it was, and scores the round', async ({ page }) => {
+  await savedProgress(page);
+  await page.goto('/french');
+  await expect(page.getByRole('status')).toHaveText('Saved');
+  const ear = page.locator('#ear');
+  const clip = page.waitForRequest(/fr-ear\/[0-9a-z]+\.mp3$|upload\.wikimedia\.org.+\.mp3$/u);
+  await ear.getByRole('button', { name: 'Start: 12 words' }).click();
+  await clip;
+  for (let i = 0; i < 12; i++) {
+    await expect(ear.getByText(`Word ${i + 1} of 12`)).toBeVisible();
+    await ear.getByRole('group', { name: 'Which word did you hear?' }).getByRole('button').first().click();
+    await expect(ear.getByText(/^Right\.$|^It was « .+ »\.$/u)).toBeVisible();
+    await ear.getByRole('button', { name: i === 11 ? 'See your score' : 'Next word' }).click();
+  }
+  await expect(ear.getByText(/^\d+ of 12: /u)).toBeVisible();
+});
+
+test('interview answers grow with the level and give a prompt to copy', async ({ page }) => {
+  await savedProgress(page);
+  await page.goto('/french');
+  const answers = page.locator('#answers');
+  await expect(answers.getByText('Pouvez-vous vous présenter ?', { exact: true })).toBeVisible();
+  await expect(answers.getByText('Add at B1')).toHaveCount(0);
+  await answers.getByRole('combobox').selectOption('B1');
+  await expect(answers.getByText('Add at B1').first()).toBeVisible();
+  await expect(answers.getByRole('button', { name: /^Copy the drill prompt/u })).toHaveCount(8);
+});
+
+test('progress from the old plan stays done, and a catch-up day comes after day 7', async ({ page }) => {
+  const day = (n: number, ids: string[]) => ids.map(id => id.startsWith('fr-') ? id : `d0${n}-${id}`);
+  const checked = [1, 2, 3, 4, 5, 6, 7].flatMap(n => day(n, ['anki', ({ 2: 'fr-sounds-vowels', 3: 'fr-numbers-small', 4: 'fr-sounds-nasals', 6: 'fr-sounds-r-silent' } as Record<number, string>)[n] ?? 'sounds', 'course', 'listen']));
+  await savedProgress(page, { checked, log: [], cando: {}, mocks: [], feedback: {} });
+  await page.goto('/french');
+  await expect(page.getByRole('status')).toHaveText('Saved');
+  const today = page.locator('#today');
+  await expect(today.getByText('Catch-up day 1', { exact: true })).toBeVisible();
+  await today.getByRole('button', { name: 'Tick the whole catch-up day' }).click();
+  await today.getByRole('button', { name: 'Go to Day 8' }).click();
+  await expect(today.getByText('Day 8', { exact: true })).toBeVisible();
+});
+
 test('mock scores show pass or not yet, with the per-skill minimum', async ({ page }) => {
   const saved = await savedProgress(page);
   await page.goto('/french');
@@ -154,6 +195,7 @@ test('the selector lists all four tracks, and the page fits a phone screen', asy
   ]);
   await expect(page.getByRole('status')).toHaveText('Saved');
   await page.locator('#plan').getByRole('button', { name: /^Day 2\b/u }).click();
+  await page.locator('#ear').getByRole('button', { name: 'Start: 12 words' }).click();
   await page.locator('#unit-d02').getByRole('button', { name: 'Open the lesson' }).click();
   await expect(page.locator('#unit-d02').getByText('The problem', { exact: true })).toBeVisible();
   const overflow = await page.evaluate(() => [...document.querySelectorAll('body *')]

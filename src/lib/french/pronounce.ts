@@ -45,11 +45,11 @@ const VIETNAMESE = /[ăắằẳẵặđơớờởỡợưứừửữựạả
 /** Italics that look like French letters but are not French words to say: sounds, Vietnamese, English, names. */
 const NOT_SAID = new Set([
   // Spelling units, where a word recording would give the wrong sound.
-  'ai', 'eu', 'œu', 'oi', 'in', 'ain', 'ein', 'nn', 'll', 'gh', 'qu', 'em', 'ei', 'ill',
+  'ai', 'eu', '-euse', 'euse', 'œu', 'oi', 'in', 'ain', 'ein', 'nn', 'll', 'gh', 'qu', 'em', 'ei', 'ill',
   'an, am, en, em', 'on, om', 'in, im, ain, ein, un, um, yn, ym', 'an, on, in', 't, r, e accent grave, s',
   // Vietnamese written without tone marks.
   'thu', 'anh', 'cô', 'bé', 'ga', 'con', 'fai', 'chị', 'trần minh', 'bông', 'gà', 'mà', 'không', 'con mèo', 'tôi làm',
-  'cà phê', 'ô tô', 'phô mai',
+  'cà phê', 'buýt', 'uy', 'các', 'đẹp', 'ô tô', 'phô mai',
   // English and names.
   'he', 'she', 'it', 'the', 'eat', 'security', 'optimize', 'functionality', 'cooking', 'capgemini', 'careful',
   'some', 'they', 'house', "inside hélène's new apartment", 'passé composé vs imparfait', 'food shopping', 'conversation partner', 'daily standup update',
@@ -74,7 +74,7 @@ export function speakable(raw: string): string | null {
   text = text.replace(/[↗↘]/g, '').replace(/\.{3}$/, '').replace(/‿/g, ' ').replace(/’/g, "'").replace(/\s*…\s*/g, ' ').replace(/ \/ /g, ', ');
   text = text.replace(/\s+/g, ' ').replace(/[\s,;:]+$/, '').trim();
   const letters = text.replace(/[^a-zàâæçéèêëîïôœùûüÿ]/gi, '');
-  if (letters.length < 2 || NOT_SAID.has(text.toLowerCase())) return null;
+  if (letters.length < 2 || NOT_SAID.has(text.toLowerCase()) || /^role-play:/iu.test(text)) return null;
   return text;
 }
 

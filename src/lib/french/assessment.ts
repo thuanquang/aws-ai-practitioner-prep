@@ -9,7 +9,7 @@ export const checkpoints: Checkpoint[] = [
     summary: 'Not a level test. It checks that the sounds are in place and that 90 minutes a day fits your life. If most answers are "Yes" and Chi\'s answers still point to French, step up to 2 hours a day.',
     statements: [
       { id: 'trial-read-aloud', skill: 'pronunciation', text: 'I can read a new French word aloud and mostly get its silent letters and nasal vowels right.', requires: ['r-silent', 'vowels-nasal'] },
-      { id: 'trial-hear-vowels', skill: 'listening', text: 'I can hear the difference between *tu* and *tout*, and between *vent*, *vont* and *vin*.', requires: ['vowels-oral', 'vowels-nasal'] },
+      { id: 'trial-hear-vowels', skill: 'listening', text: 'I score 10 of 12 in the ear test on "u or ou" and on "an, on or in".', requires: ['vowels-oral', 'vowels-nasal'] },
       { id: 'trial-greet', skill: 'speaking', text: 'I can greet someone, give my name and age, and say where I am from and what I do.', requires: ['greetings', 'sappeler', 'numbers-0-69', 'places-au-en', 'jobs'] },
       { id: 'trial-spell', skill: 'speaking', text: 'I can spell my name and say my phone number in French, in pairs.', requires: ['alphabet', 'phone-numbers'] },
       { id: 'trial-routine', skill: 'tools', text: 'I studied on at least 10 of the 14 days, Anki included, and I could keep doing it.' },
