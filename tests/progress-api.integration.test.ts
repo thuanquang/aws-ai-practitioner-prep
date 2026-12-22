@@ -4,9 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { loadEnvConfig } from '@next/env';
 import postgres from 'postgres';
 import { GET, PUT } from '../src/app/api/certification/progress/route';
+import { GET as getReact, PUT as putReact } from '../src/app/api/react/progress/route';
 import { tracks } from '../src/lib/certification/tracks';
 import { getDb } from '../src/lib/db';
 import { compactProgress } from '../src/lib/certification/progress-storage';
+import { planTasks } from '../src/lib/react/plan';
+import { cleanReactProgress, emptyReactProgress } from '../src/lib/react/progress';
 
 test('Postgres API keeps certifications separate and protects stale progress', {
   skip: process.env.RUN_DATABASE_TESTS !== '1',
@@ -70,4 +73,24 @@ test('Postgres API keeps certifications separate and protects stale progress', {
   assert.equal((await PUT(new Request('http://localhost/api/certification/progress?track=saa', {
     method: 'PUT', headers: { origin: 'https://elsewhere.example' }, body: JSON.stringify({ revision: 1, progress: saa }),
   }))).status, 403);
+
+  // The React course saves in the same table, in a row of its own.
+  const save = (revision: number, progress: unknown) => putReact(new Request('http://localhost/api/react/progress', {
+    method: 'PUT', headers: { origin: 'http://localhost' }, body: JSON.stringify({ revision, progress }),
+  }));
+  assert.equal((await (await getReact()).json()).progress, null);
+  const react = {
+    ...emptyReactProgress(), startDate: '2026-12-28', checked: [planTasks[0].id],
+    log: [{ id: 'log1', date: '2026-12-28', minutes: 60, note: 'Tết sau Tết' }],
+    exercises: [{ id: 'try1', exerciseId: 'average-passing', date: '2026-12-28', day: 1, minutes: 8, clean: true }],
+    feedback: { d01: { longer: true, note: 'Slow start' } },
+  };
+  assert.equal((await save(0, react)).status, 200);
+  const storedReact = await (await getReact()).json();
+  assert.deepEqual(cleanReactProgress(storedReact.progress), react);
+  assert.equal(storedReact.revision, 1);
+  assert.equal((await save(1, { ...react, checked: [] })).status, 200);
+  assert.equal((await save(1, react)).status, 409, 'A stale copy never overwrites a newer one');
+  assert.deepEqual((await (await getReact()).json()).progress.checked, []);
+  assert.deepEqual((await (await GET(request())).json()).progress.days, [2], 'The certification row is untouched');
 });

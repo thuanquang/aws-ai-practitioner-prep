@@ -126,7 +126,7 @@ export type Prediction = {
 /** Bug types, so a missed one can come back on a catch-up day. */
 export type BugKind =
   | 'Wrong boundary' | 'Changed the original' | 'Result thrown away' | 'Returns too early' | 'Loop runs too far'
-  | 'Missing await' | 'Failure not handled' | 'Not reachable by label' | 'Button does not submit' | 'Page reloads' 
+  | 'Missing await' | 'Failure not handled' | 'Not reachable by label' | 'Button does not submit' | 'Page reloads'
   | 'Type check switched off' | 'Unchecked claim about a type' | 'Wrong key' | 'Zero shown on the page'
   | 'Copied state' | 'Old state value' | 'Missing dependency' | 'No cleanup' | 'Late reply wins' | 'Wrong rule';
 
